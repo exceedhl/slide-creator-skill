@@ -129,6 +129,14 @@ Explore eight examples below or see the [full style index](SKILL.md#4-视觉风�
 > Serif headlines start at the left margin without a leading icon by default. Optional pixel icons highlight individual details in the halftone diagrams. The six-slide Chinese example redraws figures from [Vals AI’s hand-built language model experiment](https://www.vals.ai/research/hand-built-language-model) as inline SVG.
 >
 > [Offline HTML deck](gallery/styles/vals/index.html) · [Style guide](references/styles/vals.md) · Try: “Turn these experiment notes into Chinese slides in the Vals style.”
+>
+> [Cycling to work (simulated data)](gallery/styles/vals/cycling.html) · [Editable JSON](gallery/styles/vals/cycling.json) · [Page template and chart options](references/styles/vals.md#6-换数据生成图表)
+
+Edit the JSON and rebuild to recalculate the scales, geometry, and labels for line, bar, dumbbell, and heatmap charts. The HTML opens offline without the JSON file.
+
+```bash
+node scripts/build_vals.js gallery/styles/vals/cycling.json scratch/cycling.html --layout
+```
 
 <table>
   <tr>

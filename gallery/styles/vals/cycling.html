@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1280">
+    <title>城市骑行与通勤：从出门到停车（模拟数据）</title>
+
+    <style>
+        body {
+            background-color: #f0f0f0; /* Default background outside slides */
+            padding: 40px 0;           /* Top/bottom padding for the whole page */
+            display: flex;
+            flex-direction: column;
+            align-items: safe center;       /* Center slides horizontally */
+            gap: 40px;                 /* Gap between slides */
+            margin: 0;
+        }
+        .slide {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Optional: add a shadow to make slides pop */
+            margin: 0 !important;      /* Override individual slide margins */
+        }
+        @media print {
+            body { background: #fff !important; padding: 0 !important; gap: 0 !important; }
+            .slide { box-shadow: none !important; margin: 0 !important; page-break-after: always; }
+        }
+/* Global Boilerplate Injected */
+
+    :root {
+      --border-default: #E2E8F0;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      margin: 0;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      /* background stays on the page so each slide can set its own */
+    }
+
+/* Slide Specific CSS */
+
+/* from: page_01.html (scoped) */
+#slide-01{--bg-base: #FFFFFF;--bg-surface: #EFF3F0;--text-main: #172F27;--text-light: #556357;--primary: #164B39;--green: #297254;--teal: #42827F;--accent: #B24520;--rust: #8E361E;--grid-line: #CAD8D2;--font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;--serif: Georgia, "Songti SC", SimSun, "Noto Serif CJK SC", serif;--mono: Menlo, Consolas, "Liberation Mono", monospace}
+@page{size:1280px 720px;margin:0}
+#slide-01{}
+#slide-01.slide,#slide-01.slide *{box-sizing:border-box}
+#slide-01.slide{width:1280px;height:720px;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:40px 56px 28px;gap:24px;font-family:var(--font-family);color:var(--text-main);background:var(--bg-base);box-shadow:none;print-color-adjust:exact}
+#slide-01 .slide-header{flex:none;height:88px;text-align:left}
+#slide-01 h1{margin:0;font:600 42px/1.22 var(--serif)}
+#slide-01 .slide-header p{margin:8px 0 0;color:var(--text-light);font-size:21px;line-height:1.35}
+#slide-01 .slide-main{flex:1;min-height:0;position:relative}
+#slide-01 .slide-main svg{display:block;width:100%;height:100%}
+#slide-01 .label{position:absolute;white-space:nowrap;line-height:1.2}
+#slide-01 .knockout{background:var(--bg-base)}
+#slide-01 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+#slide-01 .slide-footer{flex:none;height:36px;display:flex;justify-content:space-between;border-top:1px dotted var(--teal);padding-top:12px;color:var(--text-light);font-size:16px;line-height:22px}
+
+/* from: page_02.html (scoped) */
+#slide-02{--bg-base: #FFFFFF;--bg-surface: #EFF3F0;--text-main: #172F27;--text-light: #556357;--primary: #164B39;--green: #297254;--teal: #42827F;--accent: #B24520;--rust: #8E361E;--grid-line: #CAD8D2;--font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;--serif: Georgia, "Songti SC", SimSun, "Noto Serif CJK SC", serif;--mono: Menlo, Consolas, "Liberation Mono", monospace}
+@page{size:1280px 720px;margin:0}
+#slide-02{}
+#slide-02.slide,#slide-02.slide *{box-sizing:border-box}
+#slide-02.slide{width:1280px;height:720px;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:40px 56px 28px;gap:24px;font-family:var(--font-family);color:var(--text-main);background:var(--bg-base);box-shadow:none;print-color-adjust:exact}
+#slide-02 .slide-header{flex:none;height:88px;text-align:left}
+#slide-02 h1{margin:0;font:600 42px/1.22 var(--serif)}
+#slide-02 .slide-header p{margin:8px 0 0;color:var(--text-light);font-size:21px;line-height:1.35}
+#slide-02 .slide-main{flex:1;min-height:0;position:relative}
+#slide-02 .slide-main svg{display:block;width:100%;height:100%}
+#slide-02 .label{position:absolute;white-space:nowrap;line-height:1.2}
+#slide-02 .knockout{background:var(--bg-base)}
+#slide-02 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+#slide-02 .slide-footer{flex:none;height:36px;display:flex;justify-content:space-between;border-top:1px dotted var(--teal);padding-top:12px;color:var(--text-light);font-size:16px;line-height:22px}
+
+/* from: page_03.html (scoped) */
+#slide-03{--bg-base: #FFFFFF;--bg-surface: #EFF3F0;--text-main: #172F27;--text-light: #556357;--primary: #164B39;--green: #297254;--teal: #42827F;--accent: #B24520;--rust: #8E361E;--grid-line: #CAD8D2;--font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;--serif: Georgia, "Songti SC", SimSun, "Noto Serif CJK SC", serif;--mono: Menlo, Consolas, "Liberation Mono", monospace}
+@page{size:1280px 720px;margin:0}
+#slide-03{}
+#slide-03.slide,#slide-03.slide *{box-sizing:border-box}
+#slide-03.slide{width:1280px;height:720px;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:40px 56px 28px;gap:24px;font-family:var(--font-family);color:var(--text-main);background:var(--bg-base);box-shadow:none;print-color-adjust:exact}
+#slide-03 .slide-header{flex:none;height:88px;text-align:left}
+#slide-03 h1{margin:0;font:600 42px/1.22 var(--serif)}
+#slide-03 .slide-header p{margin:8px 0 0;color:var(--text-light);font-size:21px;line-height:1.35}
+#slide-03 .slide-main{flex:1;min-height:0;position:relative}
+#slide-03 .slide-main svg{display:block;width:100%;height:100%}
+#slide-03 .label{position:absolute;white-space:nowrap;line-height:1.2}
+#slide-03 .knockout{background:var(--bg-base)}
+#slide-03 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+#slide-03 .slide-footer{flex:none;height:36px;display:flex;justify-content:space-between;border-top:1px dotted var(--teal);padding-top:12px;color:var(--text-light);font-size:16px;line-height:22px}
+
+/* from: page_04.html (scoped) */
+#slide-04{--bg-base: #FFFFFF;--bg-surface: #EFF3F0;--text-main: #172F27;--text-light: #556357;--primary: #164B39;--green: #297254;--teal: #42827F;--accent: #B24520;--rust: #8E361E;--grid-line: #CAD8D2;--font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;--serif: Georgia, "Songti SC", SimSun, "Noto Serif CJK SC", serif;--mono: Menlo, Consolas, "Liberation Mono", monospace}
+@page{size:1280px 720px;margin:0}
+#slide-04{}
+#slide-04.slide,#slide-04.slide *{box-sizing:border-box}
+#slide-04.slide{width:1280px;height:720px;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:40px 56px 28px;gap:24px;font-family:var(--font-family);color:var(--text-main);background:var(--bg-base);box-shadow:none;print-color-adjust:exact}
+#slide-04 .slide-header{flex:none;height:88px;text-align:left}
+#slide-04 h1{margin:0;font:600 42px/1.22 var(--serif)}
+#slide-04 .slide-header p{margin:8px 0 0;color:var(--text-light);font-size:21px;line-height:1.35}
+#slide-04 .slide-main{flex:1;min-height:0;position:relative}
+#slide-04 .slide-main svg{display:block;width:100%;height:100%}
+#slide-04 .label{position:absolute;white-space:nowrap;line-height:1.2}
+#slide-04 .knockout{background:var(--bg-base)}
+#slide-04 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+#slide-04 .slide-footer{flex:none;height:36px;display:flex;justify-content:space-between;border-top:1px dotted var(--teal);padding-top:12px;color:var(--text-light);font-size:16px;line-height:22px}
+
+/* from: page_05.html (scoped) */
+#slide-05{--bg-base: #FFFFFF;--bg-surface: #EFF3F0;--text-main: #172F27;--text-light: #556357;--primary: #164B39;--green: #297254;--teal: #42827F;--accent: #B24520;--rust: #8E361E;--grid-line: #CAD8D2;--font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;--serif: Georgia, "Songti SC", SimSun, "Noto Serif CJK SC", serif;--mono: Menlo, Consolas, "Liberation Mono", monospace}
+@page{size:1280px 720px;margin:0}
+#slide-05{}
+#slide-05.slide,#slide-05.slide *{box-sizing:border-box}
+#slide-05.slide{width:1280px;height:720px;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:40px 56px 28px;gap:24px;font-family:var(--font-family);color:var(--text-main);background:var(--bg-base);box-shadow:none;print-color-adjust:exact}
+#slide-05 .slide-header{flex:none;height:88px;text-align:left}
+#slide-05 h1{margin:0;font:600 42px/1.22 var(--serif)}
+#slide-05 .slide-header p{margin:8px 0 0;color:var(--text-light);font-size:21px;line-height:1.35}
+#slide-05 .slide-main{flex:1;min-height:0;position:relative}
+#slide-05 .slide-main svg{display:block;width:100%;height:100%}
+#slide-05 .label{position:absolute;white-space:nowrap;line-height:1.2}
+#slide-05 .knockout{background:var(--bg-base)}
+#slide-05 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+#slide-05 .slide-footer{flex:none;height:36px;display:flex;justify-content:space-between;border-top:1px dotted var(--teal);padding-top:12px;color:var(--text-light);font-size:16px;line-height:22px}
+
+    </style>
+</head>
+<body>
+
+<!-- from: page_01.html -->
+<div class="slide" id="slide-01">
+    <header class="slide-header">
+      <h1>城市骑行通勤的早高峰在 8 点到 9 点</h1>
+      <p>在 1,000 次模拟通勤中，早上 8 点到 9 点有 214 次出发，比晚高峰最忙的一小时多 39 次。</p>
+    </header>
+    <main class="slide-main"><svg viewBox="0 0 1168 480" aria-hidden="true">
+<defs><pattern id="vals-01-area" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path shape-rendering="crispEdges" fill="var(--teal)" d="M0 0h1v1h-1Z"></path>
+    </pattern></defs>
+<path d="M70 427l1098 0" stroke="var(--text-light)" stroke-dasharray="4 4"></path>
+<path d="M70 359l1098 0" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<path d="M70 291l1098 0" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<path d="M70 223l1098 0" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<path d="M70 155l1098 0" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<path d="M70 87l1098 0" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<path d="M106.6 402.5L179.8 296.4L253 136L326.2 288.3L399.4 383.5L472.6 398.4L545.8 390.3L619 395.7L692.2 398.4L765.4 397.1L838.6 367.2L911.8 281.5L985 189L1058.2 325L1131.4 395.7V427H106.6Z" fill="url(#vals-01-area)"></path>
+<path d="M106.6 402.5L179.8 296.4L253 136L326.2 288.3L399.4 383.5L472.6 398.4L545.8 390.3L619 395.7L692.2 398.4L765.4 397.1L838.6 367.2L911.8 281.5L985 189L1058.2 325L1131.4 395.7" fill="none" stroke="var(--primary)" stroke-width="3"></path>
+<path d="M106.6 402.5l0 24.5" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<path d="M106.6 402.5l0 -25.8" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<circle cx="106.6" cy="402.5" r="6" fill="var(--primary)" stroke="var(--bg-base)" stroke-width="2.5"></circle>
+<path d="M179.8 296.4l0 130.6" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<path d="M179.8 296.4l0 -37.6" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<circle cx="179.8" cy="296.4" r="6" fill="var(--primary)" stroke="var(--bg-base)" stroke-width="2.5"></circle>
+<path d="M253 136l0 291" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<circle cx="253" cy="136" r="8" fill="var(--accent)" stroke="var(--bg-base)" stroke-width="2.5"></circle>
+<path d="M326.2 288.3l0 138.7" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<path d="M326.2 288.3l0 -48.2" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<circle cx="326.2" cy="288.3" r="6" fill="var(--primary)" stroke="var(--bg-base)" stroke-width="2.5"></circle>
+<path d="M399.4 383.5l0 43.5" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<path d="M399.4 383.5l0 -23.5" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<circle cx="399.4" cy="383.5" r="6" fill="var(--primary)" stroke="var(--bg-base)" stroke-width="2.5"></circle>
+<path d="M472.6 398.4l0 28.6" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<circle cx="472.6" cy="398.4" r="6" fill="var(--primary)" stroke="var(--bg-base)" stroke-width="2.5"></circle>
+<path d="M545.8 390.3l0 36.7" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<circle cx="545.8" cy="390.3" r="6" fill="var(--primary)" stroke="var(--bg-base)" stroke-width="2.5"></circle>
+<path d="M619 395.7l0 31.3" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<circle cx="619" cy="395.7" r="6" fill="var(--primary)" stroke="var(--bg-base)" stroke-width="2.5"></circle>
+<path d="M692.2 398.4l0 28.6" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<circle cx="692.2" cy="398.4" r="6" fill="var(--primary)" stroke="var(--bg-base)" stroke-width="2.5"></circle>
+<path d="M765.4 397.1l0 29.9" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<circle cx="765.4" cy="397.1" r="6" fill="var(--primary)" stroke="var(--bg-base)" stroke-width="2.5"></circle>
+<path d="M838.6 367.2l0 59.8" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<circle cx="838.6" cy="367.2" r="6" fill="var(--primary)" stroke="var(--bg-base)" stroke-width="2.5"></circle>
+<path d="M911.8 281.5l0 145.5" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<path d="M911.8 281.5l0 -30.4" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<circle cx="911.8" cy="281.5" r="6" fill="var(--primary)" stroke="var(--bg-base)" stroke-width="2.5"></circle>
+<path d="M985 189l0 238" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<circle cx="985" cy="189" r="6" fill="var(--primary)" stroke="var(--bg-base)" stroke-width="2.5"></circle>
+<path d="M1058.2 325l0 102" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<path d="M1058.2 325l0 -32.3" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<circle cx="1058.2" cy="325" r="6" fill="var(--primary)" stroke="var(--bg-base)" stroke-width="2.5"></circle>
+<path d="M1131.4 395.7l0 31.3" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<circle cx="1131.4" cy="395.7" r="6" fill="var(--primary)" stroke="var(--bg-base)" stroke-width="2.5"></circle>
+<circle cx="1058" cy="17" r="6" fill="var(--accent)" stroke="var(--bg-base)" stroke-width="2.5"></circle>
+</svg>
+<span class="label" style="left:0px;top:17px;transform:translate(0%,-50%);font-size:22px;color:var(--primary)">每小时出发量（次）</span>
+<span class="label num" style="left:54px;top:427px;transform:translate(-100%,-50%);font-size:16px;color:var(--text-light)">0</span>
+<span class="label num" style="left:54px;top:359px;transform:translate(-100%,-50%);font-size:16px;color:var(--text-light)">50</span>
+<span class="label num" style="left:54px;top:291px;transform:translate(-100%,-50%);font-size:16px;color:var(--text-light)">100</span>
+<span class="label num" style="left:54px;top:223px;transform:translate(-100%,-50%);font-size:16px;color:var(--text-light)">150</span>
+<span class="label num" style="left:54px;top:155px;transform:translate(-100%,-50%);font-size:16px;color:var(--text-light)">200</span>
+<span class="label num" style="left:54px;top:87px;transform:translate(-100%,-50%);font-size:16px;color:var(--text-light)">250</span>
+<span class="label num value knockout" style="left:106.6px;top:362.7px;transform:translate(-50%,-50%);font-size:18px;color:var(--primary)">18</span>
+<span class="label" style="left:106.6px;top:460px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">06:00</span>
+<span class="label num value knockout" style="left:179.8px;top:244.8px;transform:translate(-50%,-50%);font-size:18px;color:var(--primary)">96</span>
+<span class="label" style="left:179.8px;top:460px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">07:00</span>
+<span class="label num value knockout" style="left:253px;top:111px;transform:translate(-50%,-50%);font-size:18px;color:var(--accent)">214</span>
+<span class="label" style="left:253px;top:460px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">08:00</span>
+<span class="label num value knockout" style="left:326.2px;top:226.1px;transform:translate(-50%,-50%);font-size:18px;color:var(--primary)">102</span>
+<span class="label" style="left:326.2px;top:460px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">09:00</span>
+<span class="label num value knockout" style="left:399.4px;top:346px;transform:translate(-50%,-50%);font-size:18px;color:var(--primary)">32</span>
+<span class="label" style="left:399.4px;top:460px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">10:00</span>
+<span class="label num value knockout" style="left:472.6px;top:373.4px;transform:translate(-50%,-50%);font-size:18px;color:var(--primary)">21</span>
+<span class="label" style="left:472.6px;top:460px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">11:00</span>
+<span class="label num value knockout" style="left:545.8px;top:365.3px;transform:translate(-50%,-50%);font-size:18px;color:var(--primary)">27</span>
+<span class="label" style="left:545.8px;top:460px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">12:00</span>
+<span class="label num value knockout" style="left:619px;top:370.7px;transform:translate(-50%,-50%);font-size:18px;color:var(--primary)">23</span>
+<span class="label" style="left:619px;top:460px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">13:00</span>
+<span class="label num value knockout" style="left:692.2px;top:373.4px;transform:translate(-50%,-50%);font-size:18px;color:var(--primary)">21</span>
+<span class="label" style="left:692.2px;top:460px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">14:00</span>
+<span class="label num value knockout" style="left:765.4px;top:372.1px;transform:translate(-50%,-50%);font-size:18px;color:var(--primary)">22</span>
+<span class="label" style="left:765.4px;top:460px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">15:00</span>
+<span class="label num value knockout" style="left:838.6px;top:331.8px;transform:translate(-50%,-50%);font-size:18px;color:var(--primary)">44</span>
+<span class="label" style="left:838.6px;top:460px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">16:00</span>
+<span class="label num value knockout" style="left:911.8px;top:237.1px;transform:translate(-50%,-50%);font-size:18px;color:var(--primary)">107</span>
+<span class="label" style="left:911.8px;top:460px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">17:00</span>
+<span class="label num value knockout" style="left:985px;top:164px;transform:translate(-50%,-50%);font-size:18px;color:var(--primary)">175</span>
+<span class="label" style="left:985px;top:460px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">18:00</span>
+<span class="label num value knockout" style="left:1058.2px;top:278.7px;transform:translate(-50%,-50%);font-size:18px;color:var(--primary)">75</span>
+<span class="label" style="left:1058.2px;top:460px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">19:00</span>
+<span class="label num value knockout" style="left:1131.4px;top:363.6px;transform:translate(-50%,-50%);font-size:18px;color:var(--primary)">23</span>
+<span class="label" style="left:1131.4px;top:460px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">20:00</span>
+<span class="label" style="left:1074px;top:17px;transform:translate(0%,-50%);font-size:18px;color:var(--accent)">最高值</span></main>
+    <footer class="slide-footer">
+      <span>模拟数据 · 工作日骑行通勤 1,000 次。横轴为出发时段的起始时间，每段 1 小时，不代表实际城市统计。</span>
+      <span class="num">01 / 05</span>
+    </footer>
+  </div>
+
+<!-- from: page_02.html -->
+<div class="slide" id="slide-02">
+    <header class="slide-header">
+      <h1>65% 的骑行距离在 1 至 5 公里之间</h1>
+      <p>3 至 5 公里的行程最多，共 360 次。骑行 8 公里及以上的行程只有 80 次。</p>
+    </header>
+    <main class="slide-main"><svg viewBox="0 0 1168 480" aria-hidden="true">
+<defs><pattern id="vals-02-ink" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path shape-rendering="crispEdges" fill="var(--primary)" d="M0 0h1v1h-1ZM2 0h1v1h-1ZM0 2h1v1h-1ZM2 2h1v1h-1Z"></path>
+    </pattern>
+<pattern id="vals-02-focus" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path shape-rendering="crispEdges" fill="var(--accent)" d="M0 0h1v1h-1ZM2 0h1v1h-1ZM1 1h1v1h-1ZM3 1h1v1h-1ZM0 2h1v1h-1ZM2 2h1v1h-1ZM1 3h1v1h-1ZM3 3h1v1h-1Z"></path>
+    </pattern></defs>
+<path d="M154 78l0 397" stroke="var(--text-light)" stroke-dasharray="4 4"></path>
+<path d="M389.5 78l0 397" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<path d="M625 78l0 397" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<path d="M860.5 78l0 397" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<path d="M1096 78l0 397" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<rect x="154" y="95.5" width="259.1" height="44.6" fill="url(#vals-02-ink)"></rect>
+<rect x="412.1" y="95.5" width="2" height="44.6" fill="var(--primary)"></rect>
+<rect x="154" y="175.1" width="683" height="44.6" fill="url(#vals-02-ink)"></rect>
+<rect x="836" y="175.1" width="2" height="44.6" fill="var(--primary)"></rect>
+<rect x="154" y="254.7" width="847.8" height="44.6" fill="url(#vals-02-focus)"></rect>
+<rect x="1000.8" y="254.7" width="2" height="44.6" fill="var(--accent)"></rect>
+<rect x="154" y="334.3" width="376.8" height="44.6" fill="url(#vals-02-ink)"></rect>
+<rect x="529.8" y="334.3" width="2" height="44.6" fill="var(--primary)"></rect>
+<rect x="154" y="413.9" width="188.4" height="44.6" fill="url(#vals-02-ink)"></rect>
+<rect x="341.4" y="413.9" width="2" height="44.6" fill="var(--primary)"></rect>
+</svg>
+<span class="label" style="left:0px;top:17px;transform:translate(0%,-50%);font-size:22px;color:var(--primary)">单程距离与骑行次数</span>
+<span class="label num" style="left:154px;top:58px;transform:translate(-50%,-50%);font-size:16px;color:var(--text-light)">0</span>
+<span class="label num" style="left:389.5px;top:58px;transform:translate(-50%,-50%);font-size:16px;color:var(--text-light)">100</span>
+<span class="label num" style="left:625px;top:58px;transform:translate(-50%,-50%);font-size:16px;color:var(--text-light)">200</span>
+<span class="label num" style="left:860.5px;top:58px;transform:translate(-50%,-50%);font-size:16px;color:var(--text-light)">300</span>
+<span class="label num" style="left:1096px;top:58px;transform:translate(-50%,-50%);font-size:16px;color:var(--text-light)">400</span>
+<span class="label" style="left:0px;top:117.8px;transform:translate(0%,-50%);font-size:20px;color:var(--text-main)">不足 1 公里</span>
+<span class="label num value knockout" style="left:427.1px;top:117.8px;transform:translate(0%,-50%);font-size:21px;color:var(--primary)">110</span>
+<span class="label" style="left:0px;top:197.4px;transform:translate(0%,-50%);font-size:20px;color:var(--text-main)">1 至 3 公里</span>
+<span class="label num value knockout" style="left:851px;top:197.4px;transform:translate(0%,-50%);font-size:21px;color:var(--primary)">290</span>
+<span class="label" style="left:0px;top:277px;transform:translate(0%,-50%);font-size:20px;color:var(--text-main)">3 至 5 公里</span>
+<span class="label num value knockout" style="left:1015.8px;top:277px;transform:translate(0%,-50%);font-size:21px;color:var(--accent)">360</span>
+<span class="label" style="left:0px;top:356.6px;transform:translate(0%,-50%);font-size:20px;color:var(--text-main)">5 至 8 公里</span>
+<span class="label num value knockout" style="left:544.8px;top:356.6px;transform:translate(0%,-50%);font-size:21px;color:var(--primary)">160</span>
+<span class="label" style="left:0px;top:436.2px;transform:translate(0%,-50%);font-size:20px;color:var(--text-main)">8 公里及以上</span>
+<span class="label num value knockout" style="left:356.4px;top:436.2px;transform:translate(0%,-50%);font-size:21px;color:var(--primary)">80</span></main>
+    <footer class="slide-footer">
+      <span>模拟数据 · 同一批 1,000 次骑行，按单程距离分组。各组含下限，不含上限。</span>
+      <span class="num">02 / 05</span>
+    </footer>
+  </div>
+
+<!-- from: page_03.html -->
+<div class="slide" id="slide-03">
+    <header class="slide-header">
+      <h1>骑车还是乘公交？六条路线各有快慢</h1>
+      <p>从河畔社区到科技园，骑车少用 11 分钟。到城北客站则相反，公交快了 7 分钟。</p>
+    </header>
+    <main class="slide-main"><svg viewBox="0 0 1168 480" aria-hidden="true">
+<defs><pattern id="vals-03-ink" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path shape-rendering="crispEdges" fill="var(--primary)" d="M0 0h1v1h-1ZM2 0h1v1h-1ZM1 1h1v1h-1ZM3 1h1v1h-1ZM0 2h1v1h-1ZM2 2h1v1h-1ZM1 3h1v1h-1ZM3 3h1v1h-1Z"></path>
+    </pattern></defs>
+<circle cx="1012" cy="17" r="6" fill="var(--bg-base)" stroke="var(--green)" stroke-width="2.5"></circle>
+<circle cx="1120" cy="17" r="6" fill="var(--green)" stroke="var(--green)" stroke-width="2.5"></circle>
+<path d="M138 78l0 397" stroke="var(--text-light)" stroke-dasharray="4 4"></path>
+<path d="M336.5 78l0 397" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<path d="M535 78l0 397" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<path d="M733.5 78l0 397" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<path d="M932 78l0 397" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<rect x="515.2" y="105.2" width="218.3" height="12" fill="url(#vals-03-ink)"></rect>
+<circle cx="733.5" cy="111.2" r="7" fill="var(--bg-base)" stroke="var(--green)" stroke-width="2.5"></circle>
+<circle cx="515.2" cy="111.2" r="6" fill="var(--green)" stroke="var(--green)" stroke-width="2.5"></circle>
+<rect x="495.3" y="171.5" width="158.8" height="12" fill="url(#vals-03-ink)"></rect>
+<circle cx="654.1" cy="177.5" r="7" fill="var(--bg-base)" stroke="var(--green)" stroke-width="2.5"></circle>
+<circle cx="495.3" cy="177.5" r="6" fill="var(--green)" stroke="var(--green)" stroke-width="2.5"></circle>
+<rect x="693.8" y="237.8" width="79.4" height="12" fill="url(#vals-03-ink)"></rect>
+<circle cx="773.2" cy="243.8" r="7" fill="var(--bg-base)" stroke="var(--green)" stroke-width="2.5"></circle>
+<circle cx="693.8" cy="243.8" r="6" fill="var(--green)" stroke="var(--green)" stroke-width="2.5"></circle>
+<rect x="594.6" y="304.2" width="0" height="12" fill="url(#vals-03-ink)"></rect>
+<circle cx="594.6" cy="310.2" r="11" fill="var(--bg-base)" stroke="var(--green)" stroke-width="2.5"></circle>
+<circle cx="594.6" cy="310.2" r="6" fill="var(--green)" stroke="var(--green)" stroke-width="2.5"></circle>
+<rect x="693.8" y="370.5" width="59.6" height="12" fill="url(#vals-03-ink)"></rect>
+<circle cx="693.8" cy="376.5" r="7" fill="var(--bg-base)" stroke="var(--green)" stroke-width="2.5"></circle>
+<circle cx="753.4" cy="376.5" r="6" fill="var(--green)" stroke="var(--green)" stroke-width="2.5"></circle>
+<rect x="793.1" y="436.8" width="138.9" height="12" fill="url(#vals-03-ink)"></rect>
+<circle cx="793.1" cy="442.8" r="7" fill="var(--bg-base)" stroke="var(--green)" stroke-width="2.5"></circle>
+<circle cx="932" cy="442.8" r="6" fill="var(--green)" stroke="var(--green)" stroke-width="2.5"></circle>
+</svg>
+<span class="label" style="left:0px;top:17px;transform:translate(0%,-50%);font-size:22px;color:var(--primary)">从家门到目的地的时间（分钟）</span>
+<span class="label" style="left:1060px;top:17px;transform:translate(-100%,-50%);font-size:16px;color:var(--primary)">公交</span>
+<span class="label" style="left:1168px;top:17px;transform:translate(-100%,-50%);font-size:16px;color:var(--primary)">骑行</span>
+<span class="label num" style="left:138px;top:58px;transform:translate(-50%,-50%);font-size:16px;color:var(--text-light)">0</span>
+<span class="label num" style="left:336.5px;top:58px;transform:translate(-50%,-50%);font-size:16px;color:var(--text-light)">10</span>
+<span class="label num" style="left:535px;top:58px;transform:translate(-50%,-50%);font-size:16px;color:var(--text-light)">20</span>
+<span class="label num" style="left:733.5px;top:58px;transform:translate(-50%,-50%);font-size:16px;color:var(--text-light)">30</span>
+<span class="label num" style="left:932px;top:58px;transform:translate(-50%,-50%);font-size:16px;color:var(--text-light)">40</span>
+<span class="label" style="left:0px;top:111.2px;transform:translate(0%,-50%);font-size:20px;color:var(--text-main)">科技园</span>
+<span class="label num value knockout" style="left:1060px;top:111.2px;transform:translate(-100%,-50%);font-size:19px;color:var(--text-light)">30</span>
+<span class="label num value knockout" style="left:1168px;top:111.2px;transform:translate(-100%,-50%);font-size:19px;color:var(--primary)">19</span>
+<span class="label" style="left:0px;top:177.5px;transform:translate(0%,-50%);font-size:20px;color:var(--text-main)">市民中心</span>
+<span class="label num value knockout" style="left:1060px;top:177.5px;transform:translate(-100%,-50%);font-size:19px;color:var(--text-light)">26</span>
+<span class="label num value knockout" style="left:1168px;top:177.5px;transform:translate(-100%,-50%);font-size:19px;color:var(--primary)">18</span>
+<span class="label" style="left:0px;top:243.8px;transform:translate(0%,-50%);font-size:20px;color:var(--text-main)">大学城</span>
+<span class="label num value knockout" style="left:1060px;top:243.8px;transform:translate(-100%,-50%);font-size:19px;color:var(--text-light)">32</span>
+<span class="label num value knockout" style="left:1168px;top:243.8px;transform:translate(-100%,-50%);font-size:19px;color:var(--primary)">28</span>
+<span class="label" style="left:0px;top:310.2px;transform:translate(0%,-50%);font-size:20px;color:var(--text-main)">美术馆</span>
+<span class="label num value knockout" style="left:1060px;top:310.2px;transform:translate(-100%,-50%);font-size:19px;color:var(--text-light)">23</span>
+<span class="label num value knockout" style="left:1168px;top:310.2px;transform:translate(-100%,-50%);font-size:19px;color:var(--primary)">23</span>
+<span class="label" style="left:0px;top:376.5px;transform:translate(0%,-50%);font-size:20px;color:var(--text-main)">江南医院</span>
+<span class="label num value knockout" style="left:1060px;top:376.5px;transform:translate(-100%,-50%);font-size:19px;color:var(--text-light)">28</span>
+<span class="label num value knockout" style="left:1168px;top:376.5px;transform:translate(-100%,-50%);font-size:19px;color:var(--primary)">31</span>
+<span class="label" style="left:0px;top:442.8px;transform:translate(0%,-50%);font-size:20px;color:var(--text-main)">城北客站</span>
+<span class="label num value knockout" style="left:1060px;top:442.8px;transform:translate(-100%,-50%);font-size:19px;color:var(--text-light)">33</span>
+<span class="label num value knockout" style="left:1168px;top:442.8px;transform:translate(-100%,-50%);font-size:19px;color:var(--primary)">40</span></main>
+    <footer class="slide-footer">
+      <span>模拟数据 · 同一社区早上 8 点出发。公交计入步行和候车时间，骑行计入取车、停车和步行时间。</span>
+      <span class="num">03 / 05</span>
+    </footer>
+  </div>
+
+<!-- from: page_04.html -->
+<div class="slide" id="slide-04">
+    <header class="slide-header">
+      <h1>上午 9 点，科技园的停车位几乎停满</h1>
+      <p>科技园的车位占用率达到 98%。相隔一条街的北门广场还有接近一半的车位空着。</p>
+    </header>
+    <main class="slide-main"><svg viewBox="0 0 1168 480" aria-hidden="true">
+<defs><pattern id="vals-04-hot" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path shape-rendering="crispEdges" fill="var(--rust)" d="M0 0h1v1h-1ZM2 0h1v1h-1ZM0 2h1v1h-1ZM2 2h1v1h-1Z"></path>
+    </pattern></defs>
+<path d="M924 9h38v16h-38Z" fill="var(--bg-surface)"></path>
+<path d="M965 9h38v16h-38Z" fill="var(--grid-line)"></path>
+<path d="M1006 9h38v16h-38Z" fill="var(--teal)"></path>
+<path d="M1047 9h38v16h-38Z" fill="var(--primary)"></path>
+<path d="M1088 9h38v16h-38Z" fill="var(--accent)"></path>
+<rect x="120" y="88" width="101" height="73.8" fill="var(--bg-surface)"></rect>
+<rect x="225" y="88" width="101" height="73.8" fill="var(--grid-line)"></rect>
+<rect x="330" y="88" width="101" height="73.8" fill="var(--accent)"></rect>
+<rect x="330" y="88" width="101" height="73.8" fill="url(#vals-04-hot)"></rect>
+<rect x="435" y="88" width="101" height="73.8" fill="var(--accent)"></rect>
+<rect x="435" y="88" width="101" height="73.8" fill="url(#vals-04-hot)"></rect>
+<rect x="540" y="88" width="101" height="73.8" fill="var(--accent)"></rect>
+<rect x="540" y="88" width="101" height="73.8" fill="url(#vals-04-hot)"></rect>
+<rect x="645" y="88" width="101" height="73.8" fill="var(--accent)"></rect>
+<rect x="645" y="88" width="101" height="73.8" fill="url(#vals-04-hot)"></rect>
+<rect x="750" y="88" width="101" height="73.8" fill="var(--accent)"></rect>
+<rect x="750" y="88" width="101" height="73.8" fill="url(#vals-04-hot)"></rect>
+<rect x="855" y="88" width="101" height="73.8" fill="var(--primary)"></rect>
+<rect x="960" y="88" width="101" height="73.8" fill="var(--grid-line)"></rect>
+<rect x="1065" y="88" width="101" height="73.8" fill="var(--bg-surface)"></rect>
+<rect x="120" y="165.8" width="101" height="73.8" fill="var(--bg-surface)"></rect>
+<rect x="225" y="165.8" width="101" height="73.8" fill="var(--bg-surface)"></rect>
+<rect x="330" y="165.8" width="101" height="73.8" fill="var(--grid-line)"></rect>
+<rect x="435" y="165.8" width="101" height="73.8" fill="var(--teal)"></rect>
+<rect x="540" y="165.8" width="101" height="73.8" fill="var(--teal)"></rect>
+<rect x="645" y="165.8" width="101" height="73.8" fill="var(--teal)"></rect>
+<rect x="750" y="165.8" width="101" height="73.8" fill="var(--teal)"></rect>
+<rect x="855" y="165.8" width="101" height="73.8" fill="var(--grid-line)"></rect>
+<rect x="960" y="165.8" width="101" height="73.8" fill="var(--grid-line)"></rect>
+<rect x="1065" y="165.8" width="101" height="73.8" fill="var(--bg-surface)"></rect>
+<rect x="120" y="243.6" width="101" height="73.8" fill="var(--grid-line)"></rect>
+<rect x="225" y="243.6" width="101" height="73.8" fill="var(--teal)"></rect>
+<rect x="330" y="243.6" width="101" height="73.8" fill="var(--accent)"></rect>
+<rect x="330" y="243.6" width="101" height="73.8" fill="url(#vals-04-hot)"></rect>
+<rect x="435" y="243.6" width="101" height="73.8" fill="var(--accent)"></rect>
+<rect x="435" y="243.6" width="101" height="73.8" fill="url(#vals-04-hot)"></rect>
+<rect x="540" y="243.6" width="101" height="73.8" fill="var(--accent)"></rect>
+<rect x="540" y="243.6" width="101" height="73.8" fill="url(#vals-04-hot)"></rect>
+<rect x="645" y="243.6" width="101" height="73.8" fill="var(--accent)"></rect>
+<rect x="645" y="243.6" width="101" height="73.8" fill="url(#vals-04-hot)"></rect>
+<rect x="750" y="243.6" width="101" height="73.8" fill="var(--primary)"></rect>
+<rect x="855" y="243.6" width="101" height="73.8" fill="var(--primary)"></rect>
+<rect x="960" y="243.6" width="101" height="73.8" fill="var(--teal)"></rect>
+<rect x="1065" y="243.6" width="101" height="73.8" fill="var(--grid-line)"></rect>
+<rect x="120" y="321.4" width="101" height="73.8" fill="var(--bg-surface)"></rect>
+<rect x="225" y="321.4" width="101" height="73.8" fill="var(--grid-line)"></rect>
+<rect x="330" y="321.4" width="101" height="73.8" fill="var(--teal)"></rect>
+<rect x="435" y="321.4" width="101" height="73.8" fill="var(--primary)"></rect>
+<rect x="540" y="321.4" width="101" height="73.8" fill="var(--accent)"></rect>
+<rect x="540" y="321.4" width="101" height="73.8" fill="url(#vals-04-hot)"></rect>
+<rect x="645" y="321.4" width="101" height="73.8" fill="var(--primary)"></rect>
+<rect x="750" y="321.4" width="101" height="73.8" fill="var(--primary)"></rect>
+<rect x="855" y="321.4" width="101" height="73.8" fill="var(--teal)"></rect>
+<rect x="960" y="321.4" width="101" height="73.8" fill="var(--grid-line)"></rect>
+<rect x="1065" y="321.4" width="101" height="73.8" fill="var(--bg-surface)"></rect>
+<rect x="120" y="399.2" width="101" height="73.8" fill="var(--accent)"></rect>
+<rect x="120" y="399.2" width="101" height="73.8" fill="url(#vals-04-hot)"></rect>
+<rect x="225" y="399.2" width="101" height="73.8" fill="var(--primary)"></rect>
+<rect x="330" y="399.2" width="101" height="73.8" fill="var(--teal)"></rect>
+<rect x="435" y="399.2" width="101" height="73.8" fill="var(--bg-surface)"></rect>
+<rect x="540" y="399.2" width="101" height="73.8" fill="var(--bg-surface)"></rect>
+<rect x="645" y="399.2" width="101" height="73.8" fill="var(--grid-line)"></rect>
+<rect x="750" y="399.2" width="101" height="73.8" fill="var(--grid-line)"></rect>
+<rect x="855" y="399.2" width="101" height="73.8" fill="var(--teal)"></rect>
+<rect x="960" y="399.2" width="101" height="73.8" fill="var(--primary)"></rect>
+<rect x="1065" y="399.2" width="101" height="73.8" fill="var(--accent)"></rect>
+<rect x="1065" y="399.2" width="101" height="73.8" fill="url(#vals-04-hot)"></rect>
+</svg>
+<span class="label" style="left:0px;top:17px;transform:translate(0%,-50%);font-size:22px;color:var(--primary)">各停车点的车位占用率（%）</span>
+<span class="label" style="left:888px;top:17px;transform:translate(0%,-50%);font-size:16px;color:var(--text-light)">低</span>
+<span class="label" style="left:1168px;top:17px;transform:translate(-100%,-50%);font-size:16px;color:var(--text-light)">高</span>
+<span class="label" style="left:170.5px;top:62px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">06:00</span>
+<span class="label" style="left:275.5px;top:62px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">07:00</span>
+<span class="label" style="left:380.5px;top:62px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">08:00</span>
+<span class="label" style="left:485.5px;top:62px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">09:00</span>
+<span class="label" style="left:590.5px;top:62px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">10:00</span>
+<span class="label" style="left:695.5px;top:62px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">12:00</span>
+<span class="label" style="left:800.5px;top:62px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">16:00</span>
+<span class="label" style="left:905.5px;top:62px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">17:00</span>
+<span class="label" style="left:1010.5px;top:62px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">18:00</span>
+<span class="label" style="left:1115.5px;top:62px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-light)">19:00</span>
+<span class="label" style="left:0px;top:124.9px;transform:translate(0%,-50%);font-size:19px;color:var(--text-main)">科技园</span>
+<span class="label num value" style="left:170.5px;top:124.9px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-main)">12</span>
+<span class="label num value" style="left:275.5px;top:124.9px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-main)">28</span>
+<span class="label num value" style="left:380.5px;top:124.9px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">79</span>
+<span class="label num value" style="left:485.5px;top:124.9px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">98</span>
+<span class="label num value" style="left:590.5px;top:124.9px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">94</span>
+<span class="label num value" style="left:695.5px;top:124.9px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">87</span>
+<span class="label num value" style="left:800.5px;top:124.9px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">92</span>
+<span class="label num value" style="left:905.5px;top:124.9px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">74</span>
+<span class="label num value" style="left:1010.5px;top:124.9px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-main)">36</span>
+<span class="label num value" style="left:1115.5px;top:124.9px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-main)">16</span>
+<span class="label" style="left:0px;top:202.7px;transform:translate(0%,-50%);font-size:19px;color:var(--text-main)">北门广场</span>
+<span class="label num value" style="left:170.5px;top:202.7px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-main)">9</span>
+<span class="label num value" style="left:275.5px;top:202.7px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-main)">14</span>
+<span class="label num value" style="left:380.5px;top:202.7px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-main)">35</span>
+<span class="label num value" style="left:485.5px;top:202.7px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">52</span>
+<span class="label num value" style="left:590.5px;top:202.7px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">55</span>
+<span class="label num value" style="left:695.5px;top:202.7px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">42</span>
+<span class="label num value" style="left:800.5px;top:202.7px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">49</span>
+<span class="label num value" style="left:905.5px;top:202.7px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-main)">38</span>
+<span class="label num value" style="left:1010.5px;top:202.7px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-main)">21</span>
+<span class="label num value" style="left:1115.5px;top:202.7px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-main)">11</span>
+<span class="label" style="left:0px;top:280.5px;transform:translate(0%,-50%);font-size:19px;color:var(--text-main)">地铁东站</span>
+<span class="label num value" style="left:170.5px;top:280.5px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-main)">22</span>
+<span class="label num value" style="left:275.5px;top:280.5px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">51</span>
+<span class="label num value" style="left:380.5px;top:280.5px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">87</span>
+<span class="label num value" style="left:485.5px;top:280.5px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">91</span>
+<span class="label num value" style="left:590.5px;top:280.5px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">88</span>
+<span class="label num value" style="left:695.5px;top:280.5px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">83</span>
+<span class="label num value" style="left:800.5px;top:280.5px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">77</span>
+<span class="label num value" style="left:905.5px;top:280.5px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">63</span>
+<span class="label num value" style="left:1010.5px;top:280.5px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">44</span>
+<span class="label num value" style="left:1115.5px;top:280.5px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-main)">29</span>
+<span class="label" style="left:0px;top:358.3px;transform:translate(0%,-50%);font-size:19px;color:var(--text-main)">市民中心</span>
+<span class="label num value" style="left:170.5px;top:358.3px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-main)">17</span>
+<span class="label num value" style="left:275.5px;top:358.3px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-main)">25</span>
+<span class="label num value" style="left:380.5px;top:358.3px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">49</span>
+<span class="label num value" style="left:485.5px;top:358.3px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">77</span>
+<span class="label num value" style="left:590.5px;top:358.3px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">82</span>
+<span class="label num value" style="left:695.5px;top:358.3px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">60</span>
+<span class="label num value" style="left:800.5px;top:358.3px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">69</span>
+<span class="label num value" style="left:905.5px;top:358.3px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">46</span>
+<span class="label num value" style="left:1010.5px;top:358.3px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-main)">26</span>
+<span class="label num value" style="left:1115.5px;top:358.3px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-main)">19</span>
+<span class="label" style="left:0px;top:436.1px;transform:translate(0%,-50%);font-size:19px;color:var(--text-main)">河畔社区</span>
+<span class="label num value" style="left:170.5px;top:436.1px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">86</span>
+<span class="label num value" style="left:275.5px;top:436.1px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">73</span>
+<span class="label num value" style="left:380.5px;top:436.1px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">41</span>
+<span class="label num value" style="left:485.5px;top:436.1px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-main)">19</span>
+<span class="label num value" style="left:590.5px;top:436.1px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-main)">16</span>
+<span class="label num value" style="left:695.5px;top:436.1px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-main)">23</span>
+<span class="label num value" style="left:800.5px;top:436.1px;transform:translate(-50%,-50%);font-size:18px;color:var(--text-main)">24</span>
+<span class="label num value" style="left:905.5px;top:436.1px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">48</span>
+<span class="label num value" style="left:1010.5px;top:436.1px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">72</span>
+<span class="label num value" style="left:1115.5px;top:436.1px;transform:translate(-50%,-50%);font-size:18px;color:var(--bg-base)">89</span></main>
+    <footer class="slide-footer">
+      <span>模拟数据 · 5 个停车点各有 100 个车位。每列是该时刻的快照，列间时间不等。颜色按全图最大值等分五档。</span>
+      <span class="num">04 / 05</span>
+    </footer>
+  </div>
+
+<!-- from: page_05.html -->
+<div class="slide" id="slide-05">
+    <header class="slide-header">
+      <h1>通勤者最想改善的是路口安全</h1>
+      <p>500 名模拟受访者中，162 人首选改善路口安全，另有 108 人最希望补齐断开的自行车道。</p>
+    </header>
+    <main class="slide-main"><svg viewBox="0 0 1168 480" aria-hidden="true">
+<defs><pattern id="vals-05-ink" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path shape-rendering="crispEdges" fill="var(--primary)" d="M0 0h1v1h-1ZM2 0h1v1h-1ZM0 2h1v1h-1ZM2 2h1v1h-1Z"></path>
+    </pattern>
+<pattern id="vals-05-focus" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path shape-rendering="crispEdges" fill="var(--accent)" d="M0 0h1v1h-1ZM2 0h1v1h-1ZM1 1h1v1h-1ZM3 1h1v1h-1ZM0 2h1v1h-1ZM2 2h1v1h-1ZM1 3h1v1h-1ZM3 3h1v1h-1Z"></path>
+    </pattern></defs>
+<path d="M138 78l0 397" stroke="var(--text-light)" stroke-dasharray="4 4"></path>
+<path d="M377.5 78l0 397" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<path d="M617 78l0 397" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<path d="M856.5 78l0 397" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<path d="M1096 78l0 397" stroke="var(--teal)" stroke-dasharray="1 5"></path>
+<rect x="138" y="88.9" width="776" height="27.9" fill="url(#vals-05-focus)"></rect>
+<rect x="913" y="88.9" width="2" height="27.9" fill="var(--accent)"></rect>
+<rect x="138" y="138.7" width="517.3" height="27.9" fill="url(#vals-05-ink)"></rect>
+<rect x="654.3" y="138.7" width="2" height="27.9" fill="var(--primary)"></rect>
+<rect x="138" y="188.4" width="364" height="27.9" fill="url(#vals-05-ink)"></rect>
+<rect x="501" y="188.4" width="2" height="27.9" fill="var(--primary)"></rect>
+<rect x="138" y="238.2" width="234.7" height="27.9" fill="url(#vals-05-ink)"></rect>
+<rect x="371.7" y="238.2" width="2" height="27.9" fill="var(--primary)"></rect>
+<rect x="138" y="287.9" width="201.2" height="27.9" fill="url(#vals-05-ink)"></rect>
+<rect x="338.2" y="287.9" width="2" height="27.9" fill="var(--primary)"></rect>
+<rect x="138" y="337.7" width="148.5" height="27.9" fill="url(#vals-05-ink)"></rect>
+<rect x="285.5" y="337.7" width="2" height="27.9" fill="var(--primary)"></rect>
+<rect x="138" y="387.4" width="100.6" height="27.9" fill="url(#vals-05-ink)"></rect>
+<rect x="237.6" y="387.4" width="2" height="27.9" fill="var(--primary)"></rect>
+<rect x="138" y="437.2" width="52.7" height="27.9" fill="url(#vals-05-ink)"></rect>
+<rect x="189.7" y="437.2" width="2" height="27.9" fill="var(--primary)"></rect>
+</svg>
+<span class="label" style="left:0px;top:17px;transform:translate(0%,-50%);font-size:22px;color:var(--primary)">最希望优先改善的一项（人）</span>
+<span class="label num" style="left:138px;top:58px;transform:translate(-50%,-50%);font-size:16px;color:var(--text-light)">0</span>
+<span class="label num" style="left:377.5px;top:58px;transform:translate(-50%,-50%);font-size:16px;color:var(--text-light)">50</span>
+<span class="label num" style="left:617px;top:58px;transform:translate(-50%,-50%);font-size:16px;color:var(--text-light)">100</span>
+<span class="label num" style="left:856.5px;top:58px;transform:translate(-50%,-50%);font-size:16px;color:var(--text-light)">150</span>
+<span class="label num" style="left:1096px;top:58px;transform:translate(-50%,-50%);font-size:16px;color:var(--text-light)">200</span>
+<span class="label" style="left:0px;top:102.9px;transform:translate(0%,-50%);font-size:20px;color:var(--text-main)">路口安全</span>
+<span class="label num value knockout" style="left:928px;top:102.9px;transform:translate(0%,-50%);font-size:21px;color:var(--accent)">162</span>
+<span class="label" style="left:0px;top:152.6px;transform:translate(0%,-50%);font-size:20px;color:var(--text-main)">车道连续性</span>
+<span class="label num value knockout" style="left:669.3px;top:152.6px;transform:translate(0%,-50%);font-size:21px;color:var(--primary)">108</span>
+<span class="label" style="left:0px;top:202.4px;transform:translate(0%,-50%);font-size:20px;color:var(--text-main)">停车位数量</span>
+<span class="label num value knockout" style="left:516px;top:202.4px;transform:translate(0%,-50%);font-size:21px;color:var(--primary)">76</span>
+<span class="label" style="left:0px;top:252.1px;transform:translate(0%,-50%);font-size:20px;color:var(--text-main)">路面平整度</span>
+<span class="label num value knockout" style="left:386.7px;top:252.1px;transform:translate(0%,-50%);font-size:21px;color:var(--primary)">49</span>
+<span class="label" style="left:0px;top:301.9px;transform:translate(0%,-50%);font-size:20px;color:var(--text-main)">夜间照明</span>
+<span class="label num value knockout" style="left:353.2px;top:301.9px;transform:translate(0%,-50%);font-size:21px;color:var(--primary)">42</span>
+<span class="label" style="left:0px;top:351.6px;transform:translate(0%,-50%);font-size:20px;color:var(--text-main)">遮阳避雨</span>
+<span class="label num value knockout" style="left:300.5px;top:351.6px;transform:translate(0%,-50%);font-size:21px;color:var(--primary)">31</span>
+<span class="label" style="left:0px;top:401.4px;transform:translate(0%,-50%);font-size:20px;color:var(--text-main)">停车指引</span>
+<span class="label num value knockout" style="left:252.6px;top:401.4px;transform:translate(0%,-50%);font-size:21px;color:var(--primary)">21</span>
+<span class="label" style="left:0px;top:451.1px;transform:translate(0%,-50%);font-size:20px;color:var(--text-main)">维修设施</span>
+<span class="label num value knockout" style="left:204.7px;top:451.1px;transform:translate(0%,-50%);font-size:21px;color:var(--primary)">11</span></main>
+    <footer class="slide-footer">
+      <span>模拟数据 · 独立的单选问卷示例，共 500 人。与前面的骑行次数、路线耗时和车位快照分开统计。</span>
+      <span class="num">05 / 05</span>
+    </footer>
+  </div>
+
+
+</body>
+</html>

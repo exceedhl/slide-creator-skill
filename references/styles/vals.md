@@ -1,6 +1,6 @@
 # Style: Vals（点阵工程图）
 
-用于复现实验、解释机制、比较指标。参考 Vals AI《[A Language Model Built by Hand](https://www.vals.ai/research/hand-built-language-model)》的**配图**，不是网站导航或文章排版。[六页中文示例](../../gallery/styles/vals/index.html)可离线打开。
+用于复现实验、解释机制、比较指标。参考 Vals AI《[A Language Model Built by Hand](https://www.vals.ai/research/hand-built-language-model)》的**配图**，不是网站导航或文章排版。离线示例：[原文六页图解](../../gallery/styles/vals/index.html) · [城市骑行与通勤（模拟数据）](../../gallery/styles/vals/cycling.html)。
 
 调用示例：「用 Vals 风格把这份实验记录做成中文幻灯片。每页解释一个发现，注明单位、样本范围和来源。」
 
@@ -81,6 +81,62 @@ h1 { margin: 0; font: 600 42px/1.22 var(--serif); }
 | 哪些字符最难预测？ | 等宽字符逐格着色，低代价浅绿，高代价按锈橙分级。两组使用同一色标，逐行写总值。 |
 | 各任务改进多少？ | 同轴哑铃图，起点空心、终点实心、中间网点连接。题数、终值分列，口径不同的任务单独注释。 |
 
-## 5. 自检
+## 5. 标准参考页
+
+生成新页时使用[完整模板](vals.html)中的 1280×720 画布、字体和 CSS。下方是它的正文结构。标题和副题直接起排；主图占 1168×480，SVG 几何与 HTML 标注共用主图区原点。正文以外不需要图标、图像资产或运行时脚本。
+
+```html
+<div class="slide" id="slide-{{page}}">
+  <header class="slide-header">
+    <h1>{{title}}</h1>
+    <p>{{subtitle}}</p>
+  </header>
+  <main class="slide-main">{{chart}}</main>
+  <footer class="slide-footer">
+    <span>{{source}}</span>
+    <span class="num">{{page}} / {{total}}</span>
+  </footer>
+</div>
+```
+
+## 6. 换数据生成图表
+
+用户指定 Vals 且有结构化数据时，优先用下表的组件。先检查单位、样本范围和结论；没有数据时不要编造数值。拆解图、纸带等定制图解可按第 4 节手绘，替换模板中的 `{{chart}}`，填好其余文本和页码后走通用组装流程。
+
+在技能根目录运行，输入为 UTF-8 JSON。可以先复制[骑行示例数据](../../gallery/styles/vals/cycling.json)修改，命令会生成独立单页并调用通用组装脚本。只需交付产出的 HTML；换数据后重新运行命令，浏览器不会去读取 JSON。
+
+```bash
+node scripts/build_vals.js gallery/styles/vals/cycling.json scratch/cycling.html --layout
+node scripts/simple_layout_inspector.js scratch/cycling.html
+```
+
+最小输入（保存为 `scratch/commute.json` 后替换上述输入路径）：
+
+```json
+{
+  "title": "通勤方式",
+  "slides": [{
+    "title": "骑行是最常选的通勤方式",
+    "subtitle": "按受访者最常用的一种方式统计。",
+    "source": "模拟数据 · 100 人，单选。",
+    "metric": "人数（人）",
+    "type": "bar",
+    "data": [["骑行", 45], ["公交", 35], ["步行", 20]]
+  }]
+}
+```
+
+每页必填标题、副题、指标（含单位）、来源、图型和数据。`slides` 按页序排列，`data` 保留输入顺序。数值范围 0–999999，最多两位小数；缺失、负数、列数不符或标签过密会报错，按提示缩短文案或拆页。输入文字按纯文本处理，换数后要同步核对结论、单位和口径。
+
+| `type` | 数据格式及上限 | 自动布局 |
+| --- | --- | --- |
+| `line` | 2–24 行 `[等间隔时点, 数值]` | 横向等距，纵轴从零起，最高值锈橙；按邻段斜率避让数值标签 |
+| `bar` | 1–12 行 `[类别, 数值]` | 依据行数和标签长度调整条高、边距及条末读数，突出最大值 |
+| `dumbbell` | 1–12 行 `[类别, A, B]`，另填 `series: ["公交", "骑行"]` | 共用刻度，分别画空心、实心点，右侧分列读数；相同值用同心点 |
+| `heatmap` | 1–10 行 `[行名, 数值1, 数值2, …]`，另填 `columns` 数组（1–16 项） | 根据行列数计算格宽、格高和文字中心；从零到全图最大值等分五档 |
+
+`--layout` 可选，输出每页数据行数、标尺上限及首个图形和数值标签的坐标（主图区像素）。输入路径用 `-` 可从标准输入读取 JSON。若单独复用图表，在 Node.js 中从 [vals_charts.js](../../scripts/vals_charts.js) 导入 `renderChart`，调用 `renderChart(slide, 'vals-01').chart` 获取内联 SVG 与 HTML 标签。每次调用必须传入本套幻灯片内唯一的字母开头 ID，使用模板的 CSS 和主图尺寸。
+
+## 7. 自检
 
 图形与图注在 1280×720 下对齐；打印时仍能靠点密度、形状和数值辨别差异。检查每个 SVG 引用在合并后仍命中本图。禁用渐变、阴影、圆角卡片、整页网格、重复眉标和品牌水印；不要把参考图直接贴成背景。

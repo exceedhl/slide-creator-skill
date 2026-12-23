@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>{{title}}</title>
+  <style>
+    :root {
+      --bg-base: #FFFFFF;
+      --bg-surface: #EFF3F0;
+      --text-main: #172F27;
+      --text-light: #556357;
+      --primary: #164B39;
+      --green: #297254;
+      --teal: #42827F;
+      --accent: #B24520;
+      --rust: #8E361E;
+      --grid-line: #CAD8D2;
+      --font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --serif: Georgia, "Songti SC", SimSun, "Noto Serif CJK SC", serif;
+      --mono: Menlo, Consolas, "Liberation Mono", monospace;
+    }
+    @page { size: 1280px 720px; margin: 0; }
+    body { margin: 0; }
+    .slide, .slide * { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; position: relative; overflow: hidden;
+      display: flex; flex-direction: column; padding: 40px 56px 28px; gap: 24px;
+      font-family: var(--font-family); color: var(--text-main); background: var(--bg-base);
+      box-shadow: none; print-color-adjust: exact;
+    }
+    .slide-header { flex: none; height: 88px; text-align: left; }
+    h1 { margin: 0; font: 600 42px/1.22 var(--serif); }
+    .slide-header p { margin: 8px 0 0; color: var(--text-light); font-size: 21px; line-height: 1.35; }
+    .slide-main { flex: 1; min-height: 0; position: relative; }
+    .slide-main svg { display: block; width: 100%; height: 100%; }
+    .label { position: absolute; white-space: nowrap; line-height: 1.2; }
+    .knockout { background: var(--bg-base); }
+    .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .slide-footer {
+      flex: none; height: 36px; display: flex; justify-content: space-between;
+      border-top: 1px dotted var(--teal); padding-top: 12px;
+      color: var(--text-light); font-size: 16px; line-height: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide" id="slide-{{page}}">
+    <header class="slide-header">
+      <h1>{{title}}</h1>
+      <p>{{subtitle}}</p>
+    </header>
+    <main class="slide-main">{{chart}}</main>
+    <footer class="slide-footer">
+      <span>{{source}}</span>
+      <span class="num">{{page}} / {{total}}</span>
+    </footer>
+  </div>
+</body>
+</html>

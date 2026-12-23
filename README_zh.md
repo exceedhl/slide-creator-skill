@@ -129,6 +129,14 @@ Slide Creator skill 用于将Markdown文本直接转化为格式工整、排版�
 > 宋体标题与墨绿网点图解左对齐，标题前默认不放图标。可选的像素图标仅用于局部强调。示例取材于 [Vals AI 的手写语言模型实验](https://www.vals.ai/research/hand-built-language-model)，六页中文图解均用内联 SVG 重绘。
 >
 > [离线 HTML 示例](gallery/styles/vals/index.html) · [风格规范](references/styles/vals.md) · 调用示例：「用 Vals 风格把这份实验记录做成中文幻灯片。」
+>
+> [城市骑行与通勤（模拟数据）](gallery/styles/vals/cycling.html) · [可编辑 JSON](gallery/styles/vals/cycling.json) · [整页模板与图表用法](references/styles/vals.md#6-换数据生成图表)
+
+修改 JSON 后运行下列命令，折线、横条、哑铃和热力图将按新数据重新排版。输出 HTML 可单独离线打开。
+
+```bash
+node scripts/build_vals.js gallery/styles/vals/cycling.json scratch/cycling.html --layout
+```
 
 <table>
   <tr>
