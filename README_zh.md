@@ -10,7 +10,7 @@ Slide Creator skill 用于将Markdown文本直接转化为格式工整、排版�
 - **AI 图片生成集成**：需要封面配图或者概念示意图？技能会自动探测可用的 AI 生图工具（内置工具或你自己的自定义脚本），并主动询问你使用哪种方式。生成的图片 Prompt 会持久化保存在 `image_prompts.json` 中，后续编辑时可以完美继承原始画风。
 - **强大的组件库 (Components)**：打破单调的纯文本，内置矩阵 (Matrix)、漏斗 (Funnel)、流程树 (Process Flow)、阶梯式 (Staircase) 等商业报告中高频使用的十几款核心排版组件。AI 会根据你的大纲语境自动调配。
 - **自动版式检查**：组装后，巡检器按 1280×720 截图，并标出文字裁切、画布外溢和加载失败的图片。AI 会在交付前自行修好这些问题。
-- **10 种精美视觉风格 (10 Visual Styles)**：内置 10 套精心雕琢的设计主题（如商务经典/麦肯锡、行研报告、空灵玻璃、手绘涂鸦、暖调奢华、瑞士编辑等），完美契合各类演示场景。
+- **多种视觉风格**：可以指定商务经典、行研报告、空灵玻璃、手绘涂鸦、暖调奢华、瑞士编辑或 Vals 点阵工程图等主题。
 - **全出血封面**：封面、封底，以及明确要求沉浸的页面会去掉内边距，让图片贴边。
 - **WYSIWYG 交互式可视化编辑器**：内置本地可视化编辑器（基于 Tweakpane 与 Node.js 服务器），支持在浏览器中实时微调文案、字号、颜色和布局，修改结果会自动写回本地 HTML 文件。现已内置 `@media print` 打印/PDF 导出支持。
 
@@ -18,7 +18,7 @@ Slide Creator skill 用于将Markdown文本直接转化为格式工整、排版�
 
 ## 🎨 支持的视觉风格与展示案例
 
-Slide Creator 支持 **10 种精美的视觉风格** 开箱即用。以下是使用该技能生成的 7 种代表性风格，点击 **在线网页预览** 可直接在浏览器中浏览交互式幻灯片，或点击图片查看高清截图：
+以下是使用该技能生成的 8 种代表性风格。点击网页预览可浏览完整幻灯片，或点击图片查看高清截图。全部风格见[风格矩阵](SKILL.md#4-视觉风格矩阵)。
 
 ### 1. Executive Dark (暗夜行政风)
 > 极具科技感的 OLED 纯黑底板搭配精致发光的卡片边框。非常适用于高管汇报、董事会议 and 前沿科技演讲。
@@ -122,6 +122,22 @@ Slide Creator 支持 **10 种精美的视觉风格** 开箱即用。以下是使
   <tr>
     <td width="50%"><a target="_blank" href="gallery/styles/sakura_chroma/slide_3.png"><img src="gallery/styles/sakura_chroma/slide_3.png" width="100%" /></a></td>
     <td width="50%"><a target="_blank" href="gallery/styles/sakura_chroma/slide_4.png"><img src="gallery/styles/sakura_chroma/slide_4.png" width="100%" /></a></td>
+  </tr>
+</table>
+
+### 8. Vals (点阵工程图)
+> 用宋体标题、像素小插画与墨绿网点图解呈现实验结果。示例取材于 [Vals AI 的手写语言模型实验](https://www.vals.ai/research/hand-built-language-model)，六页中文图解均用内联 SVG 重绘。
+>
+> [离线 HTML 示例](gallery/styles/vals/index.html) · [风格规范](references/styles/vals.md) · 调用示例：「用 Vals 风格把这份实验记录做成中文幻灯片。」
+
+<table>
+  <tr>
+    <td width="50%"><a href="gallery/styles/vals/slide_1.png"><img src="gallery/styles/vals/slide_1.png" alt="模型拆解图" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/vals/slide_2.png"><img src="gallery/styles/vals/slide_2.png" alt="预测成本变化" width="100%" /></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="gallery/styles/vals/slide_3.png"><img src="gallery/styles/vals/slide_3.png" alt="非零权重分布" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/vals/slide_4.png"><img src="gallery/styles/vals/slide_4.png" alt="静默计算纸带" width="100%" /></a></td>
   </tr>
 </table>
 

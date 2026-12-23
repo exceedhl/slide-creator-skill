@@ -59,6 +59,7 @@ description: "把 Markdown 或非结构化文本做成自包含的多风格 HTML
 | :--- | :--- | :--- |
 | **Business** (默认) | `business.md` | 深蓝权威、严谨直角、零阴影、无彩色干扰。战略汇报与商业报告（含 mckinsey 变体） |
 | **Research Report** | `research_report.md` | 学术线框分区、高信息密度、图表贴身论述。行研报告、技术白皮书 |
+| **Vals**（Vals AI / 点阵工程图） | `vals.md` | 白纸、宋体标题、像素小插画与墨绿网点图解，锈橙标出关键差异。实验复盘、模型拆解、基准对比。默认用内联 SVG 绘图和本地字体，无需生图或 CDN |
 | **Soft Structure** | `soft_structure.md` | 银灰底色、纯白卡片、极浅弥散柔影。现代 SaaS、健康科技、创投路演 |
 | **Swiss Editorial** | `swiss_editorial.md` | 粗野主义排版、纯黑白加克制纯红、不对称分栏、超大号字体。设计评审、创意提案 |
 | **Editorial Luxury** | `editorial_luxury.md` | 暖调纸质噪点、经典衬线标题、60/40 杂志编辑分栏、校样角标。高端品牌叙事、ESG 报告 |

@@ -1,0 +1,85 @@
+# Style: Vals（点阵工程图）
+
+用于复现实验、解释机制、比较指标。参考 Vals AI《[A Language Model Built by Hand](https://www.vals.ai/research/hand-built-language-model)》的**配图**，不是网站导航或文章排版。[六页中文示例](../../gallery/styles/vals/index.html)可离线打开。
+
+调用示例：「用 Vals 风格把这份实验记录做成中文幻灯片。每页解释一个发现，注明单位、样本范围和来源。」
+
+## 1. 版式
+
+- 白纸上只讲一个发现。左上用约 90×70px 的像素小插画点题（山峰、芯片、纸带等），右侧宋体标题直接给结论，下一行灰绿副题交代读图方法。不要给插画套图标底座。
+- 1280×720 画布上，主图占约 65–75% 的**页高**。整幅图共享标尺、留白和基线。对照时可分成两幅等高子图，用空隙或一条细线隔开。
+- 图上直接标出关键值，等宽数字按小数点或末位对齐。脚注写数据来源、样本量、单位、估算或例外口径。不能精确复原的数据标明示意；缺数据就画机制，不编造曲线。
+
+## 2. 主题样式模板
+
+与主文档的三段式骨架合用。用本地字体和手写内联 SVG，无需字体 CDN 或生图；标题、坐标、图注、数值均为 HTML。
+
+```css
+:root {
+  --bg-base: #FFFFFF;
+  --bg-surface: #EFF3F0;
+  --text-main: #172F27;
+  --text-light: #556357;
+  --primary: #164B39;
+  --green: #297254;
+  --teal: #42827F;
+  --accent: #B24520;
+  --grid-line: #CAD8D2;
+  /* 仅供逐格热力色阶、暖色网点与深色纸带的读数使用 */
+  --peach: #F4D9BF;
+  --amber: #EFB080;
+  --copper: #DE8758;
+  --rust: #8E361E;
+  --font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --serif: Georgia, "Songti SC", SimSun, "Noto Serif CJK SC", serif;
+  --mono: Menlo, Consolas, "Liberation Mono", monospace;
+}
+.slide { padding: 40px 56px 28px; gap: 24px; box-shadow: none; }
+.slide-header { display: flex; align-items: center; gap: 24px; }
+h1 { margin: 0; font: 600 42px/1.22 var(--serif); }
+.slide-header p { margin: 8px 0 0; color: var(--text-light); font-size: 21px; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.slide-footer { display: flex; justify-content: space-between; padding-top: 12px;
+  border-top: 1px dotted var(--teal); font-size: 16px; color: var(--text-light); }
+```
+
+## 3. 签名图形
+
+用墨绿表达主序列，青灰表示辅助样本，锈橙只指出阈值、例外或同一组高代价数据。网点疏密要有含义，不能把它当作整页纹理。以下是每 4×4 单元覆盖 1、4、8 个像素的网版；每个 SVG 都要给 `id` 和 `url(#…)` 换上匹配的唯一前缀，组装脚本只隔离 CSS 选择器。
+
+```html
+<svg width="360" height="120" viewBox="0 0 360 120" aria-hidden="true">
+  <defs>
+    <pattern id="v01-light" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="var(--teal)" shape-rendering="crispEdges" d="M0 0h1v1H0z"/>
+    </pattern>
+    <pattern id="v01-mid" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="var(--primary)" shape-rendering="crispEdges" d="M0 0h1v1H0zM2 0h1v1H2zM0 2h1v1H0zM2 2h1v1H2z"/>
+    </pattern>
+    <pattern id="v01-dark" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path stroke="var(--primary)" shape-rendering="crispEdges" stroke-dasharray="1 1"
+            d="M0 .5h4M1 1.5h3M0 2.5h4M1 3.5h3"/>
+    </pattern>
+  </defs>
+  <path d="M0 32H360M0 64H360" stroke="var(--grid-line)" stroke-dasharray="1 5"/>
+  <path d="M0 100H360" stroke="var(--text-light)" stroke-dasharray="4 4"/>
+  <rect x="16" y="72" width="96" height="28" fill="url(#v01-light)"/>
+  <rect x="132" y="48" width="96" height="52" fill="url(#v01-mid)"/>
+  <rect x="248" y="12" width="96" height="88" fill="url(#v01-dark)"/>
+</svg>
+```
+
+## 4. 按问题选主图
+
+| 要回答的问题 | 画法 |
+| --- | --- |
+| 里面有什么？ | 平行投影拆解图。拉开薄片，虚线投影到原位，局部放大，尺寸线写清方向与单位。 |
+| 何时越过基准？ | 用阶梯线画历史最优值，淡点保留各次观测。网格 `1 5`，比较基线 `4 4`，交点就地标数。 |
+| 分布有多集中？ | 左图一格一个对象，右图按数量编码面积。两图用同一强调色定位同一个对象。 |
+| 内部依次发生什么？ | 一条墨绿纸带，一步一方点。明确纵向编码含义，右端留给结果，下面并列简短对照。 |
+| 哪些字符最难预测？ | 等宽字符逐格着色，低代价浅绿，高代价按锈橙分级。两组使用同一色标，逐行写总值。 |
+| 各任务改进多少？ | 同轴哑铃图，起点空心、终点实心、中间网点连接。题数、终值分列，口径不同的任务单独注释。 |
+
+## 5. 自检
+
+图形与图注在 1280×720 下对齐；打印时仍能靠点密度、形状和数值辨别差异。检查每个 SVG 引用在合并后仍命中本图。禁用渐变、阴影、圆角卡片、整页网格、重复眉标和品牌水印；不要把参考图直接贴成背景。

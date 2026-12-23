@@ -10,7 +10,7 @@ Slide Creator is a skill used to convert Markdown text directly into neatly form
 - **AI Image Generation Integration**: Need a cover photo or a conceptual diagram? The skill automatically detects available image generation tools (built-in or your own custom scripts) and asks you which to use. Generated image prompts are persisted in `image_prompts.json`, so future edits can perfectly preserve the original art style.
 - **Powerful Built-in Components**: Break away from monotonous plain text. It comes with over a dozen core formatting components frequently used in business reports, such as Matrix, Funnel, Process Flow, and Staircase. AI will automatically apply them based on the context of your outline.
 - **Automated Layout Check**: After assembly, a layout inspector screenshots each 1280×720 slide and flags clipped text, elements outside the canvas, and images that failed to load. The AI fixes those before handing the deck over.
-- **10 Rich Visual Styles**: Built-in support for 10 highly-polished design themes (e.g., Business/McKinsey, Research Report, Ethereal Glass, Sketch, Editorial Luxury, Swiss Editorial, Sakura Chroma, etc.) to match any presentation context.
+- **Visual Styles**: Choose from themes including Business, Research Report, Ethereal Glass, Sketch, Editorial Luxury, Swiss Editorial, Sakura Chroma, and Vals.
 - **Full-Bleed Cover Layouts**: Cover, closing, and explicitly immersive pages drop the slide padding so images sit edge to edge.
 - **Interactive WYSIWYG Editor**: Features a local visual editor (via Tweakpane & Node.js HTTP server) that allows real-time modifications of text, fonts, colors, and layouts directly in the browser, with changes synced back to your local files. Now with built-in print/PDF support via `@media print`.
 
@@ -18,7 +18,7 @@ Slide Creator is a skill used to convert Markdown text directly into neatly form
 
 ## 🎨 Supported Visual Styles & Gallery
 
-Slide Creator supports **10 curated visual styles** out-of-the-box. Below are 7 representative styles generated using this skill. Click the **Live HTML** links to open the interactive slide decks, or click the screenshots to view them in detail:
+Explore eight examples below or see the [full style index](SKILL.md#4-视觉风格矩阵). Open the HTML links to view the decks, or click a screenshot to see it in detail.
 
 ### 1. Executive Dark (暗夜行政风)
 > Dark OLED backgrounds with subtle glowing borders. Designed for executive summaries, board meetings, and tech keynotes.
@@ -122,6 +122,22 @@ Slide Creator supports **10 curated visual styles** out-of-the-box. Below are 7 
   <tr>
     <td width="50%"><a target="_blank" href="gallery/styles/sakura_chroma/slide_3.png"><img src="gallery/styles/sakura_chroma/slide_3.png" width="100%" /></a></td>
     <td width="50%"><a target="_blank" href="gallery/styles/sakura_chroma/slide_4.png"><img src="gallery/styles/sakura_chroma/slide_4.png" width="100%" /></a></td>
+  </tr>
+</table>
+
+### 8. Vals (点阵工程图)
+> Serif headlines, pixel illustrations, and halftone charts on white paper. The six-slide Chinese example redraws figures from [Vals AI’s hand-built language model experiment](https://www.vals.ai/research/hand-built-language-model) as inline SVG.
+>
+> [Offline HTML deck](gallery/styles/vals/index.html) · [Style guide](references/styles/vals.md) · Try: “Turn these experiment notes into Chinese slides in the Vals style.”
+
+<table>
+  <tr>
+    <td width="50%"><a href="gallery/styles/vals/slide_1.png"><img src="gallery/styles/vals/slide_1.png" alt="Exploded model diagram" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/vals/slide_2.png"><img src="gallery/styles/vals/slide_2.png" alt="Prediction cost over time" width="100%" /></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="gallery/styles/vals/slide_3.png"><img src="gallery/styles/vals/slide_3.png" alt="Distribution of nonzero weights" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/vals/slide_4.png"><img src="gallery/styles/vals/slide_4.png" alt="Silent computation tape" width="100%" /></a></td>
   </tr>
 </table>
 
