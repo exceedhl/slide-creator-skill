@@ -1,21 +1,21 @@
 # Style: Vals（点阵工程图）
 
-用于复现实验、解释机制、比较指标。参考 Vals AI《[A Language Model Built by Hand](https://www.vals.ai/research/hand-built-language-model)》的**配图**，不是网站导航或文章排版。离线示例：[原文六页图解](../../gallery/styles/vals/index.html) · [城市骑行与通勤（模拟数据）](../../gallery/styles/vals/cycling.html) · [城市图书馆的一周（模拟数据）](../../gallery/styles/vals/library.html)。
+用于复现实验、解释机制、比较指标。视觉语言是白纸、左对齐衬线标题和墨绿网点图解，不是网站导航或文章排版。生成时只复制本文的完整单页范例，不依赖外部图库或原图文件。
 
 调用示例：「用 Vals 风格把这份实验记录做成中文幻灯片。每页解释一个发现，注明单位、样本范围和来源。」
 
 ## 1. 版式
 
-- 白纸上只讲一个发现。中文主标题用京华老宋常规，从内容区左边缘起排，下一行灰绿副题交代读图方法。两行与主图左边缘对齐，默认不在标题前放图标，也不为图标留空。只调用本机已安装的京华老宋，不随幻灯片分发字体文件。
-- 英文标题沿用[原图](https://www.vals.ai/blogs/2026-12-13-hand-built-language-model/layers.69188e8f.svg)的常规字重衬线体，不用粗体替代。原图分别使用 Martina Plantijn Regular（主标题）、Söhne Buch / Halbfett（正文 / 分图标题）和 Berkeley Mono（读数）。只调用本机可用字库，不提取或内嵌原图字体。
+- 白纸上只讲一个发现。中文主标题用京华老宋常规，从内容区左边缘起排，下一行灰绿副题交代读图方法。两行与主图左边缘对齐，默认不在标题前放图标，也不为图标留空。本机字体名按 `KingHwaOldSong`、`KingHwa_OldSong`、`京華老宋体`、`京華老宋體` 依次匹配。不随幻灯片分发字体文件，也不默认拉取京华作者原件。
+- 英文标题用常规字重衬线体，不用粗体替代。优先本机已安装的 Martina Plantijn Regular（主标题）、Söhne Buch / Halbfett（正文 / 分图标题）和 Berkeley Mono（读数）；这些商业字体不外链。没有这些字库时按主文档的字体规则回退。不提取、不内嵌、不分发这些字体文件。
 - 分图标题（如「按层号排列」）与图表的 `metric` 用 `.panel-title` 中文粗黑体，通常为 21–24px。读图说明另起一行左对齐，用常规字重的 16–18px 灰绿字。图例、单位标注和脚注不要跟着整块加粗。
 - 像素图标可选，仅用于正文或图解中的局部强调，例如标出曲线首次越过基准的位置。已有标注能说清时直接省略，不作每页重复的装饰。
-- 1280×720 画布上，主图占约 65–75% 的**页高**。整幅图共享标尺、留白和基线。对照时可分成两幅等高子图，用空隙或一条细线隔开。图文页把说明放在主图旁，文字与图解在横向视觉轴上对齐。
-- 图上直接标出关键值，等宽数字按小数点或末位对齐。脚注写数据来源、样本量、单位、估算或例外口径。不能精确复原的数据标明示意；缺数据就画机制，不编造曲线。
+- 1280×720 画布上，主图占约 65–75% 的**页高**。整幅图共享标尺、留白和基线。对照时可分成两幅等高子图，用空隙或一条细线隔开。图文页把说明放在主图旁。
+- 图上直接标出关键值，等宽数字按小数点或末位对齐。
 
 ## 2. 主题样式模板
 
-与主文档的三段式骨架合用。用本地字体和手写内联 SVG，无需字体 CDN 或生图；标题、坐标、图注、数值均为 HTML。下方 CSS 是单页完整样式，生成新页时整段写入该页 `<style>`。
+与主文档的三段式骨架合用。字体按主文档的本地优先规则；手写内联 SVG，无需生图。标题、坐标、图注、数值均为 HTML。下方 CSS 是单页完整样式，生成新页时整段写入该页 `<style>`。
 
 ```css
 :root {
@@ -34,7 +34,7 @@
   --amber: #EFB080;
   --copper: #DE8758;
   --font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --serif: "KingHwa_OldSong", "京華老宋体", "Songti SC", SimSun, "Noto Serif CJK SC", serif;
+  --serif: "KingHwaOldSong", "KingHwa_OldSong", "京華老宋体", "京華老宋體", "Noto Serif SC", "Songti SC", SimSun, "Noto Serif CJK SC", serif;
   --mono: Menlo, Consolas, "Liberation Mono", monospace;
 }
 @page { size: 1280px 720px; margin: 0; }
@@ -120,7 +120,28 @@ h1 { margin: 0; font: 400 42px/1.22 var(--serif); }
 
 生成新页时复制下方完整单页。把 `<html lang="zh-CN">` 换成 `zh-CN` 或 `en`；英文页给 `.slide` 加上 `lang="en"`。标题和副题直接起排，默认不放标题图标。主图占 1168×480，SVG 几何与 HTML 标注共用主图区原点。正文以外不需要图标、图像资产或运行时脚本。
 
-英文页缺少原字体时优先用 Charter Roman、Helvetica Neue（常规 / 粗体）和 Menlo。中文主标题默认京华老宋常规，本机未安装时回退宋体-简、SimSun 或 Noto Serif CJK SC；图上中文粗黑体不变。通用组装脚本会把文档语言写成 `zh-CN`；英文 deck 组装后把根节点改回 `en`。
+字体按下面的本地优先写法。默认参考页不插入远程字体。只有本机未命中京华老宋、并且允许联网时，才加入 Noto Serif SC 的分片 CSS；它不是京华老宋。本地已经命中时不要加载这段远程 CSS。离线或加载失败时继续用宋体-简、SimSun 或 Noto Serif CJK SC。英文页缺少点名字体且允许联网时，再加入下方 Charter 回退：先匹配本机 Charter，再按需取已授权的 Regular 文件，最后回退 Georgia、Times New Roman。正文和读数继续回退 Helvetica Neue 与 Menlo。图上中文粗黑体不变。通用组装脚本会把文档语言写成 `zh-CN`；英文 deck 组装后把根节点改回 `en`。
+
+中文在线回退，仅在本地未命中时插入：
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-sc@5.3.2/400.css">
+```
+
+英文在线回退，仅在本地未命中 Charter 时插入，并把英文 `--serif` 写成 `"Martina Plantijn", "Charter Fallback", Charter, Georgia, "Times New Roman", serif`：
+
+```css
+@font-face {
+  font-family: "Charter Fallback";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local("Charter"), local("Charter Roman"),
+       url("https://cdn.jsdelivr.net/npm/charter-webfont@4.1.0/fonts/charter_regular.woff2") format("woff2");
+}
+```
+
+Noto Serif SC 使用 SIL Open Font License 1.1。Charter 在线文件来自 `charter-webfont@4.1.0`，MIT License，并允许跨域读取。
 
 ```html
 <!doctype html>
@@ -144,7 +165,7 @@ h1 { margin: 0; font: 400 42px/1.22 var(--serif); }
       --amber: #EFB080;
       --copper: #DE8758;
       --font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-      --serif: "KingHwa_OldSong", "京華老宋体", "Songti SC", SimSun, "Noto Serif CJK SC", serif;
+      --serif: "KingHwaOldSong", "KingHwa_OldSong", "京華老宋体", "京華老宋體", "Noto Serif SC", "Songti SC", SimSun, "Noto Serif CJK SC", serif;
       --mono: Menlo, Consolas, "Liberation Mono", monospace;
     }
     @page { size: 1280px 720px; margin: 0; }
@@ -220,9 +241,19 @@ h1 { margin: 0; font: 400 42px/1.22 var(--serif); }
 
 ## 6. 换数据生成图表
 
-用户指定 Vals 且有结构化数据时，优先用下表的组件。先检查单位、样本范围和结论；没有数据时不要编造数值。拆解图、纸带等定制图解可按第 4 节手绘。每页按第 5 节范例写成独立 HTML，把图表输出放进 `.slide-main`，再走通用组装流程。
+用户指定 Vals 且有结构化数据时，可选用下表组件，也可按全局 CHART 规范手绘内联 SVG。先检查单位、样本范围和结论；没有数据时不要编造数值。拆解图、纸带等定制图解可按第 4 节手绘。每页按第 5 节范例写成独立 HTML，把图表放进 `.slide-main`，再走通用组装流程。
 
-在技能根目录用 Node.js 从 [vals_charts.js](../../scripts/vals_charts.js) 导入 `renderChart`。每次调用传入本套幻灯片内唯一的字母开头 ID。第三个参数默认 `zh-CN`；传入 `'en'` 时折线峰值图例改为 `Peak`，热力图色标改为 `Low` / `High`。标题、说明、项目名和来源仍按输入原样呈现。
+选用组件时，在技能根目录用 Node.js 从 [vals_charts.js](../../scripts/vals_charts.js) 导入 `renderChart`。每次调用传入本套幻灯片内唯一的字母开头 ID。第三个参数默认 `zh-CN`；传入 `'en'` 时折线峰值图例改为 `Peak`，热力图色标改为 `Low` / `High`。标题、说明、项目名和来源仍按输入原样呈现。
+
+最小输入样例：
+
+```json
+{
+  "type": "bar",
+  "metric": "人数（人）",
+  "data": [["骑行", 45], ["公交", 35], ["步行", 20]]
+}
+```
 
 ```js
 import { renderChart } from './scripts/vals_charts.js';
@@ -235,7 +266,7 @@ const slide = {
 const { chart } = renderChart(slide, 'vals-01');
 ```
 
-把返回的 `chart` 原样写入该页 `.slide-main`。换数据后重新生成图表并组装；浏览器不会去读取 JSON。已有成品如 [骑行示例](../../gallery/styles/vals/cycling.html) 可直接离线打开，其 [JSON](../../gallery/styles/vals/cycling.json) 仍可作为输入样例。
+把返回的 `chart` 原样写入该页 `.slide-main`。换数据后重新生成图表并组装；浏览器不会去读取 JSON。
 
 组装与自检：
 
@@ -244,7 +275,7 @@ node scripts/build_presentation.js --in scratch/library --out scratch/library.ht
 node scripts/simple_layout_inspector.js scratch/library.html
 ```
 
-每页必填标题、副题、指标（含单位）、来源、图型和数据。数值范围 0–999999，最多两位小数；缺失、负数、列数不符或标签过密会报错，按提示缩短文案或拆页。输入文字按纯文本处理，换数后要同步核对结论、单位和口径。
+选用组件时，每页必填标题、副题、指标（含单位）、来源、图型和数据。数值范围 0–999999，最多两位小数；缺失、负数、列数不符或标签过密会报错，按提示缩短文案或拆页。输入文字按纯文本处理，换数后要同步核对结论、单位和口径。
 
 | `type` | 数据格式及上限 | 自动布局 |
 | --- | --- | --- |
@@ -255,6 +286,6 @@ node scripts/simple_layout_inspector.js scratch/library.html
 
 ## 7. 自检
 
-在浏览器的「实际渲染字体」（Rendered Fonts）中检查中文主标题是否命中京华老宋常规（KingHwa_OldSong / 京華老宋体），分图标题是否命中粗字面，例如 Noto Sans CJK SC Bold 或苹方 Semibold，说明仍为 Regular。仅检查 CSS 的 `font-weight` 无法发现字体回退。
+中文主标题应能命中京华老宋常规（`KingHwaOldSong`、`KingHwa_OldSong`、`京華老宋体` 或 `京華老宋體`）。若实际渲染成 Noto Serif SC，只说明在线回退生效，不能把它当成京华老宋。分图标题命中粗字面，例如 Noto Sans CJK SC Bold 或苹方 Semibold，说明仍为 Regular。
 
 图形与图注在 1280×720 下对齐；打印时仍能靠点密度、形状和数值辨别差异。检查每个 SVG 引用在合并后仍命中本图。禁用渐变、阴影、圆角卡片、整页网格、重复眉标和品牌水印；不要把参考图直接贴成背景。

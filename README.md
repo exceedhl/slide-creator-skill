@@ -132,7 +132,7 @@ Explore ten examples below or see the [full style index](SKILL.md#4-视觉风格
 >
 > [Cycling to work (simulated data)](gallery/styles/vals/cycling.html) · [Editable JSON](gallery/styles/vals/cycling.json) · [A week at the city library](gallery/styles/vals/library.html) · [Page example and chart options](references/styles/vals.md#5-标准参考页)
 
-Copy the complete single-page HTML/CSS example from the style guide, render line, bar, dumbbell, and heatmap charts with `scripts/vals_charts.js`, then assemble with the shared presentation script. The HTML opens offline.
+Copy the complete single-page HTML/CSS example from the style guide. Line, bar, dumbbell, and heatmap charts may use `scripts/vals_charts.js` or be drawn by hand from the shared chart guide, then assemble with the shared presentation script. The HTML opens offline.
 
 ```bash
 node scripts/build_presentation.js --in scratch/library --out scratch/library.html --title "城市图书馆的一周"

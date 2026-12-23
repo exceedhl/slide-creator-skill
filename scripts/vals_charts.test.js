@@ -65,12 +65,21 @@ test('heatmap adapts to columns and escapes labels; rejects malformed or overcro
 
 test('the style guide holds the complete page example and the dedicated builder is gone', () => {
     const spec = readFileSync(new URL('../references/styles/vals.md', import.meta.url), 'utf8');
+    assert.match(spec, /KingHwaOldSong/);
     assert.match(spec, /KingHwa_OldSong/);
+    assert.match(spec, /京華老宋体/);
+    assert.match(spec, /京華老宋體/);
+    assert.match(spec, /noto-serif-sc@5\.3\.2\/400\.css/);
+    assert.match(spec, /charter-webfont@4\.1\.0\/fonts\/charter_regular\.woff2/);
+    assert.match(spec, /不是京华老宋/);
     assert.match(spec, /\.knockout \{ background: var\(--bg-base\); \}/);
     assert.match(spec, /<div class="slide" id="slide-01">/);
     assert.match(spec, /renderChart/);
     assert.match(spec, /build_presentation\.js/);
-    assert.doesNotMatch(spec, /build_vals\.js|vals\.html/);
+    assert.match(spec, /"type": "bar"/);
+    assert.doesNotMatch(spec, /build_vals\.js|vals\.html|gallery\/styles\/vals|vals\.ai/);
+    const example = spec.split('<!doctype html>')[1];
+    assert.doesNotMatch(example, /<link|cdn\.jsdelivr\.net|@font-face/);
     assert.equal(existsSync(new URL('../references/styles/vals.html', import.meta.url)), false);
     assert.equal(existsSync(new URL('./build_vals.js', import.meta.url)), false);
 });
