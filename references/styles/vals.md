@@ -6,7 +6,7 @@
 
 ## 1. 版式
 
-- 白纸上只讲一个发现。宋体标题从内容区左边缘起排，下一行灰绿副题交代读图方法。两行与主图左边缘对齐，默认不在标题前放图标，也不为图标留空。
+- 白纸上只讲一个发现。中文主标题用京华老宋常规，从内容区左边缘起排，下一行灰绿副题交代读图方法。两行与主图左边缘对齐，默认不在标题前放图标，也不为图标留空。只调用本机已安装的京华老宋，不随幻灯片分发字体文件。
 - 英文标题沿用[原图](https://www.vals.ai/blogs/2026-12-13-hand-built-language-model/layers.69188e8f.svg)的常规字重衬线体，不用粗体替代。原图分别使用 Martina Plantijn Regular（主标题）、Söhne Buch / Halbfett（正文 / 分图标题）和 Berkeley Mono（读数）。只调用本机可用字库，不提取或内嵌原图字体。
 - 分图标题（如「按层号排列」）与图表的 `metric` 用 `.panel-title` 中文粗黑体，通常为 21–24px。读图说明另起一行左对齐，用常规字重的 16–18px 灰绿字。图例、单位标注和脚注不要跟着整块加粗。
 - 像素图标可选，仅用于正文或图解中的局部强调，例如标出曲线首次越过基准的位置。已有标注能说清时直接省略，不作每页重复的装饰。
@@ -34,12 +34,12 @@
   --copper: #DE8758;
   --rust: #8E361E;
   --font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --serif: Georgia, "Songti SC", SimSun, "Noto Serif CJK SC", serif;
+  --serif: "KingHwa_OldSong", "京華老宋体", "Songti SC", SimSun, "Noto Serif CJK SC", serif;
   --mono: Menlo, Consolas, "Liberation Mono", monospace;
 }
 .slide { padding: 40px 56px 28px; gap: 24px; box-shadow: none; }
 .slide-header { text-align: left; }
-h1 { margin: 0; font: 600 42px/1.22 var(--serif); }
+h1 { margin: 0; font: 400 42px/1.22 var(--serif); }
 .slide-header p { margin: 8px 0 0; color: var(--text-light); font-size: 21px; }
 .panel-title {
   font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -105,7 +105,7 @@ h1 { margin: 0; font: 600 42px/1.22 var(--serif); }
 
 生成新页时使用[完整模板](vals.html)中的 1280×720 画布、字体和 CSS。下方是它的正文结构。标题和副题直接起排；主图占 1168×480，SVG 几何与 HTML 标注共用主图区原点。正文以外不需要图标、图像资产或运行时脚本。
 
-手工套用时把 `<html lang="{{lang}}">` 中的占位符替换为 `zh-CN` 或 `en`，合并后也应保留正确的文档语言。英文页缺少原字体时优先用 Charter Roman、Helvetica Neue（常规 / 粗体）和 Menlo。中文标题继续使用原有宋体栈，图上中文粗黑体不变。
+手工套用时把 `<html lang="{{lang}}">` 中的占位符替换为 `zh-CN` 或 `en`，合并后也应保留正确的文档语言。英文页缺少原字体时优先用 Charter Roman、Helvetica Neue（常规 / 粗体）和 Menlo。中文主标题默认京华老宋常规，本机未安装时回退宋体-简、SimSun 或 Noto Serif CJK SC；图上中文粗黑体不变。
 
 ```html
 <div class="slide" id="slide-{{page}}">
@@ -163,6 +163,6 @@ node scripts/simple_layout_inspector.js scratch/cycling.html
 
 ## 7. 自检
 
-在浏览器的「实际渲染字体」（Rendered Fonts）中检查中文分图标题是否命中粗字面，例如 Noto Sans CJK SC Bold 或苹方 Semibold，说明仍为 Regular。仅检查 CSS 的 `font-weight` 无法发现字体回退。
+在浏览器的「实际渲染字体」（Rendered Fonts）中检查中文主标题是否命中京华老宋常规（KingHwa_OldSong / 京華老宋体），分图标题是否命中粗字面，例如 Noto Sans CJK SC Bold 或苹方 Semibold，说明仍为 Regular。仅检查 CSS 的 `font-weight` 无法发现字体回退。
 
 图形与图注在 1280×720 下对齐；打印时仍能靠点密度、形状和数值辨别差异。检查每个 SVG 引用在合并后仍命中本图。禁用渐变、阴影、圆角卡片、整页网格、重复眉标和品牌水印；不要把参考图直接贴成背景。
