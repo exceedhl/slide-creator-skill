@@ -19,68 +19,23 @@
       --mono: Menlo, Consolas, "Liberation Mono", monospace;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg-base);
-      color: var(--text-main);
-      font-family: var(--font-family);
-    }
-    main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 48px 32px 64px;
-    }
-    h1 {
-      margin: 0;
-      font: 400 42px/1.22 var(--serif);
-    }
-    .lead {
-      margin: 10px 0 0;
-      color: var(--text-light);
-      font-size: 18px;
-      line-height: 1.45;
-    }
-    ol {
-      list-style: none;
-      margin: 36px 0 0;
-      padding: 0;
-      border-top: 1px dotted var(--teal);
-    }
-    li {
-      padding: 22px 0;
-      border-bottom: 1px dotted var(--teal);
-    }
-    a.deck {
-      color: inherit;
-      text-decoration: none;
-    }
-    a.deck:hover h2,
-    a.deck:focus-visible h2 {
-      color: var(--accent);
-    }
-    h2 {
-      margin: 0;
-      font: 400 28px/1.25 var(--serif);
-    }
-    .meta {
-      margin: 8px 0 0;
-      color: var(--text-light);
-      font-size: 16px;
-      line-height: 1.4;
-    }
-    .pages {
-      margin: 6px 0 0;
-      font-family: var(--mono);
-      font-variant-numeric: tabular-nums;
-      color: var(--primary);
-      font-size: 14px;
-    }
-    footer {
-      margin-top: 28px;
-      color: var(--text-light);
-      font-size: 15px;
-      line-height: 1.45;
-    }
+    body { margin: 0; background: var(--bg-base); color: var(--text-main); font-family: var(--font-family); }
+    main { max-width: 1080px; margin: 0 auto; padding: 48px 32px 64px; }
+    h1 { margin: 0; font: 400 42px/1.22 var(--serif); }
+    .lead { margin: 10px 0 0; color: var(--text-light); font-size: 18px; line-height: 1.45; }
+    ol { list-style: none; margin: 36px 0 0; padding: 0; border-top: 1px dotted var(--teal); }
+    li { padding: 28px 0; border-bottom: 1px dotted var(--teal); }
+    .deck-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+    a.deck { color: inherit; text-decoration: none; display: block; }
+    a.deck:hover h2, a.deck:focus-visible h2 { color: var(--accent); }
+    h2 { margin: 0; font: 400 28px/1.25 var(--serif); }
+    .meta { margin: 8px 0 0; color: var(--text-light); font-size: 16px; line-height: 1.45; }
+    .pages { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--primary); font-size: 14px; white-space: nowrap; }
+    .thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+    .thumbs a { display: block; border: 1px solid var(--grid-line); background: var(--bg-base); transition: border-color 0.15s ease; }
+    .thumbs a:hover { border-color: var(--accent); }
+    .thumbs img { display: block; width: 100%; height: auto; }
+    footer { margin-top: 28px; color: var(--text-light); font-size: 15px; line-height: 1.45; }
     footer a { color: var(--primary); }
   </style>
 </head>
@@ -91,24 +46,45 @@
     <ol>
       <li>
         <a class="deck" href="slides.html">
-          <h2>手写一个语言模型</h2>
-          <p class="meta">按 Vals AI 手写语言模型实验重绘的六页中文图解。</p>
-          <p class="pages">06 页</p>
+          <div class="deck-head">
+            <h2>01 · 手写一个语言模型</h2>
+            <span class="pages">06 页 · 打开全本 →</span>
+          </div>
+          <p class="meta">按 Vals AI 手写语言模型实验重绘的六页中文图解：拆解层板、预测成本阶梯、权重集中度与逐字节热力。</p>
         </a>
+        <div class="thumbs">
+          <a href="slides.html"><img src="slide_1.png" alt="模型层板拆解图"></a>
+          <a href="slides.html"><img src="slide_2.png" alt="预测成本演进曲线"></a>
+          <a href="slides.html"><img src="slide_3.png" alt="非零权重分布"></a>
+        </div>
       </li>
       <li>
         <a class="deck" href="urban-heat.html">
-          <h2>城市入夜后，哪里还在发热？</h2>
-          <p class="meta">模拟数据。入夜后城区地表温度、剖面温差与降温对照。</p>
-          <p class="pages">06 页</p>
+          <div class="deck-head">
+            <h2>02 · 城市入夜后，哪里还在发热？</h2>
+            <span class="pages">06 页 · 打开全本 →</span>
+          </div>
+          <p class="meta">模拟数据。六城区夜温分布与排序、东西向剖面温差、下垫面蓄热机理、微改造降温哑铃与逐时热力矩阵。</p>
         </a>
+        <div class="thumbs">
+          <a href="urban-heat.html"><img src="urban_1.png" alt="六城区 21:00 地表温度快照"></a>
+          <a href="urban-heat.html"><img src="urban_2.png" alt="东西剖面午后与入夜温差"></a>
+          <a href="urban-heat.html"><img src="urban_3.png" alt="港区与公园夜间逐时温差扩大"></a>
+        </div>
       </li>
       <li>
         <a class="deck" href="rain-garden.html">
-          <h2>社区雨水花园渗滤试验</h2>
-          <p class="meta">模拟数据。折线、横条、哑铃与热力四页静态图。</p>
-          <p class="pages">04 页</p>
+          <div class="deck-head">
+            <h2>03 · 社区雨水花园渗滤试验</h2>
+            <span class="pages">05 页 · 打开全本 →</span>
+          </div>
+          <p class="meta">模拟数据。四层介质剖面拆解图、七日渗滤速率折线、分区截留横条、沿流向浊度哑铃与土层含水率热力。</p>
         </a>
+        <div class="thumbs">
+          <a href="rain-garden.html"><img src="rain_1.png" alt="四层介质剖面构造拆解图"></a>
+          <a href="rain-garden.html"><img src="rain_2.png" alt="七日表层渗滤速率曲线"></a>
+          <a href="rain-garden.html"><img src="rain_3.png" alt="沿流向四点浊度变化哑铃图"></a>
+        </div>
       </li>
     </ol>
     <footer>
