@@ -128,14 +128,14 @@ Explore ten examples below or see the [full style index](SKILL.md#4-视觉风格
 ### 8. Vals (点阵工程图)
 > Serif headlines start at the left margin without a leading icon by default. Optional pixel icons highlight individual details in the halftone diagrams. The six-slide Chinese example redraws figures from [Vals AI’s hand-built language model experiment](https://www.vals.ai/research/hand-built-language-model) as inline SVG.
 >
-> [Offline HTML deck](gallery/styles/vals/index.html) · [Style guide](references/styles/vals.md) · Try: “Turn these experiment notes into Chinese slides in the Vals style.”
+> [Gallery index](gallery/styles/vals/index.html) · [Hand-built language model](gallery/styles/vals/slides.html) · [Style guide](references/styles/vals.md) · Try: “Turn these experiment notes into Chinese slides in the Vals style.”
 >
-> [Cycling to work (simulated data)](gallery/styles/vals/cycling.html) · [A week at the city library](gallery/styles/vals/library.html) · [Where the city still holds heat after dusk (simulated data)](gallery/styles/vals/urban-heat.html) · [Page example and chart drawing](references/styles/vals.md#5-标准参考页)
+> [Where the city still holds heat after dusk (simulated data)](gallery/styles/vals/urban-heat.html) · [Community rain garden infiltration (simulated data)](gallery/styles/vals/rain-garden.html) · [Page example and chart drawing](references/styles/vals.md#5-标准参考页)
 
 Copy the complete single-page HTML/CSS example from the style guide. Draw line, bar, dumbbell, and heatmap charts as static HTML, CSS, and inline SVG from that guide, then assemble with the shared presentation script. The HTML opens offline and does not need a chart script.
 
 ```bash
-node scripts/build_presentation.js --in scratch/library --out scratch/library.html --title "城市图书馆的一周"
+node scripts/build_presentation.js --in scratch/rain-garden --out scratch/rain-garden.html --title "社区雨水花园渗滤试验"
 ```
 
 <table>

@@ -128,14 +128,14 @@ Slide Creator skill 用于将Markdown文本直接转化为格式工整、排版�
 ### 8. Vals (点阵工程图)
 > 宋体标题与墨绿网点图解左对齐，标题前默认不放图标。可选的像素图标仅用于局部强调。示例取材于 [Vals AI 的手写语言模型实验](https://www.vals.ai/research/hand-built-language-model)，六页中文图解均用内联 SVG 重绘。
 >
-> [离线 HTML 示例](gallery/styles/vals/index.html) · [风格规范](references/styles/vals.md) · 调用示例：「用 Vals 风格把这份实验记录做成中文幻灯片。」
+> [示例目录](gallery/styles/vals/index.html) · [手写一个语言模型](gallery/styles/vals/slides.html) · [风格规范](references/styles/vals.md) · 调用示例：「用 Vals 风格把这份实验记录做成中文幻灯片。」
 >
-> [城市骑行与通勤（模拟数据）](gallery/styles/vals/cycling.html) · [城市图书馆的一周](gallery/styles/vals/library.html) · [城市入夜后，哪里还在发热？（模拟数据）](gallery/styles/vals/urban-heat.html) · [整页范例与图表画法](references/styles/vals.md#5-标准参考页)
+> [城市入夜后，哪里还在发热？（模拟数据）](gallery/styles/vals/urban-heat.html) · [社区雨水花园渗滤试验（模拟数据）](gallery/styles/vals/rain-garden.html) · [整页范例与图表画法](references/styles/vals.md#5-标准参考页)
 
 按风格规范复制完整单页 HTML/CSS 范例。折线、横条、哑铃和热力图按该规范手绘静态 HTML、CSS 与内联 SVG，再走通用组装。输出 HTML 可单独离线打开，不需要图表脚本。
 
 ```bash
-node scripts/build_presentation.js --in scratch/library --out scratch/library.html --title "城市图书馆的一周"
+node scripts/build_presentation.js --in scratch/rain-garden --out scratch/rain-garden.html --title "社区雨水花园渗滤试验"
 ```
 
 <table>
