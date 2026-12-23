@@ -77,6 +77,11 @@ test('the style guide holds the complete page example and the dedicated builder 
     assert.match(spec, /renderChart/);
     assert.match(spec, /build_presentation\.js/);
     assert.match(spec, /"type": "bar"/);
+    assert.match(spec, /优先用下表组件/);
+    assert.match(spec, /手绘必须与 `vals_charts\.js` 同类型输出保持同一套几何/);
+    assert.match(spec, /不要改走全局 CHART 画法/);
+    assert.match(spec, /也不要把 gallery 成品当作生成参考/);
+    assert.doesNotMatch(spec, /也可按全局 CHART 规范手绘/);
     assert.doesNotMatch(spec, /build_vals\.js|vals\.html|gallery\/styles\/vals|vals\.ai/);
     const example = spec.split('<!doctype html>')[1];
     assert.doesNotMatch(example, /<link|cdn\.jsdelivr\.net|@font-face/);
