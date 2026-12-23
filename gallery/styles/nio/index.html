@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>澄空平台热管理 NT3.2</title>
+    
+    <style>
+        body {
+            background-color: #f0f0f0; /* Default background outside slides */
+            padding: 40px 0;           /* Top/bottom padding for the whole page */
+            display: flex;
+            flex-direction: column;
+            align-items: center;       /* Center slides horizontally */
+            gap: 40px;                 /* Gap between slides */
+            margin: 0;
+        }
+        .slide {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Optional: add a shadow to make slides pop */
+            margin: 0 !important;      /* Override individual slide margins */
+        }
+        @media print {
+            body { background: #fff !important; padding: 0 !important; gap: 0 !important; }
+            .slide { box-shadow: none !important; margin: 0 !important; page-break-after: always; }
+        }
+/* Global Boilerplate Injected */
+
+    :root {
+      --border-default: #E2E8F0;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      margin: 0;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      /* background stays on the page so each slide can set its own */
+    }
+
+/* Slide Specific CSS */
+
+/* from: page_01_cover.html (scoped) */
+#slide-auto-1361308368{--primary: #111827;--accent: #00A3A6;--accent-dark: #0F766E;--accent-light: #00B5B8;--bg-base: #FFFFFF;--bg-surface-tint: #F0FDFD;--bg-surface-gray: #F8FAFC;--bg-dark: #0B0E14;--text-main: #1F2937;--text-muted: #64748B;--rule-line: #E2E8F0;--font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif}
+#slide-auto-1361308368.slide,#slide-auto-1361308368.slide *,#slide-auto-1361308368.slide *::before,#slide-auto-1361308368.slide *::after{box-sizing:border-box}
+#slide-auto-1361308368.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:48px 56px;gap:20px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family);border-radius:0}
+#slide-auto-1361308368 .slide-header,#slide-auto-1361308368 .slide-footer{flex:0 0 auto}
+#slide-auto-1361308368 .slide-main{flex:1;min-height:0}
+#slide-auto-1361308368 h1{margin:0;font-size:28px;font-weight:700;color:var(--primary);letter-spacing:-0.02em;line-height:1.25}
+#slide-auto-1361308368 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-muted)}
+
+/* from: page_02_architecture.html (scoped) */
+#slide-auto-1771970073{--primary: #111827;--accent: #00A3A6;--accent-dark: #0F766E;--accent-light: #00B5B8;--bg-base: #FFFFFF;--bg-surface-tint: #F0FDFD;--bg-surface-gray: #F8FAFC;--bg-dark: #0B0E14;--text-main: #1F2937;--text-muted: #64748B;--rule-line: #E2E8F0;--font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif}
+#slide-auto-1771970073.slide,#slide-auto-1771970073.slide *,#slide-auto-1771970073.slide *::before,#slide-auto-1771970073.slide *::after{box-sizing:border-box}
+#slide-auto-1771970073.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:48px 56px;gap:20px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family);border-radius:0}
+#slide-auto-1771970073 .slide-header,#slide-auto-1771970073 .slide-footer{flex:0 0 auto}
+#slide-auto-1771970073 .slide-main{flex:1;min-height:0}
+#slide-auto-1771970073 h1{margin:0;font-size:26px;font-weight:700;color:var(--primary);letter-spacing:-0.02em}
+#slide-auto-1771970073 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-muted)}
+#slide-auto-1771970073 .layer{display:grid;grid-template-columns:148px 1fr;gap:20px;align-items:stretch}
+#slide-auto-1771970073 .layer-name{background:var(--bg-surface-gray);padding:16px 14px;font-size:14px;font-weight:700;color:var(--primary)}
+#slide-auto-1771970073 .layer-body{border-top:1px solid var(--rule-line);padding:16px 0 8px}
+#slide-auto-1771970073 .layer-name{min-height:88px;display:flex;align-items:center}
+
+/* from: page_03_train.html (scoped) */
+#slide-auto--1652432419{--primary: #111827;--accent: #00A3A6;--accent-dark: #0F766E;--accent-light: #00B5B8;--bg-base: #FFFFFF;--bg-surface-tint: #F0FDFD;--bg-surface-gray: #F8FAFC;--bg-dark: #0B0E14;--text-main: #1F2937;--text-muted: #64748B;--rule-line: #E2E8F0;--font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif}
+#slide-auto--1652432419.slide,#slide-auto--1652432419.slide *,#slide-auto--1652432419.slide *::before,#slide-auto--1652432419.slide *::after{box-sizing:border-box}
+#slide-auto--1652432419.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:48px 56px;gap:20px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family);border-radius:0}
+#slide-auto--1652432419 .slide-header,#slide-auto--1652432419 .slide-footer{flex:0 0 auto}
+#slide-auto--1652432419 .slide-main{flex:1;min-height:0}
+#slide-auto--1652432419 h1{margin:0;font-size:26px;font-weight:700;color:var(--primary);letter-spacing:-0.02em}
+#slide-auto--1652432419 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-muted)}
+#slide-auto--1652432419 table{width:100%;border-collapse:collapse}
+#slide-auto--1652432419 th{text-align:left;padding:10px 12px;font-size:12px;font-weight:700;color:var(--text-muted);background:var(--bg-surface-gray)}
+#slide-auto--1652432419 td{padding:12px;font-size:13px;line-height:1.5;color:var(--text-main);border-bottom:1px solid var(--rule-line)}
+
+/* from: page_04_metrics.html (scoped) */
+#slide-auto--1275165023{--primary: #111827;--accent: #00A3A6;--accent-dark: #0F766E;--accent-light: #00B5B8;--bg-base: #FFFFFF;--bg-surface-tint: #F0FDFD;--bg-surface-gray: #F8FAFC;--bg-dark: #0B0E14;--text-main: #1F2937;--text-muted: #64748B;--rule-line: #E2E8F0;--font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif}
+#slide-auto--1275165023.slide,#slide-auto--1275165023.slide *,#slide-auto--1275165023.slide *::before,#slide-auto--1275165023.slide *::after{box-sizing:border-box}
+#slide-auto--1275165023.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:48px 56px;gap:20px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family);border-radius:0}
+#slide-auto--1275165023 .slide-header,#slide-auto--1275165023 .slide-footer{flex:0 0 auto}
+#slide-auto--1275165023 .slide-main{flex:1;min-height:0}
+#slide-auto--1275165023 h1{margin:0;font-size:26px;font-weight:700;color:var(--primary);letter-spacing:-0.02em}
+#slide-auto--1275165023 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-muted)}
+#slide-auto--1275165023 .bar-row{display:grid;grid-template-columns:108px 1fr 72px;gap:10px;align-items:center;margin-bottom:12px}
+#slide-auto--1275165023 .bar-track{height:12px;background:var(--bg-surface-gray)}
+#slide-auto--1275165023 .bar-fill{height:12px;background:var(--accent)}
+
+/* from: page_05_modeb.html (scoped) */
+#slide-auto--1851377180{--primary: #111827;--accent: #00A3A6;--accent-dark: #0F766E;--accent-light: #00B5B8;--bg-base: #FFFFFF;--bg-surface-tint: #F0FDFD;--bg-surface-gray: #F8FAFC;--bg-dark: #0B0E14;--text-main: #1F2937;--text-muted: #64748B;--rule-line: #E2E8F0;--font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif}
+#slide-auto--1851377180.slide,#slide-auto--1851377180.slide *,#slide-auto--1851377180.slide *::before,#slide-auto--1851377180.slide *::after{box-sizing:border-box}
+#slide-auto--1851377180.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:0;gap:0;background:var(--bg-dark);color:#F8FAFC;font-family:var(--font-family);border-radius:0}
+#slide-auto--1851377180 .slide-main{flex:1;min-height:0}
+#slide-auto--1851377180 h1{margin:0;font-size:52px;line-height:1.18;font-weight:700;color:#F8FAFC;letter-spacing:-0.02em}
+
+/* from: page_06_gates.html (scoped) */
+#slide-auto-1593202426{--primary: #111827;--accent: #00A3A6;--accent-dark: #0F766E;--accent-light: #00B5B8;--bg-base: #FFFFFF;--bg-surface-tint: #F0FDFD;--bg-surface-gray: #F8FAFC;--bg-dark: #0B0E14;--text-main: #1F2937;--text-muted: #64748B;--rule-line: #E2E8F0;--font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif}
+#slide-auto-1593202426.slide,#slide-auto-1593202426.slide *,#slide-auto-1593202426.slide *::before,#slide-auto-1593202426.slide *::after{box-sizing:border-box}
+#slide-auto-1593202426.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:48px 56px;gap:20px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family);border-radius:0}
+#slide-auto-1593202426 .slide-header,#slide-auto-1593202426 .slide-footer{flex:0 0 auto}
+#slide-auto-1593202426 .slide-main{flex:1;min-height:0}
+#slide-auto-1593202426 h1{margin:0;font-size:26px;font-weight:700;color:var(--primary);letter-spacing:-0.02em}
+#slide-auto-1593202426 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-muted)}
+#slide-auto-1593202426 table{width:100%;border-collapse:collapse}
+#slide-auto-1593202426 th{text-align:left;padding:10px 12px;font-size:12px;font-weight:700;color:var(--text-muted);background:var(--bg-surface-gray)}
+#slide-auto-1593202426 td{padding:12px;font-size:13px;line-height:1.5;color:var(--text-main);border-bottom:1px solid var(--rule-line)}
+
+    </style>
+</head>
+<body>
+
+<!-- from: page_01_cover.html -->
+<div id="slide-auto-1361308368" class="slide">
+  <header class="slide-header">
+    <p style="margin:0 0 10px; font-size:13px; color:var(--accent); font-weight:700;">模拟数据 · 整车工程沟通</p>
+    <h1>澄空平台热管理已把座舱预冷压到 4.5 分钟，NT3.2 只收口标定</h1>
+    <p style="margin:10px 0 0; font-size:15px; line-height:1.55; color:var(--text-muted);">本套材料用于内部工程评审。台架、路试和软件门禁数字均为模拟，不代表量产结论。</p>
+  </header>
+  <main class="slide-main" style="display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+    <section style="border-top:2px solid var(--accent); padding-top:16px; display:grid; grid-template-columns:repeat(4,1fr); gap:24px;">
+      <div>
+        <div style="font-size:12px; color:var(--text-muted); font-weight:600;">01 / 预冷时间</div>
+        <div style="font-size:36px; font-weight:800; color:var(--accent); line-height:1.1; margin:6px 0;">4.5 <span style="font-size:14px;">分钟</span></div>
+        <div style="font-size:12px; color:var(--text-muted);">夏季 35°C 模拟工况</div>
+      </div>
+      <div>
+        <div style="font-size:12px; color:var(--text-muted); font-weight:600;">02 / 电池温差</div>
+        <div style="font-size:36px; font-weight:800; color:var(--primary); line-height:1.1; margin:6px 0;">3.2 <span style="font-size:14px;">°C</span></div>
+        <div style="font-size:12px; color:var(--text-muted);">模组最高与最低温差</div>
+      </div>
+      <div>
+        <div style="font-size:12px; color:var(--text-muted); font-weight:600;">03 / 压缩机功耗</div>
+        <div style="font-size:36px; font-weight:800; color:var(--primary); line-height:1.1; margin:6px 0;">1.8 <span style="font-size:14px;">kW</span></div>
+        <div style="font-size:12px; color:var(--text-muted);">高速巡航平均功耗</div>
+      </div>
+      <div>
+        <div style="font-size:12px; color:var(--text-muted); font-weight:600;">04 / 版本门禁</div>
+        <div style="font-size:36px; font-weight:800; color:var(--primary); line-height:1.1; margin:6px 0;">NT3.2</div>
+        <div style="font-size:12px; color:var(--text-muted);">本轮软件火车节点</div>
+      </div>
+    </section>
+    <section style="border-top:1px solid var(--rule-line); padding-top:14px; display:grid; grid-template-columns:1fr 1fr; gap:28px;">
+      <div>
+        <div style="font-size:16px; font-weight:700; color:var(--primary); margin-bottom:6px;">已通过，可进入冻结讨论</div>
+        <p style="margin:0; font-size:13px; line-height:1.6;">座舱预冷 4.5 分钟、巡航功耗 1.8 kW、12 个诊断码覆盖。这三项在模拟台架和路试中均低于门禁上限。</p>
+      </div>
+      <div>
+        <div style="font-size:16px; font-weight:700; color:var(--primary); margin-bottom:6px;">未通过，不得随本班冻结</div>
+        <p style="margin:0; font-size:13px; line-height:1.6;">电池模组温差 3.2°C，高于 2.8°C 门禁。均温新策略留到 NT3.3，不写入 NT3.2 冻结包。</p>
+      </div>
+    </section>
+    <section style="background:var(--bg-surface-tint); padding:18px 24px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:28px;">
+      <div>
+        <div style="font-size:16px; font-weight:700; color:var(--primary); margin-bottom:6px;">评审范围</div>
+        <p style="margin:0; font-size:13px; line-height:1.6;">座舱预冷、电池均温、热泵回路切换，以及 NT3.2 软件火车门禁。</p>
+      </div>
+      <div>
+        <div style="font-size:16px; font-weight:700; color:var(--primary); margin-bottom:6px;">样本口径</div>
+        <p style="margin:0; font-size:13px; line-height:1.6;">台架 36 次，高温路试 12 次，软件回归 4 个候选版本。全部为模拟记录。</p>
+      </div>
+      <div>
+        <div style="font-size:16px; font-weight:700; color:var(--primary); margin-bottom:6px;">本次结论</div>
+        <p style="margin:0; font-size:13px; line-height:1.6;">预冷达标。电池温差仍差 0.4°C 门禁，未通过项不得随 NT3.2 冻结。</p>
+      </div>
+    </section>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 整车热管理台架与软件门禁记录</span>
+    <span>01 / 06</span>
+  </footer>
+</div>
+
+<!-- from: page_02_architecture.html -->
+<div id="slide-auto-1771970073" class="slide">
+  <header class="slide-header">
+    <h1>座舱与电池共用热泵回路，控制权仍在整车热管理域</h1>
+  </header>
+  <main class="slide-main" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px; height:100%;">
+    <div class="layer">
+      <div class="layer-name">01 / 应用层</div>
+      <div class="layer-body" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px;">
+        <div><div style="font-size:14px; font-weight:700;">座舱预冷</div><p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">远程启动后优先把出风温度压到 18°C。</p></div>
+        <div><div style="font-size:14px; font-weight:700;">电池均温</div><p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">快充前把模组温差收到 2.8°C 以内。</p></div>
+        <div><div style="font-size:14px; font-weight:700;">能耗保护</div><p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">巡航功耗超过 2.1 kW 时限制压缩机转速。</p></div>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="layer-name" style="background:var(--bg-surface-tint);">02 / 控制层</div>
+      <div class="layer-body" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px;">
+        <div><div style="font-size:14px; font-weight:700;">模式仲裁</div><p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">预冷、均温、除霜按优先级互斥，避免回路抢冷量。</p></div>
+        <div><div style="font-size:14px; font-weight:700;">阀位标定</div><p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">NT3.2 只改开度表，不改热泵拓扑。</p></div>
+        <div><div style="font-size:14px; font-weight:700;">故障降级</div><p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">传感器漂移时退回固定开度，并上报诊断码。</p></div>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="layer-name">03 / 执行层</div>
+      <div class="layer-body" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px;">
+        <div><div style="font-size:14px; font-weight:700;">电动压缩机</div><p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">转速闭环，响应目标出风温度。</p></div>
+        <div><div style="font-size:14px; font-weight:700;">电子膨胀阀</div><p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">按过热度调节，防止回液。</p></div>
+        <div><div style="font-size:14px; font-weight:700;">水泵与风门</div><p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">电池回路与座舱回路按模式切换。</p></div>
+      </div>
+    </div>
+    <div class="layer">
+      <div class="layer-name" style="background:var(--bg-surface-tint);">04 / 感知层</div>
+      <div class="layer-body" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px;">
+        <div><div style="font-size:14px; font-weight:700;">座舱温度</div><p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">前排出风口与呼吸点双点采样。</p></div>
+        <div><div style="font-size:14px; font-weight:700;">模组温度</div><p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">每包 12 个测点，取最高最低差。</p></div>
+        <div><div style="font-size:14px; font-weight:700;">冷媒压力</div><p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">高低压同时上报，供过热度计算。</p></div>
+      </div>
+    </div>
+    <p style="margin:0; font-size:13px; line-height:1.55; color:var(--text-muted);">控制权留在整车热管理域。座舱和电池只提出冷量请求，不直接改压缩机转速。NT3.2 只允许改标定表，不允许改这四层分工。</p>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 整车热管理台架与软件门禁记录</span>
+    <span>02 / 06</span>
+  </footer>
+</div>
+
+<!-- from: page_03_train.html -->
+<div id="slide-auto--1652432419" class="slide">
+  <header class="slide-header">
+    <h1>NT3.2 火车只收口标定，未过门禁的策略留到下一班</h1>
+  </header>
+  <main class="slide-main" style="display:flex; flex-direction:column; gap:22px;">
+    <section style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px;">
+      <div style="background:var(--bg-surface-tint); padding:16px 16px 18px;">
+        <div style="font-size:12px; color:var(--accent); font-weight:700;">已发车</div>
+        <div style="font-size:20px; font-weight:800; margin:8px 0 6px;">NT3.1</div>
+        <p style="margin:0; font-size:13px; line-height:1.55; color:var(--text-muted);">热泵拓扑冻结。预冷目标 5.2 分钟。</p>
+      </div>
+      <div style="background:var(--bg-surface-gray); padding:16px 16px 18px; outline:2px solid var(--accent);">
+        <div style="font-size:12px; color:var(--accent); font-weight:700;">本班冻结</div>
+        <div style="font-size:20px; font-weight:800; margin:8px 0 6px;">NT3.2</div>
+        <p style="margin:0; font-size:13px; line-height:1.55; color:var(--text-muted);">只收阀位表和预冷时序。目标 4.5 分钟。</p>
+      </div>
+      <div style="background:var(--bg-surface-gray); padding:16px 16px 18px;">
+        <div style="font-size:12px; color:var(--text-muted); font-weight:700;">候车</div>
+        <div style="font-size:20px; font-weight:800; margin:8px 0 6px;">NT3.3</div>
+        <p style="margin:0; font-size:13px; line-height:1.55; color:var(--text-muted);">电池均温新策略，待温差门禁通过。</p>
+      </div>
+      <div style="background:var(--bg-surface-gray); padding:16px 16px 18px;">
+        <div style="font-size:12px; color:var(--text-muted); font-weight:700;">规划</div>
+        <div style="font-size:20px; font-weight:800; margin:8px 0 6px;">NT3.4</div>
+        <p style="margin:0; font-size:13px; line-height:1.55; color:var(--text-muted);">热泵与电驱余热联合回收。</p>
+      </div>
+    </section>
+    <table>
+      <thead><tr><th>门禁项</th><th>NT3.2 要求</th><th>模拟结果</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr><td>座舱预冷时间</td><td>≤ 4.8 分钟</td><td>4.5 分钟</td><td>通过</td></tr>
+        <tr><td>电池模组温差</td><td>≤ 2.8°C</td><td>3.2°C</td><td>未通过</td></tr>
+        <tr><td>巡航压缩机功耗</td><td>≤ 2.0 kW</td><td>1.8 kW</td><td>通过</td></tr>
+        <tr><td>故障降级覆盖</td><td>12 个诊断码</td><td>12 个诊断码</td><td>通过</td></tr>
+      </tbody>
+    </table>
+    <p style="margin:0; font-size:13px; line-height:1.55; color:var(--text-muted);">电池温差未过门禁，因此均温新策略不得进入 NT3.2 冻结包。本班只带已通过的预冷标定。</p>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 整车热管理台架与软件门禁记录</span>
+    <span>03 / 06</span>
+  </footer>
+</div>
+
+<!-- from: page_04_metrics.html -->
+<div id="slide-auto--1275165023" class="slide">
+  <header class="slide-header">
+    <h1>预冷和功耗已经达标，电池温差仍卡在门禁外</h1>
+  </header>
+  <main class="slide-main" style="display:grid; grid-template-columns:1.05fr 0.95fr; gap:40px;">
+    <section>
+      <div style="font-size:16px; font-weight:700; margin-bottom:14px;">座舱预冷时间，分钟</div>
+      <div class="bar-row"><span style="font-size:13px;">NT3.1 台架</span><div class="bar-track"><div class="bar-fill" style="width:87%; background:var(--primary);"></div></div><span style="font-size:13px;">5.2</span></div>
+      <div class="bar-row"><span style="font-size:13px;">NT3.2 台架</span><div class="bar-track"><div class="bar-fill" style="width:75%;"></div></div><span style="font-size:13px;">4.5</span></div>
+      <div class="bar-row"><span style="font-size:13px;">NT3.2 路试</span><div class="bar-track"><div class="bar-fill" style="width:78%;"></div></div><span style="font-size:13px;">4.7</span></div>
+      <div class="bar-row"><span style="font-size:13px;">门禁上限</span><div class="bar-track"><div class="bar-fill" style="width:80%; background:#94A3B8;"></div></div><span style="font-size:13px;">4.8</span></div>
+      <p style="margin:8px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">横条按 6 分钟满刻度绘制。路试比台架慢 0.2 分钟，仍低于 4.8 分钟门禁。</p>
+      <div style="margin-top:22px; background:var(--bg-surface-tint); padding:16px 18px;">
+        <div style="font-size:14px; font-weight:700;">预冷策略为何有效</div>
+        <p style="margin:8px 0 0; font-size:13px; line-height:1.6;">启动后 90 秒内电池回路保持旁通，冷量全部给座舱。达到 22°C 后再切回均衡，避免两边同时抢压缩机。</p>
+      </div>
+    </section>
+    <section>
+      <div style="font-size:16px; font-weight:700; margin-bottom:14px;">分层读数</div>
+      <div style="border-top:1px solid var(--rule-line); padding:12px 0;">
+        <div style="font-size:12px; color:var(--text-muted);">场景层 · 夏季暴晒后上车</div>
+        <div style="font-size:22px; font-weight:800; margin-top:4px;">呼吸点 24.1°C</div>
+        <div style="font-size:13px; color:var(--text-muted); margin-top:4px;">目标 24°C，路试均值</div>
+      </div>
+      <div style="border-top:1px solid var(--rule-line); padding:12px 0;">
+        <div style="font-size:12px; color:var(--text-muted);">功能层 · 快充前均温</div>
+        <div style="font-size:22px; font-weight:800; margin-top:4px; color:var(--primary);">温差 3.2°C</div>
+        <div style="font-size:13px; color:var(--text-muted); margin-top:4px;">门禁 2.8°C，未通过</div>
+      </div>
+      <div style="border-top:1px solid var(--rule-line); padding:12px 0;">
+        <div style="font-size:12px; color:var(--text-muted);">算法层 · 过热度控制</div>
+        <div style="font-size:22px; font-weight:800; margin-top:4px;">稳态偏差 0.6 K</div>
+        <div style="font-size:13px; color:var(--text-muted); margin-top:4px;">台架 36 次模拟记录</div>
+      </div>
+      <div style="border-top:1px solid var(--rule-line); padding:12px 0 0;">
+        <div style="font-size:12px; color:var(--text-muted);">数据层 · 测点完整率</div>
+        <div style="font-size:22px; font-weight:800; margin-top:4px;">99.1%</div>
+        <div style="font-size:13px; color:var(--text-muted); margin-top:4px;">缺失点按相邻测点插值</div>
+      </div>
+    </section>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 整车热管理台架与软件门禁记录</span>
+    <span>04 / 06</span>
+  </footer>
+</div>
+
+<!-- from: page_05_modeb.html -->
+<div id="slide-auto--1851377180" class="slide cover">
+  <main class="slide-main" style="display:flex; flex-direction:column; justify-content:center; padding:72px 80px; height:100%;">
+    <p style="margin:0 0 18px; font-size:14px; letter-spacing:0.08em; color:var(--accent-light);">MODE B · 模拟数据</p>
+    <h1 style="max-width:980px;">先把热泵回路收成一条可验证的控制链</h1>
+    <p style="margin:28px 0 0; max-width:760px; font-size:18px; line-height:1.55; color:#CBD5E1;">下一页回到白底工程页，核对 NT3.2 仍未关闭的门禁项与剩余风险。</p>
+    <div style="margin-top:48px; display:grid; grid-template-columns:repeat(3,1fr); gap:28px; max-width:920px;">
+      <div>
+        <div style="font-size:13px; color:var(--accent-light);">已验证</div>
+        <div style="font-size:22px; font-weight:700; margin-top:6px;">预冷时序</div>
+      </div>
+      <div>
+        <div style="font-size:13px; color:var(--accent-light);">未关闭</div>
+        <div style="font-size:22px; font-weight:700; margin-top:6px;">电池温差</div>
+      </div>
+      <div>
+        <div style="font-size:13px; color:var(--accent-light);">本班动作</div>
+        <div style="font-size:22px; font-weight:700; margin-top:6px;">冻结已通过项</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- from: page_06_gates.html -->
+<div id="slide-auto-1593202426" class="slide">
+  <header class="slide-header">
+    <h1>NT3.2 可以冻结预冷标定，电池温差必须留在火车外</h1>
+  </header>
+  <main class="slide-main" style="display:flex; flex-direction:column; gap:20px;">
+    <table>
+      <thead><tr><th>剩余项</th><th>责任域</th><th>关闭条件</th><th>计划节点</th></tr></thead>
+      <tbody>
+        <tr><td>电池模组温差收到 2.8°C</td><td>电池热管理</td><td>高温快充 8 次全部达标</td><td>NT3.3 候车评审</td></tr>
+        <tr><td>均温策略与预冷互斥复核</td><td>整车控制</td><td>模式切换无冷量争用</td><td>NT3.3 集成周</td></tr>
+        <tr><td>路试预冷重复性</td><td>整车试验</td><td>12 次路试标准差 ≤ 0.3 分钟</td><td>NT3.2 冻结前补测</td></tr>
+        <tr><td>诊断码回归</td><td>软件质量</td><td>12 个诊断码无新增失败</td><td>NT3.2 冻结包</td></tr>
+      </tbody>
+    </table>
+    <section style="display:grid; grid-template-columns:1fr 1fr; gap:28px;">
+      <div style="background:var(--bg-surface-tint); padding:18px 20px;">
+        <div style="font-size:16px; font-weight:700; margin-bottom:8px;">本班可以带走</div>
+        <p style="margin:0; font-size:13px; line-height:1.6;">预冷时序、阀位表、功耗保护和已覆盖的 12 个诊断码。这些项在模拟台架和路试中均已过门禁。</p>
+      </div>
+      <div style="background:var(--bg-surface-gray); padding:18px 20px;">
+        <div style="font-size:16px; font-weight:700; margin-bottom:8px;">本班必须留下</div>
+        <p style="margin:0; font-size:13px; line-height:1.6;">电池温差 3.2°C 仍高于 2.8°C 门禁。均温新策略不得写入 NT3.2 冻结包，避免把未关闭风险带进版本火车。</p>
+      </div>
+    </section>
+    <p style="margin:0; font-size:13px; line-height:1.55; color:var(--text-muted);">以上节点、次数和阈值均为模拟工程记录，只用于本次内部沟通。</p>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 整车热管理台架与软件门禁记录</span>
+    <span>06 / 06</span>
+  </footer>
+</div>
+
+
+</body>
+</html>

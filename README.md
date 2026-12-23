@@ -9,8 +9,8 @@ Slide Creator is a skill used to convert Markdown text directly into neatly form
 - **Blueprint When the Deck Is Long**: For decks longer than five pages, or when you ask to see the plan first, the AI shows a one-row-per-page blueprint before writing HTML. Shorter decks go straight to generation.
 - **AI Image Generation Integration**: Need a cover photo or a conceptual diagram? The skill automatically detects available image generation tools (built-in or your own custom scripts) and asks you which to use. Generated image prompts are persisted in `image_prompts.json`, so future edits can perfectly preserve the original art style.
 - **Powerful Built-in Components**: Break away from monotonous plain text. It comes with over a dozen core formatting components frequently used in business reports, such as Matrix, Funnel, Process Flow, and Staircase. AI will automatically apply them based on the context of your outline.
-- **Automated Layout Check**: After assembly, a layout inspector screenshots each 1280×720 slide and flags clipped text, elements outside the canvas, and images that failed to load. The AI fixes those before handing the deck over.
-- **Visual Styles**: Choose from themes including Business, Research Report, Ethereal Glass, Sketch, Editorial Luxury, Swiss Editorial, Sakura Chroma, and Vals.
+- **Automated Layout Check**: After assembly, a layout inspector screenshots each 1280×720 slide and flags clipped text, elements outside the canvas, visible text below 12px, and images that failed to load. Sparse pages get a warning rather than a failure. The AI fixes hard errors before handing the deck over.
+- **Visual Styles**: Choose from themes including Business, Research Report, Ethereal Glass, Sketch, Editorial Luxury, Swiss Editorial, Sakura Chroma, Vals, and NIO.
 - **Full-Bleed Cover Layouts**: Cover, closing, and explicitly immersive pages drop the slide padding so images sit edge to edge.
 - **Interactive WYSIWYG Editor**: Features a local visual editor (via Tweakpane & Node.js HTTP server) that allows real-time modifications of text, fonts, colors, and layouts directly in the browser, with changes synced back to your local files. Now with built-in print/PDF support via `@media print`.
 
@@ -18,7 +18,7 @@ Slide Creator is a skill used to convert Markdown text directly into neatly form
 
 ## 🎨 Supported Visual Styles & Gallery
 
-Explore eight examples below or see the [full style index](SKILL.md#4-视觉风格矩阵). Open the HTML links to view the decks, or click a screenshot to see it in detail.
+Explore ten examples below or see the [full style index](SKILL.md#4-视觉风格矩阵). Open the HTML links to view the decks, or click a screenshot to see it in detail.
 
 ### 1. Executive Dark (暗夜行政风)
 > Dark OLED backgrounds with subtle glowing borders. Designed for executive summaries, board meetings, and tech keynotes.
@@ -146,6 +146,38 @@ node scripts/build_presentation.js --in scratch/library --out scratch/library.ht
   <tr>
     <td width="50%"><a href="gallery/styles/vals/slide_3.png"><img src="gallery/styles/vals/slide_3.png" alt="Distribution of nonzero weights" width="100%" /></a></td>
     <td width="50%"><a href="gallery/styles/vals/slide_4.png"><img src="gallery/styles/vals/slide_4.png" alt="Silent computation tape" width="100%" /></a></td>
+  </tr>
+</table>
+
+### 9. Business (商务经典风)
+> McKinsey-style action titles, Georgia or Songti headlines, hairline tables, and one industry accent color. Card bans and eyebrow bans apply only to this style. The six-slide Chinese example is a simulated Q3 operating review.
+>
+> [Offline HTML deck](gallery/styles/business/index.html) · [Style guide](references/styles/business.md)
+
+<table>
+  <tr>
+    <td width="50%"><a href="gallery/styles/business/slide_1.png"><img src="gallery/styles/business/slide_1.png" alt="Business cover with simulated quarterly metrics" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/business/slide_2.png"><img src="gallery/styles/business/slide_2.png" alt="Business revenue mix page" width="100%" /></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="gallery/styles/business/slide_3.png"><img src="gallery/styles/business/slide_3.png" alt="Business channel efficiency page" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/business/slide_4.png"><img src="gallery/styles/business/slide_4.png" alt="Business margin bridge page" width="100%" /></a></td>
+  </tr>
+</table>
+
+### 10. NIO (蔚来工程风)
+> White engineering pages with NIO teal, square corners, and no footer rule, plus a dark full-bleed Mode B page. The six-slide Chinese example covers a simulated vehicle thermal-management review.
+>
+> [Offline HTML deck](gallery/styles/nio/index.html) · [Style guide](references/styles/nio.md)
+
+<table>
+  <tr>
+    <td width="50%"><a href="gallery/styles/nio/slide_1.png"><img src="gallery/styles/nio/slide_1.png" alt="NIO engineering cover metrics" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/nio/slide_2.png"><img src="gallery/styles/nio/slide_2.png" alt="NIO thermal architecture layers" width="100%" /></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="gallery/styles/nio/slide_3.png"><img src="gallery/styles/nio/slide_3.png" alt="NIO software release train" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/nio/slide_4.png"><img src="gallery/styles/nio/slide_4.png" alt="NIO dark Mode B transition" width="100%" /></a></td>
   </tr>
 </table>
 

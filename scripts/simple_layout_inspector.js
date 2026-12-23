@@ -40,7 +40,8 @@ async function measureSlide(page, index) {
             const style = window.getComputedStyle(el);
             if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') continue;
 
-            // Check font size for elements containing direct non-empty text nodes
+            // Body copy, labels, table cells, and footnotes must stay at least 12px.
+            // SVG text is skipped above; hidden nodes are already ignored.
             const fontSize = parseFloat(style.fontSize) || 0;
             if (fontSize > 0 && fontSize < 12) {
                 const hasDirectText = Array.from(el.childNodes).some((n) => n.nodeType === 3 && n.textContent.trim().length > 0);
@@ -66,7 +67,35 @@ async function measureSlide(page, index) {
             return img.complete && img.naturalWidth === 0;
         }).map((img, i) => img.alt || img.getAttribute('src') || `image ${i + 1}`);
 
-        return { frame, truncations, overflows, tinyTexts, brokenImages };
+        // Whitespace Check
+        const whitespaceIssues = [];
+        const isCover = slide.classList.contains('cover');
+        const main = slide.querySelector('.slide-main');
+        if (!isCover && main) {
+            const mainRect = main.getBoundingClientRect();
+            if (mainRect.height > 100) {
+                const children = Array.from(main.children).filter((c) => {
+                    const cs = window.getComputedStyle(c);
+                    return cs.display !== 'none' && cs.visibility !== 'hidden' && cs.opacity !== '0';
+                });
+                if (children.length > 0) {
+                    let minTop = 99999, maxBottom = -99999;
+                    children.forEach((c) => {
+                        const cr = c.getBoundingClientRect();
+                        if (cr.top < minTop) minTop = cr.top;
+                        if (cr.bottom > maxBottom) maxBottom = cr.bottom;
+                    });
+                    const contentH = maxBottom - minTop;
+                    const gap = Math.round(mainRect.height - contentH);
+                    const usageRatio = contentH / mainRect.height;
+                    if (gap > 160 && usageRatio < 0.65) {
+                        whitespaceIssues.push(`.slide-main empty gap ${gap}px (content uses only ${Math.round(usageRatio * 100)}% of vertical height)`);
+                    }
+                }
+            }
+        }
+
+        return { frame, truncations, overflows, tinyTexts, brokenImages, whitespaceIssues };
     }, index, SLIDE_W, SLIDE_H);
 }
 
@@ -90,13 +119,16 @@ function generateReport(htmlPath, results) {
         if (item.overflows.length) findings.push(`Canvas overflow (${item.overflows.length})`);
         if (item.tinyTexts && item.tinyTexts.length) findings.push(`Font <12px (${item.tinyTexts.length})`);
         if (item.brokenImages.length) findings.push(`Broken image (${item.brokenImages.length})`);
-        const status = findings.length ? 'FAIL' : 'PASS';
-        content += `| **${item.id}** | \`${item.screenshot}\` | ${status} | ${findings.join(', ') || '—'} |\n`;
+        const warnings = [];
+        if (item.whitespaceIssues && item.whitespaceIssues.length) warnings.push(`Excessive whitespace (${item.whitespaceIssues.length})`);
+        const status = findings.length ? 'FAIL' : (warnings.length ? 'WARN' : 'PASS');
+        const notes = [...findings, ...warnings.map((w) => `${w}, warning only`)];
+        content += `| **${item.id}** | \`${item.screenshot}\` | ${status} | ${notes.join(', ') || '—'} |\n`;
     }
 
     content += `\n## Details\n`;
     for (const item of results) {
-        const quiet = !item.frame.offSize && !item.truncations.length && !item.overflows.length && (!item.tinyTexts || !item.tinyTexts.length) && !item.brokenImages.length;
+        const quiet = !item.frame.offSize && !item.truncations.length && !item.overflows.length && (!item.tinyTexts || !item.tinyTexts.length) && !item.brokenImages.length && (!item.whitespaceIssues || !item.whitespaceIssues.length);
         if (quiet) continue;
         content += `\n### ${item.id}\n`;
         if (item.frame.offSize) {
@@ -108,6 +140,9 @@ function generateReport(htmlPath, results) {
             for (const el of item.tinyTexts) content += `- Font size <12px: \`${el}\`\n`;
         }
         for (const img of item.brokenImages) content += `- Image failed: \`${img}\`\n`;
+        if (item.whitespaceIssues) {
+            for (const ws of item.whitespaceIssues) content += `- Whitespace warning: ${ws}\n`;
+        }
     }
 
     fs.writeFileSync(reportPath, content);
@@ -156,11 +191,14 @@ async function inspectLayout(htmlPath) {
                 frame: measured.frame,
                 truncations: measured.truncations,
                 overflows: measured.overflows,
-                brokenImages: measured.brokenImages
+                tinyTexts: measured.tinyTexts,
+                brokenImages: measured.brokenImages,
+                whitespaceIssues: measured.whitespaceIssues
             });
 
-            const fail = measured.frame.offSize || measured.truncations.length || measured.overflows.length || measured.brokenImages.length;
-            console.log(`${id}: ${fail ? 'FAIL' : 'PASS'}`);
+            const fail = measured.frame.offSize || measured.truncations.length || measured.overflows.length || measured.brokenImages.length || (measured.tinyTexts && measured.tinyTexts.length);
+            const warn = !fail && measured.whitespaceIssues && measured.whitespaceIssues.length;
+            console.log(`${id}: ${fail ? 'FAIL' : warn ? 'WARN' : 'PASS'}`);
         }
 
         generateReport(absPath, results);

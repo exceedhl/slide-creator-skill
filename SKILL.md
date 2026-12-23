@@ -57,7 +57,7 @@ description: "把 Markdown 或非结构化文本做成自包含的多风格 HTML
 
 | 风格关键字 | 参考文件 | 视觉特征与适用场景 |
 | :--- | :--- | :--- |
-| **Business** (默认) | `business.md` | 深蓝权威、严谨直角、零阴影、无彩色干扰。战略汇报与商业报告（含 mckinsey 变体） |
+| **Business** (默认) | `business.md` | 麦肯锡战略级权威：Georgia / 宋体衬线 Action Title、行业语义化色板推荐（科技深蓝/ESG墨绿/消费暖橙/金融酒红等）、零阴影、绝对去容器化、零竖线发丝表格。反卡片、反眉标等禁忌只约束本风格 |
 | **Research Report** | `research_report.md` | 学术线框分区、高信息密度、图表贴身论述。行研报告、技术白皮书 |
 | **Vals**（Vals AI / 点阵工程图） | `vals.md` | 白纸、左对齐京华老宋标题与墨绿网点图解，锈橙标出关键差异。标题默认无前置图标；像素图标可选，仅作局部强调。按[风格规范](references/styles/vals.md)复制完整单页 HTML/CSS 范例，折线、横条、哑铃和热力图用 `scripts/vals_charts.js` 生成后走通用组装。内联 SVG 和本地字体，无需生图或 CDN |
 | **Soft Structure** | `soft_structure.md` | 银灰底色、纯白卡片、极浅弥散柔影。现代 SaaS、健康科技、创投路演 |
@@ -68,6 +68,7 @@ description: "把 Markdown 或非结构化文本做成自包含的多风格 HTML
 | **Ethereal Glass** | `ethereal_glass.md` | 悬浮毛玻璃质感、内发光折射、克制径向光斑、不对称 Bento。前沿 AI 演讲、实验室展示 |
 | **Sketch** | `sketch.md` | 不规则手绘圆角、实色硬偏移投影、纸张点阵、手写排版。创意白板、工作坊头脑风暴 |
 | **Sakura Chroma** | `sakura_chroma.md` | 奶油复古纸感、彩虹对角色带、JIS 印章、压缩黑体展示。独立品牌路演、复古产品目录 |
+| **NIO** | `nio.md` | 蔚来风格：以晴空青蓝（#00A3A6）为核心，现代无衬线、去容器化、纯粹直角（0圆角）、页脚不加分割线。Mode A 白底工程页约占八成，Mode B 深色全出血过渡页约占两成。日常内部沟通、业务汇报与科技演示 |
 
 ## 5. 配图与资产管理
 
@@ -91,15 +92,24 @@ description: "把 Markdown 或非结构化文本做成自包含的多风格 HTML
    node scripts/build_presentation.js --in <工作区> --out <工作区>/<标题>.html --title "<标题>"
    node scripts/simple_layout_inspector.js <工作区>/<标题>.html
    ```
-3. **静默自愈**：读取命令行输出的 Inspector 结果并检视同目录生成的 `qa_slide_XX.png` 截图。
-   - **硬错误（必须静默修好）**：文字被截断（Truncation）、元素超出画布边界（Canvas overflow）、正文低于 12px、图片加载失败。
-   - **视觉自查**：中轴线对齐、字号层级清晰、无破坏主题的野色值、严禁直接堆砌未经提炼的段落长文本。
-   - 若有错误，直接修正对应的单页 HTML，重新跑组装和检测，直至全绿。
-4. **启动可视化编辑器并交付**：
+3. **双重质检与静默自愈（DOM 几何检查 + Subagent 视觉多模态审查）**：
+   - **第一道防线：Inspector DOM 物理检查（自动化脚本）**：
+     - 运行 `simple_layout_inspector.js` 自动拦截硬错误：文字被截断（Truncation）、元素超出画布边界（Canvas overflow）、可见正文低于 12px、图片加载失败。可见正文包括段落、标签、表格单元格和脚注；SVG 内文字不在此列。留白过大只记警告（WARN），不判失败，封面、封底、全出血和风格本身要求的疏朗页尤其如此。
+   - **第二道防线：Subagent 视觉审美审查（多模态审查，杜绝 AI 味）**：
+     - Inspector 只能判定代码几何，无法感知设计审美。因此**在必要或复杂 Deck 时，应拉起独立的视觉审查**查看 `qa_slide_XX.png` 截图。
+     - Subagent 从独立上下文逐图检视，并先服从当前风格规范。Soft Structure 的卡片、Research Report 的 kicker、Editorial Luxury 的 eyebrow 按各自风格保留。
+       - **去卡片化 (De-cardify)**：仅当当前风格禁止卡片时，才避免把内容塞进千篇一律的灰框。
+       - **严禁彩条 (Anti-Border-Strip)**：Business 等禁止彩条的风格，不要在卡片、列表项或结论栏使用 `border-left` 彩条。
+       - **严禁机械眉标 (Anti-Eyebrows)**：仅当当前风格禁止眉标时，才去掉主标题上方的英文分类标签。
+       - **图文水平轴线对齐 (Visual-Textual Alignment)**：插图/图腾无外框自然融入页面；左右图文混排时，左侧图解切线必须与右侧文本模块在横向视觉轴上严格对齐。
+       - **层级与呼吸感**：标题视觉锚点是否鲜明？垂直重心是否均衡？避免大面积无意义空洞或密集拥挤。
+       - **色彩克制**：是否保持了风格调性与高级感，无高饱和野色。
+     - 结合 Inspector 报错与 Subagent 的视觉审查建议，直接修改对应单页 HTML，重新跑组装和检测，直至全盘满意。
+4. **启动可视化编辑器并自动唤起浏览器**：
    ```bash
    node scripts/editor/index.js <工作区>/<标题>.html
    ```
-   输出合并后 HTML 的绝对路径与编辑器重启命令。
+   以后台/独立进程运行，自动在默认浏览器中打开 `http://localhost:5173` 供用户即时审阅，并输出合并后 HTML 的绝对路径与编辑器重启命令。
 
 ## 7. 严苛禁忌
 

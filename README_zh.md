@@ -9,8 +9,8 @@ Slide Creator skill 用于将Markdown文本直接转化为格式工整、排版�
 - **长文稿先出蓝图**：超过 5 页，或你要求先看规划时，AI 会先给一页一行的蓝图表。更短的文稿直接生成。
 - **AI 图片生成集成**：需要封面配图或者概念示意图？技能会自动探测可用的 AI 生图工具（内置工具或你自己的自定义脚本），并主动询问你使用哪种方式。生成的图片 Prompt 会持久化保存在 `image_prompts.json` 中，后续编辑时可以完美继承原始画风。
 - **强大的组件库 (Components)**：打破单调的纯文本，内置矩阵 (Matrix)、漏斗 (Funnel)、流程树 (Process Flow)、阶梯式 (Staircase) 等商业报告中高频使用的十几款核心排版组件。AI 会根据你的大纲语境自动调配。
-- **自动版式检查**：组装后，巡检器按 1280×720 截图，并标出文字裁切、画布外溢和加载失败的图片。AI 会在交付前自行修好这些问题。
-- **多种视觉风格**：可以指定商务经典、行研报告、空灵玻璃、手绘涂鸦、暖调奢华、瑞士编辑或 Vals 点阵工程图等主题。
+- **自动版式检查**：组装后，巡检器按 1280×720 截图，并标出文字裁切、画布外溢、可见文字低于 12px 和加载失败的图片。留白过大只警告，不判失败。AI 会在交付前自行修好硬错误。
+- **多种视觉风格**：可以指定商务经典、行研报告、空灵玻璃、手绘涂鸦、暖调奢华、瑞士编辑、Vals 点阵工程图或 NIO 等主题。
 - **全出血封面**：封面、封底，以及明确要求沉浸的页面会去掉内边距，让图片贴边。
 - **WYSIWYG 交互式可视化编辑器**：内置本地可视化编辑器（基于 Tweakpane 与 Node.js 服务器），支持在浏览器中实时微调文案、字号、颜色和布局，修改结果会自动写回本地 HTML 文件。现已内置 `@media print` 打印/PDF 导出支持。
 
@@ -18,7 +18,7 @@ Slide Creator skill 用于将Markdown文本直接转化为格式工整、排版�
 
 ## 🎨 支持的视觉风格与展示案例
 
-以下是使用该技能生成的 8 种代表性风格。点击网页预览可浏览完整幻灯片，或点击图片查看高清截图。全部风格见[风格矩阵](SKILL.md#4-视觉风格矩阵)。
+以下是使用该技能生成的 10 种代表性风格。点击网页预览可浏览完整幻灯片，或点击图片查看高清截图。全部风格见[风格矩阵](SKILL.md#4-视觉风格矩阵)。
 
 ### 1. Executive Dark (暗夜行政风)
 > 极具科技感的 OLED 纯黑底板搭配精致发光的卡片边框。非常适用于高管汇报、董事会议 and 前沿科技演讲。
@@ -146,6 +146,38 @@ node scripts/build_presentation.js --in scratch/library --out scratch/library.ht
   <tr>
     <td width="50%"><a href="gallery/styles/vals/slide_3.png"><img src="gallery/styles/vals/slide_3.png" alt="非零权重分布" width="100%" /></a></td>
     <td width="50%"><a href="gallery/styles/vals/slide_4.png"><img src="gallery/styles/vals/slide_4.png" alt="静默计算纸带" width="100%" /></a></td>
+  </tr>
+</table>
+
+### 9. Business (商务经典风)
+> 麦肯锡式结论标题、Georgia 或宋体、发丝表格和单一行业强调色。反卡片、反眉标只约束本风格。六页中文示例是一套模拟的第三季度经营分析。
+>
+> [离线 HTML 示例](gallery/styles/business/index.html) · [风格规范](references/styles/business.md)
+
+<table>
+  <tr>
+    <td width="50%"><a href="gallery/styles/business/slide_1.png"><img src="gallery/styles/business/slide_1.png" alt="经营分析封面" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/business/slide_2.png"><img src="gallery/styles/business/slide_2.png" alt="收入结构" width="100%" /></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="gallery/styles/business/slide_3.png"><img src="gallery/styles/business/slide_3.png" alt="渠道效率" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/business/slide_4.png"><img src="gallery/styles/business/slide_4.png" alt="毛利桥" width="100%" /></a></td>
+  </tr>
+</table>
+
+### 10. NIO (蔚来工程风)
+> 白底工程页使用晴空青蓝、直角和无页脚分割线，并配一页深色全出血 Mode B。六页中文示例是一套模拟的整车热管理评审。
+>
+> [离线 HTML 示例](gallery/styles/nio/index.html) · [风格规范](references/styles/nio.md)
+
+<table>
+  <tr>
+    <td width="50%"><a href="gallery/styles/nio/slide_1.png"><img src="gallery/styles/nio/slide_1.png" alt="热管理指标封面" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/nio/slide_2.png"><img src="gallery/styles/nio/slide_2.png" alt="热管理架构分层" width="100%" /></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="gallery/styles/nio/slide_3.png"><img src="gallery/styles/nio/slide_3.png" alt="软件版本火车" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/nio/slide_4.png"><img src="gallery/styles/nio/slide_4.png" alt="深色 Mode B 过渡页" width="100%" /></a></td>
   </tr>
 </table>
 
