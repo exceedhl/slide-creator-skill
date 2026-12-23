@@ -6,7 +6,8 @@
 
 ## 1. 版式
 
-- 白纸上只讲一个发现。左上用约 90×70px 的像素小插画点题（山峰、芯片、纸带等），右侧宋体标题直接给结论，下一行灰绿副题交代读图方法。不要给插画套图标底座。
+- 白纸上只讲一个发现。宋体标题从内容区左边缘起排，下一行灰绿副题交代读图方法。两行与主图左边缘对齐，默认不在标题前放图标，也不为图标留空。
+- 像素图标可选，仅用于正文或图解中的局部强调，例如标出曲线首次越过基准的位置。已有标注能说清时直接省略，不作每页重复的装饰。
 - 1280×720 画布上，主图占约 65–75% 的**页高**。整幅图共享标尺、留白和基线。对照时可分成两幅等高子图，用空隙或一条细线隔开。
 - 图上直接标出关键值，等宽数字按小数点或末位对齐。脚注写数据来源、样本量、单位、估算或例外口径。不能精确复原的数据标明示意；缺数据就画机制，不编造曲线。
 
@@ -35,7 +36,7 @@
   --mono: Menlo, Consolas, "Liberation Mono", monospace;
 }
 .slide { padding: 40px 56px 28px; gap: 24px; box-shadow: none; }
-.slide-header { display: flex; align-items: center; gap: 24px; }
+.slide-header { text-align: left; }
 h1 { margin: 0; font: 600 42px/1.22 var(--serif); }
 .slide-header p { margin: 8px 0 0; color: var(--text-light); font-size: 21px; }
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }

@@ -126,7 +126,7 @@ Explore eight examples below or see the [full style index](SKILL.md#4-视觉风�
 </table>
 
 ### 8. Vals (点阵工程图)
-> Serif headlines, pixel illustrations, and halftone charts on white paper. The six-slide Chinese example redraws figures from [Vals AI’s hand-built language model experiment](https://www.vals.ai/research/hand-built-language-model) as inline SVG.
+> Serif headlines start at the left margin without a leading icon by default. Optional pixel icons highlight individual details in the halftone diagrams. The six-slide Chinese example redraws figures from [Vals AI’s hand-built language model experiment](https://www.vals.ai/research/hand-built-language-model) as inline SVG.
 >
 > [Offline HTML deck](gallery/styles/vals/index.html) · [Style guide](references/styles/vals.md) · Try: “Turn these experiment notes into Chinese slides in the Vals style.”
 

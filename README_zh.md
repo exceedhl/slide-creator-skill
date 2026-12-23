@@ -126,7 +126,7 @@ Slide Creator skill 用于将Markdown文本直接转化为格式工整、排版�
 </table>
 
 ### 8. Vals (点阵工程图)
-> 用宋体标题、像素小插画与墨绿网点图解呈现实验结果。示例取材于 [Vals AI 的手写语言模型实验](https://www.vals.ai/research/hand-built-language-model)，六页中文图解均用内联 SVG 重绘。
+> 宋体标题与墨绿网点图解左对齐，标题前默认不放图标。可选的像素图标仅用于局部强调。示例取材于 [Vals AI 的手写语言模型实验](https://www.vals.ai/research/hand-built-language-model)，六页中文图解均用内联 SVG 重绘。
 >
 > [离线 HTML 示例](gallery/styles/vals/index.html) · [风格规范](references/styles/vals.md) · 调用示例：「用 Vals 风格把这份实验记录做成中文幻灯片。」
 
