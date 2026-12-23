@@ -130,9 +130,9 @@ Explore ten examples below or see the [full style index](SKILL.md#4-视觉风格
 >
 > [Offline HTML deck](gallery/styles/vals/index.html) · [Style guide](references/styles/vals.md) · Try: “Turn these experiment notes into Chinese slides in the Vals style.”
 >
-> [Cycling to work (simulated data)](gallery/styles/vals/cycling.html) · [Editable JSON](gallery/styles/vals/cycling.json) · [A week at the city library](gallery/styles/vals/library.html) · [Where the city still holds heat after dusk (simulated data)](gallery/styles/vals/urban-heat.html) · [Page example and chart options](references/styles/vals.md#5-标准参考页)
+> [Cycling to work (simulated data)](gallery/styles/vals/cycling.html) · [A week at the city library](gallery/styles/vals/library.html) · [Where the city still holds heat after dusk (simulated data)](gallery/styles/vals/urban-heat.html) · [Page example and chart drawing](references/styles/vals.md#5-标准参考页)
 
-Copy the complete single-page HTML/CSS example from the style guide. Line, bar, dumbbell, and heatmap charts may use `scripts/vals_charts.js` or be drawn by hand from the shared chart guide, then assemble with the shared presentation script. The HTML opens offline.
+Copy the complete single-page HTML/CSS example from the style guide. Draw line, bar, dumbbell, and heatmap charts as static HTML, CSS, and inline SVG from that guide, then assemble with the shared presentation script. The HTML opens offline and does not need a chart script.
 
 ```bash
 node scripts/build_presentation.js --in scratch/library --out scratch/library.html --title "城市图书馆的一周"
