@@ -1,15 +1,12 @@
 # Style: Product Launch
 
-## 1. 视觉哲学
+## 1. 风格定位与视觉哲学
 - 一张图或一个词就是整页。
 - 标题可以到 80px，正文很少，字重偏轻。
 - 黑底让产品发光，或白底只留工业本身。
 - 没有线框，空间靠对照出来。
 
-## 2. 版式倾向
-全出血。图贴边，字叠在安全区内或单独占下沿。禁止表格和密要点。
-
-## 3. 主题样式模板
+## 2. 色彩与字阶系统
 ```css
 :root {
   --primary: #FFFFFF;
@@ -26,7 +23,10 @@ p { font-size: 20px; font-weight: 300; line-height: 1.4; color: var(--text-light
 .card { border: none; border-radius: 0; box-shadow: none; background: transparent; }
 ```
 
-## 4. 标志性特征
+## 3. 版式偏好与空间节奏
+整页骨架见 [references/layouts.md](../layouts.md)。核心选用 **L1 全出血沉浸大图** 与 **L8 极简视觉对照**；图贴边，字叠在安全区内或单独占下沿，禁止表格和密要点。
+
+## 4. 标志性组件与视觉工艺
 ```css
 .hero { position: relative; flex: 1; min-height: 0; }
 .hero img { width: 100%; height: 100%; object-fit: cover; }

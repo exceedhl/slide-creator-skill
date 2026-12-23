@@ -1,15 +1,12 @@
 # Style: Editorial Luxury
 
-## 1. 视觉哲学
+## 1. 风格定位与视觉哲学
 - 暖纸底，衬线大标题，无衬线正文。
 - 约 60/40 分栏，窄的一侧是图或留白。
 - 唯一金属色强调。关键词可用斜体衬线。
 - 照片略暖，四角有校样标记。
 
-## 2. 版式倾向
-杂志叙事。封面、章节页、引语页密度低。不要密表。
-
-## 3. 主题样式模板
+## 2. 色彩与字阶系统
 ```html
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 ```
@@ -34,9 +31,12 @@ p, li { font-family: Inter, sans-serif; font-size: 15px; line-height: 1.8; color
 img { filter: sepia(0.15); }
 ```
 
-## 4. 标志性特征
+## 3. 版式偏好与空间节奏
+整页骨架见 [references/layouts.md](../layouts.md)。优先选用 **L8 杂志 60/40 叙事**、**L1 全出血封面/引语页** 与 **L2 分栏半出血（暖纸底 + 深墨或浅暖灰出血侧栏）**；封面、章节页与引语页密度低，避免密表。
+
+## 4. 标志性组件与视觉工艺
 ```css
-.eyebrow { font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
+.eyebrow { font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
 .eyebrow::before { content: ""; display: inline-block; width: 18px; height: 1px; background: var(--accent); margin-right: 12px; vertical-align: middle; }
 .slide::before {
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.45; z-index: 0;

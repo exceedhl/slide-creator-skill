@@ -130,7 +130,7 @@ Explore ten examples below or see the [full style index](SKILL.md#4-视觉风格
 >
 > [Offline HTML deck](gallery/styles/vals/index.html) · [Style guide](references/styles/vals.md) · Try: “Turn these experiment notes into Chinese slides in the Vals style.”
 >
-> [Cycling to work (simulated data)](gallery/styles/vals/cycling.html) · [A week at the city library](gallery/styles/vals/library.html) · [Where the city still holds heat after dusk (simulated data)](gallery/styles/vals/urban-heat.html) · [Page example and chart drawing](references/styles/vals.md#5-标准参考页)
+> [Cycling to work (simulated data)](gallery/styles/vals/cycling.html) · [A week at the city library](gallery/styles/vals/library.html) · [Where the city still holds heat after dusk (simulated data)](gallery/styles/vals/urban-heat.html) · [Page example and chart drawing](references/styles/vals.md#6-标准参考页)
 
 Copy the complete single-page HTML/CSS example from the style guide. Draw line, bar, dumbbell, and heatmap charts as static HTML, CSS, and inline SVG from that guide, then assemble with the shared presentation script. The HTML opens offline and does not need a chart script.
 
@@ -150,34 +150,34 @@ node scripts/build_presentation.js --in scratch/library --out scratch/library.ht
 </table>
 
 ### 9. Business (商务经典风)
-> McKinsey-style action titles, Georgia or Songti headlines, hairline tables, and one industry accent color. Card bans and eyebrow bans apply only to this style. The six-slide Chinese example is a simulated Q3 operating review.
+> McKinsey editorial authority with Songti/Georgia action titles, ink-printed domain palettes, single-focal-point KPIs, hairline financial tables, and split-bleed contrast layouts. Card bans and eyebrow bans apply only to this style.
 >
-> [Offline HTML deck](gallery/styles/business/index.html) · [Style guide](references/styles/business.md)
+> [Offline HTML deck (Tech Cobalt)](gallery/styles/business/index.html) · [Finance Burgundy](gallery/styles/business/finance.html) · [Consumer Terracotta](gallery/styles/business/consumer.html) · [Style guide](references/styles/business.md)
 
 <table>
   <tr>
-    <td width="50%"><a href="gallery/styles/business/slide_1.png"><img src="gallery/styles/business/slide_1.png" alt="Business cover with simulated quarterly metrics" width="100%" /></a></td>
-    <td width="50%"><a href="gallery/styles/business/slide_2.png"><img src="gallery/styles/business/slide_2.png" alt="Business revenue mix page" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/business/slide_1.png"><img src="gallery/styles/business/slide_1.png" alt="Business dark navy cover with vertical KPI strip" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/business/slide_2.png"><img src="gallery/styles/business/slide_2.png" alt="Business KPI strip and financial table" width="100%" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="gallery/styles/business/slide_3.png"><img src="gallery/styles/business/slide_3.png" alt="Business channel efficiency page" width="100%" /></a></td>
-    <td width="50%"><a href="gallery/styles/business/slide_4.png"><img src="gallery/styles/business/slide_4.png" alt="Business margin bridge page" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/business/slide_3.png"><img src="gallery/styles/business/slide_3.png" alt="Business right dark split-bleed waterfall bridge" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/business/slide_4.png"><img src="gallery/styles/business/slide_4.png" alt="Business tinted split-bleed trend chart" width="100%" /></a></td>
   </tr>
 </table>
 
 ### 10. NIO (蔚来工程风)
-> White engineering pages with NIO teal, square corners, and no footer rule, plus a dark full-bleed Mode B page. The six-slide Chinese example covers a simulated vehicle thermal-management review.
+> Scandinavian minimalism meets automotive HUD precision: crisp glacier-white Mode A engineering pages with NIO cyan, 0-radius geometry, borderless footers, Mode B midnight horizon slides, and Mode A × Mode B split-bleed panels.
 >
-> [Offline HTML deck](gallery/styles/nio/index.html) · [Style guide](references/styles/nio.md)
+> [Offline HTML deck (Banyan ADAS)](gallery/styles/nio/index.html) · [Power Swap & VPP](gallery/styles/nio/swap.html) · [Style guide](references/styles/nio.md)
 
 <table>
   <tr>
-    <td width="50%"><a href="gallery/styles/nio/slide_1.png"><img src="gallery/styles/nio/slide_1.png" alt="NIO engineering cover metrics" width="100%" /></a></td>
-    <td width="50%"><a href="gallery/styles/nio/slide_2.png"><img src="gallery/styles/nio/slide_2.png" alt="NIO thermal architecture layers" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/nio/slide_1.png"><img src="gallery/styles/nio/slide_1.png" alt="NIO Mode B horizon cover with HUD telemetry" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/nio/slide_2.png"><img src="gallery/styles/nio/slide_2.png" alt="NIO Mode A telemetry strip and gate status table" width="100%" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="gallery/styles/nio/slide_3.png"><img src="gallery/styles/nio/slide_3.png" alt="NIO software release train" width="100%" /></a></td>
-    <td width="50%"><a href="gallery/styles/nio/slide_4.png"><img src="gallery/styles/nio/slide_4.png" alt="NIO dark Mode B transition" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/nio/slide_3.png"><img src="gallery/styles/nio/slide_3.png" alt="NIO split-bleed latency waterfall" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/nio/slide_4.png"><img src="gallery/styles/nio/slide_4.png" alt="NIO Mode B horizon transition slide" width="100%" /></a></td>
   </tr>
 </table>
 

@@ -1,15 +1,12 @@
 # Style: Research Report
 
-## 1. 视觉哲学
+## 1. 风格定位与视觉哲学
 - 密度服务于数据。正文可到 14px，仍须可读。
 - 细线框把版面切成独立数据块。
 - 图表是主角，句子贴在图旁边。
 - 红绿只表示涨跌，不拿来装饰。
 
-## 2. 版式倾向
-多栏线框，标题短，正文紧贴图表。封面也不要大留白。
-
-## 3. 主题样式模板
+## 2. 色彩与字阶系统
 ```css
 :root {
   --primary: #1E3A8A;
@@ -35,9 +32,12 @@ p, li, td { font-size: 13.5px; line-height: 1.5; color: var(--text-light); }
 .card { border: 1px solid var(--grid-line); background: var(--bg-base); border-radius: 0; padding: 16px 18px; }
 ```
 
-## 4. 标志性特征
+## 3. 版式偏好与空间节奏
+整页骨架见 [references/layouts.md](../layouts.md)，图表防碰撞规则见 [chart.md](../components/chart.md)。优先选用 **L3 顶部 KPI 指标带 + 多栏线框**、**L4 62/38 高密度主图 + 贴身论述** 与 **L6 路线图/矩阵表**；封面也保持紧凑信息密度，避免大片空洞留白。
+
+## 4. 标志性组件与视觉工艺
 ```css
-.kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; font-family: -apple-system, sans-serif; }
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; font-family: -apple-system, sans-serif; }
 .up { color: var(--chart-up); font-weight: 600; }
 .down { color: var(--chart-down); font-weight: 600; }
 .rule { border-top: 1px solid var(--grid-line); margin: 10px 0; }

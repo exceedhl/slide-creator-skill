@@ -1,15 +1,12 @@
 # Style: Sketch
 
-## 1. 视觉哲学
+## 1. 风格定位与视觉哲学
 - 像贴在笔记本上的卡片，而不是界面。
 - 手写标题，正文也用手写体，但保持水平可读。
 - 硬偏移阴影，禁止模糊。
 - 纸点背景。允许胶带、图钉这类小装饰。
 
-## 2. 版式倾向
-不等大的 Bento。每页两到三张卡片旋转 1–2°。正文不要转。
-
-## 3. 主题样式模板
+## 2. 色彩与字阶系统
 ```html
 <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/cn-fontsource-yozai-medium-regular/font.css" rel="stylesheet">
@@ -40,7 +37,10 @@ p, li { font-size: 20px; line-height: 1.45; }
 }
 ```
 
-## 4. 标志性特征
+## 3. 版式偏好与空间节奏
+整页骨架见 [references/layouts.md](../layouts.md)。核心选用 **L7 不等大 Bento 卡片网格**，每页两到三张卡片轻微旋转 1–2°（正文保持水平可读）。
+
+## 4. 标志性组件与视觉工艺
 ```css
 .tilt-a { transform: rotate(-1.5deg); }
 .tilt-b { transform: rotate(1.2deg); }
@@ -63,11 +63,11 @@ p, li { font-size: 20px; line-height: 1.45; }
   <main class="slide-main" style="display:grid; grid-template-columns:1.2fr 0.8fr; gap:32px; align-items:start;">
     <section class="card tilt-a">
       <span class="tape"></span>
-      <h2>💡 核心发现</h2>
+      <h2>01 / 核心发现</h2>
       <p>当用户在结账前看到透明化的配送时效预估时，弃单率从 32% 骤降至 11%！</p>
     </section>
     <section class="card tilt-b">
-      <h2>🚧 待验证假设</h2>
+      <h2>02 / 待验证假设</h2>
       <p>一键自动填写常购清单是否能带动复购频次提升 2 倍以上？</p>
     </section>
   </main>

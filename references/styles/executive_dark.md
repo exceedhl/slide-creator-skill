@@ -1,15 +1,12 @@
 # Style: Executive Dark
 
-## 1. 视觉哲学
+## 1. 风格定位与视觉哲学
 - 近黑舞台，焦点在白字和少量蓝。
 - 发光只留在 1px 边缘，不做霓虹。
 - 深色里发光体显得更大，所以多留白。
 - 次要文字用锌灰，关键数字用白。
 
-## 2. 版式倾向
-少量卡片，对称或轻微不对称。封面一句话加大数字。
-
-## 3. 主题样式模板
+## 2. 色彩与字阶系统
 ```css
 :root {
   --primary: #FFFFFF;
@@ -32,7 +29,10 @@ p, li { font-size: 15px; line-height: 1.6; color: var(--text-light); }
 }
 ```
 
-## 4. 标志性特征
+## 3. 版式偏好与空间节奏
+整页骨架见 [references/layouts.md](../layouts.md)。优先选用 **L1 全出血深空封面**、**L3 顶部大指标 + 双栏**、**L4 62/38 深色图表 + 洞察** 与 **L2 深浅分层半出血（`#09090B` 配 `#18181B` 侧栏）**；保持宽阔留白与少量高权重卡片。
+
+## 4. 标志性组件与视觉工艺
 ```css
 .stat { font-size: 64px; font-weight: 700; color: var(--primary); letter-spacing: -0.03em; margin: 0; line-height: 1; }
 .stat-label { display: block; margin-top: 8px; font-size: 14px; color: var(--accent-light); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }

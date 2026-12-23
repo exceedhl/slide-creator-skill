@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import puppeteer from 'puppeteer';
 
-const VIEWPORT = { width: 1280, height: 720, deviceScaleFactor: 1 };
+const VIEWPORT = { width: 1280, height: 720, deviceScaleFactor: 2 };
 const SLIDE_W = 1280;
 const SLIDE_H = 720;
 

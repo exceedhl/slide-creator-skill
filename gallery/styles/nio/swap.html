@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第四代换电站效率与电网调峰收益评审 (NIO Round 2)</title>
+    
+    <style>
+        body {
+            background-color: #f0f0f0; /* Default background outside slides */
+            padding: 40px 0;           /* Top/bottom padding for the whole page */
+            display: flex;
+            flex-direction: column;
+            align-items: center;       /* Center slides horizontally */
+            gap: 40px;                 /* Gap between slides */
+            margin: 0;
+        }
+        .slide {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Optional: add a shadow to make slides pop */
+            margin: 0 !important;      /* Override individual slide margins */
+        }
+        @media print {
+            body { background: #fff !important; padding: 0 !important; gap: 0 !important; }
+            .slide { box-shadow: none !important; margin: 0 !important; page-break-after: always; }
+        }
+/* Global Boilerplate Injected */
+
+    :root {
+      --border-default: #E2E8F0;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      margin: 0;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      /* background stays on the page so each slide can set its own */
+    }
+
+/* Slide Specific CSS */
+
+/* from: page_01_cover.html (scoped) */
+#slide-auto-1361308368{--primary: #0F172A;--accent: #00A3A6;--accent-dark: #0E7490;--accent-light: #22D3EE;--bg-base: #FFFFFF;--bg-surface: #F6F8FA;--bg-surface-tint: #F2F8F9;--bg-dark: #0B0E14;--text-main: #1E293B;--text-light: #64748B;--grid-line: #E2E8F0;--data-muted: #94A3B8;--data-neg: #DC2626;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif}
+#slide-auto-1361308368.slide,#slide-auto-1361308368.slide *,#slide-auto-1361308368.slide *::before,#slide-auto-1361308368.slide *::after{box-sizing:border-box}
+#slide-auto-1361308368.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:60px 72px 40px 72px;gap:20px;background:var(--bg-dark);color:#F8FAFC;font-family:var(--font-family)}
+#slide-auto-1361308368 .bg-horizon-svg{position:absolute;inset:0;width:1280px;height:720px;pointer-events:none;z-index:0}
+#slide-auto-1361308368 .slide-main,#slide-auto-1361308368 .slide-footer{position:relative;z-index:1}
+#slide-auto-1361308368 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between}
+#slide-auto-1361308368 .cover-hero{padding-top:44px;max-width:900px}
+#slide-auto-1361308368 .horizon-tick{width:44px;height:2px;background:var(--accent-light);margin-bottom:26px}
+#slide-auto-1361308368 h1{font-size:44px;font-weight:600;line-height:1.22;letter-spacing:-0.025em;color:#FFFFFF;margin:0 0 20px 0}
+#slide-auto-1361308368 .subtitle{font-size:15.5px;line-height:1.65;color:#94A3B8;margin:0;max-width:720px}
+#slide-auto-1361308368 .horizon-line{height:1px;width:100%;background:linear-gradient(90deg,var(--accent-light) 0%,rgba(34,211,238,0.28) 38%,rgba(255,255,255,0.06) 100%);margin-bottom:24px}
+#slide-auto-1361308368 .cover-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+#slide-auto-1361308368 .cover-kpis>div:not(:first-child){border-left:1px solid rgba(255,255,255,0.12);padding-left:24px}
+#slide-auto-1361308368 .kpi-label{font-size:12px;color:#94A3B8;font-weight:500;margin-bottom:8px}
+#slide-auto-1361308368 .kpi-label.focal{color:var(--accent-light);font-weight:600}
+#slide-auto-1361308368 .kpi-num{font-size:36px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.03em;color:#FFFFFF;line-height:1.08;margin-bottom:6px}
+#slide-auto-1361308368 .kpi-num .unit{font-size:14px;font-weight:400;color:#94A3B8;margin-left:3px}
+#slide-auto-1361308368 .kpi-note{font-size:12px;color:rgba(255,255,255,0.52)}
+#slide-auto-1361308368 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(255,255,255,0.45)}
+
+/* from: page_02_telemetry_gates.html (scoped) */
+#slide-auto-1412587908{--primary: #0F172A;--accent: #00A3A6;--accent-dark: #0E7490;--accent-light: #22D3EE;--bg-base: #FFFFFF;--bg-surface: #F6F8FA;--bg-surface-tint: #F2F8F9;--bg-dark: #0B0E14;--text-main: #1E293B;--text-light: #64748B;--grid-line: #E2E8F0;--data-muted: #94A3B8;--data-neg: #DC2626;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif}
+#slide-auto-1412587908.slide,#slide-auto-1412587908.slide *,#slide-auto-1412587908.slide *::before,#slide-auto-1412587908.slide *::after{box-sizing:border-box}
+#slide-auto-1412587908.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:46px 64px 36px 64px;gap:18px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family)}
+#slide-auto-1412587908 .slide-header{flex:0 0 auto;padding-bottom:10px}
+#slide-auto-1412587908 .horizon-tick{width:32px;height:2px;background:var(--accent);margin-bottom:10px}
+#slide-auto-1412587908 h1{margin:0 0 6px 0;font-size:26px;font-weight:700;color:var(--primary);letter-spacing:-0.02em;line-height:1.25}
+#slide-auto-1412587908 p.lead{margin:0;font-size:13.5px;line-height:1.5;color:var(--text-light)}
+#slide-auto-1412587908 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:18px}
+#slide-auto-1412587908 .kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-bottom:16px;border-bottom:1px solid var(--grid-line)}
+#slide-auto-1412587908 .kpi-strip>div:not(:first-child){border-left:1px solid var(--grid-line);padding-left:22px}
+#slide-auto-1412587908 .k-lbl{font-size:12px;color:var(--text-light);margin-bottom:5px;font-weight:500}
+#slide-auto-1412587908 .kpi-num{font-size:32px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.03em;color:var(--primary);line-height:1.08}
+#slide-auto-1412587908 .kpi-num.focal{color:var(--accent)}
+#slide-auto-1412587908 .kpi-num .unit{font-size:13px;font-weight:400;color:var(--text-light);margin-left:3px}
+#slide-auto-1412587908 .k-sub{font-size:12px;color:var(--text-light);margin-top:5px}
+#slide-auto-1412587908 .split-body{flex:1;min-height:0;display:grid;grid-template-columns:1.38fr 0.72fr;gap:44px;align-items:start}
+#slide-auto-1412587908 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+#slide-auto-1412587908 .exhibit-title{font-size:14px;font-weight:700;color:var(--primary)}
+#slide-auto-1412587908 .exhibit-unit{font-size:12px;color:var(--text-light)}
+#slide-auto-1412587908 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#slide-auto-1412587908 th{background:var(--bg-surface);text-align:left;padding:9px 12px;font-size:12.5px;font-weight:600;color:var(--primary);border-bottom:1.5px solid var(--primary)}
+#slide-auto-1412587908 td{border-bottom:1px solid var(--grid-line);padding:10px 12px;font-size:12.5px;line-height:1.45;color:var(--text-main)}
+#slide-auto-1412587908 th.num-col,#slide-auto-1412587908 td.num-col{text-align:right}
+#slide-auto-1412587908 th.status-col,#slide-auto-1412587908 td.status-col{padding-left:22px}
+#slide-auto-1412587908 tr.focus-row td{background:var(--bg-surface-tint);font-weight:600;color:var(--primary)}
+#slide-auto-1412587908 .status{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500}
+#slide-auto-1412587908 .dot{width:7px;height:7px;display:inline-block;flex:0 0 auto}
+#slide-auto-1412587908 .dot.pass{background:var(--accent)}
+#slide-auto-1412587908 .dot.pending{background:var(--data-muted)}
+#slide-auto-1412587908 p{font-size:13.5px;line-height:1.6;color:var(--text-main);margin:0 0 11px 0}
+#slide-auto-1412587908 strong{color:var(--primary);font-weight:600}
+#slide-auto-1412587908 .nio-summary{margin-top:auto;background:var(--bg-surface-tint);padding:12px 18px;display:flex;align-items:baseline;gap:14px;font-size:13px;line-height:1.5;color:var(--text-main)}
+#slide-auto-1412587908 .nio-summary .tag{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:0.04em}
+#slide-auto-1412587908 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+
+/* from: page_03_split_bleed_right.html (scoped) */
+#slide-auto-336312563{--primary: #0F172A;--accent: #00A3A6;--accent-dark: #0E7490;--accent-light: #22D3EE;--bg-base: #FFFFFF;--bg-surface: #F6F8FA;--bg-surface-tint: #F2F8F9;--bg-dark: #0B0E14;--text-main: #1E293B;--text-light: #64748B;--grid-line: #E2E8F0;--data-muted: #94A3B8;--data-neg: #DC2626;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif}
+#slide-auto-336312563.slide,#slide-auto-336312563.slide *,#slide-auto-336312563.slide *::before,#slide-auto-336312563.slide *::after{box-sizing:border-box}
+#slide-auto-336312563.slide{width:1280px;height:720px;overflow:hidden;position:relative;font-family:var(--font-family);color:var(--text-main)}
+#slide-auto-336312563.slide.split-bleed{padding:0;gap:0;display:grid;grid-template-columns:1.85fr 1fr}
+#slide-auto-336312563 .bleed-pane-light{background:var(--bg-base);padding:46px 48px 36px 64px;display:flex;flex-direction:column;gap:18px;min-width:0;min-height:0}
+#slide-auto-336312563 .bleed-pane-dark{background:var(--bg-dark);color:#F8FAFC;padding:46px 52px 36px 44px;display:flex;flex-direction:column;gap:18px;min-width:0;min-height:0}
+#slide-auto-336312563 .horizon-tick{width:32px;height:2px;background:var(--accent);margin-bottom:10px}
+#slide-auto-336312563 h1{margin:0 0 6px 0;font-size:24px;font-weight:700;color:var(--primary);letter-spacing:-0.02em;line-height:1.26}
+#slide-auto-336312563 p.lead{margin:0;font-size:13.5px;line-height:1.5;color:var(--text-light)}
+#slide-auto-336312563 .pane-body{flex:1;min-height:0;display:flex;flex-direction:column}
+#slide-auto-336312563 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px;margin-bottom:14px;border-bottom:1px solid var(--grid-line)}
+#slide-auto-336312563 .exhibit-title{font-size:14px;font-weight:700;color:var(--primary)}
+#slide-auto-336312563 .exhibit-unit{font-size:12px;color:var(--text-light)}
+#slide-auto-336312563 .dark-tag{font-size:12px;font-weight:600;color:var(--accent-light);letter-spacing:0.04em;display:block;margin-bottom:8px}
+#slide-auto-336312563 .dark-hero{padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.12)}
+#slide-auto-336312563 .dark-kpi{font-size:46px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.03em;color:#FFFFFF;line-height:1.05;margin-bottom:6px}
+#slide-auto-336312563 .dark-kpi .unit{font-size:16px;font-weight:400;color:#94A3B8;margin-left:3px}
+#slide-auto-336312563 .dark-sub{font-size:13px;color:#94A3B8;line-height:1.55}
+#slide-auto-336312563 .dark-list{flex:1;display:flex;flex-direction:column;gap:18px;padding-top:4px}
+#slide-auto-336312563 .dark-item .delta{font-size:12px;font-weight:600;color:var(--accent-light);display:block;margin-bottom:4px}
+#slide-auto-336312563 .dark-item h2{font-size:16px;font-weight:600;color:#FFFFFF;margin:0 0 5px 0}
+#slide-auto-336312563 .dark-item p{font-size:13px;line-height:1.58;color:#94A3B8;margin:0}
+#slide-auto-336312563 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+#slide-auto-336312563 .bleed-pane-dark .slide-footer{color:rgba(255,255,255,0.45);justify-content:flex-end}
+
+/* from: page_04_split_bleed_left.html (scoped) */
+#slide-auto-365817597{--primary: #0F172A;--accent: #00A3A6;--accent-dark: #0E7490;--accent-light: #22D3EE;--bg-base: #FFFFFF;--bg-surface: #F6F8FA;--bg-surface-tint: #F2F8F9;--bg-dark: #0B0E14;--text-main: #1E293B;--text-light: #64748B;--grid-line: #E2E8F0;--data-muted: #94A3B8;--data-neg: #DC2626;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif}
+#slide-auto-365817597.slide,#slide-auto-365817597.slide *,#slide-auto-365817597.slide *::before,#slide-auto-365817597.slide *::after{box-sizing:border-box}
+#slide-auto-365817597.slide{width:1280px;height:720px;overflow:hidden;position:relative;font-family:var(--font-family);color:var(--text-main)}
+#slide-auto-365817597.slide.split-bleed{padding:0;gap:0;display:grid;grid-template-columns:1fr 1.85fr}
+#slide-auto-365817597 .bleed-pane-dark{background:var(--bg-dark);color:#F8FAFC;padding:46px 44px 36px 56px;display:flex;flex-direction:column;gap:20px;min-width:0;min-height:0}
+#slide-auto-365817597 .bleed-pane-light{background:var(--bg-base);padding:46px 64px 36px 48px;display:flex;flex-direction:column;gap:18px;min-width:0;min-height:0}
+#slide-auto-365817597 .accent-tick{width:36px;height:2px;background:var(--accent-light);margin-bottom:18px}
+#slide-auto-365817597 .bleed-pane-dark h1{font-size:26px;font-weight:600;line-height:1.32;color:#FFFFFF;margin:0 0 14px 0;letter-spacing:-0.02em}
+#slide-auto-365817597 .dark-lead{font-size:13.5px;line-height:1.6;color:#94A3B8;margin:0}
+#slide-auto-365817597 .dark-kpis{margin-top:auto;margin-bottom:12px;display:flex;flex-direction:column;gap:18px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.12)}
+#slide-auto-365817597 .dk-lbl{font-size:12px;color:var(--accent-light);font-weight:600;margin-bottom:4px}
+#slide-auto-365817597 .dk-val{font-size:34px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.03em;color:#FFFFFF;line-height:1.08}
+#slide-auto-365817597 .dk-val .unit{font-size:14px;font-weight:400;color:#94A3B8;margin-left:3px}
+#slide-auto-365817597 .dk-sub{font-size:12px;color:rgba(255,255,255,0.52);margin-top:3px}
+#slide-auto-365817597 .right-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:20px}
+#slide-auto-365817597 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+#slide-auto-365817597 .exhibit-title{font-size:14px;font-weight:700;color:var(--primary)}
+#slide-auto-365817597 .exhibit-unit{font-size:12px;color:var(--text-light)}
+#slide-auto-365817597 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#slide-auto-365817597 th{background:var(--bg-surface);text-align:left;padding:10px 12px;font-size:12.5px;font-weight:600;color:var(--primary);border-bottom:1.5px solid var(--primary)}
+#slide-auto-365817597 td{border-bottom:1px solid var(--grid-line);padding:10px 12px;font-size:12.5px;line-height:1.45;color:var(--text-main)}
+#slide-auto-365817597 th.num-col,#slide-auto-365817597 td.num-col{text-align:right}
+#slide-auto-365817597 tr.focus-row td{background:var(--bg-surface-tint);font-weight:600;color:var(--primary)}
+#slide-auto-365817597 .vpp-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+#slide-auto-365817597 .vpp-box{background:var(--bg-surface);padding:16px 20px}
+#slide-auto-365817597 .vpp-box .idx{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:5px;display:block}
+#slide-auto-365817597 .vpp-box h2{font-size:15.5px;font-weight:700;color:var(--primary);margin:0 0 6px 0}
+#slide-auto-365817597 .vpp-box p{font-size:13px;line-height:1.58;color:var(--text-main);margin:0}
+#slide-auto-365817597 .nio-summary{margin-top:auto;background:var(--bg-surface-tint);padding:12px 18px;display:flex;align-items:baseline;gap:14px;font-size:13px;line-height:1.5;color:var(--text-main)}
+#slide-auto-365817597 .nio-summary .tag{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:0.04em}
+#slide-auto-365817597 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+#slide-auto-365817597 .bleed-pane-dark .slide-footer{color:rgba(255,255,255,0.45)}
+#slide-auto-365817597 .bleed-pane-light .slide-footer{justify-content:flex-end}
+
+    </style>
+</head>
+<body>
+
+<!-- from: page_01_cover.html -->
+<div id="slide-auto-1361308368" class="slide cover">
+  <svg class="bg-horizon-svg" viewBox="0 0 1280 720" fill="none">
+    <defs>
+      <radialGradient id="nio-swap-glow" cx="76%" cy="26%" r="42%">
+        <stop offset="0%" stop-color="#00A3A6" stop-opacity="0.14"></stop>
+        <stop offset="100%" stop-color="#0B0E14" stop-opacity="0"></stop>
+      </radialGradient>
+    </defs>
+    <rect width="1280" height="720" fill="url(#nio-swap-glow)"></rect>
+    <g stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1">
+      <line x1="880" y1="0" x2="880" y2="720"></line><line x1="1080" y1="0" x2="1080" y2="720"></line><line x1="720" y1="220" x2="1280" y2="220"></line>
+    </g>
+  </svg>
+  <main class="slide-main">
+    <div class="cover-hero">
+      <div class="horizon-tick"></div>
+      <h1>换电时长压至 144 秒叠加电网调峰，<br>四代换电站单站年化 EBITDA 突破 52 万元</h1>
+      <p class="subtitle">蔚来能源 2027 年第四代换电站单站盈利模型与虚拟电厂 (VPP) 协同评审。多品牌共享仓位叠加削峰填谷收益，单站盈亏平衡点降至日均 52 单。</p>
+    </div>
+    <div>
+      <div class="horizon-line"></div>
+      <div class="cover-kpis">
+        <div><div class="kpi-label focal">单次全流程换电时长</div><div class="kpi-num">144<span class="unit">秒</span></div><div class="kpi-note">较三代站提速 +22%</div></div>
+        <div><div class="kpi-label">单站日均服务能力</div><div class="kpi-num">480<span class="unit">单</span></div><div class="kpi-note">23 块电池仓位兼容多品牌</div></div>
+        <div><div class="kpi-label">单站盈亏平衡日单量</div><div class="kpi-num">52<span class="unit">单/天</span></div><div class="kpi-note">较三代站 65 单下降 -20%</div></div>
+        <div><div class="kpi-label">电网调峰年化增量</div><div class="kpi-num">14.8<span class="unit">万元</span></div><div class="kpi-note">占单站 EBITDA 比重 28%</div></div>
+      </div>
+    </div>
+  </main>
+  <footer class="slide-footer"><span>模拟数据 · 蔚来能源网络运营与工程中心 · 2026 Q4</span><span>01 / 04</span></footer>
+</div>
+
+<!-- from: page_02_telemetry_gates.html -->
+<div id="slide-auto-1412587908" class="slide">
+  <header class="slide-header">
+    <div class="horizon-tick"></div>
+    <h1>六颗超广角激光雷达实现 10 秒离车泊入，换电全流程缩短 40 秒</h1>
+    <p class="lead">第四代换电站 320 座已投运站点实测数据复核。机械手协同与一键离车泊入成为提效核心。</p>
+  </header>
+  <main class="slide-main">
+    <section class="kpi-strip">
+      <div><div class="k-lbl">01 / 全流程换电时长</div><div class="kpi-num focal">144<span class="unit">秒</span></div><div class="k-sub">三代站基准为 184 秒</div></div>
+      <div><div class="k-lbl">02 / 离车泊入成功率</div><div class="kpi-num">99.4<span class="unit">%</span></div><div class="k-sub">较视觉泊入提升 +3.1pp</div></div>
+      <div><div class="k-lbl">03 / 站内光伏绿电占比</div><div class="kpi-num">18.5<span class="unit">%</span></div><div class="k-sub">60㎡ 顶棚日均发电 72 度</div></div>
+      <div><div class="k-lbl">04 / 设备综合可用率</div><div class="kpi-num">99.8<span class="unit">%</span></div><div class="k-sub">单次故障远程自愈率 89%</div></div>
+    </section>
+    <section class="split-body">
+      <div>
+        <div class="exhibit-head">
+          <span class="exhibit-title">四代站 vs. 三代站换电分阶段耗时拆解</span>
+          <span class="exhibit-unit">单位：秒 · 320 座站点均值模拟</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>换电阶段</th><th class="num-col">三代站</th><th class="num-col">四代站</th><th class="num-col">提速</th><th class="status-col">验收</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>全自动引导泊入</td><td class="num-col">38 s</td><td class="num-col">22 s</td><td class="num-col">-16 s</td><td class="status-col"><span class="status"><span class="dot pass"></span>达标</span></td></tr>
+            <tr><td>举升与底盘解锁</td><td class="num-col">44 s</td><td class="num-col">34 s</td><td class="num-col">-10 s</td><td class="status-col"><span class="status"><span class="dot pass"></span>达标</span></td></tr>
+            <tr><td>双轨电池更换</td><td class="num-col">64 s</td><td class="num-col">54 s</td><td class="num-col">-10 s</td><td class="status-col"><span class="status"><span class="dot pass"></span>达标</span></td></tr>
+            <tr><td>自检上电与驶离</td><td class="num-col">38 s</td><td class="num-col">34 s</td><td class="num-col">-4 s</td><td class="status-col"><span class="status"><span class="dot pending"></span>优化中</span></td></tr>
+            <tr class="focus-row"><td>全流程总耗时</td><td class="num-col">184 s</td><td class="num-col">144 s</td><td class="num-col">-40 s</td><td class="status-col"><span class="status"><span class="dot pass"></span>已验收</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="exhibit-head" style="padding-bottom:8px; border-bottom:1px solid var(--grid-line); margin-bottom:12px;">
+          <span class="exhibit-title">工程效率拆解</span>
+          <span class="exhibit-unit">核心改进</span>
+        </div>
+        <p><strong>站端算力接管泊入</strong>：4 颗 Orin-X 站端算力与 6 颗激光雷达协同，彻底消除强光与雨夜倒车犹豫。</p>
+        <p><strong>兼容多品牌电池包</strong>：自适应浮动加解锁机构支持 75–150kWh 多规格电池，无需人工切换治具。</p>
+        <p><strong>自检上电仍有压缩空间</strong>：下一版 BMS 握手协议将把高压绝缘自检再压降 6 秒，向 138 秒冲刺。</p>
+      </div>
+    </section>
+    <div class="nio-summary">
+      <span class="tag">运维结论</span>
+      <span>四代站硬件机械节拍已全部达标，2027 年新建站点 100% 采用四代标准站型并开放乐道与合作伙伴共享换电。</span>
+    </div>
+  </main>
+  <footer class="slide-footer"><span>模拟数据 · 蔚来能源硬件工程中心 · 2026 Q4</span><span>02 / 04</span></footer>
+</div>
+
+<!-- from: page_03_split_bleed_right.html -->
+<div id="slide-auto-336312563" class="slide split-bleed">
+  <section class="bleed-pane-light">
+    <header>
+      <div class="horizon-tick"></div>
+      <h1>长三角与大湾区日单量突破 80 单，全面跨过盈利线</h1>
+      <p class="lead">六大区域四代站日均换电单量对比（盈亏平衡线：52 单/天）。</p>
+    </header>
+    <div class="pane-body">
+      <div class="exhibit-head">
+        <span class="exhibit-title">各区域四代换电站日均服务单量</span>
+        <span class="exhibit-unit">单位：单/站·天 · 2026 Q3 模拟</span>
+      </div>
+      <!-- Scale: 0 to 100, x=140..620 (1 unit = 4.8px); 52 break-even at x=389.6 -->
+      <svg viewBox="0 0 700 368" style="width:100%; height:auto; display:block;">
+        <line x1="140" y1="34" x2="140" y2="330" stroke="#0F172A" stroke-width="1.3"></line>
+        <line x1="236" y1="34" x2="236" y2="330" stroke="#E2E8F0" stroke-width="1"></line>
+        <line x1="332" y1="34" x2="332" y2="330" stroke="#E2E8F0" stroke-width="1"></line>
+        <line x1="428" y1="34" x2="428" y2="330" stroke="#E2E8F0" stroke-width="1"></line>
+        <line x1="524" y1="34" x2="524" y2="330" stroke="#E2E8F0" stroke-width="1"></line>
+        <line x1="620" y1="34" x2="620" y2="330" stroke="#E2E8F0" stroke-width="1"></line>
+        <!-- 52/day break-even line at x=389.6 -->
+        <line x1="389.6" y1="30" x2="389.6" y2="330" stroke="#00A3A6" stroke-width="1.2" stroke-dasharray="5,4"></line>
+        <text x="389.6" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#00A3A6">单站盈亏平衡线 52 单</text>
+
+        <!-- Slim 20px bars -->
+        <rect x="140" y="54" width="427.2" height="20" fill="#00A3A6"></rect>
+        <text x="128" y="69" text-anchor="end" font-size="13" font-weight="700" fill="#0F172A">长三角城市群</text>
+        <text x="577" y="69" font-size="13" font-weight="700" fill="#00A3A6">89</text>
+
+        <rect x="140" y="104" width="388.8" height="20" fill="#00A3A6"></rect>
+        <text x="128" y="119" text-anchor="end" font-size="13" font-weight="700" fill="#0F172A">粤港澳大湾区</text>
+        <text x="539" y="119" font-size="13" font-weight="700" fill="#00A3A6">81</text>
+
+        <rect x="140" y="154" width="331.2" height="20" fill="#0F172A"></rect>
+        <text x="128" y="169" text-anchor="end" font-size="13" fill="#1E293B">京津冀核心区</text>
+        <text x="481" y="169" font-size="13" font-weight="600" fill="#0F172A">69</text>
+
+        <rect x="140" y="204" width="292.8" height="20" fill="#0F172A"></rect>
+        <text x="128" y="219" text-anchor="end" font-size="13" fill="#1E293B">成渝双城圈</text>
+        <text x="443" y="219" font-size="13" font-weight="600" fill="#0F172A">61</text>
+
+        <rect x="140" y="254" width="225.6" height="20" fill="#94A3B8"></rect>
+        <text x="128" y="269" text-anchor="end" font-size="13" fill="#64748B">华中高速干线</text>
+        <rect x="372" y="255" width="28" height="18" fill="#FFFFFF"></rect>
+        <text x="375" y="269" font-size="13" font-weight="600" fill="#64748B">47</text>
+
+        <rect x="140" y="304" width="158.4" height="20" fill="#94A3B8"></rect>
+        <text x="128" y="319" text-anchor="end" font-size="13" fill="#64748B">西北旅游干线</text>
+        <text x="308" y="319" font-size="13" font-weight="600" fill="#64748B">33</text>
+
+        <text x="140" y="354" text-anchor="middle" font-size="11.5" fill="#64748B">0</text>
+        <text x="236" y="354" text-anchor="middle" font-size="11.5" fill="#64748B">20</text>
+        <text x="332" y="354" text-anchor="middle" font-size="11.5" fill="#64748B">40</text>
+        <text x="428" y="354" text-anchor="middle" font-size="11.5" fill="#64748B">60</text>
+        <text x="524" y="354" text-anchor="middle" font-size="11.5" fill="#64748B">80</text>
+        <text x="620" y="354" text-anchor="middle" font-size="11.5" fill="#64748B">100</text>
+      </svg>
+    </div>
+    <footer class="slide-footer"><span>模拟数据 · 蔚来能源云平台 320 座四代站季度统计</span></footer>
+  </section>
+  <aside class="bleed-pane-dark">
+    <div class="dark-hero">
+      <span class="dark-tag">网络盈利拐点</span>
+      <div class="dark-kpi">78<span class="unit">%</span></div>
+      <div class="dark-sub">已投运四代站跨越 52 单/天盈亏线，长三角核心站点进入高现金流回报期。</div>
+    </div>
+    <div class="dark-list">
+      <div class="dark-item"><span class="delta">01 / 多品牌共享放大</span><h2>乐道接入拉升单站 +19 单/天</h2><p>23 块电池仓位动态混排，夜间低谷周转率较三代站提升 34%。</p></div>
+      <div class="dark-item"><span class="delta">02 / 选址聚焦高密区</span><h2>2027 新增 70% 投向粤沪苏浙</h2><p>优先加密电区房覆盖率低于 65% 的高保有量商务与社区网格。</p></div>
+      <div class="dark-item"><span class="delta">03 / 干线轻资产共建</span><h2>高速站点引入地方交投合资</h2><p>西北与华中干线站采取“设备输出 + 场站合建”，降低重资产资本占用。</p></div>
+    </div>
+    <footer class="slide-footer"><span>03 / 04</span></footer>
+  </aside>
+</div>
+
+<!-- from: page_04_split_bleed_left.html -->
+<div id="slide-auto-365817597" class="slide split-bleed">
+  <aside class="bleed-pane-dark">
+    <div>
+      <div class="accent-tick"></div>
+      <h1>接入虚拟电厂聚合调峰，单站多出一条零边际成本利润曲线</h1>
+      <p class="dark-lead">每座四代站内置 2.1 MWh 双向储能容量，在不影响车主换电体验前提下参与省级电网削峰填谷与需求响应。</p>
+    </div>
+    <div class="dark-kpis">
+      <div><div class="dk-lbl">单站年化 EBITDA (日均 80 单)</div><div class="dk-val">52.4<span class="unit">万元</span></div><div class="dk-sub">静态投资回收期缩短至 3.4 年</div></div>
+      <div><div class="dk-lbl">电网互动调峰贡献</div><div class="dk-val">14.8<span class="unit">万元/年</span></div><div class="dk-sub">涵盖峰谷价差与辅助服务补贴</div></div>
+    </div>
+    <footer class="slide-footer"><span>模拟数据 · 蔚来能源电力交易部</span></footer>
+  </aside>
+  <section class="bleed-pane-light">
+    <div class="right-body">
+      <div>
+        <div class="exhibit-head">
+          <span class="exhibit-title">四代换电站单站年度损益模型（长三角标杆站，日均 80 单）</span>
+          <span class="exhibit-unit">单位：万元/年 · 模拟口径</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>损益项目</th><th class="num-col">纯换电模式</th><th class="num-col">换电 + VPP 调峰</th><th class="num-col">年度增量</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>换电服务费净收入</td><td class="num-col">88.6</td><td class="num-col">88.6</td><td class="num-col">—</td></tr>
+            <tr><td>峰谷电价差与调峰补贴</td><td class="num-col">3.2</td><td class="num-col">18.0</td><td class="num-col"><strong>+14.8</strong></td></tr>
+            <tr><td>场地租金与网络运维</td><td class="num-col">-36.4</td><td class="num-col">-36.4</td><td class="num-col">—</td></tr>
+            <tr><td>电损与电池调度折耗</td><td class="num-col">-17.8</td><td class="num-col">-17.8</td><td class="num-col">—</td></tr>
+            <tr class="focus-row"><td>单站年度 EBITDA</td><td class="num-col">37.6</td><td class="num-col">52.4</td><td class="num-col">+14.8 (+39%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="vpp-grid">
+        <div class="vpp-box"><span class="idx">01 / 毫秒级功率响应</span><h2>参与江苏、广东现货调频</h2><p>利用站内空闲满电仓位响应电网 15 分钟级指令，零影响用户换电排队。</p></div>
+        <div class="vpp-box"><span class="idx">02 / 谷电蓄能策略</span><h2>午间光伏深谷自动满充</h2><p>在 11:00–14:00 零/低电价窗集中充满 23 块电池，度电采购成本压降 32%。</p></div>
+      </div>
+      <div class="nio-summary">
+        <span class="tag">落地计划</span>
+        <span>2027 Q2 前完成江浙沪粤 1,200 座换电站 VPP 聚合接入，释放超 2.5 GWh 可调分布式储能资源池。</span>
+      </div>
+    </div>
+    <footer class="slide-footer"><span>04 / 04</span></footer>
+  </section>
+</div>
+
+
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>澄空平台热管理 NT3.2</title>
+    <title>Banyan 3.2 智驾端到端算力与时延优化评审 (NIO Round 1)</title>
     
     <style>
         body {
@@ -43,326 +43,493 @@
 /* Slide Specific CSS */
 
 /* from: page_01_cover.html (scoped) */
-#slide-auto-1361308368{--primary: #111827;--accent: #00A3A6;--accent-dark: #0F766E;--accent-light: #00B5B8;--bg-base: #FFFFFF;--bg-surface-tint: #F0FDFD;--bg-surface-gray: #F8FAFC;--bg-dark: #0B0E14;--text-main: #1F2937;--text-muted: #64748B;--rule-line: #E2E8F0;--font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif}
+#slide-auto-1361308368{--primary: #0F172A;--accent: #00A3A6;--accent-dark: #0E7490;--accent-light: #22D3EE;--bg-base: #FFFFFF;--bg-surface: #F6F8FA;--bg-surface-tint: #F2F8F9;--bg-dark: #0B0E14;--text-main: #1E293B;--text-light: #64748B;--grid-line: #E2E8F0;--data-muted: #94A3B8;--data-neg: #DC2626;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif}
 #slide-auto-1361308368.slide,#slide-auto-1361308368.slide *,#slide-auto-1361308368.slide *::before,#slide-auto-1361308368.slide *::after{box-sizing:border-box}
-#slide-auto-1361308368.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:48px 56px;gap:20px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family);border-radius:0}
-#slide-auto-1361308368 .slide-header,#slide-auto-1361308368 .slide-footer{flex:0 0 auto}
-#slide-auto-1361308368 .slide-main{flex:1;min-height:0}
-#slide-auto-1361308368 h1{margin:0;font-size:28px;font-weight:700;color:var(--primary);letter-spacing:-0.02em;line-height:1.25}
-#slide-auto-1361308368 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-muted)}
+#slide-auto-1361308368.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:60px 72px 40px 72px;gap:20px;background:var(--bg-dark);color:#F8FAFC;font-family:var(--font-family)}
+#slide-auto-1361308368 .bg-horizon-svg{position:absolute;inset:0;width:1280px;height:720px;pointer-events:none;z-index:0}
+#slide-auto-1361308368 .slide-main,#slide-auto-1361308368 .slide-footer{position:relative;z-index:1}
+#slide-auto-1361308368 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between}
+#slide-auto-1361308368 .cover-hero{padding-top:44px;max-width:900px}
+#slide-auto-1361308368 .horizon-tick{width:44px;height:2px;background:var(--accent-light);margin-bottom:26px}
+#slide-auto-1361308368 h1{font-size:44px;font-weight:600;line-height:1.22;letter-spacing:-0.025em;color:#FFFFFF;margin:0 0 20px 0}
+#slide-auto-1361308368 .subtitle{font-size:15.5px;line-height:1.65;color:#94A3B8;margin:0;max-width:720px}
+#slide-auto-1361308368 .horizon-line{height:1px;width:100%;background:linear-gradient(90deg,var(--accent-light) 0%,rgba(34,211,238,0.28) 38%,rgba(255,255,255,0.06) 100%);margin-bottom:24px}
+#slide-auto-1361308368 .cover-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+#slide-auto-1361308368 .cover-kpis>div:not(:first-child){border-left:1px solid rgba(255,255,255,0.12);padding-left:24px}
+#slide-auto-1361308368 .kpi-label{font-size:12px;color:#94A3B8;font-weight:500;margin-bottom:8px}
+#slide-auto-1361308368 .kpi-label.focal{color:var(--accent-light);font-weight:600}
+#slide-auto-1361308368 .kpi-num{font-size:36px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.03em;color:#FFFFFF;line-height:1.08;margin-bottom:6px}
+#slide-auto-1361308368 .kpi-num .unit{font-size:14px;font-weight:400;color:#94A3B8;margin-left:3px}
+#slide-auto-1361308368 .kpi-note{font-size:12px;color:rgba(255,255,255,0.52)}
+#slide-auto-1361308368 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(255,255,255,0.45)}
 
-/* from: page_02_architecture.html (scoped) */
-#slide-auto-1771970073{--primary: #111827;--accent: #00A3A6;--accent-dark: #0F766E;--accent-light: #00B5B8;--bg-base: #FFFFFF;--bg-surface-tint: #F0FDFD;--bg-surface-gray: #F8FAFC;--bg-dark: #0B0E14;--text-main: #1F2937;--text-muted: #64748B;--rule-line: #E2E8F0;--font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif}
-#slide-auto-1771970073.slide,#slide-auto-1771970073.slide *,#slide-auto-1771970073.slide *::before,#slide-auto-1771970073.slide *::after{box-sizing:border-box}
-#slide-auto-1771970073.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:48px 56px;gap:20px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family);border-radius:0}
-#slide-auto-1771970073 .slide-header,#slide-auto-1771970073 .slide-footer{flex:0 0 auto}
-#slide-auto-1771970073 .slide-main{flex:1;min-height:0}
-#slide-auto-1771970073 h1{margin:0;font-size:26px;font-weight:700;color:var(--primary);letter-spacing:-0.02em}
-#slide-auto-1771970073 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-muted)}
-#slide-auto-1771970073 .layer{display:grid;grid-template-columns:148px 1fr;gap:20px;align-items:stretch}
-#slide-auto-1771970073 .layer-name{background:var(--bg-surface-gray);padding:16px 14px;font-size:14px;font-weight:700;color:var(--primary)}
-#slide-auto-1771970073 .layer-body{border-top:1px solid var(--rule-line);padding:16px 0 8px}
-#slide-auto-1771970073 .layer-name{min-height:88px;display:flex;align-items:center}
+/* from: page_02_telemetry_table.html (scoped) */
+#slide-auto--931152258{--primary: #0F172A;--accent: #00A3A6;--accent-dark: #0E7490;--accent-light: #22D3EE;--bg-base: #FFFFFF;--bg-surface: #F6F8FA;--bg-surface-tint: #F2F8F9;--bg-dark: #0B0E14;--text-main: #1E293B;--text-light: #64748B;--grid-line: #E2E8F0;--data-muted: #94A3B8;--data-neg: #DC2626;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif}
+#slide-auto--931152258.slide,#slide-auto--931152258.slide *,#slide-auto--931152258.slide *::before,#slide-auto--931152258.slide *::after{box-sizing:border-box}
+#slide-auto--931152258.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:46px 64px 36px 64px;gap:18px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family)}
+#slide-auto--931152258 .slide-header{flex:0 0 auto;padding-bottom:10px}
+#slide-auto--931152258 .horizon-tick{width:32px;height:2px;background:var(--accent);margin-bottom:10px}
+#slide-auto--931152258 h1{margin:0 0 6px 0;font-size:26px;font-weight:700;color:var(--primary);letter-spacing:-0.02em;line-height:1.25}
+#slide-auto--931152258 p.lead{margin:0;font-size:13.5px;line-height:1.5;color:var(--text-light)}
+#slide-auto--931152258 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:18px}
+#slide-auto--931152258 .kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-bottom:16px;border-bottom:1px solid var(--grid-line)}
+#slide-auto--931152258 .kpi-strip>div:not(:first-child){border-left:1px solid var(--grid-line);padding-left:22px}
+#slide-auto--931152258 .k-lbl{font-size:12px;color:var(--text-light);margin-bottom:5px;font-weight:500}
+#slide-auto--931152258 .kpi-num{font-size:32px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.03em;color:var(--primary);line-height:1.08}
+#slide-auto--931152258 .kpi-num.focal{color:var(--accent)}
+#slide-auto--931152258 .kpi-num .unit{font-size:13px;font-weight:400;color:var(--text-light);margin-left:3px}
+#slide-auto--931152258 .k-sub{font-size:12px;color:var(--text-light);margin-top:5px}
+#slide-auto--931152258 .split-body{flex:1;min-height:0;display:grid;grid-template-columns:1.35fr 0.75fr;gap:44px;align-items:start}
+#slide-auto--931152258 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+#slide-auto--931152258 .exhibit-title{font-size:14px;font-weight:700;color:var(--primary)}
+#slide-auto--931152258 .exhibit-unit{font-size:12px;color:var(--text-light)}
+#slide-auto--931152258 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#slide-auto--931152258 th{background:var(--bg-surface);text-align:left;padding:9px 12px;font-size:12.5px;font-weight:600;color:var(--primary);border-bottom:1.5px solid var(--primary)}
+#slide-auto--931152258 td{border-bottom:1px solid var(--grid-line);padding:10px 12px;font-size:12.5px;line-height:1.45;color:var(--text-main)}
+#slide-auto--931152258 th.num-col,#slide-auto--931152258 td.num-col{text-align:right}
+#slide-auto--931152258 tr.focus-row td{background:var(--bg-surface-tint);font-weight:600;color:var(--primary)}
+#slide-auto--931152258 .status{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500}
+#slide-auto--931152258 .dot{width:7px;height:7px;display:inline-block;flex:0 0 auto}
+#slide-auto--931152258 .dot.pass{background:var(--accent)}
+#slide-auto--931152258 .dot.fail{background:var(--data-neg)}
+#slide-auto--931152258 p{font-size:13.5px;line-height:1.6;color:var(--text-main);margin:0 0 11px 0}
+#slide-auto--931152258 strong{color:var(--primary);font-weight:600}
+#slide-auto--931152258 .nio-summary{margin-top:auto;background:var(--bg-surface-tint);padding:12px 18px;display:flex;align-items:baseline;gap:14px;font-size:13px;line-height:1.5;color:var(--text-main)}
+#slide-auto--931152258 .nio-summary .tag{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:0.04em}
+#slide-auto--931152258 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
 
-/* from: page_03_train.html (scoped) */
-#slide-auto--1652432419{--primary: #111827;--accent: #00A3A6;--accent-dark: #0F766E;--accent-light: #00B5B8;--bg-base: #FFFFFF;--bg-surface-tint: #F0FDFD;--bg-surface-gray: #F8FAFC;--bg-dark: #0B0E14;--text-main: #1F2937;--text-muted: #64748B;--rule-line: #E2E8F0;--font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif}
-#slide-auto--1652432419.slide,#slide-auto--1652432419.slide *,#slide-auto--1652432419.slide *::before,#slide-auto--1652432419.slide *::after{box-sizing:border-box}
-#slide-auto--1652432419.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:48px 56px;gap:20px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family);border-radius:0}
-#slide-auto--1652432419 .slide-header,#slide-auto--1652432419 .slide-footer{flex:0 0 auto}
-#slide-auto--1652432419 .slide-main{flex:1;min-height:0}
-#slide-auto--1652432419 h1{margin:0;font-size:26px;font-weight:700;color:var(--primary);letter-spacing:-0.02em}
-#slide-auto--1652432419 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-muted)}
-#slide-auto--1652432419 table{width:100%;border-collapse:collapse}
-#slide-auto--1652432419 th{text-align:left;padding:10px 12px;font-size:12px;font-weight:700;color:var(--text-muted);background:var(--bg-surface-gray)}
-#slide-auto--1652432419 td{padding:12px;font-size:13px;line-height:1.5;color:var(--text-main);border-bottom:1px solid var(--rule-line)}
+/* from: page_03_split_bleed_right.html (scoped) */
+#slide-auto-336312563{--primary: #0F172A;--accent: #00A3A6;--accent-dark: #0E7490;--accent-light: #22D3EE;--bg-base: #FFFFFF;--bg-surface: #F6F8FA;--bg-surface-tint: #F2F8F9;--bg-dark: #0B0E14;--text-main: #1E293B;--text-light: #64748B;--grid-line: #E2E8F0;--data-muted: #94A3B8;--data-neg: #DC2626;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif}
+#slide-auto-336312563.slide,#slide-auto-336312563.slide *,#slide-auto-336312563.slide *::before,#slide-auto-336312563.slide *::after{box-sizing:border-box}
+#slide-auto-336312563.slide{width:1280px;height:720px;overflow:hidden;position:relative;font-family:var(--font-family);color:var(--text-main)}
+#slide-auto-336312563.slide.split-bleed{padding:0;gap:0;display:grid;grid-template-columns:1.85fr 1fr}
+#slide-auto-336312563 .bleed-pane-light{background:var(--bg-base);padding:46px 48px 36px 64px;display:flex;flex-direction:column;gap:18px;min-width:0;min-height:0}
+#slide-auto-336312563 .bleed-pane-dark{background:var(--bg-dark);color:#F8FAFC;padding:46px 52px 36px 44px;display:flex;flex-direction:column;gap:18px;min-width:0;min-height:0}
+#slide-auto-336312563 .horizon-tick{width:32px;height:2px;background:var(--accent);margin-bottom:10px}
+#slide-auto-336312563 h1{margin:0 0 6px 0;font-size:24px;font-weight:700;color:var(--primary);letter-spacing:-0.02em;line-height:1.26}
+#slide-auto-336312563 p.lead{margin:0;font-size:13.5px;line-height:1.5;color:var(--text-light)}
+#slide-auto-336312563 .pane-body{flex:1;min-height:0;display:flex;flex-direction:column}
+#slide-auto-336312563 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px;margin-bottom:14px;border-bottom:1px solid var(--grid-line)}
+#slide-auto-336312563 .exhibit-title{font-size:14px;font-weight:700;color:var(--primary)}
+#slide-auto-336312563 .exhibit-legend{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--text-light)}
+#slide-auto-336312563 .ref-chip{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:600}
+#slide-auto-336312563 .x-labels{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:10px;text-align:center}
+#slide-auto-336312563 .x-labels div{font-size:12px;line-height:1.38;color:var(--text-main)}
+#slide-auto-336312563 .dark-tag{font-size:12px;font-weight:600;color:var(--accent-light);letter-spacing:0.04em;display:block;margin-bottom:8px}
+#slide-auto-336312563 .dark-hero{padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.12)}
+#slide-auto-336312563 .dark-kpi{font-size:46px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.03em;color:#FFFFFF;line-height:1.05;margin-bottom:6px}
+#slide-auto-336312563 .dark-kpi .unit{font-size:16px;font-weight:400;color:#94A3B8;margin-left:3px}
+#slide-auto-336312563 .dark-sub{font-size:13px;color:#94A3B8;line-height:1.55}
+#slide-auto-336312563 .dark-list{flex:1;display:flex;flex-direction:column;gap:18px;padding-top:4px}
+#slide-auto-336312563 .dark-item .delta{font-size:12px;font-weight:600;color:var(--accent-light);display:block;margin-bottom:4px}
+#slide-auto-336312563 .dark-item h2{font-size:16px;font-weight:600;color:#FFFFFF;margin:0 0 5px 0}
+#slide-auto-336312563 .dark-item p{font-size:13px;line-height:1.58;color:#94A3B8;margin:0}
+#slide-auto-336312563 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+#slide-auto-336312563 .bleed-pane-dark .slide-footer{color:rgba(255,255,255,0.45);justify-content:flex-end}
 
-/* from: page_04_metrics.html (scoped) */
-#slide-auto--1275165023{--primary: #111827;--accent: #00A3A6;--accent-dark: #0F766E;--accent-light: #00B5B8;--bg-base: #FFFFFF;--bg-surface-tint: #F0FDFD;--bg-surface-gray: #F8FAFC;--bg-dark: #0B0E14;--text-main: #1F2937;--text-muted: #64748B;--rule-line: #E2E8F0;--font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif}
-#slide-auto--1275165023.slide,#slide-auto--1275165023.slide *,#slide-auto--1275165023.slide *::before,#slide-auto--1275165023.slide *::after{box-sizing:border-box}
-#slide-auto--1275165023.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:48px 56px;gap:20px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family);border-radius:0}
-#slide-auto--1275165023 .slide-header,#slide-auto--1275165023 .slide-footer{flex:0 0 auto}
-#slide-auto--1275165023 .slide-main{flex:1;min-height:0}
-#slide-auto--1275165023 h1{margin:0;font-size:26px;font-weight:700;color:var(--primary);letter-spacing:-0.02em}
-#slide-auto--1275165023 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-muted)}
-#slide-auto--1275165023 .bar-row{display:grid;grid-template-columns:108px 1fr 72px;gap:10px;align-items:center;margin-bottom:12px}
-#slide-auto--1275165023 .bar-track{height:12px;background:var(--bg-surface-gray)}
-#slide-auto--1275165023 .bar-fill{height:12px;background:var(--accent)}
+/* from: page_04_split_bleed_left.html (scoped) */
+#slide-auto-365817597{--primary: #0F172A;--accent: #00A3A6;--accent-dark: #0E7490;--accent-light: #22D3EE;--bg-base: #FFFFFF;--bg-surface: #F6F8FA;--bg-surface-tint: #F2F8F9;--bg-dark: #0B0E14;--text-main: #1E293B;--text-light: #64748B;--grid-line: #E2E8F0;--data-muted: #94A3B8;--data-neg: #DC2626;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif}
+#slide-auto-365817597.slide,#slide-auto-365817597.slide *,#slide-auto-365817597.slide *::before,#slide-auto-365817597.slide *::after{box-sizing:border-box}
+#slide-auto-365817597.slide{width:1280px;height:720px;overflow:hidden;position:relative;font-family:var(--font-family);color:var(--text-main)}
+#slide-auto-365817597.slide.split-bleed{padding:0;gap:0;display:grid;grid-template-columns:1fr 1.85fr}
+#slide-auto-365817597 .bleed-pane-dark{background:var(--bg-dark);color:#F8FAFC;padding:46px 44px 36px 56px;display:flex;flex-direction:column;gap:20px;min-width:0;min-height:0}
+#slide-auto-365817597 .bleed-pane-light{background:var(--bg-base);padding:46px 64px 36px 48px;display:flex;flex-direction:column;gap:18px;min-width:0;min-height:0}
+#slide-auto-365817597 .accent-tick{width:36px;height:2px;background:var(--accent-light);margin-bottom:18px}
+#slide-auto-365817597 .bleed-pane-dark h1{font-size:26px;font-weight:600;line-height:1.32;color:#FFFFFF;margin:0 0 14px 0;letter-spacing:-0.02em}
+#slide-auto-365817597 .dark-lead{font-size:13.5px;line-height:1.6;color:#94A3B8;margin:0}
+#slide-auto-365817597 .dark-kpis{margin-top:auto;display:flex;flex-direction:column;gap:18px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.12)}
+#slide-auto-365817597 .dk-lbl{font-size:12px;color:var(--accent-light);font-weight:600;margin-bottom:4px}
+#slide-auto-365817597 .dk-val{font-size:34px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.03em;color:#FFFFFF;line-height:1.08}
+#slide-auto-365817597 .dk-val .unit{font-size:14px;font-weight:400;color:#94A3B8;margin-left:3px}
+#slide-auto-365817597 .dk-sub{font-size:12px;color:rgba(255,255,255,0.52);margin-top:3px}
+#slide-auto-365817597 .right-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:18px}
+#slide-auto-365817597 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px;border-bottom:1px solid var(--grid-line)}
+#slide-auto-365817597 .exhibit-title{font-size:14px;font-weight:700;color:var(--primary)}
+#slide-auto-365817597 .exhibit-unit{font-size:12px;color:var(--text-light)}
+#slide-auto-365817597 .nio-summary{margin-top:auto;background:var(--bg-surface-tint);padding:12px 18px;display:flex;align-items:baseline;gap:14px;font-size:13px;line-height:1.5;color:var(--text-main)}
+#slide-auto-365817597 .nio-summary .tag{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:0.04em}
+#slide-auto-365817597 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+#slide-auto-365817597 .bleed-pane-dark .slide-footer{color:rgba(255,255,255,0.45)}
+#slide-auto-365817597 .bleed-pane-light .slide-footer{justify-content:flex-end}
 
-/* from: page_05_modeb.html (scoped) */
-#slide-auto--1851377180{--primary: #111827;--accent: #00A3A6;--accent-dark: #0F766E;--accent-light: #00B5B8;--bg-base: #FFFFFF;--bg-surface-tint: #F0FDFD;--bg-surface-gray: #F8FAFC;--bg-dark: #0B0E14;--text-main: #1F2937;--text-muted: #64748B;--rule-line: #E2E8F0;--font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif}
-#slide-auto--1851377180.slide,#slide-auto--1851377180.slide *,#slide-auto--1851377180.slide *::before,#slide-auto--1851377180.slide *::after{box-sizing:border-box}
-#slide-auto--1851377180.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:0;gap:0;background:var(--bg-dark);color:#F8FAFC;font-family:var(--font-family);border-radius:0}
-#slide-auto--1851377180 .slide-main{flex:1;min-height:0}
-#slide-auto--1851377180 h1{margin:0;font-size:52px;line-height:1.18;font-weight:700;color:#F8FAFC;letter-spacing:-0.02em}
+/* from: page_05_modeb_horizon.html (scoped) */
+#slide-auto--870307832{--primary: #0F172A;--accent: #00A3A6;--accent-light: #22D3EE;--bg-dark: #0B0E14;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif}
+#slide-auto--870307832.slide,#slide-auto--870307832.slide *,#slide-auto--870307832.slide *::before,#slide-auto--870307832.slide *::after{box-sizing:border-box}
+#slide-auto--870307832.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:64px 72px 40px 72px;gap:20px;background:var(--bg-dark);color:#F8FAFC;font-family:var(--font-family)}
+#slide-auto--870307832 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:24px}
+#slide-auto--870307832 .horizon-tick{width:44px;height:2px;background:var(--accent-light)}
+#slide-auto--870307832 h1{margin:0;max-width:920px;font-size:46px;line-height:1.2;font-weight:600;letter-spacing:-0.025em;color:#FFFFFF}
+#slide-auto--870307832 .lead{margin:0;max-width:680px;font-size:16px;line-height:1.62;color:#94A3B8}
+#slide-auto--870307832 .horizon-line{height:1px;width:100%;background:linear-gradient(90deg,var(--accent-light) 0%,rgba(34,211,238,0.28) 40%,rgba(255,255,255,0.06) 100%);margin-top:12px}
+#slide-auto--870307832 .milestones{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;padding-top:8px}
+#slide-auto--870307832 .m-lbl{font-size:12px;font-weight:600;color:var(--accent-light);margin-bottom:6px}
+#slide-auto--870307832 .m-title{font-size:19px;font-weight:600;color:#FFFFFF;margin-bottom:6px}
+#slide-auto--870307832 .m-desc{font-size:13.5px;color:#94A3B8;line-height:1.55}
+#slide-auto--870307832 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(255,255,255,0.45)}
 
-/* from: page_06_gates.html (scoped) */
-#slide-auto-1593202426{--primary: #111827;--accent: #00A3A6;--accent-dark: #0F766E;--accent-light: #00B5B8;--bg-base: #FFFFFF;--bg-surface-tint: #F0FDFD;--bg-surface-gray: #F8FAFC;--bg-dark: #0B0E14;--text-main: #1F2937;--text-muted: #64748B;--rule-line: #E2E8F0;--font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif}
-#slide-auto-1593202426.slide,#slide-auto-1593202426.slide *,#slide-auto-1593202426.slide *::before,#slide-auto-1593202426.slide *::after{box-sizing:border-box}
-#slide-auto-1593202426.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:48px 56px;gap:20px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family);border-radius:0}
-#slide-auto-1593202426 .slide-header,#slide-auto-1593202426 .slide-footer{flex:0 0 auto}
-#slide-auto-1593202426 .slide-main{flex:1;min-height:0}
-#slide-auto-1593202426 h1{margin:0;font-size:26px;font-weight:700;color:var(--primary);letter-spacing:-0.02em}
-#slide-auto-1593202426 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-muted)}
-#slide-auto-1593202426 table{width:100%;border-collapse:collapse}
-#slide-auto-1593202426 th{text-align:left;padding:10px 12px;font-size:12px;font-weight:700;color:var(--text-muted);background:var(--bg-surface-gray)}
-#slide-auto-1593202426 td{padding:12px;font-size:13px;line-height:1.5;color:var(--text-main);border-bottom:1px solid var(--rule-line)}
+/* from: page_06_gate_release.html (scoped) */
+#slide-auto-2028697053{--primary: #0F172A;--accent: #00A3A6;--accent-dark: #0E7490;--accent-light: #22D3EE;--bg-base: #FFFFFF;--bg-surface: #F6F8FA;--bg-surface-tint: #F2F8F9;--bg-dark: #0B0E14;--text-main: #1E293B;--text-light: #64748B;--grid-line: #E2E8F0;--data-muted: #94A3B8;--data-neg: #DC2626;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif}
+#slide-auto-2028697053.slide,#slide-auto-2028697053.slide *,#slide-auto-2028697053.slide *::before,#slide-auto-2028697053.slide *::after{box-sizing:border-box}
+#slide-auto-2028697053.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:46px 64px 36px 64px;gap:18px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family)}
+#slide-auto-2028697053 .slide-header{flex:0 0 auto;padding-bottom:10px}
+#slide-auto-2028697053 .horizon-tick{width:32px;height:2px;background:var(--accent);margin-bottom:10px}
+#slide-auto-2028697053 h1{margin:0 0 6px 0;font-size:26px;font-weight:700;color:var(--primary);letter-spacing:-0.02em;line-height:1.25}
+#slide-auto-2028697053 p.lead{margin:0;font-size:13.5px;line-height:1.5;color:var(--text-light)}
+#slide-auto-2028697053 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:22px}
+#slide-auto-2028697053 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#slide-auto-2028697053 th{background:var(--bg-surface);text-align:left;padding:10px 12px;font-size:12.5px;font-weight:600;color:var(--primary);border-bottom:1.5px solid var(--primary)}
+#slide-auto-2028697053 td{border-bottom:1px solid var(--grid-line);padding:11px 12px;font-size:12.5px;line-height:1.48;color:var(--text-main);vertical-align:middle}
+#slide-auto-2028697053 .status{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500}
+#slide-auto-2028697053 .dot{width:7px;height:7px;display:inline-block;flex:0 0 auto}
+#slide-auto-2028697053 .dot.pass{background:var(--accent)}
+#slide-auto-2028697053 .dot.fail{background:var(--data-neg)}
+#slide-auto-2028697053 .dot.pending{background:var(--data-muted)}
+#slide-auto-2028697053 .decision-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1;align-content:start}
+#slide-auto-2028697053 .d-box{padding:20px 24px}
+#slide-auto-2028697053 .d-box.go{background:var(--bg-surface-tint)}
+#slide-auto-2028697053 .d-box.defer{background:var(--bg-surface)}
+#slide-auto-2028697053 .d-tag{font-size:12px;font-weight:700;letter-spacing:0.04em;margin-bottom:6px;display:block}
+#slide-auto-2028697053 .d-box.go .d-tag{color:var(--accent)}
+#slide-auto-2028697053 .d-box.defer .d-tag{color:var(--text-light)}
+#slide-auto-2028697053 .d-box h2{font-size:16.5px;font-weight:700;color:var(--primary);margin:0 0 8px 0}
+#slide-auto-2028697053 .d-box p{font-size:13.5px;line-height:1.6;color:var(--text-main);margin:0}
+#slide-auto-2028697053 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
 
     </style>
 </head>
 <body>
 
 <!-- from: page_01_cover.html -->
-<div id="slide-auto-1361308368" class="slide">
-  <header class="slide-header">
-    <p style="margin:0 0 10px; font-size:13px; color:var(--accent); font-weight:700;">模拟数据 · 整车工程沟通</p>
-    <h1>澄空平台热管理已把座舱预冷压到 4.5 分钟，NT3.2 只收口标定</h1>
-    <p style="margin:10px 0 0; font-size:15px; line-height:1.55; color:var(--text-muted);">本套材料用于内部工程评审。台架、路试和软件门禁数字均为模拟，不代表量产结论。</p>
-  </header>
-  <main class="slide-main" style="display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
-    <section style="border-top:2px solid var(--accent); padding-top:16px; display:grid; grid-template-columns:repeat(4,1fr); gap:24px;">
-      <div>
-        <div style="font-size:12px; color:var(--text-muted); font-weight:600;">01 / 预冷时间</div>
-        <div style="font-size:36px; font-weight:800; color:var(--accent); line-height:1.1; margin:6px 0;">4.5 <span style="font-size:14px;">分钟</span></div>
-        <div style="font-size:12px; color:var(--text-muted);">夏季 35°C 模拟工况</div>
+<div id="slide-auto-1361308368" class="slide cover">
+  <svg class="bg-horizon-svg" viewBox="0 0 1280 720" fill="none">
+    <defs>
+      <radialGradient id="nio-glow-1" cx="78%" cy="28%" r="42%">
+        <stop offset="0%" stop-color="#00A3A6" stop-opacity="0.14"></stop>
+        <stop offset="100%" stop-color="#0B0E14" stop-opacity="0"></stop>
+      </radialGradient>
+    </defs>
+    <rect width="1280" height="720" fill="url(#nio-glow-1)"></rect>
+    <g stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1">
+      <line x1="880" y1="0" x2="880" y2="720"></line>
+      <line x1="1080" y1="0" x2="1080" y2="720"></line>
+      <line x1="720" y1="220" x2="1280" y2="220"></line>
+    </g>
+  </svg>
+  <main class="slide-main">
+    <div class="cover-hero">
+      <div class="horizon-tick"></div>
+      <h1>稀疏时序融合叠加 INT8 混合量化，<br>Banyan 3.2 智驾端到端时延压降至 94ms</h1>
+      <p class="subtitle">智能驾驶工程中心 2026 Q4 版本门禁评审。在单颗神玑 NX9031 平台实现全场景城市领航端到端部署，算力余量回升至 32%。</p>
+    </div>
+    <div>
+      <div class="horizon-line"></div>
+      <div class="cover-kpis">
+        <div>
+          <div class="kpi-label focal">端到端 P99 推理时延</div>
+          <div class="kpi-num">94<span class="unit">ms</span></div>
+          <div class="kpi-note">较上代 168ms 压缩 -44.0%</div>
+        </div>
+        <div>
+          <div class="kpi-label">单芯片等效算力占用</div>
+          <div class="kpi-num">68<span class="unit">%</span></div>
+          <div class="kpi-note">预留 32% 主动安全冗余</div>
+        </div>
+        <div>
+          <div class="kpi-label">城区 MPI 接管里程</div>
+          <div class="kpi-num">480<span class="unit">km</span></div>
+          <div class="kpi-note">较 Banyan 3.1 提升 +62%</div>
+        </div>
+        <div>
+          <div class="kpi-label">核心门禁通过率</div>
+          <div class="kpi-num">11/12<span class="unit">项</span></div>
+          <div class="kpi-note">仅极端暴雨检出项待收口</div>
+        </div>
       </div>
-      <div>
-        <div style="font-size:12px; color:var(--text-muted); font-weight:600;">02 / 电池温差</div>
-        <div style="font-size:36px; font-weight:800; color:var(--primary); line-height:1.1; margin:6px 0;">3.2 <span style="font-size:14px;">°C</span></div>
-        <div style="font-size:12px; color:var(--text-muted);">模组最高与最低温差</div>
-      </div>
-      <div>
-        <div style="font-size:12px; color:var(--text-muted); font-weight:600;">03 / 压缩机功耗</div>
-        <div style="font-size:36px; font-weight:800; color:var(--primary); line-height:1.1; margin:6px 0;">1.8 <span style="font-size:14px;">kW</span></div>
-        <div style="font-size:12px; color:var(--text-muted);">高速巡航平均功耗</div>
-      </div>
-      <div>
-        <div style="font-size:12px; color:var(--text-muted); font-weight:600;">04 / 版本门禁</div>
-        <div style="font-size:36px; font-weight:800; color:var(--primary); line-height:1.1; margin:6px 0;">NT3.2</div>
-        <div style="font-size:12px; color:var(--text-muted);">本轮软件火车节点</div>
-      </div>
-    </section>
-    <section style="border-top:1px solid var(--rule-line); padding-top:14px; display:grid; grid-template-columns:1fr 1fr; gap:28px;">
-      <div>
-        <div style="font-size:16px; font-weight:700; color:var(--primary); margin-bottom:6px;">已通过，可进入冻结讨论</div>
-        <p style="margin:0; font-size:13px; line-height:1.6;">座舱预冷 4.5 分钟、巡航功耗 1.8 kW、12 个诊断码覆盖。这三项在模拟台架和路试中均低于门禁上限。</p>
-      </div>
-      <div>
-        <div style="font-size:16px; font-weight:700; color:var(--primary); margin-bottom:6px;">未通过，不得随本班冻结</div>
-        <p style="margin:0; font-size:13px; line-height:1.6;">电池模组温差 3.2°C，高于 2.8°C 门禁。均温新策略留到 NT3.3，不写入 NT3.2 冻结包。</p>
-      </div>
-    </section>
-    <section style="background:var(--bg-surface-tint); padding:18px 24px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:28px;">
-      <div>
-        <div style="font-size:16px; font-weight:700; color:var(--primary); margin-bottom:6px;">评审范围</div>
-        <p style="margin:0; font-size:13px; line-height:1.6;">座舱预冷、电池均温、热泵回路切换，以及 NT3.2 软件火车门禁。</p>
-      </div>
-      <div>
-        <div style="font-size:16px; font-weight:700; color:var(--primary); margin-bottom:6px;">样本口径</div>
-        <p style="margin:0; font-size:13px; line-height:1.6;">台架 36 次，高温路试 12 次，软件回归 4 个候选版本。全部为模拟记录。</p>
-      </div>
-      <div>
-        <div style="font-size:16px; font-weight:700; color:var(--primary); margin-bottom:6px;">本次结论</div>
-        <p style="margin:0; font-size:13px; line-height:1.6;">预冷达标。电池温差仍差 0.4°C 门禁，未通过项不得随 NT3.2 冻结。</p>
-      </div>
-    </section>
+    </div>
   </main>
   <footer class="slide-footer">
-    <span>模拟数据 · 整车热管理台架与软件门禁记录</span>
+    <span>模拟数据 · 智能驾驶平台工程评审 · 2026 Q4</span>
     <span>01 / 06</span>
   </footer>
 </div>
 
-<!-- from: page_02_architecture.html -->
-<div id="slide-auto-1771970073" class="slide">
+<!-- from: page_02_telemetry_table.html -->
+<div id="slide-auto--931152258" class="slide">
   <header class="slide-header">
-    <h1>座舱与电池共用热泵回路，控制权仍在整车热管理域</h1>
+    <div class="horizon-tick"></div>
+    <h1>感知与规控模块时延全面达标，仅暴雨极端场景召回率差 1.2pp</h1>
+    <p class="lead">Banyan 3.2 候选冻结包全链路实车台架复核结果（涵盖 420 个城市高频交互场景与 18 万公里仿真回归）。</p>
   </header>
-  <main class="slide-main" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px; height:100%;">
-    <div class="layer">
-      <div class="layer-name">01 / 应用层</div>
-      <div class="layer-body" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px;">
-        <div><div style="font-size:14px; font-weight:700;">座舱预冷</div><p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">远程启动后优先把出风温度压到 18°C。</p></div>
-        <div><div style="font-size:14px; font-weight:700;">电池均温</div><p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">快充前把模组温差收到 2.8°C 以内。</p></div>
-        <div><div style="font-size:14px; font-weight:700;">能耗保护</div><p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">巡航功耗超过 2.1 kW 时限制压缩机转速。</p></div>
+  <main class="slide-main">
+    <section class="kpi-strip">
+      <div><div class="k-lbl">01 / 端到端时延 P99</div><div class="kpi-num focal">94<span class="unit">ms</span></div><div class="k-sub">优于 100ms 冻结红线</div></div>
+      <div><div class="k-lbl">02 / 显存峰值占用</div><div class="kpi-num">11.4<span class="unit">GB</span></div><div class="k-sub">较 3.1 版本压降 -3.8 GB</div></div>
+      <div><div class="k-lbl">03 / 重刹误触发率</div><div class="kpi-num">0.12<span class="unit">次/千km</span></div><div class="k-sub">环比下降 -58%</div></div>
+      <div><div class="k-lbl">04 / 暴雨静态障碍召回</div><div class="kpi-num">97.3<span class="unit">%</span></div><div class="k-sub" style="color:var(--data-neg);">距 98.5% 门禁差 1.2pp</div></div>
+    </section>
+    <section class="split-body">
+      <div>
+        <div class="exhibit-head">
+          <span class="exhibit-title">核心链路模块时延与门禁验收状态</span>
+          <span class="exhibit-unit">神玑 NX9031 · 模拟台架口径</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>链路阶段</th><th class="num-col">3.1 基准</th><th class="num-col">3.2 实测</th><th class="num-col">门禁上限</th><th>状态</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>多模态图像预处理</td><td class="num-col">24 ms</td><td class="num-col">14 ms</td><td class="num-col">≤ 18 ms</td><td><span class="status"><span class="dot pass"></span>通过</span></td></tr>
+            <tr><td>稀疏 BEV 时序融合</td><td class="num-col">68 ms</td><td class="num-col">34 ms</td><td class="num-col">≤ 38 ms</td><td><span class="status"><span class="dot pass"></span>通过</span></td></tr>
+            <tr><td>端到端轨迹解码规划</td><td class="num-col">56 ms</td><td class="num-col">31 ms</td><td class="num-col">≤ 35 ms</td><td><span class="status"><span class="dot pass"></span>通过</span></td></tr>
+            <tr><td>暴雨激光点云补盲</td><td class="num-col">20 ms</td><td class="num-col">15 ms</td><td class="num-col">召回≥98.5%</td><td><span class="status"><span class="dot fail"></span>待收口</span></td></tr>
+            <tr class="focus-row"><td>全链路端到端合计</td><td class="num-col">168 ms</td><td class="num-col">94 ms</td><td class="num-col">≤ 100 ms</td><td><span class="status"><span class="dot pass"></span>时延达标</span></td></tr>
+          </tbody>
+        </table>
       </div>
-    </div>
-    <div class="layer">
-      <div class="layer-name" style="background:var(--bg-surface-tint);">02 / 控制层</div>
-      <div class="layer-body" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px;">
-        <div><div style="font-size:14px; font-weight:700;">模式仲裁</div><p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">预冷、均温、除霜按优先级互斥，避免回路抢冷量。</p></div>
-        <div><div style="font-size:14px; font-weight:700;">阀位标定</div><p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">NT3.2 只改开度表，不改热泵拓扑。</p></div>
-        <div><div style="font-size:14px; font-weight:700;">故障降级</div><p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">传感器漂移时退回固定开度，并上报诊断码。</p></div>
+      <div>
+        <div class="exhibit-head" style="padding-bottom:8px; border-bottom:1px solid var(--grid-line); margin-bottom:12px;">
+          <span class="exhibit-title">工程评审关键发现</span>
+          <span class="exhibit-unit">冻结研判</span>
+        </div>
+        <p><strong>算子融合兑现核心降耗</strong>：将 14 个零碎后处理算子合入单一 TensorRT 引擎，消除 CPU-GPU 间冗余显存拷贝。</p>
+        <p><strong>规控丝滑度跨代跃升</strong>：端到端联合训练把变道博弈抖动率压低 58%，实车体感接近人类老司机。</p>
+        <p><strong>唯一阻塞项已定位根因</strong>：夜间强降雨时前视水雾导致点云噪声上升，需补采 2,000 组雨夜困难样本微调。</p>
       </div>
+    </section>
+    <div class="nio-summary">
+      <span class="tag">评审建议</span>
+      <span>先冻结当前 94ms 主干网络与量化权重；暴雨点云补盲模型作为独立热补丁，在 10 天专项微调通过门禁后合入量产包。</span>
     </div>
-    <div class="layer">
-      <div class="layer-name">03 / 执行层</div>
-      <div class="layer-body" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px;">
-        <div><div style="font-size:14px; font-weight:700;">电动压缩机</div><p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">转速闭环，响应目标出风温度。</p></div>
-        <div><div style="font-size:14px; font-weight:700;">电子膨胀阀</div><p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">按过热度调节，防止回液。</p></div>
-        <div><div style="font-size:14px; font-weight:700;">水泵与风门</div><p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">电池回路与座舱回路按模式切换。</p></div>
-      </div>
-    </div>
-    <div class="layer">
-      <div class="layer-name" style="background:var(--bg-surface-tint);">04 / 感知层</div>
-      <div class="layer-body" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px;">
-        <div><div style="font-size:14px; font-weight:700;">座舱温度</div><p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">前排出风口与呼吸点双点采样。</p></div>
-        <div><div style="font-size:14px; font-weight:700;">模组温度</div><p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">每包 12 个测点，取最高最低差。</p></div>
-        <div><div style="font-size:14px; font-weight:700;">冷媒压力</div><p style="margin:6px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">高低压同时上报，供过热度计算。</p></div>
-      </div>
-    </div>
-    <p style="margin:0; font-size:13px; line-height:1.55; color:var(--text-muted);">控制权留在整车热管理域。座舱和电池只提出冷量请求，不直接改压缩机转速。NT3.2 只允许改标定表，不允许改这四层分工。</p>
   </main>
   <footer class="slide-footer">
-    <span>模拟数据 · 整车热管理台架与软件门禁记录</span>
+    <span>模拟数据 · 智能驾驶系统集成与验证中心 · 2026 Q4</span>
     <span>02 / 06</span>
   </footer>
 </div>
 
-<!-- from: page_03_train.html -->
-<div id="slide-auto--1652432419" class="slide">
-  <header class="slide-header">
-    <h1>NT3.2 火车只收口标定，未过门禁的策略留到下一班</h1>
-  </header>
-  <main class="slide-main" style="display:flex; flex-direction:column; gap:22px;">
-    <section style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px;">
-      <div style="background:var(--bg-surface-tint); padding:16px 16px 18px;">
-        <div style="font-size:12px; color:var(--accent); font-weight:700;">已发车</div>
-        <div style="font-size:20px; font-weight:800; margin:8px 0 6px;">NT3.1</div>
-        <p style="margin:0; font-size:13px; line-height:1.55; color:var(--text-muted);">热泵拓扑冻结。预冷目标 5.2 分钟。</p>
+<!-- from: page_03_split_bleed_right.html -->
+<div id="slide-auto-336312563" class="slide split-bleed">
+  <section class="bleed-pane-light">
+    <header>
+      <div class="horizon-tick"></div>
+      <h1>四项底层优化合力压降 74ms，稳妥跌破百毫秒红线</h1>
+      <p class="lead">从 Banyan 3.1 (168ms) 至 3.2 (94ms) 全链路 P99 时延拆解。</p>
+    </header>
+    <div class="pane-body">
+      <div class="exhibit-head">
+        <span class="exhibit-title">端到端推理 P99 时延压降瀑布桥接</span>
+        <div class="exhibit-legend">
+          <span class="ref-chip"><svg width="16" height="4"><line x1="0" y1="2" x2="16" y2="2" stroke="#00A3A6" stroke-width="1.5" stroke-dasharray="4,3"></line></svg> 门禁红线 100ms</span>
+          <span>单位：ms</span>
+        </div>
       </div>
-      <div style="background:var(--bg-surface-gray); padding:16px 16px 18px; outline:2px solid var(--accent);">
-        <div style="font-size:12px; color:var(--accent); font-weight:700;">本班冻结</div>
-        <div style="font-size:20px; font-weight:800; margin:8px 0 6px;">NT3.2</div>
-        <p style="margin:0; font-size:13px; line-height:1.55; color:var(--text-muted);">只收阀位表和预冷时序。目标 4.5 分钟。</p>
-      </div>
-      <div style="background:var(--bg-surface-gray); padding:16px 16px 18px;">
-        <div style="font-size:12px; color:var(--text-muted); font-weight:700;">候车</div>
-        <div style="font-size:20px; font-weight:800; margin:8px 0 6px;">NT3.3</div>
-        <p style="margin:0; font-size:13px; line-height:1.55; color:var(--text-muted);">电池均温新策略，待温差门禁通过。</p>
-      </div>
-      <div style="background:var(--bg-surface-gray); padding:16px 16px 18px;">
-        <div style="font-size:12px; color:var(--text-muted); font-weight:700;">规划</div>
-        <div style="font-size:20px; font-weight:800; margin:8px 0 6px;">NT3.4</div>
-        <p style="margin:0; font-size:13px; line-height:1.55; color:var(--text-muted);">热泵与电驱余热联合回收。</p>
-      </div>
-    </section>
-    <table>
-      <thead><tr><th>门禁项</th><th>NT3.2 要求</th><th>模拟结果</th><th>状态</th></tr></thead>
-      <tbody>
-        <tr><td>座舱预冷时间</td><td>≤ 4.8 分钟</td><td>4.5 分钟</td><td>通过</td></tr>
-        <tr><td>电池模组温差</td><td>≤ 2.8°C</td><td>3.2°C</td><td>未通过</td></tr>
-        <tr><td>巡航压缩机功耗</td><td>≤ 2.0 kW</td><td>1.8 kW</td><td>通过</td></tr>
-        <tr><td>故障降级覆盖</td><td>12 个诊断码</td><td>12 个诊断码</td><td>通过</td></tr>
-      </tbody>
-    </table>
-    <p style="margin:0; font-size:13px; line-height:1.55; color:var(--text-muted);">电池温差未过门禁，因此均温新策略不得进入 NT3.2 冻结包。本班只带已通过的预冷标定。</p>
-  </main>
-  <footer class="slide-footer">
-    <span>模拟数据 · 整车热管理台架与软件门禁记录</span>
-    <span>03 / 06</span>
-  </footer>
-</div>
+      <!-- Scale: 0 to 190ms, y=340 is 0ms, 1ms = 1.6px -->
+      <svg viewBox="0 0 700 356" style="width:100%; height:auto; display:block;">
+        <line x1="16" y1="340" x2="684" y2="340" stroke="#0F172A" stroke-width="1.3"></line>
+        <line x1="16" y1="260" x2="684" y2="260" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"></line>
+        <line x1="16" y1="100" x2="684" y2="100" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"></line>
+        <!-- 100ms line: 340 - 160 = 180 -->
+        <line x1="16" y1="180" x2="684" y2="180" stroke="#00A3A6" stroke-width="1.2" stroke-dasharray="5,4"></line>
 
-<!-- from: page_04_metrics.html -->
-<div id="slide-auto--1275165023" class="slide">
-  <header class="slide-header">
-    <h1>预冷和功耗已经达标，电池温差仍卡在门禁外</h1>
-  </header>
-  <main class="slide-main" style="display:grid; grid-template-columns:1.05fr 0.95fr; gap:40px;">
-    <section>
-      <div style="font-size:16px; font-weight:700; margin-bottom:14px;">座舱预冷时间，分钟</div>
-      <div class="bar-row"><span style="font-size:13px;">NT3.1 台架</span><div class="bar-track"><div class="bar-fill" style="width:87%; background:var(--primary);"></div></div><span style="font-size:13px;">5.2</span></div>
-      <div class="bar-row"><span style="font-size:13px;">NT3.2 台架</span><div class="bar-track"><div class="bar-fill" style="width:75%;"></div></div><span style="font-size:13px;">4.5</span></div>
-      <div class="bar-row"><span style="font-size:13px;">NT3.2 路试</span><div class="bar-track"><div class="bar-fill" style="width:78%;"></div></div><span style="font-size:13px;">4.7</span></div>
-      <div class="bar-row"><span style="font-size:13px;">门禁上限</span><div class="bar-track"><div class="bar-fill" style="width:80%; background:#94A3B8;"></div></div><span style="font-size:13px;">4.8</span></div>
-      <p style="margin:8px 0 0; font-size:13px; line-height:1.55; color:var(--text-muted);">横条按 6 分钟满刻度绘制。路试比台架慢 0.2 分钟，仍低于 4.8 分钟门禁。</p>
-      <div style="margin-top:22px; background:var(--bg-surface-tint); padding:16px 18px;">
-        <div style="font-size:14px; font-weight:700;">预冷策略为何有效</div>
-        <p style="margin:8px 0 0; font-size:13px; line-height:1.6;">启动后 90 秒内电池回路保持旁通，冷量全部给座舱。达到 22°C 后再切回均衡，避免两边同时抢压缩机。</p>
-      </div>
-    </section>
-    <section>
-      <div style="font-size:16px; font-weight:700; margin-bottom:14px;">分层读数</div>
-      <div style="border-top:1px solid var(--rule-line); padding:12px 0;">
-        <div style="font-size:12px; color:var(--text-muted);">场景层 · 夏季暴晒后上车</div>
-        <div style="font-size:22px; font-weight:800; margin-top:4px;">呼吸点 24.1°C</div>
-        <div style="font-size:13px; color:var(--text-muted); margin-top:4px;">目标 24°C，路试均值</div>
-      </div>
-      <div style="border-top:1px solid var(--rule-line); padding:12px 0;">
-        <div style="font-size:12px; color:var(--text-muted);">功能层 · 快充前均温</div>
-        <div style="font-size:22px; font-weight:800; margin-top:4px; color:var(--primary);">温差 3.2°C</div>
-        <div style="font-size:13px; color:var(--text-muted); margin-top:4px;">门禁 2.8°C，未通过</div>
-      </div>
-      <div style="border-top:1px solid var(--rule-line); padding:12px 0;">
-        <div style="font-size:12px; color:var(--text-muted);">算法层 · 过热度控制</div>
-        <div style="font-size:22px; font-weight:800; margin-top:4px;">稳态偏差 0.6 K</div>
-        <div style="font-size:13px; color:var(--text-muted); margin-top:4px;">台架 36 次模拟记录</div>
-      </div>
-      <div style="border-top:1px solid var(--rule-line); padding:12px 0 0;">
-        <div style="font-size:12px; color:var(--text-muted);">数据层 · 测点完整率</div>
-        <div style="font-size:22px; font-weight:800; margin-top:4px;">99.1%</div>
-        <div style="font-size:13px; color:var(--text-muted); margin-top:4px;">缺失点按相邻测点插值</div>
-      </div>
-    </section>
-  </main>
-  <footer class="slide-footer">
-    <span>模拟数据 · 整车热管理台架与软件门禁记录</span>
-    <span>04 / 06</span>
-  </footer>
-</div>
+        <!-- Bar 1: 168ms -> h=268.8, y=71.2 -->
+        <rect x="38" y="71.2" width="66" height="268.8" fill="#0F172A"></rect>
+        <line x1="104" y1="71.2" x2="152" y2="71.2" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2"></line>
 
-<!-- from: page_05_modeb.html -->
-<div id="slide-auto--1851377180" class="slide cover">
-  <main class="slide-main" style="display:flex; flex-direction:column; justify-content:center; padding:72px 80px; height:100%;">
-    <p style="margin:0 0 18px; font-size:14px; letter-spacing:0.08em; color:var(--accent-light);">MODE B · 模拟数据</p>
-    <h1 style="max-width:980px;">先把热泵回路收成一条可验证的控制链</h1>
-    <p style="margin:28px 0 0; max-width:760px; font-size:18px; line-height:1.55; color:#CBD5E1;">下一页回到白底工程页，核对 NT3.2 仍未关闭的门禁项与剩余风险。</p>
-    <div style="margin-top:48px; display:grid; grid-template-columns:repeat(3,1fr); gap:28px; max-width:920px;">
-      <div>
-        <div style="font-size:13px; color:var(--accent-light);">已验证</div>
-        <div style="font-size:22px; font-weight:700; margin-top:6px;">预冷时序</div>
-      </div>
-      <div>
-        <div style="font-size:13px; color:var(--accent-light);">未关闭</div>
-        <div style="font-size:22px; font-weight:700; margin-top:6px;">电池温差</div>
-      </div>
-      <div>
-        <div style="font-size:13px; color:var(--accent-light);">本班动作</div>
-        <div style="font-size:22px; font-weight:700; margin-top:6px;">冻结已通过项</div>
+        <!-- Bar 2: Sparse Query -32ms -> 136ms -> y=71.2, h=51.2 -->
+        <rect x="152" y="71.2" width="66" height="51.2" fill="#00A3A6"></rect>
+        <line x1="218" y1="122.4" x2="266" y2="122.4" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2"></line>
+
+        <!-- Bar 3: INT8 Quant -24ms -> 112ms -> y=122.4, h=38.4 -->
+        <rect x="266" y="122.4" width="66" height="38.4" fill="#00A3A6"></rect>
+        <line x1="332" y1="160.8" x2="380" y2="160.8" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2"></line>
+
+        <!-- Bar 4: Zero-Copy Pipeline -14ms -> 98ms -> y=160.8, h=22.4 -->
+        <rect x="380" y="160.8" width="66" height="22.4" fill="#0E7490"></rect>
+        <line x1="446" y1="183.2" x2="494" y2="183.2" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2"></line>
+
+        <!-- Bar 5: Kernel Fusion -4ms -> 94ms -> y=183.2, h=6.4 -->
+        <rect x="494" y="183.2" width="66" height="6.4" fill="#0E7490"></rect>
+        <line x1="560" y1="189.6" x2="608" y2="189.6" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2"></line>
+
+        <!-- Bar 6: Final 94ms -> y=189.6, h=150.4 -->
+        <rect x="608" y="189.6" width="66" height="150.4" fill="#0F172A"></rect>
+
+        <!-- Labels (put 94ms cleanly inside top of final bar in white so it never touches 100ms line at y=180!) -->
+        <text x="71" y="60" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0F172A">168</text>
+        <text x="185" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#00A3A6">-32</text>
+        <text x="299" y="111" text-anchor="middle" font-size="13" font-weight="700" fill="#00A3A6">-24</text>
+        <text x="413" y="149" text-anchor="middle" font-size="13" font-weight="700" fill="#0E7490">-14</text>
+        <text x="527" y="170" text-anchor="middle" font-size="13" font-weight="600" fill="#0E7490">-4</text>
+        <text x="641" y="212" text-anchor="middle" font-size="13.5" font-weight="700" fill="#FFFFFF">94</text>
+      </svg>
+      <div class="x-labels">
+        <div>3.1 基准<br>P99 时延</div>
+        <div>稀疏时序<br>特征剪枝</div>
+        <div>INT8 混合<br>精度量化</div>
+        <div>零拷贝<br>内存管线</div>
+        <div>自定义<br>算子融合</div>
+        <div><strong>3.2 实测<br>P99 时延</strong></div>
       </div>
     </div>
-  </main>
+    <footer class="slide-footer"><span>模拟数据 · 智驾推理编译器团队 10,000 帧实车录播评测</span></footer>
+  </section>
+  <aside class="bleed-pane-dark">
+    <div class="dark-hero">
+      <span class="dark-tag">时延压缩收益</span>
+      <div class="dark-kpi">-44.0<span class="unit">%</span></div>
+      <div class="dark-sub">端到端反应速度缩短 74ms，在 80 km/h 时速下等效提前 1.64 米制动距离。</div>
+    </div>
+    <div class="dark-list">
+      <div class="dark-item">
+        <span class="delta">01 / -32 ms</span>
+        <h2>稀疏 BEV 查询替代稠密网格</h2>
+        <p>剔除 65% 无效天空与远端静态背景特征，计算量直降 42% 且精度零损耗。</p>
+      </div>
+      <div class="dark-item">
+        <span class="delta">02 / -24 ms</span>
+        <h2>敏感层 FP16 + 主干 INT8 混精</h2>
+        <p>激活敏感层保留 FP16 防止长尾目标漏检，其余 88% 卷积层全量下沉 INT8。</p>
+      </div>
+      <div class="dark-item">
+        <span class="delta">03 / -18 ms</span>
+        <h2>零拷贝管线与算子融合</h2>
+        <p>ISP 图像输出直接 DMA 写入推理显存，消除传统中间件序列化开销。</p>
+      </div>
+    </div>
+    <footer class="slide-footer"><span>03 / 06</span></footer>
+  </aside>
 </div>
 
-<!-- from: page_06_gates.html -->
-<div id="slide-auto-1593202426" class="slide">
-  <header class="slide-header">
-    <h1>NT3.2 可以冻结预冷标定，电池温差必须留在火车外</h1>
-  </header>
-  <main class="slide-main" style="display:flex; flex-direction:column; gap:20px;">
-    <table>
-      <thead><tr><th>剩余项</th><th>责任域</th><th>关闭条件</th><th>计划节点</th></tr></thead>
-      <tbody>
-        <tr><td>电池模组温差收到 2.8°C</td><td>电池热管理</td><td>高温快充 8 次全部达标</td><td>NT3.3 候车评审</td></tr>
-        <tr><td>均温策略与预冷互斥复核</td><td>整车控制</td><td>模式切换无冷量争用</td><td>NT3.3 集成周</td></tr>
-        <tr><td>路试预冷重复性</td><td>整车试验</td><td>12 次路试标准差 ≤ 0.3 分钟</td><td>NT3.2 冻结前补测</td></tr>
-        <tr><td>诊断码回归</td><td>软件质量</td><td>12 个诊断码无新增失败</td><td>NT3.2 冻结包</td></tr>
-      </tbody>
-    </table>
-    <section style="display:grid; grid-template-columns:1fr 1fr; gap:28px;">
-      <div style="background:var(--bg-surface-tint); padding:18px 20px;">
-        <div style="font-size:16px; font-weight:700; margin-bottom:8px;">本班可以带走</div>
-        <p style="margin:0; font-size:13px; line-height:1.6;">预冷时序、阀位表、功耗保护和已覆盖的 12 个诊断码。这些项在模拟台架和路试中均已过门禁。</p>
+<!-- from: page_04_split_bleed_left.html -->
+<div id="slide-auto-365817597" class="slide split-bleed">
+  <aside class="bleed-pane-dark">
+    <div>
+      <div class="accent-tick"></div>
+      <h1>城区 MPI 连续四版阶跃增长，复杂博弈接管率腰斩</h1>
+      <p class="dark-lead">随着 2,000 万段高价值人类示范数据注入，无图城市领航在环岛、施工改道与无保护左转场景的通过率显著领先基准。</p>
+    </div>
+    <div class="dark-kpis">
+      <div>
+        <div class="dk-lbl">城区无图 MPI (3.2 候选)</div>
+        <div class="dk-val">480<span class="unit">km</span></div>
+        <div class="dk-sub">较 2.6 版本累计跃升 3.2 倍</div>
       </div>
-      <div style="background:var(--bg-surface-gray); padding:18px 20px;">
-        <div style="font-size:16px; font-weight:700; margin-bottom:8px;">本班必须留下</div>
-        <p style="margin:0; font-size:13px; line-height:1.6;">电池温差 3.2°C 仍高于 2.8°C 门禁。均温新策略不得写入 NT3.2 冻结包，避免把未关闭风险带进版本火车。</p>
+      <div>
+        <div class="dk-lbl">复杂路口一次通过率</div>
+        <div class="dk-val">96.8<span class="unit">%</span></div>
+        <div class="dk-sub">覆盖全国 120 城晚高峰实测</div>
       </div>
-    </section>
-    <p style="margin:0; font-size:13px; line-height:1.55; color:var(--text-muted);">以上节点、次数和阈值均为模拟工程记录，只用于本次内部沟通。</p>
+    </div>
+    <footer class="slide-footer"><span>模拟数据 · 智驾路测评测组</span></footer>
+  </aside>
+  <section class="bleed-pane-light">
+    <div class="right-body">
+      <div>
+        <div class="exhibit-head">
+          <span class="exhibit-title">Banyan 2.6 → 3.2 城区平均接管里程 (MPI) 演进对比</span>
+          <span class="exhibit-unit">单位：km/次 · 120 城标准化路测</span>
+        </div>
+        <!-- Plot: x=46..560 (5 versions: 2.6, 2.8, 3.0, 3.1, 3.2 -> step=128.5px); Y: 0..550km (y=350 is 0, 100km=56px) -->
+        <svg viewBox="0 0 700 390" style="width:100%; height:auto; display:block;">
+          <line x1="46" y1="350" x2="565" y2="350" stroke="#0F172A" stroke-width="1.2"></line>
+          <line x1="46" y1="238" x2="565" y2="238" stroke="#E2E8F0" stroke-width="1"></line>
+          <line x1="46" y1="126" x2="565" y2="126" stroke="#E2E8F0" stroke-width="1"></line>
+
+          <text x="36" y="354" text-anchor="end" font-size="11.5" fill="#64748B">0</text>
+          <text x="36" y="242" text-anchor="end" font-size="11.5" fill="#64748B">200</text>
+          <text x="36" y="130" text-anchor="end" font-size="11.5" fill="#64748B">400</text>
+
+          <!-- End-to-End: 150(266), 210(232.4), 295(184.8), 385(134.4), 480(81.2) -->
+          <!-- Rule-based: 140(271.6), 175(252), 205(235.2), 228(222.3), 245(212.8) -->
+          <polygon points="46,266 174.5,232.4 303,184.8 431.5,134.4 560,81.2 560,212.8 431.5,222.3 303,235.2 174.5,252 46,271.6" fill="#00A3A6" fill-opacity="0.08"></polygon>
+
+          <polyline points="46,271.6 174.5,252 303,235.2 431.5,222.3 560,212.8" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4,3"></polyline>
+          <polyline points="46,266 174.5,232.4 303,184.8 431.5,134.4 560,81.2" fill="none" stroke="#00A3A6" stroke-width="2.6"></polyline>
+
+          <circle cx="560" cy="81.2" r="4.5" fill="#00A3A6"></circle>
+          <circle cx="560" cy="212.8" r="3.5" fill="#94A3B8"></circle>
+
+          <!-- Gap bracket -->
+          <line x1="538" y1="90" x2="538" y2="205" stroke="#00A3A6" stroke-width="1.2"></line>
+          <rect x="462" y="138" width="70" height="20" fill="#FFFFFF" fill-opacity="0.92"></rect>
+          <text x="530" y="152" text-anchor="end" font-size="12" font-weight="700" fill="#00A3A6">+235 km</text>
+
+          <!-- Direct end labels -->
+          <text x="572" y="79" font-size="13" font-weight="700" fill="#00A3A6">端到端 480 km</text>
+          <text x="572" y="95" font-size="11.5" fill="#64748B">Banyan 3.2 候选</text>
+
+          <text x="572" y="210" font-size="12.5" font-weight="600" fill="#64748B">规则基线 245 km</text>
+          <text x="572" y="226" font-size="11.5" fill="#94A3B8">传统分段规控</text>
+
+          <text x="46" y="376" text-anchor="middle" font-size="12" fill="#64748B">2.6</text>
+          <text x="174.5" y="376" text-anchor="middle" font-size="12" fill="#64748B">2.8</text>
+          <text x="303" y="376" text-anchor="middle" font-size="12" fill="#64748B">3.0</text>
+          <text x="431.5" y="376" text-anchor="middle" font-size="12" fill="#64748B">3.1</text>
+          <text x="560" y="376" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">3.2 候选</text>
+        </svg>
+      </div>
+      <div class="nio-summary">
+        <span class="tag">演进结论</span>
+        <span>端到端架构在 3.0 后显现清晰的 Scaling Law 拐点，单版本 MPI 增幅由 30 km 扩大至 95 km，彻底甩开传统规则架构上限。</span>
+      </div>
+    </div>
+    <footer class="slide-footer"><span>04 / 06</span></footer>
+  </section>
+</div>
+
+<!-- from: page_05_modeb_horizon.html -->
+<div id="slide-auto--870307832" class="slide cover">
+  <main class="slide-main">
+    <div class="horizon-tick"></div>
+    <h1>先把 94ms 主干锁进版本火车，<br>再以 10 天专项热补丁收口暴雨补盲</h1>
+    <p class="lead">下一页核对 Banyan 3.2 冻结包放行清单、剩余风险归属人与灰度推送节奏。</p>
+    <div class="horizon-line"></div>
+    <div class="milestones">
+      <div><div class="m-lbl">01 / 本周冻结</div><div class="m-title">主干模型与量化引擎</div><div class="m-desc">11 项核心性能与安全门禁已 100% 达标，进入整车集成测试。</div></div>
+      <div><div class="m-lbl">02 / 10 天冲刺</div><div class="m-title">暴雨点云补盲微调</div><div class="m-desc">定向补充 2,000 组强降雨样本，将静态障碍召回拉至 98.8%。</div></div>
+      <div><div class="m-lbl">03 / 下月推送</div><div class="m-title">分批灰度 OTA 放量</div><div class="m-desc">先向 5,000 名领航团用户推送 14 天，零 P0 缺陷后全量推送。</div></div>
+    </div>
   </main>
   <footer class="slide-footer">
-    <span>模拟数据 · 整车热管理台架与软件门禁记录</span>
+    <span>模拟数据 · 智能驾驶软件发布委员会 · 2026 Q4</span>
+    <span>05 / 06</span>
+  </footer>
+</div>
+
+<!-- from: page_06_gate_release.html -->
+<div id="slide-auto-2028697053" class="slide">
+  <header class="slide-header">
+    <div class="horizon-tick"></div>
+    <h1>Banyan 3.2 冻结放行门禁清晰，未达标单点不拖累主线节奏</h1>
+    <p class="lead">按“主线准时发车、未过门禁项剥离候车”原则执行，确保软件交付质量与节奏双可控。</p>
+  </header>
+  <main class="slide-main">
+    <table>
+      <thead>
+        <tr><th style="width:24%;">门禁检查项</th><th style="width:16%;">责任团队</th><th style="width:14%;">当前状态</th><th style="width:28%;">关闭条件</th><th style="width:18%;">计划节点</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>主干端到端 94ms 推理引擎</strong></td><td>推理编译器组</td><td><span class="status"><span class="dot pass"></span>已通过</span></td><td>连续 10,000 帧 P99 ≤ 100ms</td><td>本周合入 3.2 冻结包</td></tr>
+        <tr><td><strong>城区 120 城 MPI 回归</strong></td><td>智驾路测组</td><td><span class="status"><span class="dot pass"></span>已通过</span></td><td>MPI ≥ 450 km，重刹 ≤ 0.2 次</td><td>本周合入 3.2 冻结包</td></tr>
+        <tr><td><strong>暴雨夜间静态障碍补盲</strong></td><td>感知算法组</td><td><span class="status"><span class="dot fail"></span>未通过</span></td><td>强降雨检出召回率 ≥ 98.5%</td><td>T+10 天独立热补丁</td></tr>
+        <tr><td><strong>无保护左转博弈加速</strong></td><td>端到端规控组</td><td><span class="status"><span class="dot pending"></span>候车中</span></td><td>仿真通过率提升至 99.0%</td><td>留至 Banyan 3.3</td></tr>
+      </tbody>
+    </table>
+    <section class="decision-grid">
+      <div class="d-box go">
+        <span class="d-tag">01 / 本班可以带走 (GO)</span>
+        <h2>94ms 主干网络 + INT8 混合量化 + 零拷贝管线</h2>
+        <p>所有性能、显存与常规安全门禁已 100% 闭环验证，本周锁定代码基线并启动 5,000 台领航团灰度测试。</p>
+      </div>
+      <div class="d-box defer">
+        <span class="d-tag">02 / 必须剥离或候车 (DEFER)</span>
+        <h2>暴雨补盲热补丁独立验收，激进博弈策略延至 3.3</h2>
+        <p>严禁将召回率未达 98.5% 的感知权重带入冻结主线；补盲模型独立复测通过后以增量包合入，未成熟规控策略留待下一班火车。</p>
+      </div>
+    </section>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 智能驾驶软件发布委员会 · 2026 Q4 门禁决议</span>
     <span>06 / 06</span>
   </footer>
 </div>

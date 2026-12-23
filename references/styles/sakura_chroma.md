@@ -1,15 +1,12 @@
 # Style: Sakura Chroma
 
-## 1. 视觉哲学
+## 1. 风格定位与视觉哲学
 - 奶油纸加上细网点，像旧目录。
 - 红、粉、橙、黄、绿、蓝只做色块和条带，标题仍是墨色。
 - 压缩黑体标题，规格用等宽字。
 - 直角、硬边、实色硬阴影。可以有一枚小印章。
 
-## 2. 版式倾向
-海报式锁排，可混排大小卡片。对角线彩虹条只作装饰，不压住正文。
-
-## 3. 主题样式模板
+## 2. 色彩与字阶系统
 ```html
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Albert+Sans:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 ```
@@ -35,7 +32,10 @@ p, li { font-size: 15px; line-height: 1.5; color: var(--ink); }
 .card { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 0; box-shadow: none; padding: 16px; }
 ```
 
-## 4. 标志性特征
+## 3. 版式偏好与空间节奏
+整页骨架见 [references/layouts.md](../layouts.md)。优先选用 **L7 不对称 Bento 大小卡片锁排** 与海报式双栏，对角线或顶部彩虹色带仅作装饰，不压住正文。
+
+## 4. 标志性组件与视觉工艺
 ```css
 .slide::before {
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.45; z-index: 0;

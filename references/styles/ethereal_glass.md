@@ -1,15 +1,12 @@
 # Style: Ethereal Glass
 
-## 1. 视觉哲学
+## 1. 风格定位与视觉哲学
 - 近黑深空，内容像悬浮的玻璃。
 - 1px 白边加内高光，不像毛玻璃贴纸。
 - 背景只有一块很淡的蓝光，不是霓虹。
 - 一大块紧、一大块空，禁止三列等分。
 
-## 2. 版式倾向
-不对称 Bento。一张英雄卡超过主区一半，其余卡片明显更小。
-
-## 3. 主题样式模板
+## 2. 色彩与字阶系统
 ```css
 :root {
   --primary: #FFFFFF;
@@ -38,7 +35,10 @@ p { font-size: 14px; line-height: 1.6; color: var(--text-light); }
 }
 ```
 
-## 4. 标志性特征
+## 3. 版式偏好与空间节奏
+整页骨架见 [references/layouts.md](../layouts.md)。核心选用 **L7 不对称 Bento 英雄卡**（一张英雄卡占主区 50% 以上，其余小卡错落分布）与 **L1 全出血深空封面**；禁止三列等分均布。
+
+## 4. 标志性组件与视觉工艺
 英雄卡跨两列或占主区一半以上，小卡只放一个核心指标或极短释义。背景光斑位于内容层之下。
 
 ## 5. 严格禁忌
@@ -49,7 +49,7 @@ p { font-size: 14px; line-height: 1.6; color: var(--text-light); }
 <div class="slide">
   <main class="slide-main" style="display:grid; grid-template-columns:1.4fr 0.8fr; grid-template-rows:1.3fr 0.8fr; gap:16px;">
     <section class="card" style="grid-row:1 / span 2; display:flex; flex-direction:column; justify-content:flex-end;">
-      <p style="text-transform:uppercase; font-size:11px; letter-spacing:0.2em; color:var(--accent); margin:0 0 8px;">AUTONOMOUS AGENT RUNTIME</p>
+      <p style="text-transform:uppercase; font-size:12px; letter-spacing:0.2em; color:var(--accent); margin:0 0 8px;">AUTONOMOUS AGENT RUNTIME</p>
       <h1>神经引擎接管端侧复杂决策流</h1>
       <p style="margin-top:12px;">端云协同架构下的高并发推理分发，毫秒级感知环境变迁并执行多模态闭环反馈。</p>
     </section>

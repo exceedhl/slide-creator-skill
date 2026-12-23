@@ -1,15 +1,12 @@
 # Style: Soft Structure
 
-## 1. 视觉哲学
+## 1. 风格定位与视觉哲学
 - 浅灰底上的白卡片，像轻轻浮起。
 - 标题用现代 Grotesk，字距略紧。
 - 一种中饱和强调色，其余保持灰。
 - 圆角 12px，阴影几乎看不见。
 
-## 2. 版式倾向
-卡片网格，间距宽于正文。路演变体把标题放大、强调色改紫。
-
-## 3. 主题样式模板
+## 2. 色彩与字阶系统
 ```html
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
 ```
@@ -40,7 +37,10 @@ p, li { font-size: 15px; line-height: 1.65; color: var(--text-light); }
 }
 ```
 
-## 4. 标志性特征
+## 3. 版式偏好与空间节奏
+整页骨架见 [references/layouts.md](../layouts.md)。优先选用 **L7 柔和 Bento 卡片网格**、**L3 顶部指标卡片 + 双栏** 与 **L4 62/38 图表卡片 + 解读**；卡片间距宽于正文。路演变体把标题放大、强调色改紫。
+
+## 4. 标志性组件与视觉工艺
 ```css
 .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(5,150,105,0.1); color: var(--accent); font-size: 12px; font-weight: 600; margin-bottom: 8px; }
 ```

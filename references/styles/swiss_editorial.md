@@ -1,15 +1,12 @@
 # Style: Swiss Editorial
 
-## 1. 视觉哲学
+## 1. 风格定位与视觉哲学
 - 网格是法律，巨号无衬线字本身就是图形。
 - 不对称平衡：一边很重，一边几乎空。
 - 纯黑、纸白、一点红。没有渐变。
 - 直角、无阴影。结构线只用 1px 黑线。
 
-## 2. 版式倾向
-不对称分栏。允许竖排侧标和不超过 5° 的装饰倾斜。正文保持水平。
-
-## 3. 主题样式模板
+## 2. 色彩与字阶系统
 ```css
 :root {
   --primary: #000000;
@@ -29,7 +26,10 @@ p, li { font-size: 15px; line-height: 1.5; color: var(--text-main); }
 img { filter: grayscale(1) contrast(1.25); }
 ```
 
-## 4. 标志性特征
+## 3. 版式偏好与空间节奏
+整页骨架见 [references/layouts.md](../layouts.md)。优先选用 **L8 不对称编辑分栏** 与 **L2 黑白强对比分栏半出血**；允许竖排侧标和不超过 5° 的装饰倾斜，正文保持水平。
+
+## 4. 标志性组件与视觉工艺
 ```css
 .side-index {
   writing-mode: vertical-rl; transform: rotate(180deg);

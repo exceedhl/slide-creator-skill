@@ -130,7 +130,7 @@ Slide Creator skill 用于将Markdown文本直接转化为格式工整、排版�
 >
 > [离线 HTML 示例](gallery/styles/vals/index.html) · [风格规范](references/styles/vals.md) · 调用示例：「用 Vals 风格把这份实验记录做成中文幻灯片。」
 >
-> [城市骑行与通勤（模拟数据）](gallery/styles/vals/cycling.html) · [城市图书馆的一周](gallery/styles/vals/library.html) · [城市入夜后，哪里还在发热？（模拟数据）](gallery/styles/vals/urban-heat.html) · [整页范例与图表画法](references/styles/vals.md#5-标准参考页)
+> [城市骑行与通勤（模拟数据）](gallery/styles/vals/cycling.html) · [城市图书馆的一周](gallery/styles/vals/library.html) · [城市入夜后，哪里还在发热？（模拟数据）](gallery/styles/vals/urban-heat.html) · [整页范例与图表画法](references/styles/vals.md#6-标准参考页)
 
 按风格规范复制完整单页 HTML/CSS 范例。折线、横条、哑铃和热力图按该规范手绘静态 HTML、CSS 与内联 SVG，再走通用组装。输出 HTML 可单独离线打开，不需要图表脚本。
 
@@ -150,34 +150,34 @@ node scripts/build_presentation.js --in scratch/library --out scratch/library.ht
 </table>
 
 ### 9. Business (商务经典风)
-> 麦肯锡式结论标题、Georgia 或宋体、发丝表格和单一行业强调色。反卡片、反眉标只约束本风格。六页中文示例是一套模拟的第三季度经营分析。
+> 麦肯锡出版级战略权威：宋体/Georgia 衬线结论标题、油墨感行业色板、单焦点色克制、金融级发丝表格与左右分栏半出血对比。反卡片、反眉标只约束本风格。
 >
-> [离线 HTML 示例](gallery/styles/business/index.html) · [风格规范](references/styles/business.md)
+> [离线 HTML 示例（科技钴蓝）](gallery/styles/business/index.html) · [金融酒红](gallery/styles/business/finance.html) · [消费赤陶](gallery/styles/business/consumer.html) · [风格规范](references/styles/business.md)
 
 <table>
   <tr>
-    <td width="50%"><a href="gallery/styles/business/slide_1.png"><img src="gallery/styles/business/slide_1.png" alt="经营分析封面" width="100%" /></a></td>
-    <td width="50%"><a href="gallery/styles/business/slide_2.png"><img src="gallery/styles/business/slide_2.png" alt="收入结构" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/business/slide_1.png"><img src="gallery/styles/business/slide_1.png" alt="深海军蓝封面与竖线 KPI 带" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/business/slide_2.png"><img src="gallery/styles/business/slide_2.png" alt="KPI 指标带与金融级表格" width="100%" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="gallery/styles/business/slide_3.png"><img src="gallery/styles/business/slide_3.png" alt="渠道效率" width="100%" /></a></td>
-    <td width="50%"><a href="gallery/styles/business/slide_4.png"><img src="gallery/styles/business/slide_4.png" alt="毛利桥" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/business/slide_3.png"><img src="gallery/styles/business/slide_3.png" alt="右深墨分栏半出血与瀑布桥接图" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/business/slide_4.png"><img src="gallery/styles/business/slide_4.png" alt="右浅灰分栏半出血与趋势折线图" width="100%" /></a></td>
   </tr>
 </table>
 
 ### 10. NIO (蔚来工程风)
-> 白底工程页使用晴空青蓝、直角和无页脚分割线，并配一页深色全出血 Mode B。六页中文示例是一套模拟的整车热管理评审。
+> 北欧极简留白 × 精密车载 HUD 秩序：冰川白底 Mode A 工程页配晴空青蓝、纯粹直角、无页脚分割线，结合 Mode B 深空黑天际线页与 Mode A × Mode B 左右分栏半出血对比。
 >
-> [离线 HTML 示例](gallery/styles/nio/index.html) · [风格规范](references/styles/nio.md)
+> [离线 HTML 示例（Banyan 智驾）](gallery/styles/nio/index.html) · [四代换电站与调峰](gallery/styles/nio/swap.html) · [风格规范](references/styles/nio.md)
 
 <table>
   <tr>
-    <td width="50%"><a href="gallery/styles/nio/slide_1.png"><img src="gallery/styles/nio/slide_1.png" alt="热管理指标封面" width="100%" /></a></td>
-    <td width="50%"><a href="gallery/styles/nio/slide_2.png"><img src="gallery/styles/nio/slide_2.png" alt="热管理架构分层" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/nio/slide_1.png"><img src="gallery/styles/nio/slide_1.png" alt="NIO Mode B 天际线封面与遥测指标" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/nio/slide_2.png"><img src="gallery/styles/nio/slide_2.png" alt="NIO Mode A 遥测带与状态点门禁表" width="100%" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="gallery/styles/nio/slide_3.png"><img src="gallery/styles/nio/slide_3.png" alt="软件版本火车" width="100%" /></a></td>
-    <td width="50%"><a href="gallery/styles/nio/slide_4.png"><img src="gallery/styles/nio/slide_4.png" alt="深色 Mode B 过渡页" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/nio/slide_3.png"><img src="gallery/styles/nio/slide_3.png" alt="NIO 左右分栏半出血时延瀑布图" width="100%" /></a></td>
+    <td width="50%"><a href="gallery/styles/nio/slide_4.png"><img src="gallery/styles/nio/slide_4.png" alt="NIO Mode B 天际线过渡页" width="100%" /></a></td>
   </tr>
 </table>
 
