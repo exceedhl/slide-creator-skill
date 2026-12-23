@@ -1,6 +1,6 @@
 # Style: Vals（点阵工程图）
 
-用于复现实验、解释机制、比较指标。参考 Vals AI《[A Language Model Built by Hand](https://www.vals.ai/research/hand-built-language-model)》的**配图**，不是网站导航或文章排版。离线示例：[原文六页图解](../../gallery/styles/vals/index.html) · [城市骑行与通勤（模拟数据）](../../gallery/styles/vals/cycling.html)。
+用于复现实验、解释机制、比较指标。参考 Vals AI《[A Language Model Built by Hand](https://www.vals.ai/research/hand-built-language-model)》的**配图**，不是网站导航或文章排版。离线示例：[原文六页图解](../../gallery/styles/vals/index.html) · [城市骑行与通勤（模拟数据）](../../gallery/styles/vals/cycling.html) · [城市图书馆的一周（模拟数据）](../../gallery/styles/vals/library.html)。
 
 调用示例：「用 Vals 风格把这份实验记录做成中文幻灯片。每页解释一个发现，注明单位、样本范围和来源。」
 
@@ -10,12 +10,12 @@
 - 英文标题沿用[原图](https://www.vals.ai/blogs/2026-12-13-hand-built-language-model/layers.69188e8f.svg)的常规字重衬线体，不用粗体替代。原图分别使用 Martina Plantijn Regular（主标题）、Söhne Buch / Halbfett（正文 / 分图标题）和 Berkeley Mono（读数）。只调用本机可用字库，不提取或内嵌原图字体。
 - 分图标题（如「按层号排列」）与图表的 `metric` 用 `.panel-title` 中文粗黑体，通常为 21–24px。读图说明另起一行左对齐，用常规字重的 16–18px 灰绿字。图例、单位标注和脚注不要跟着整块加粗。
 - 像素图标可选，仅用于正文或图解中的局部强调，例如标出曲线首次越过基准的位置。已有标注能说清时直接省略，不作每页重复的装饰。
-- 1280×720 画布上，主图占约 65–75% 的**页高**。整幅图共享标尺、留白和基线。对照时可分成两幅等高子图，用空隙或一条细线隔开。
+- 1280×720 画布上，主图占约 65–75% 的**页高**。整幅图共享标尺、留白和基线。对照时可分成两幅等高子图，用空隙或一条细线隔开。图文页把说明放在主图旁，文字与图解在横向视觉轴上对齐。
 - 图上直接标出关键值，等宽数字按小数点或末位对齐。脚注写数据来源、样本量、单位、估算或例外口径。不能精确复原的数据标明示意；缺数据就画机制，不编造曲线。
 
 ## 2. 主题样式模板
 
-与主文档的三段式骨架合用。用本地字体和手写内联 SVG，无需字体 CDN 或生图；标题、坐标、图注、数值均为 HTML。
+与主文档的三段式骨架合用。用本地字体和手写内联 SVG，无需字体 CDN 或生图；标题、坐标、图注、数值均为 HTML。下方 CSS 是单页完整样式，生成新页时整段写入该页 `<style>`。
 
 ```css
 :root {
@@ -27,20 +27,31 @@
   --green: #297254;
   --teal: #42827F;
   --accent: #B24520;
+  --rust: #8E361E;
   --grid-line: #CAD8D2;
   /* 仅供逐格热力色阶、暖色网点与深色纸带的读数使用 */
   --peach: #F4D9BF;
   --amber: #EFB080;
   --copper: #DE8758;
-  --rust: #8E361E;
   --font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
   --serif: "KingHwa_OldSong", "京華老宋体", "Songti SC", SimSun, "Noto Serif CJK SC", serif;
   --mono: Menlo, Consolas, "Liberation Mono", monospace;
 }
-.slide { padding: 40px 56px 28px; gap: 24px; box-shadow: none; }
-.slide-header { text-align: left; }
+@page { size: 1280px 720px; margin: 0; }
+body { margin: 0; }
+.slide, .slide * { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; padding: 40px 56px 28px; gap: 24px;
+  font-family: var(--font-family); color: var(--text-main); background: var(--bg-base);
+  box-shadow: none; print-color-adjust: exact;
+}
+.slide-header { flex: none; height: 88px; text-align: left; }
 h1 { margin: 0; font: 400 42px/1.22 var(--serif); }
-.slide-header p { margin: 8px 0 0; color: var(--text-light); font-size: 21px; }
+.slide-header p { margin: 8px 0 0; color: var(--text-light); font-size: 21px; line-height: 1.35; }
+.slide-main { flex: 1; min-height: 0; position: relative; }
+.slide-main svg { display: block; width: 100%; height: 100%; }
+.label { position: absolute; white-space: nowrap; line-height: 1.2; }
 .panel-title {
   font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   font-weight: 700;
@@ -52,9 +63,13 @@ h1 { margin: 0; font: 400 42px/1.22 var(--serif); }
 }
 .slide:lang(en) h1 { font-weight: 400; }
 .slide:lang(en) .panel-title { font-family: "Söhne Halbfett", var(--font-family); font-synthesis: none; }
+.knockout { background: var(--bg-base); }
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.slide-footer { display: flex; justify-content: space-between; padding-top: 12px;
-  border-top: 1px dotted var(--teal); font-size: 16px; color: var(--text-light); }
+.slide-footer {
+  flex: none; height: 36px; display: flex; justify-content: space-between;
+  border-top: 1px dotted var(--teal); padding-top: 12px;
+  color: var(--text-light); font-size: 16px; line-height: 22px;
+}
 ```
 
 手绘分图时，标题和说明是两个独立标签，主图从下方留足间距后开始：
@@ -103,54 +118,133 @@ h1 { margin: 0; font: 400 42px/1.22 var(--serif); }
 
 ## 5. 标准参考页
 
-生成新页时使用[完整模板](vals.html)中的 1280×720 画布、字体和 CSS。下方是它的正文结构。标题和副题直接起排；主图占 1168×480，SVG 几何与 HTML 标注共用主图区原点。正文以外不需要图标、图像资产或运行时脚本。
+生成新页时复制下方完整单页。把 `<html lang="zh-CN">` 换成 `zh-CN` 或 `en`；英文页给 `.slide` 加上 `lang="en"`。标题和副题直接起排，默认不放标题图标。主图占 1168×480，SVG 几何与 HTML 标注共用主图区原点。正文以外不需要图标、图像资产或运行时脚本。
 
-手工套用时把 `<html lang="{{lang}}">` 中的占位符替换为 `zh-CN` 或 `en`，合并后也应保留正确的文档语言。英文页缺少原字体时优先用 Charter Roman、Helvetica Neue（常规 / 粗体）和 Menlo。中文主标题默认京华老宋常规，本机未安装时回退宋体-简、SimSun 或 Noto Serif CJK SC；图上中文粗黑体不变。
+英文页缺少原字体时优先用 Charter Roman、Helvetica Neue（常规 / 粗体）和 Menlo。中文主标题默认京华老宋常规，本机未安装时回退宋体-简、SimSun 或 Noto Serif CJK SC；图上中文粗黑体不变。通用组装脚本会把文档语言写成 `zh-CN`；英文 deck 组装后把根节点改回 `en`。
 
 ```html
-<div class="slide" id="slide-{{page}}">
-  <header class="slide-header">
-    <h1>{{title}}</h1>
-    <p>{{subtitle}}</p>
-  </header>
-  <main class="slide-main">{{chart}}</main>
-  <footer class="slide-footer">
-    <span>{{source}}</span>
-    <span class="num">{{page}} / {{total}}</span>
-  </footer>
-</div>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>周六到馆人次最高</title>
+  <style>
+    :root {
+      --bg-base: #FFFFFF;
+      --bg-surface: #EFF3F0;
+      --text-main: #172F27;
+      --text-light: #556357;
+      --primary: #164B39;
+      --green: #297254;
+      --teal: #42827F;
+      --accent: #B24520;
+      --rust: #8E361E;
+      --grid-line: #CAD8D2;
+      --peach: #F4D9BF;
+      --amber: #EFB080;
+      --copper: #DE8758;
+      --font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --serif: "KingHwa_OldSong", "京華老宋体", "Songti SC", SimSun, "Noto Serif CJK SC", serif;
+      --mono: Menlo, Consolas, "Liberation Mono", monospace;
+    }
+    @page { size: 1280px 720px; margin: 0; }
+    body { margin: 0; }
+    .slide, .slide * { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; position: relative; overflow: hidden;
+      display: flex; flex-direction: column; padding: 40px 56px 28px; gap: 24px;
+      font-family: var(--font-family); color: var(--text-main); background: var(--bg-base);
+      box-shadow: none; print-color-adjust: exact;
+    }
+    .slide-header { flex: none; height: 88px; text-align: left; }
+    h1 { margin: 0; font: 400 42px/1.22 var(--serif); }
+    .slide-header p { margin: 8px 0 0; color: var(--text-light); font-size: 21px; line-height: 1.35; }
+    .slide-main { flex: 1; min-height: 0; position: relative; }
+    .slide-main svg { display: block; width: 100%; height: 100%; }
+    .label { position: absolute; white-space: nowrap; line-height: 1.2; }
+    .panel-title {
+      font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-weight: 700;
+    }
+    .slide:lang(en) {
+      --serif: "Martina Plantijn", Charter, Georgia, "Times New Roman", serif;
+      --font-family: "Söhne", "Helvetica Neue", Arial, sans-serif;
+      --mono: "Berkeley Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+    .slide:lang(en) h1 { font-weight: 400; }
+    .slide:lang(en) .panel-title { font-family: "Söhne Halbfett", var(--font-family); font-synthesis: none; }
+    .knockout { background: var(--bg-base); }
+    .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+    .slide-footer {
+      flex: none; height: 36px; display: flex; justify-content: space-between;
+      border-top: 1px dotted var(--teal); padding-top: 12px;
+      color: var(--text-light); font-size: 16px; line-height: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide" id="slide-01">
+    <header class="slide-header">
+      <h1>周六到馆人次最高</h1>
+      <p>按自然日统计进馆人次，不含续借与线上访问。</p>
+    </header>
+    <main class="slide-main">
+      <svg viewBox="0 0 1168 480" aria-hidden="true">
+        <defs>
+          <pattern id="vals-01-ink" width="4" height="4" patternUnits="userSpaceOnUse">
+            <path fill="var(--primary)" shape-rendering="crispEdges" d="M0 0h1v1H0zM2 0h1v1H2zM0 2h1v1H0zM2 2h1v1H2z"/>
+          </pattern>
+          <pattern id="vals-01-focus" width="4" height="4" patternUnits="userSpaceOnUse">
+            <path fill="var(--accent)" shape-rendering="crispEdges" d="M0 0h1v1H0zM2 0h1v1H2zM1 1h1v1H1zM0 2h1v1H0zM2 2h1v1H2zM1 3h1v1H1z"/>
+          </pattern>
+        </defs>
+        <path d="M210 78V475" stroke="var(--text-light)" stroke-dasharray="4 4"/>
+        <rect x="210" y="168" width="420" height="36" fill="url(#vals-01-ink)"/>
+        <rect x="210" y="268" width="612" height="36" fill="url(#vals-01-focus)"/>
+        <rect x="821" y="268" width="2" height="36" fill="var(--accent)"/>
+      </svg>
+      <span class="label panel-title" style="left:0;top:17px;transform:translate(0,-50%);font-size:22px;color:var(--primary)">到馆人次（人）</span>
+      <span class="label" style="left:0;top:186px;transform:translate(0,-50%);font-size:20px;color:var(--text-main)">周五</span>
+      <span class="label" style="left:0;top:286px;transform:translate(0,-50%);font-size:20px;color:var(--text-main)">周六</span>
+      <span class="label num value knockout" style="left:644px;top:186px;transform:translate(0,-50%);font-size:21px;color:var(--primary)">1,760</span>
+      <span class="label num value knockout" style="left:836px;top:286px;transform:translate(0,-50%);font-size:21px;color:var(--accent)">2,480</span>
+    </main>
+    <footer class="slide-footer">
+      <span>模拟数据 · 一座城市图书馆的一周进馆记录。</span>
+      <span class="num">01 / 01</span>
+    </footer>
+  </div>
+</body>
+</html>
 ```
 
 ## 6. 换数据生成图表
 
-用户指定 Vals 且有结构化数据时，优先用下表的组件。先检查单位、样本范围和结论；没有数据时不要编造数值。拆解图、纸带等定制图解可按第 4 节手绘，替换模板中的 `{{chart}}`，填好其余文本和页码后走通用组装流程。
+用户指定 Vals 且有结构化数据时，优先用下表的组件。先检查单位、样本范围和结论；没有数据时不要编造数值。拆解图、纸带等定制图解可按第 4 节手绘。每页按第 5 节范例写成独立 HTML，把图表输出放进 `.slide-main`，再走通用组装流程。
 
-在技能根目录运行，输入为 UTF-8 JSON。可以先复制[骑行示例数据](../../gallery/styles/vals/cycling.json)修改，命令会生成独立单页并调用通用组装脚本。只需交付产出的 HTML；换数据后重新运行命令，浏览器不会去读取 JSON。
+在技能根目录用 Node.js 从 [vals_charts.js](../../scripts/vals_charts.js) 导入 `renderChart`。每次调用传入本套幻灯片内唯一的字母开头 ID。第三个参数默认 `zh-CN`；传入 `'en'` 时折线峰值图例改为 `Peak`，热力图色标改为 `Low` / `High`。标题、说明、项目名和来源仍按输入原样呈现。
 
-在 JSON 顶层与 `slides` 同级设置 `"lang": "en"` 即可启用英文排版。该字段默认 `zh-CN`；英文会将折线峰值图例改为 `Peak`，热力图色标改为 `Low` / `High`。标题、说明、项目名和来源仍按输入原样呈现，需自行提供译文。独立调用图表时传入第三个参数：`renderChart(slide, 'vals-01', 'en')`。
+```js
+import { renderChart } from './scripts/vals_charts.js';
+
+const slide = {
+  type: 'bar',
+  metric: '人数（人）',
+  data: [['骑行', 45], ['公交', 35], ['步行', 20]]
+};
+const { chart } = renderChart(slide, 'vals-01');
+```
+
+把返回的 `chart` 原样写入该页 `.slide-main`。换数据后重新生成图表并组装；浏览器不会去读取 JSON。已有成品如 [骑行示例](../../gallery/styles/vals/cycling.html) 可直接离线打开，其 [JSON](../../gallery/styles/vals/cycling.json) 仍可作为输入样例。
+
+组装与自检：
 
 ```bash
-node scripts/build_vals.js gallery/styles/vals/cycling.json scratch/cycling.html --layout
-node scripts/simple_layout_inspector.js scratch/cycling.html
+node scripts/build_presentation.js --in scratch/library --out scratch/library.html --title "城市图书馆的一周"
+node scripts/simple_layout_inspector.js scratch/library.html
 ```
 
-最小输入（保存为 `scratch/commute.json` 后替换上述输入路径）：
-
-```json
-{
-  "title": "通勤方式",
-  "slides": [{
-    "title": "骑行是最常选的通勤方式",
-    "subtitle": "按受访者最常用的一种方式统计。",
-    "source": "模拟数据 · 100 人，单选。",
-    "metric": "人数（人）",
-    "type": "bar",
-    "data": [["骑行", 45], ["公交", 35], ["步行", 20]]
-  }]
-}
-```
-
-每页必填标题、副题、指标（含单位）、来源、图型和数据。`slides` 按页序排列，`data` 保留输入顺序。数值范围 0–999999，最多两位小数；缺失、负数、列数不符或标签过密会报错，按提示缩短文案或拆页。输入文字按纯文本处理，换数后要同步核对结论、单位和口径。
+每页必填标题、副题、指标（含单位）、来源、图型和数据。数值范围 0–999999，最多两位小数；缺失、负数、列数不符或标签过密会报错，按提示缩短文案或拆页。输入文字按纯文本处理，换数后要同步核对结论、单位和口径。
 
 | `type` | 数据格式及上限 | 自动布局 |
 | --- | --- | --- |
@@ -158,8 +252,6 @@ node scripts/simple_layout_inspector.js scratch/cycling.html
 | `bar` | 1–12 行 `[类别, 数值]` | 依据行数和标签长度调整条高、边距及条末读数，突出最大值 |
 | `dumbbell` | 1–12 行 `[类别, A, B]`，另填 `series: ["公交", "骑行"]` | 共用刻度，分别画空心、实心点，右侧分列读数；相同值用同心点 |
 | `heatmap` | 1–10 行 `[行名, 数值1, 数值2, …]`，另填 `columns` 数组（1–16 项） | 根据行列数计算格宽、格高和文字中心；从零到全图最大值等分五档 |
-
-`--layout` 可选，输出每页数据行数、标尺上限及首个图形和数值标签的坐标（主图区像素）。输入路径用 `-` 可从标准输入读取 JSON。若单独复用图表，在 Node.js 中从 [vals_charts.js](../../scripts/vals_charts.js) 导入 `renderChart`，调用 `renderChart(slide, 'vals-01').chart` 获取内联 SVG 与 HTML 标签。每次调用必须传入本套幻灯片内唯一的字母开头 ID，使用模板的 CSS 和主图尺寸。
 
 ## 7. 自检
 

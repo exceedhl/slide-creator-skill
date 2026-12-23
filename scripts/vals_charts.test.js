@@ -1,10 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { existsSync, readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { renderChart } from './vals_charts.js';
 
@@ -67,49 +63,59 @@ test('heatmap adapts to columns and escapes labels; rejects malformed or overcro
     assert.throws(() => plot('line', Array(24).fill(['这个标签无法容纳', 1])), /标签过密/);
 });
 
-test('the CLI reproduces the offline gallery using only the template and input', t => {
-    const dir = mkdtempSync(join(tmpdir(), 'vals-test-'));
-    t.after(() => rmSync(dir, { recursive: true, force: true }));
-    const input = new URL('../gallery/styles/vals/cycling.json', import.meta.url);
-    const output = join(dir, 'page_01.html');
-    const stdout = execFileSync(process.execPath, [
-        fileURLToPath(new URL('build_vals.js', import.meta.url)), '-', output, '--layout'
-    ], { input: readFileSync(input), encoding: 'utf8', cwd: dir });
-    assert.match(stdout, /bar rows=5 .*width=.*left=.*top=/);
-    assert.match(stdout, /bar rows=8 /);
-    const html = readFileSync(output, 'utf8');
-    assert.equal(html, readFileSync(new URL('./cycling.html', input), 'utf8'));
-    const doc = new JSDOM(html).window.document;
-    assert.equal(doc.documentElement.lang, 'zh-CN');
-    assert.equal(doc.querySelectorAll('.slide-header > h1:first-child').length, 5);
-    assert.equal(doc.querySelector('script,link,img,header svg'), null);
-    const slides = JSON.parse(readFileSync(input, 'utf8')).slides;
-    for (const [i, page] of doc.querySelectorAll('.slide').entries()) {
-        const headings = page.querySelectorAll('.panel-title');
-        assert.equal(headings.length, 1);
-        assert.equal(headings[0].textContent, slides[i].metric);
-        assert.equal(doc.defaultView.getComputedStyle(headings[0]).fontWeight, '700');
-        assert.match(page.querySelector('footer').textContent, /模拟数据/);
-        for (const item of page.querySelectorAll('[fill^="url"]')) {
-            assert.ok(page.querySelector(item.getAttribute('fill').slice(4, -1)));
-        }
-    }
+test('the style guide holds the complete page example and the dedicated builder is gone', () => {
+    const spec = readFileSync(new URL('../references/styles/vals.md', import.meta.url), 'utf8');
+    assert.match(spec, /KingHwa_OldSong/);
+    assert.match(spec, /\.knockout \{ background: var\(--bg-base\); \}/);
+    assert.match(spec, /<div class="slide" id="slide-01">/);
+    assert.match(spec, /renderChart/);
+    assert.match(spec, /build_presentation\.js/);
+    assert.doesNotMatch(spec, /build_vals\.js|vals\.html/);
+    assert.equal(existsSync(new URL('../references/styles/vals.html', import.meta.url)), false);
+    assert.equal(existsSync(new URL('./build_vals.js', import.meta.url)), false);
 });
 
-test('lang switches only document language and built-in chart copy, not the supplied text', t => {
-    const dir = mkdtempSync(join(tmpdir(), 'vals-lang-'));
-    t.after(() => rmSync(dir, { recursive: true, force: true }));
-    const input = JSON.parse(readFileSync(new URL('../gallery/styles/vals/cycling.json', import.meta.url)));
-    const output = join(dir, 'check.html');
-    const build = lang => execFileSync(process.execPath, [
-        fileURLToPath(new URL('build_vals.js', import.meta.url)), '-', output
-    ], { input: JSON.stringify({ ...input, lang }), stdio: 'pipe' });
-    build('en');
-    const doc = new JSDOM(readFileSync(output, 'utf8')).window.document;
-    assert.equal(doc.documentElement.lang, 'en');
-    assert.equal(doc.querySelector('h1').textContent, input.slides[0].title);
-    const labels = [...doc.querySelectorAll('.label')].map(e => e.textContent);
-    for (const word of ['Peak', 'Low', 'High']) assert.ok(labels.includes(word));
-    for (const word of ['最高值', '低', '高']) assert.ok(!labels.includes(word));
-    assert.throws(() => build('invalid'), /lang/);
+test('existing cycling decks stay offline and keep unique SVG fills', () => {
+    for (const name of ['cycling.html', 'cycling-en.html']) {
+        const html = readFileSync(new URL(`../gallery/styles/vals/${name}`, import.meta.url), 'utf8');
+        const doc = new JSDOM(html).window.document;
+        assert.equal(doc.querySelectorAll('.slide').length, 5);
+        assert.equal(doc.querySelector('script,link,img,header svg'), null);
+        for (const page of doc.querySelectorAll('.slide')) {
+            const headings = page.querySelectorAll('.panel-title');
+            assert.equal(headings.length, 1);
+            assert.equal(doc.defaultView.getComputedStyle(headings[0]).fontWeight, '700');
+            for (const item of page.querySelectorAll('[fill^="url"]')) {
+                assert.ok(page.querySelector(item.getAttribute('fill').slice(4, -1)));
+            }
+        }
+    }
+    const zh = new JSDOM(readFileSync(new URL('../gallery/styles/vals/cycling.html', import.meta.url), 'utf8')).window.document;
+    const en = new JSDOM(readFileSync(new URL('../gallery/styles/vals/cycling-en.html', import.meta.url), 'utf8')).window.document;
+    assert.equal(zh.documentElement.lang, 'zh-CN');
+    assert.equal(en.documentElement.lang, 'en');
+});
+
+test('lang switches only built-in chart copy, not the supplied text', () => {
+    const slide = {
+        type: 'line',
+        metric: 'Visits',
+        data: [['Mon', 10], ['Tue', 20]]
+    };
+    const zh = JSDOM.fragment(renderChart(slide, 'vals-zh').chart);
+    const en = JSDOM.fragment(renderChart(slide, 'vals-en', 'en').chart);
+    const zhLabels = [...zh.querySelectorAll('.label')].map(e => e.textContent);
+    const enLabels = [...en.querySelectorAll('.label')].map(e => e.textContent);
+    assert.ok(zhLabels.includes('最高值'));
+    assert.ok(enLabels.includes('Peak'));
+    assert.ok(!enLabels.includes('最高值'));
+    const heat = {
+        type: 'heatmap',
+        metric: 'Cost',
+        columns: ['A'],
+        data: [['row', 1]]
+    };
+    const enHeat = [...JSDOM.fragment(renderChart(heat, 'vals-heat', 'en').chart).querySelectorAll('.label')].map(e => e.textContent);
+    for (const word of ['Low', 'High']) assert.ok(enHeat.includes(word));
+    for (const word of ['低', '高']) assert.ok(!enHeat.includes(word));
 });

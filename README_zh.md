@@ -130,12 +130,12 @@ Slide Creator skill 用于将Markdown文本直接转化为格式工整、排版�
 >
 > [离线 HTML 示例](gallery/styles/vals/index.html) · [风格规范](references/styles/vals.md) · 调用示例：「用 Vals 风格把这份实验记录做成中文幻灯片。」
 >
-> [城市骑行与通勤（模拟数据）](gallery/styles/vals/cycling.html) · [可编辑 JSON](gallery/styles/vals/cycling.json) · [整页模板与图表用法](references/styles/vals.md#6-换数据生成图表)
+> [城市骑行与通勤（模拟数据）](gallery/styles/vals/cycling.html) · [可编辑 JSON](gallery/styles/vals/cycling.json) · [城市图书馆的一周](gallery/styles/vals/library.html) · [整页范例与图表用法](references/styles/vals.md#5-标准参考页)
 
-修改 JSON 后运行下列命令，折线、横条、哑铃和热力图将按新数据重新排版。输出 HTML 可单独离线打开。
+按风格规范复制完整单页 HTML/CSS 范例，用 `scripts/vals_charts.js` 生成折线、横条、哑铃和热力图，再走通用组装。输出 HTML 可单独离线打开。
 
 ```bash
-node scripts/build_vals.js gallery/styles/vals/cycling.json scratch/cycling.html --layout
+node scripts/build_presentation.js --in scratch/library --out scratch/library.html --title "城市图书馆的一周"
 ```
 
 <table>
