@@ -7,6 +7,7 @@
 ## 1. 版式
 
 - 白纸上只讲一个发现。宋体标题从内容区左边缘起排，下一行灰绿副题交代读图方法。两行与主图左边缘对齐，默认不在标题前放图标，也不为图标留空。
+- 分图标题（如「按层号排列」）与图表的 `metric` 用 `.panel-title` 中文粗黑体，通常为 21–24px。读图说明另起一行左对齐，用常规字重的 16–18px 灰绿字。图例、单位标注和脚注不要跟着整块加粗。
 - 像素图标可选，仅用于正文或图解中的局部强调，例如标出曲线首次越过基准的位置。已有标注能说清时直接省略，不作每页重复的装饰。
 - 1280×720 画布上，主图占约 65–75% 的**页高**。整幅图共享标尺、留白和基线。对照时可分成两幅等高子图，用空隙或一条细线隔开。
 - 图上直接标出关键值，等宽数字按小数点或末位对齐。脚注写数据来源、样本量、单位、估算或例外口径。不能精确复原的数据标明示意；缺数据就画机制，不编造曲线。
@@ -39,9 +40,20 @@
 .slide-header { text-align: left; }
 h1 { margin: 0; font: 600 42px/1.22 var(--serif); }
 .slide-header p { margin: 8px 0 0; color: var(--text-light); font-size: 21px; }
+.panel-title {
+  font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-weight: 700;
+}
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .slide-footer { display: flex; justify-content: space-between; padding-top: 12px;
   border-top: 1px dotted var(--teal); font-size: 16px; color: var(--text-light); }
+```
+
+手绘分图时，标题和说明是两个独立标签，主图从下方留足间距后开始：
+
+```html
+<span class="label panel-title" style="left:58px;top:0;font-size:23px">按层号排列</span>
+<span class="label" style="left:58px;top:31px;font-size:16px;color:var(--text-light)">每格一层，从左到右</span>
 ```
 
 ## 3. 签名图形
@@ -138,5 +150,7 @@ node scripts/simple_layout_inspector.js scratch/cycling.html
 `--layout` 可选，输出每页数据行数、标尺上限及首个图形和数值标签的坐标（主图区像素）。输入路径用 `-` 可从标准输入读取 JSON。若单独复用图表，在 Node.js 中从 [vals_charts.js](../../scripts/vals_charts.js) 导入 `renderChart`，调用 `renderChart(slide, 'vals-01').chart` 获取内联 SVG 与 HTML 标签。每次调用必须传入本套幻灯片内唯一的字母开头 ID，使用模板的 CSS 和主图尺寸。
 
 ## 7. 自检
+
+在浏览器的「实际渲染字体」（Rendered Fonts）中检查中文分图标题是否命中粗字面，例如 Noto Sans CJK SC Bold 或苹方 Semibold，说明仍为 Regular。仅检查 CSS 的 `font-weight` 无法发现字体回退。
 
 图形与图注在 1280×720 下对齐；打印时仍能靠点密度、形状和数值辨别差异。检查每个 SVG 引用在合并后仍命中本图。禁用渐变、阴影、圆角卡片、整页网格、重复眉标和品牌水印；不要把参考图直接贴成背景。

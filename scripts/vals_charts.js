@@ -99,7 +99,7 @@ export function renderChart(input, id) {
         if (size < 14) throw new Error('标签过密，请缩短标签或拆页');
         return size;
     }
-    label(0, 17, metric, 22, 'primary');
+    label(0, 17, metric, 22, 'primary', 0, ' panel-title');
     const defs = [];
     function texture(name, ink, density) {
         defs.push(pattern(`${id}-${name}`, ink, density));

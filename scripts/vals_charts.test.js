@@ -82,7 +82,12 @@ test('the CLI reproduces the offline gallery using only the template and input',
     const doc = new JSDOM(html).window.document;
     assert.equal(doc.querySelectorAll('.slide-header > h1:first-child').length, 5);
     assert.equal(doc.querySelector('script,link,img,header svg'), null);
-    for (const page of doc.querySelectorAll('.slide')) {
+    const slides = JSON.parse(readFileSync(input, 'utf8')).slides;
+    for (const [i, page] of doc.querySelectorAll('.slide').entries()) {
+        const headings = page.querySelectorAll('.panel-title');
+        assert.equal(headings.length, 1);
+        assert.equal(headings[0].textContent, slides[i].metric);
+        assert.equal(doc.defaultView.getComputedStyle(headings[0]).fontWeight, '700');
         assert.match(page.querySelector('footer').textContent, /模拟数据/);
         for (const item of page.querySelectorAll('[fill^="url"]')) {
             assert.ok(page.querySelector(item.getAttribute('fill').slice(4, -1)));
