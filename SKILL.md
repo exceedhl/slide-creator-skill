@@ -93,11 +93,15 @@ description: "把 Markdown 或非结构化文本做成自包含的多风格 HTML
    node scripts/build_presentation.js --in <工作区> --out <工作区>/<标题>.html --title "<标题>"
    node scripts/simple_layout_inspector.js <工作区>/<标题>.html
    ```
+   - 组装后，检查内联 SVG 中 `url(#…)` 引用的每个 `id` 在整份文档中是否唯一，且每处引用都能在其所在的 SVG 内找到对应元素。
+   - 检查 `<html>` 的 `lang` 是否与演示文稿的主要语言一致。组装脚本默认写入 `zh-CN`，英文文稿组装后改为 `en`。
 3. **双重质检与静默自愈（DOM 几何检查 + Subagent 视觉多模态审查）**：
    - **第一道防线：Inspector DOM 物理检查（自动化脚本）**：
      - 运行 `simple_layout_inspector.js` 自动拦截硬错误：文字被截断（Truncation）、元素超出画布边界（Canvas overflow）、可见正文低于 12px、图片加载失败。可见正文包括段落、标签、表格单元格和脚注；SVG 内文字不在此列。留白过大只记警告（WARN），不判失败，封面、封底、全出血和风格本身要求的疏朗页尤其如此。
      - 在浏览器的「实际渲染字体」（Rendered Fonts）中检查标题、正文和强调字是否命中当前风格点名的字面。仅检查 CSS 的 `font-weight` 无法发现字体回退。
    - **第二道防线：Subagent 视觉审美审查（多模态审查，杜绝 AI 味）**：
+     - 按幻灯片画布的原始尺寸预览组装后的页面，检查图表标签是否与对应的数据点、条形或单元格对齐。
+     - 对用颜色区分数据组别或状态的图表，查看灰度预览。若难以区分，补充直接标注，或用线型、形状、纹理等加以区分。
      - Inspector 只能判定代码几何，无法感知设计审美。因此**在必要或复杂 Deck 时，应拉起独立的视觉审查**查看 `qa_slide_XX.png` 截图。
      - Subagent 从独立上下文逐图检视，并先服从当前风格规范。Soft Structure 的卡片、Research Report 的 kicker、Editorial Luxury 的 eyebrow 按各自风格保留。
        - **去卡片化 (De-cardify)**：仅当当前风格禁止卡片时，才避免把内容塞进千篇一律的灰框。
