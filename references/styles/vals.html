@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="{{lang}}">
 <head>
   <meta charset="utf-8">
   <title>{{title}}</title>
@@ -38,6 +38,13 @@
       font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
       font-weight: 700;
     }
+    .slide:lang(en) {
+      --serif: "Martina Plantijn", Charter, Georgia, "Times New Roman", serif;
+      --font-family: "Söhne", "Helvetica Neue", Arial, sans-serif;
+      --mono: "Berkeley Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+    .slide:lang(en) h1 { font-weight: 400; }
+    .slide:lang(en) .panel-title { font-family: "Söhne Halbfett", var(--font-family); font-synthesis: none; }
     .knockout { background: var(--bg-base); }
     .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
     .slide-footer {

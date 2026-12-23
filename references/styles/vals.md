@@ -7,6 +7,7 @@
 ## 1. 版式
 
 - 白纸上只讲一个发现。宋体标题从内容区左边缘起排，下一行灰绿副题交代读图方法。两行与主图左边缘对齐，默认不在标题前放图标，也不为图标留空。
+- 英文标题沿用[原图](https://www.vals.ai/blogs/2026-12-13-hand-built-language-model/layers.69188e8f.svg)的常规字重衬线体，不用粗体替代。原图分别使用 Martina Plantijn Regular（主标题）、Söhne Buch / Halbfett（正文 / 分图标题）和 Berkeley Mono（读数）。只调用本机可用字库，不提取或内嵌原图字体。
 - 分图标题（如「按层号排列」）与图表的 `metric` 用 `.panel-title` 中文粗黑体，通常为 21–24px。读图说明另起一行左对齐，用常规字重的 16–18px 灰绿字。图例、单位标注和脚注不要跟着整块加粗。
 - 像素图标可选，仅用于正文或图解中的局部强调，例如标出曲线首次越过基准的位置。已有标注能说清时直接省略，不作每页重复的装饰。
 - 1280×720 画布上，主图占约 65–75% 的**页高**。整幅图共享标尺、留白和基线。对照时可分成两幅等高子图，用空隙或一条细线隔开。
@@ -44,6 +45,13 @@ h1 { margin: 0; font: 600 42px/1.22 var(--serif); }
   font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
   font-weight: 700;
 }
+.slide:lang(en) {
+  --serif: "Martina Plantijn", Charter, Georgia, "Times New Roman", serif;
+  --font-family: "Söhne", "Helvetica Neue", Arial, sans-serif;
+  --mono: "Berkeley Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+.slide:lang(en) h1 { font-weight: 400; }
+.slide:lang(en) .panel-title { font-family: "Söhne Halbfett", var(--font-family); font-synthesis: none; }
 .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .slide-footer { display: flex; justify-content: space-between; padding-top: 12px;
   border-top: 1px dotted var(--teal); font-size: 16px; color: var(--text-light); }
@@ -97,6 +105,8 @@ h1 { margin: 0; font: 600 42px/1.22 var(--serif); }
 
 生成新页时使用[完整模板](vals.html)中的 1280×720 画布、字体和 CSS。下方是它的正文结构。标题和副题直接起排；主图占 1168×480，SVG 几何与 HTML 标注共用主图区原点。正文以外不需要图标、图像资产或运行时脚本。
 
+手工套用时把 `<html lang="{{lang}}">` 中的占位符替换为 `zh-CN` 或 `en`，合并后也应保留正确的文档语言。英文页缺少原字体时优先用 Charter Roman、Helvetica Neue（常规 / 粗体）和 Menlo。中文标题继续使用原有宋体栈，图上中文粗黑体不变。
+
 ```html
 <div class="slide" id="slide-{{page}}">
   <header class="slide-header">
@@ -116,6 +126,8 @@ h1 { margin: 0; font: 600 42px/1.22 var(--serif); }
 用户指定 Vals 且有结构化数据时，优先用下表的组件。先检查单位、样本范围和结论；没有数据时不要编造数值。拆解图、纸带等定制图解可按第 4 节手绘，替换模板中的 `{{chart}}`，填好其余文本和页码后走通用组装流程。
 
 在技能根目录运行，输入为 UTF-8 JSON。可以先复制[骑行示例数据](../../gallery/styles/vals/cycling.json)修改，命令会生成独立单页并调用通用组装脚本。只需交付产出的 HTML；换数据后重新运行命令，浏览器不会去读取 JSON。
+
+在 JSON 顶层与 `slides` 同级设置 `"lang": "en"` 即可启用英文排版。该字段默认 `zh-CN`；英文会将折线峰值图例改为 `Peak`，热力图色标改为 `Low` / `High`。标题、说明、项目名和来源仍按输入原样呈现，需自行提供译文。独立调用图表时传入第三个参数：`renderChart(slide, 'vals-01', 'en')`。
 
 ```bash
 node scripts/build_vals.js gallery/styles/vals/cycling.json scratch/cycling.html --layout

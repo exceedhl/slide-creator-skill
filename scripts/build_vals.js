@@ -31,7 +31,8 @@ function build([input, output, flag, ...extra]) {
         throw new Error('用法: node scripts/build_vals.js <输入.json 或 -> <输出.html> [--layout]');
     }
     if (input !== '-' && resolve(input) === resolve(output)) throw new Error('输入和输出不可为同一文件');
-    const { title, slides } = JSON.parse(readFileSync(input === '-' ? 0 : input, 'utf8'));
+    const { title, slides, lang = 'zh-CN' } = JSON.parse(readFileSync(input === '-' ? 0 : input, 'utf8'));
+    if (!['zh-CN', 'en'].includes(lang)) throw new Error('lang 必须为 zh-CN 或 en');
     checkText(title, 80, 'title');
     if (!Array.isArray(slides) || !slides.length || slides.length > 99) throw new Error('slides 需要 1–99 页');
     const dir = mkdtempSync(join(tmpdir(), 'vals-'));
@@ -43,8 +44,8 @@ function build([input, output, flag, ...extra]) {
                 checkText(title, 25, 'title');
                 checkText(subtitle, 51, 'subtitle');
                 checkText(source, 61, 'source');
-                const { chart, limit } = renderChart(slide, `vals-${page}`);
-                const fields = { title, subtitle, source, page, total: pad(slides.length) };
+                const { chart, limit } = renderChart(slide, `vals-${page}`, lang);
+                const fields = { lang, title, subtitle, source, page, total: pad(slides.length) };
                 const html = template.replace(/{{(\w+)}}/g, (_, key) =>
                     key === 'chart' ? chart : escapeHtml(fields[key]));
                 writeFileSync(join(dir, `page_${page}.html`), html);
@@ -56,8 +57,9 @@ function build([input, output, flag, ...extra]) {
         const assembled = join(dir, 'assembled.html');
         execFileSync(process.execPath, [assembler, '--in', dir, '--out', assembled,
             '--title', escapeHtml(title)], { stdio: ['ignore', 'ignore', 'inherit'] });
-        // Keep the fixed-size canvas reachable from the left on narrow screens.
+        // The shared assembler supplies its own Chinese root and centers the canvas.
         const html = readFileSync(assembled, 'utf8')
+            .replace('<html lang="zh-CN">', `<html lang="${lang}">`)
             .replace('content="width=device-width, initial-scale=1.0"', 'content="width=1280"')
             .replace('align-items: center;', 'align-items: safe center;')
             .replace(/^[ \t]+$/gm, '');

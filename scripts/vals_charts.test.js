@@ -80,6 +80,7 @@ test('the CLI reproduces the offline gallery using only the template and input',
     const html = readFileSync(output, 'utf8');
     assert.equal(html, readFileSync(new URL('./cycling.html', input), 'utf8'));
     const doc = new JSDOM(html).window.document;
+    assert.equal(doc.documentElement.lang, 'zh-CN');
     assert.equal(doc.querySelectorAll('.slide-header > h1:first-child').length, 5);
     assert.equal(doc.querySelector('script,link,img,header svg'), null);
     const slides = JSON.parse(readFileSync(input, 'utf8')).slides;
@@ -93,4 +94,22 @@ test('the CLI reproduces the offline gallery using only the template and input',
             assert.ok(page.querySelector(item.getAttribute('fill').slice(4, -1)));
         }
     }
+});
+
+test('lang switches only document language and built-in chart copy, not the supplied text', t => {
+    const dir = mkdtempSync(join(tmpdir(), 'vals-lang-'));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
+    const input = JSON.parse(readFileSync(new URL('../gallery/styles/vals/cycling.json', import.meta.url)));
+    const output = join(dir, 'check.html');
+    const build = lang => execFileSync(process.execPath, [
+        fileURLToPath(new URL('build_vals.js', import.meta.url)), '-', output
+    ], { input: JSON.stringify({ ...input, lang }), stdio: 'pipe' });
+    build('en');
+    const doc = new JSDOM(readFileSync(output, 'utf8')).window.document;
+    assert.equal(doc.documentElement.lang, 'en');
+    assert.equal(doc.querySelector('h1').textContent, input.slides[0].title);
+    const labels = [...doc.querySelectorAll('.label')].map(e => e.textContent);
+    for (const word of ['Peak', 'Low', 'High']) assert.ok(labels.includes(word));
+    for (const word of ['最高值', '低', '高']) assert.ok(!labels.includes(word));
+    assert.throws(() => build('invalid'), /lang/);
 });

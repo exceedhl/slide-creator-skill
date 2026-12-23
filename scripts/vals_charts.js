@@ -67,8 +67,9 @@ function validate({ type, metric, data, columns, series }) {
     }
 }
 
-export function renderChart(input, id) {
+export function renderChart(input, id, lang = 'zh-CN') {
     validate(input);
+    const english = lang === 'en';
     if (!/^[a-z][\w-]*$/i.test(id)) throw new Error('图表 id 必须以字母开头且仅含字母、数字、连字符或下划线');
     const { type, metric, data, series, columns } = input;
     const n = data.length;
@@ -135,16 +136,17 @@ export function renderChart(input, id) {
             label(x, 460, name, font, 'text-light', 0.5);
         });
         dot(width - 110, 17, 6, 'accent', 'bg-base');
-        label(width - 94, 17, '最高值', 18, 'accent');
+        label(width - 94, 17, english ? 'Peak' : '最高值', 18, 'accent');
     } else if (type === 'heatmap') {
         const tones = ['bg-surface', 'grid-line', 'teal', 'primary', 'accent'];
         texture('hot', 'rust', 4);
         const left = Math.max(118, rowWidth * 19 + 22);
         const dx = (width - left) / columns.length, dy = 389 / n;
         const font = fit(dx, Math.max(valueWidth * 0.65, ...columns.map(units)), 18);
-        label(width - 280, 17, '低', 16, 'text-light');
-        tones.forEach((ink, j) => svg.push(`<path d="M${width - 244 + j * 41} 9h38v16h-38Z" fill="${color(ink)}"/>`));
-        label(width, 17, '高', 16, 'text-light', 1);
+        const legendX = width - (english ? 260 : 244);
+        label(legendX - (english ? 44 : 36), 17, english ? 'Low' : '低', 16, 'text-light');
+        tones.forEach((ink, j) => svg.push(`<path d="M${legendX + j * 41} 9h38v16h-38Z" fill="${color(ink)}"/>`));
+        label(width, 17, english ? 'High' : '高', 16, 'text-light', 1);
         columns.forEach((c, j) => label(left + dx * (j + 0.5), 62, c, font, 'text-light', 0.5));
         data.forEach(([name, ...row], i) => {
             const top = 86 + i * dy;
