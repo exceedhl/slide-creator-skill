@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>常规三支柱架构页</title>
+<style>
+:root {
+  --primary: #0B1F33;
+  --accent: #005EA2;
+  --accent-light: #38BDF8;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F8FAFC;
+  --table-header: #F1F5F9;
+  --text-main: #1E293B;
+  --text-light: #52637A;
+  --grid-line: #E2E8F0;
+  --data-muted: #94A3B8;
+  --data-neg: #9F1239;
+  --font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 46px 64px 36px 64px; gap: 20px;
+  font-family: var(--font-sans); background: var(--bg-base); color: var(--text-main);
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 14px; border-bottom: 1px solid var(--grid-line); position: relative; }
+.slide-header::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 44px; height: 2px; background: var(--accent); }
+h1 { font-family: var(--font-serif); font-size: 26px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.26; }
+h2 { font-family: var(--font-serif); font-size: 18px; font-weight: 700; margin: 0 0 10px 0; color: var(--primary); line-height: 1.3; }
+p.lead { font-size: 14.5px; line-height: 1.5; color: var(--text-light); margin: 0; }
+/* 常规论述页：使用 15px 正文字号 */
+p, li { font-size: 15px; line-height: 1.62; color: var(--text-main); margin: 0 0 10px 0; }
+strong { color: var(--primary); font-weight: 600; }
+.slide-main { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; align-content: start; padding-top: 6px; }
+.pillar { display: flex; flex-direction: column; height: 100%; border-top: 2px solid var(--primary); padding-top: 16px; }
+.pillar.focus { border-top-color: var(--accent); }
+.pillar-idx { font-size: 12.5px; font-weight: 600; color: var(--text-light); letter-spacing: 0.04em; margin-bottom: 6px; }
+.pillar.focus .pillar-idx { color: var(--accent); }
+.pillar-metric { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: var(--primary); line-height: 1.1; margin: 6px 0 4px 0; }
+.pillar.focus .pillar-metric { color: var(--accent); }
+.pillar-metric-sub { font-size: 13px; color: var(--text-light); padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--grid-line); }
+.pillar ul { padding-left: 18px; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.pillar li { margin: 0; }
+.pillar-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--grid-line); font-size: 13px; color: var(--text-light); }
+.pillar-foot strong { color: var(--primary); }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>三大经营抓手协同发力，确保 FY26 综合毛利率突破 66%</h1>
+    <p class="lead">常规论述页（L5 三支柱 · 正文 15px / 行高 1.62，在信息完整与视觉舒适之间取得平衡）</p>
+  </header>
+  <main class="slide-main">
+    <section class="pillar focus">
+      <div class="pillar-idx">01 / 渠道直营化</div>
+      <h2>欧洲核心三国收回直营</h2>
+      <div class="pillar-metric">+2.3<span style="font-size:14px; font-weight:400; margin-left:3px; color:var(--text-light);">pct</span></div>
+      <div class="pillar-metric-sub">预计毛利贡献 · Q2 启动切换</div>
+      <ul>
+        <li>取消德法意旧年框阶梯返利，改为按临床上量核算净价。</li>
+        <li>前 40 家三甲教学医院由本地临床团队直接承接服务。</li>
+        <li>中小医院保留单层授权代理，压缩中间加价环节。</li>
+      </ul>
+      <div class="pillar-foot"><strong>里程碑：</strong>Q3 末完成 70% 核心合同重签</div>
+    </section>
+
+    <section class="pillar">
+      <div class="pillar-idx">02 / 区域仓网重构</div>
+      <h2>鹿特丹与达拉斯前置仓</h2>
+      <div class="pillar-metric">-42<span style="font-size:14px; font-weight:400; margin-left:3px; color:var(--text-light);">%</span></div>
+      <div class="pillar-metric-sub">海外订单履约周期压缩目标</div>
+      <ul>
+        <li>将高频 SKU 空运直发改为海运集拼前置入仓。</li>
+        <li>建立 14 天动态安全库存水位，减少紧急补货溢价。</li>
+        <li>打通 ERP 与海外 3PL 实时库存可视化看板。</li>
+      </ul>
+      <div class="pillar-foot"><strong>里程碑：</strong>Q2 上线鹿特丹保税分拨中心</div>
+    </section>
+
+    <section class="pillar">
+      <div class="pillar-idx">03 / 耗材组合升级</div>
+      <h2>二代高频耗材加速替代</h2>
+      <div class="pillar-metric">54<span style="font-size:14px; font-weight:400; margin-left:3px; color:var(--text-light);">%</span></div>
+      <div class="pillar-metric-sub">高值耗材目标收入占比</div>
+      <ul>
+        <li>绑定主机装机赠送首批耗材包，缩短临床导入周期。</li>
+        <li>停产 6 款低毛利老旧规格，聚焦高复购核心套件。</li>
+        <li>临床学术培训向北美与欧洲高潜力科室精准倾斜。</li>
+      </ul>
+      <div class="pillar-foot"><strong>里程碑：</strong>全年新增 180 家示范中心</div>
+    </section>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · FY26 战略执行委员会三支柱测算模型</span>
+    <span>03 / 04</span>
+  </footer>
+</div>
+</body>
+</html>

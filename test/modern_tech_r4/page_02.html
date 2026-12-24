@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FORMA 01 · Acoustic Core</title>
+  <style>
+    :root {
+      --primary: #F5F3EF;
+      --accent: #FB923C;
+      --accent-light: #FDBA74;
+      --accent-soft: rgba(251, 146, 60, 0.13);
+      --accent-border: rgba(251, 146, 60, 0.26);
+      --accent-glow: rgba(251, 146, 60, 0.06);
+      --bg-base: #141312;
+      --bg-surface: #1E1D1B;
+      --bg-surface-2: #272522;
+      --text-main: #D6D3CD;
+      --text-light: #9A958C;
+      --border: rgba(245, 243, 239, 0.09);
+      --specular: rgba(245, 243, 239, 0.08);
+      --grid-line: rgba(245, 243, 239, 0.08);
+      --card-shadow: inset 0 1px 0 var(--specular), 0 14px 32px -16px rgba(0, 0, 0, 0.6);
+      --data-pos: #4ADE80;
+      --data-neg: #FB7185;
+      --font-family: "Helvetica Neue", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", "JetBrains Mono NL", Menlo, monospace;
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      background: var(--bg-base); color: var(--text-main);
+      font-family: var(--font-family);
+      -webkit-font-smoothing: antialiased;
+      padding: 46px 56px 34px; gap: 20px;
+    }
+    .slide-header, .slide-footer { flex: 0 0 auto; }
+    .slide-main { flex: 1; min-height: 0; }
+    h1 {
+      margin: 0; font-size: 34px; font-weight: 600;
+      letter-spacing: -0.03em; line-height: 1.12; color: var(--primary);
+    }
+    h1 .muted { color: var(--text-light); font-weight: 500; }
+    h2 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.015em; color: var(--primary); line-height: 1.3; }
+    .lead { margin: 8px 0 0; font-size: 15.5px; line-height: 1.52; letter-spacing: -0.008em; color: var(--text-light); max-width: 860px; }
+    .kpi-num { font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; color: var(--primary); }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--text-light); letter-spacing: 0.04em;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+      padding: 4px 11px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-size: 12px; font-weight: 500; letter-spacing: 0.04em;
+    }
+    .bento-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      padding: 22px 24px;
+      display: flex; flex-direction: column; gap: 12px; min-height: 0;
+    }
+    .bento-card.accent-tint {
+      background: linear-gradient(160deg, var(--accent-soft) 0%, var(--bg-surface) 62%);
+    }
+    .status-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; flex: 0 0 auto; }
+    .status-dot.pos { background: var(--data-pos); }
+    .hero-copy { margin: 0; font-size: 15px; line-height: 1.52; letter-spacing: -0.008em; color: var(--text-light); }
+    .compare-panel {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .compare-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 12px; color: var(--text-light); letter-spacing: 0.02em;
+    }
+    .compare-head strong { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+    .bar-track { height: 6px; background: rgba(245, 243, 239, 0.08); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .aux-kicker { font-size: 13px; font-weight: 600; color: var(--text-light); letter-spacing: 0.02em; }
+    .aux-note { margin: 0; font-size: 14.5px; line-height: 1.5; letter-spacing: -0.008em; color: var(--text-light); }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <header class="slide-header">
+      <h1>The chassis stays quiet, <span class="muted">so the room can speak</span></h1>
+      <p class="lead">A serviceable acoustic core: lower distortion, shorter decay, and a cabinet that can be opened without adhesive.</p>
+    </header>
+    <main class="slide-main" style="display:grid; grid-template-columns:1.65fr 1fr 1fr; grid-template-rows:1fr 1fr; gap:16px;">
+      <section class="bento-card accent-tint" style="grid-row:1 / 3; justify-content:space-between;">
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <span class="pill">Acoustic core</span>
+          <h2 style="font-size:22px;">Reference distortion, held flat</h2>
+          <p class="hero-copy">The driver, crossover, and enclosure are tuned as one assembly. Distortion stays below the previous generation even at high listening levels.</p>
+        </div>
+        <div class="compare-panel">
+          <div class="compare-head">
+            <span>THD at 90 dB reference</span>
+            <strong>-96%</strong>
+          </div>
+          <div>
+            <div class="bar-meta">
+              <span style="color:var(--primary); font-weight:600;">FORMA 01</span>
+              <span style="color:var(--accent); font-weight:600; font-variant-numeric:tabular-nums;">0.014%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:4%; background:var(--accent);"></div></div>
+          </div>
+          <div>
+            <div class="bar-meta">
+              <span style="color:var(--text-light);">FORMA 00 baseline</span>
+              <span style="color:var(--text-light); font-variant-numeric:tabular-nums;">0.38%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%; background:rgba(154, 149, 140, 0.45);"></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="kpi-num" style="font-size:56px; color:var(--accent);">0.004<span style="font-size:18px; font-weight:500; color:var(--text-light); margin-left:4px;">%</span></div>
+          <div style="font-size:13px; color:var(--text-light); margin-top:4px;">THD at reference output · anechoic sample, illustrative</div>
+        </div>
+      </section>
+      <section class="bento-card" style="justify-content:center;">
+        <div class="aux-kicker">Decay time</div>
+        <div class="kpi-num" style="font-size:44px;">0.42<span style="font-size:16px; color:var(--text-light); margin-left:3px;">s</span></div>
+        <p class="aux-note">RT60 in a 48 m² treated listening room</p>
+      </section>
+      <section class="bento-card" style="justify-content:center;">
+        <div class="aux-kicker">Absorption</div>
+        <div class="kpi-num" style="font-size:44px;">0.86<span style="font-size:16px; color:var(--text-light); margin-left:2px;">NRC</span></div>
+        <p class="aux-note">Wool panel average across speech bands</p>
+      </section>
+      <section class="bento-card" style="grid-column:2 / 4; justify-content:center;">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px;">
+          <h2>Serviceable, adhesive-free assembly</h2>
+          <span class="status-badge" style="color:var(--data-pos);"><span class="status-dot pos"></span>Field repairable</span>
+        </div>
+        <p class="aux-note" style="font-size:15px; max-width:620px;">
+          Drivers, baffles, and wool modules unbolt from the front. No glue line, no sealed cavity, no discarded chassis.
+        </p>
+      </section>
+    </main>
+    <footer class="slide-footer">
+      <span>Illustrative data · 48 m² treated room · anechoic THD sample · not a published SLA</span>
+      <span style="font-family:var(--font-mono);">02 / 06</span>
+    </footer>
+  </div>
+</body>
+</html>

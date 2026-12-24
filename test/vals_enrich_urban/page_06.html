@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+:root {
+  --bg-base: #FFFFFF; --bg-surface: #EFF3F0; --text-main: #172F27; --text-light: #556357;
+  --primary: #164B39; --green: #297254; --teal: #42827F; --accent: #B24520; --rust: #8E361E;
+  --grid-line: #CAD8D2; --peach: #F4D9BF; --amber: #EFB080; --copper: #DE8758;
+  --font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --serif: "KingHwaOldSong", "KingHwa_OldSong", "京華老宋体", "京華老宋體", "Noto Serif SC", "Songti SC", SimSun, serif;
+  --mono: Menlo, Consolas, "Liberation Mono", monospace;
+}
+.slide, .slide * { box-sizing: border-box; }
+.slide { width: 1280px; height: 720px; position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 40px 56px 28px; gap: 20px; font-family: var(--font-family); color: var(--text-main); background: var(--bg-base); }
+.slide-header { flex: none; height: 84px; text-align: left; }
+h1 { margin: 0; font: 400 40px/1.2 var(--serif); }
+.slide-header p { margin: 8px 0 0; color: var(--text-light); font-size: 19px; line-height: 1.35; }
+.slide-main { flex: 1; min-height: 0; position: relative; }
+.slide-main svg { display: block; width: 100%; height: 100%; }
+.label { position: absolute; white-space: nowrap; line-height: 1.25; }
+.panel-title { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 700; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.slide-footer { flex: none; height: 34px; display: flex; justify-content: space-between; border-top: 1px dotted var(--teal); padding-top: 10px; color: var(--text-light); font-size: 15px; line-height: 20px; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>仓储港区与旧城在四个夜间时段全程高于 31°C</h1>
+    <p>六城区 × 四夜间时段温度矩阵（模拟数据）。五档按 22–35°C 等分，最高档叠加锈橙网点标出优先干预区。</p>
+  </header>
+  <main class="slide-main">
+    <svg viewBox="0 0 1168 488" aria-hidden="true">
+      <defs>
+        <pattern id="uh6-hot" width="4" height="4" patternUnits="userSpaceOnUse"><path fill="var(--accent)" shape-rendering="crispEdges" d="M0 0h1v1H0zM2 0h1v1H2zM0 2h1v1H0zM2 2h1v1H2z"/></pattern>
+      </defs>
+      <!-- 6 rows x 4 cols, cell 148x52, gap 6, start x=156, y=68 -->
+      <!-- Row 1: 仓储港区 34.0, 32.9, 32.4, 32.1 (all top tier!) -->
+      <rect x="156" y="68" width="148" height="50" fill="var(--rust)"/><rect x="156" y="68" width="148" height="50" fill="url(#uh6-hot)"/>
+      <rect x="310" y="68" width="148" height="50" fill="var(--rust)"/><rect x="310" y="68" width="148" height="50" fill="url(#uh6-hot)"/>
+      <rect x="464" y="68" width="148" height="50" fill="var(--rust)"/><rect x="464" y="68" width="148" height="50" fill="url(#uh6-hot)"/>
+      <rect x="618" y="68" width="148" height="50" fill="var(--rust)"/><rect x="618" y="68" width="148" height="50" fill="url(#uh6-hot)"/>
+
+      <!-- Row 2: 旧城街巷 33.1, 31.6, 31.2, 30.8 -->
+      <rect x="156" y="124" width="148" height="50" fill="var(--rust)"/><rect x="156" y="124" width="148" height="50" fill="url(#uh6-hot)"/>
+      <rect x="310" y="124" width="148" height="50" fill="var(--copper)"/>
+      <rect x="464" y="124" width="148" height="50" fill="var(--copper)"/>
+      <rect x="618" y="124" width="148" height="50" fill="var(--copper)"/>
+
+      <!-- Row 3: 地铁新城 31.0, 29.1, 28.4, 27.9 -->
+      <rect x="156" y="180" width="148" height="50" fill="var(--copper)"/>
+      <rect x="310" y="180" width="148" height="50" fill="var(--amber)"/>
+      <rect x="464" y="180" width="148" height="50" fill="var(--amber)"/>
+      <rect x="618" y="180" width="148" height="50" fill="var(--amber)"/>
+
+      <!-- Row 4: 大学城 29.0, 26.8, 25.8, 25.1 -->
+      <rect x="156" y="236" width="148" height="50" fill="var(--amber)"/>
+      <rect x="310" y="236" width="148" height="50" fill="var(--peach)"/>
+      <rect x="464" y="236" width="148" height="50" fill="var(--peach)"/>
+      <rect x="618" y="236" width="148" height="50" fill="var(--bg-surface)"/>
+
+      <!-- Row 5: 林荫社区 27.8, 25.4, 24.5, 23.9 -->
+      <rect x="156" y="292" width="148" height="50" fill="var(--peach)"/>
+      <rect x="310" y="292" width="148" height="50" fill="var(--bg-surface)"/>
+      <rect x="464" y="292" width="148" height="50" fill="var(--bg-surface)"/>
+      <rect x="618" y="292" width="148" height="50" fill="var(--bg-surface)"/>
+
+      <!-- Row 6: 河畔公园 27.7, 24.1, 23.2, 22.6 -->
+      <rect x="156" y="348" width="148" height="50" fill="var(--peach)"/>
+      <rect x="310" y="348" width="148" height="50" fill="var(--bg-surface)"/>
+      <rect x="464" y="348" width="148" height="50" fill="var(--bg-surface)"/>
+      <rect x="618" y="348" width="148" height="50" fill="var(--bg-surface)"/>
+
+      <!-- Legend swatches -->
+      <rect x="156" y="424" width="32" height="16" fill="var(--bg-surface)"/>
+      <rect x="194" y="424" width="32" height="16" fill="var(--peach)"/>
+      <rect x="232" y="424" width="32" height="16" fill="var(--amber)"/>
+      <rect x="270" y="424" width="32" height="16" fill="var(--copper)"/>
+      <rect x="308" y="424" width="32" height="16" fill="var(--rust)"/><rect x="308" y="424" width="32" height="16" fill="url(#uh6-hot)"/>
+
+      <!-- Right Action Priority Panel -->
+      <rect x="896" y="68" width="268" height="330" fill="var(--bg-surface)"/>
+      <line x1="918" y1="156" x2="1142" y2="156" stroke="var(--grid-line)" stroke-dasharray="1 4"/>
+      <line x1="918" y1="264" x2="1142" y2="264" stroke="var(--grid-line)" stroke-dasharray="1 4"/>
+    </svg>
+
+    <!-- Col Headers -->
+    <span class="label num" style="left:208px;top:38px;font-size:15px;font-weight:700;color:var(--text-light);">19:00</span>
+    <span class="label num" style="left:362px;top:38px;font-size:15px;font-weight:700;color:var(--accent);">21:00</span>
+    <span class="label num" style="left:516px;top:38px;font-size:15px;font-weight:700;color:var(--text-light);">22:00</span>
+    <span class="label num" style="left:670px;top:38px;font-size:15px;font-weight:700;color:var(--text-light);">23:00</span>
+    <span class="label" style="left:796px;top:38px;font-size:15px;font-weight:700;color:var(--primary);">夜间均值</span>
+
+    <!-- Row labels + cell numbers + row means -->
+    <span class="label" style="left:16px;top:83px;font-size:16px;font-weight:700;color:var(--accent);">仓储港区</span>
+    <span class="label num" style="left:208px;top:83px;font-size:17px;font-weight:700;color:#FFFFFF;">34.0</span>
+    <span class="label num" style="left:362px;top:83px;font-size:17px;font-weight:700;color:#FFFFFF;">32.9</span>
+    <span class="label num" style="left:516px;top:83px;font-size:17px;font-weight:700;color:#FFFFFF;">32.4</span>
+    <span class="label num" style="left:670px;top:83px;font-size:17px;font-weight:700;color:#FFFFFF;">32.1</span>
+    <span class="label num" style="left:804px;top:83px;font-size:17px;font-weight:700;color:var(--accent);">32.9</span>
+
+    <span class="label" style="left:16px;top:139px;font-size:16px;font-weight:600;color:var(--accent);">旧城街巷</span>
+    <span class="label num" style="left:208px;top:139px;font-size:17px;font-weight:700;color:#FFFFFF;">33.1</span>
+    <span class="label num" style="left:362px;top:139px;font-size:17px;font-weight:600;">31.6</span>
+    <span class="label num" style="left:516px;top:139px;font-size:17px;font-weight:600;">31.2</span>
+    <span class="label num" style="left:670px;top:139px;font-size:17px;font-weight:600;">30.8</span>
+    <span class="label num" style="left:804px;top:139px;font-size:17px;font-weight:700;color:var(--rust);">31.7</span>
+
+    <span class="label" style="left:16px;top:195px;font-size:16px;">地铁新城</span>
+    <span class="label num" style="left:208px;top:195px;font-size:17px;">31.0</span>
+    <span class="label num" style="left:362px;top:195px;font-size:17px;">29.1</span>
+    <span class="label num" style="left:516px;top:195px;font-size:17px;">28.4</span>
+    <span class="label num" style="left:670px;top:195px;font-size:17px;">27.9</span>
+    <span class="label num" style="left:804px;top:195px;font-size:17px;">29.1</span>
+
+    <span class="label" style="left:16px;top:251px;font-size:16px;">大学城</span>
+    <span class="label num" style="left:208px;top:251px;font-size:17px;">29.0</span>
+    <span class="label num" style="left:362px;top:251px;font-size:17px;">26.8</span>
+    <span class="label num" style="left:516px;top:251px;font-size:17px;">25.8</span>
+    <span class="label num" style="left:670px;top:251px;font-size:17px;">25.1</span>
+    <span class="label num" style="left:804px;top:251px;font-size:17px;">26.7</span>
+
+    <span class="label" style="left:16px;top:307px;font-size:16px;">林荫社区</span>
+    <span class="label num" style="left:208px;top:307px;font-size:17px;">27.8</span>
+    <span class="label num" style="left:362px;top:307px;font-size:17px;">25.4</span>
+    <span class="label num" style="left:516px;top:307px;font-size:17px;">24.5</span>
+    <span class="label num" style="left:670px;top:307px;font-size:17px;">23.9</span>
+    <span class="label num" style="left:804px;top:307px;font-size:17px;color:var(--primary);">25.4</span>
+
+    <span class="label" style="left:16px;top:363px;font-size:16px;color:var(--primary);">河畔公园</span>
+    <span class="label num" style="left:208px;top:363px;font-size:17px;">27.7</span>
+    <span class="label num" style="left:362px;top:363px;font-size:17px;">24.1</span>
+    <span class="label num" style="left:516px;top:363px;font-size:17px;">23.2</span>
+    <span class="label num" style="left:670px;top:363px;font-size:17px;">22.6</span>
+    <span class="label num" style="left:804px;top:363px;font-size:17px;font-weight:700;color:var(--primary);">24.4</span>
+
+    <span class="label" style="left:156px;top:446px;font-size:13.5px;color:var(--text-light);">低 (22°C)</span>
+    <span class="label" style="left:308px;top:446px;font-size:13.5px;color:var(--accent);font-weight:600;">高 (35°C)</span>
+    <span class="label" style="left:410px;top:426px;font-size:14px;color:var(--text-light);">五档等分 · 第五档叠加锈橙网点</span>
+
+    <!-- Right Panel -->
+    <span class="label panel-title" style="left:918px;top:86px;font-size:18px;color:var(--primary);">优先降温动作</span>
+    <span class="label" style="left:918px;top:114px;font-size:14px;color:var(--text-light);">锁定东侧两区夜间热岛</span>
+
+    <span class="label" style="left:918px;top:172px;font-size:15px;font-weight:700;color:var(--accent);">一、打通东向通风廊道</span>
+    <span class="label" style="left:918px;top:198px;font-size:14px;color:var(--text-main);">沿地铁新城至旧城退界拆墙，</span>
+    <span class="label" style="left:918px;top:222px;font-size:14px;color:var(--text-main);">引入西河夜风直达东侧。</span>
+
+    <span class="label" style="left:918px;top:280px;font-size:15px;font-weight:700;color:var(--primary);">二、屋顶高反射与透水</span>
+    <span class="label" style="left:918px;top:306px;font-size:14px;color:var(--text-main);">港区厂房涂覆浅色隔热涂层，</span>
+    <span class="label" style="left:918px;top:330px;font-size:14px;color:var(--text-main);">旧城街巷优先换装透水铺装。</span>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 六城区 19:00–23:00 逐时地表温度矩阵，单位 °C。</span>
+    <span class="num">06 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

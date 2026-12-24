@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #0F172A;
+  --accent: #00A3A6;
+  --accent-dark: #0E7490;
+  --accent-light: #22D3EE;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F6F8FA;
+  --bg-surface-tint: #F2F8F9;
+  --bg-dark: #0B0E14;
+  --text-main: #1E293B;
+  --text-light: #64748B;
+  --grid-line: #E2E8F0;
+  --data-muted: #94A3B8;
+  --data-neg: #DC2626;
+  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif;
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 60px 72px 40px 72px; gap: 20px;
+  background: var(--bg-dark); color: #F8FAFC; font-family: var(--font-family);
+}
+.bg-horizon-svg { position: absolute; inset: 0; width: 1280px; height: 720px; pointer-events: none; z-index: 0; }
+.slide-main, .slide-footer { position: relative; z-index: 1; }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.cover-hero { padding-top: 44px; max-width: 900px; }
+.horizon-tick { width: 44px; height: 2px; background: var(--accent-light); margin-bottom: 26px; }
+h1 { font-size: 44px; font-weight: 600; line-height: 1.22; letter-spacing: -0.025em; color: #FFFFFF; margin: 0 0 20px 0; }
+.subtitle { font-size: 15.5px; line-height: 1.65; color: #94A3B8; margin: 0; max-width: 720px; }
+.horizon-line { height: 1px; width: 100%; background: linear-gradient(90deg, var(--accent-light) 0%, rgba(34,211,238,0.28) 38%, rgba(255,255,255,0.06) 100%); margin-bottom: 24px; }
+.cover-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.cover-kpis > div:not(:first-child) { border-left: 1px solid rgba(255,255,255,0.12); padding-left: 24px; }
+.kpi-label { font-size: 12px; color: #94A3B8; font-weight: 500; margin-bottom: 8px; }
+.kpi-label.focal { color: var(--accent-light); font-weight: 600; }
+.kpi-num { font-size: 36px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: #FFFFFF; line-height: 1.08; margin-bottom: 6px; }
+.kpi-num .unit { font-size: 14px; font-weight: 400; color: #94A3B8; margin-left: 3px; }
+.kpi-note { font-size: 12px; color: rgba(255,255,255,0.52); }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: rgba(255,255,255,0.45); }
+</style>
+</head>
+<body>
+<div class="slide cover">
+  <svg class="bg-horizon-svg" viewBox="0 0 1280 720" fill="none">
+    <defs>
+      <radialGradient id="nio-glow-1" cx="78%" cy="28%" r="42%">
+        <stop offset="0%" stop-color="#00A3A6" stop-opacity="0.14"/>
+        <stop offset="100%" stop-color="#0B0E14" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="1280" height="720" fill="url(#nio-glow-1)"/>
+    <g stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1">
+      <line x1="880" y1="0" x2="880" y2="720"/>
+      <line x1="1080" y1="0" x2="1080" y2="720"/>
+      <line x1="720" y1="220" x2="1280" y2="220"/>
+    </g>
+  </svg>
+  <main class="slide-main">
+    <div class="cover-hero">
+      <div class="horizon-tick"></div>
+      <h1>稀疏时序融合叠加 INT8 混合量化，<br>Banyan 3.2 智驾端到端时延压降至 94ms</h1>
+      <p class="subtitle">智能驾驶工程中心 2026 Q4 版本门禁评审。在单颗神玑 NX9031 平台实现全场景城市领航端到端部署，算力余量回升至 32%。</p>
+    </div>
+    <div>
+      <div class="horizon-line"></div>
+      <div class="cover-kpis">
+        <div>
+          <div class="kpi-label focal">端到端 P99 推理时延</div>
+          <div class="kpi-num">94<span class="unit">ms</span></div>
+          <div class="kpi-note">较上代 168ms 压缩 -44.0%</div>
+        </div>
+        <div>
+          <div class="kpi-label">单芯片等效算力占用</div>
+          <div class="kpi-num">68<span class="unit">%</span></div>
+          <div class="kpi-note">预留 32% 主动安全冗余</div>
+        </div>
+        <div>
+          <div class="kpi-label">城区 MPI 接管里程</div>
+          <div class="kpi-num">480<span class="unit">km</span></div>
+          <div class="kpi-note">较 Banyan 3.1 提升 +62%</div>
+        </div>
+        <div>
+          <div class="kpi-label">核心门禁通过率</div>
+          <div class="kpi-num">11/12<span class="unit">项</span></div>
+          <div class="kpi-note">仅极端暴雨检出项待收口</div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 智能驾驶平台工程评审 · 2026 Q4</span>
+    <span>01 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #141923;
+  --accent: #8C1D2C;
+  --accent-light: #B83244;
+  --bg-base: #FFFFFF;
+  --bg-surface: #FAF9F7;
+  --table-header: #F3F1ED;
+  --text-main: #1F242D;
+  --text-light: #5C6470;
+  --grid-line: #E5E1DA;
+  --data-muted: #9CA3AF;
+  --data-neg: #64748B;
+  --font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 56px 68px 40px 68px; gap: 20px;
+  background: var(--primary); color: #FFFFFF; font-family: var(--font-sans);
+}
+.cover-bg-svg { position: absolute; right: 0; top: 0; width: 480px; height: 720px; pointer-events: none; z-index: 0; }
+.slide-main, .slide-footer { position: relative; z-index: 1; }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.cover-hero { padding-top: 48px; max-width: 860px; }
+.cover-accent-rule { width: 48px; height: 2.5px; background: var(--accent-light); margin-bottom: 26px; }
+.slide.cover h1 {
+  font-family: var(--font-serif); font-size: 41px; font-weight: 700; line-height: 1.25;
+  color: #FFFFFF; margin: 0 0 20px 0; letter-spacing: -0.015em;
+}
+.slide.cover .subtitle {
+  font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.74); margin: 0; max-width: 720px; font-weight: 400;
+}
+.cover-kpis {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;
+  padding-top: 26px; border-top: 1px solid rgba(255,255,255,0.16);
+}
+.cover-kpis > div:not(:first-child) {
+  border-left: 1px solid rgba(255,255,255,0.14);
+  padding-left: 24px;
+}
+.kpi-label { font-size: 12px; color: rgba(255,255,255,0.62); font-weight: 500; margin-bottom: 8px; letter-spacing: 0.02em; }
+.kpi-num {
+  font-family: var(--font-sans); font-variant-numeric: tabular-nums;
+  font-size: 34px; font-weight: 600; color: #FFFFFF; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 6px;
+}
+.kpi-num.focal { color: #F2A3AD; }
+.kpi-num .unit { font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.72); margin-left: 3px; }
+.kpi-note { font-size: 12px; color: rgba(255,255,255,0.56); }
+.slide-footer {
+  flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center;
+  padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.12);
+  font-size: 12px; color: rgba(255,255,255,0.52);
+}
+</style>
+</head>
+<body>
+<div class="slide cover">
+  <svg class="cover-bg-svg" viewBox="0 0 480 720" fill="none">
+    <g stroke="#FFFFFF" stroke-opacity="0.065" stroke-width="1">
+      <line x1="120" y1="0" x2="120" y2="720"/>
+      <line x1="280" y1="0" x2="280" y2="720"/>
+      <line x1="420" y1="0" x2="420" y2="720"/>
+      <line x1="0" y1="180" x2="480" y2="180"/>
+      <line x1="0" y1="360" x2="480" y2="360"/>
+      <line x1="0" y1="540" x2="480" y2="540"/>
+      <line x1="120" y1="180" x2="280" y2="360" stroke-opacity="0.045"/>
+    </g>
+  </svg>
+  <main class="slide-main">
+    <div class="cover-hero">
+      <div class="cover-accent-rule"></div>
+      <h1>增配优先级私募信贷与基建夹层，组合目标净回报可稳健提升至 12.6%</h1>
+      <p class="subtitle">恒信资管 2027 年度另类信贷资产配置与风险预算策略。在基准利率高位回落周期中，通过直接借贷利差与严格第一顺位抵押条款锁定超额风险调整回报。</p>
+    </div>
+    <div class="cover-kpis">
+      <div>
+        <div class="kpi-label">拟配置另类信贷规模</div>
+        <div class="kpi-num">85<span class="unit">亿元</span></div>
+        <div class="kpi-note">占母基金总配置 28%</div>
+      </div>
+      <div>
+        <div class="kpi-label">目标 LP 净内部收益率</div>
+        <div class="kpi-num focal">12.6<span class="unit">%</span></div>
+        <div class="kpi-note">较投资级债高 +340 bps</div>
+      </div>
+      <div>
+        <div class="kpi-label">第一顺位抵押占比</div>
+        <div class="kpi-num">82<span class="unit">%</span></div>
+        <div class="kpi-note">平均 LTV 严控在 48% 以下</div>
+      </div>
+      <div>
+        <div class="kpi-label">压力情景年化违约损失</div>
+        <div class="kpi-num">0.65<span class="unit">%</span></div>
+        <div class="kpi-note">低于公开高收益债 1.4pp</div>
+      </div>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 恒信资产管理投委会年度配置报告 · 2026 Q4</span>
+    <span>01 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

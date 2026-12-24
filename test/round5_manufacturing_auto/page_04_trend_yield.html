@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #18181B;
+  --accent: #B45309;
+  --accent-light: #D97706;
+  --bg-base: #FFFFFF;
+  --bg-surface: #FAFAFA;
+  --table-header: #F4F4F5;
+  --text-main: #27272A;
+  --text-light: #52525B;
+  --grid-line: #E4E4E7;
+  --data-muted: #A1A1AA;
+  --data-neg: #52525B;
+  --font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 46px 64px 36px 64px; gap: 18px;
+  background: var(--bg-base); color: var(--text-main); font-family: var(--font-sans);
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 14px; border-bottom: 1px solid var(--grid-line); position: relative; }
+.slide-header::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 44px; height: 2px; background: var(--accent); }
+h1 { font-family: var(--font-serif); font-size: 25.5px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.26; }
+p.lead { font-size: 13.5px; line-height: 1.5; color: var(--text-light); margin: 0; }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; }
+.asym-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 44px; align-items: stretch; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--grid-line); }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-unit { font-size: 12px; color: var(--text-light); }
+.kpi-callout { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--grid-line); display: flex; gap: 32px; }
+.kc-lbl { font-size: 12px; color: var(--text-light); margin-bottom: 4px; }
+.kc-val { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: var(--primary); line-height: 1.08; }
+.kc-val.focal { color: var(--accent); }
+.kc-val .unit { font-size: 13px; font-weight: 400; color: var(--text-light); margin-left: 2px; }
+.note-item { margin-bottom: 14px; }
+.note-item h2 { font-family: var(--font-serif); font-size: 16px; font-weight: 700; color: var(--primary); margin: 0 0 5px 0; }
+.note-item p { font-size: 13.5px; line-height: 1.58; color: var(--text-main); margin: 0; }
+.takeaway-bar {
+  margin-top: auto; background: var(--bg-surface); border-top: 1px solid var(--grid-line); border-bottom: 1px solid var(--grid-line);
+  padding: 11px 18px; display: flex; align-items: baseline; gap: 14px;
+  font-size: 13px; line-height: 1.5; color: var(--text-main);
+}
+.takeaway-bar .tag { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; padding-right: 12px; border-right: 1px solid var(--grid-line); }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>自研 SiC 封测良率已爬坡至 96.4%，超越行业均值 4.2 个百分点</h1>
+    <p class="lead">2025 Q1–2027 Q2 功率模块直通良率 (FPY) 演进曲线。在线超声无损检测与银烧结温度闭环将报废率压降至 3.6% 以下。</p>
+  </header>
+  <main class="slide-main">
+    <div class="asym-grid">
+      <section>
+        <div class="exhibit-head">
+          <span class="exhibit-title">800V SiC 功率模块量产直通良率 (FPY) 走势</span>
+          <span class="exhibit-unit">单位：% · 季度模拟良率</span>
+        </div>
+        <!-- Plot: x=50..550 (6 points: 25Q1, 25Q3, 26Q1, 26Q3, 27Q1E, 27Q3E -> step=100px) -->
+        <!-- Y-axis: 80% at y=300, 100% at y=40 -> 1% = 13px -->
+        <svg viewBox="0 0 690 340" style="width:100%; height:auto; display:block;">
+          <!-- Layer 1: Grid -->
+          <line x1="48" y1="300" x2="555" y2="300" stroke="#18181B" stroke-width="1.2"/>
+          <line x1="48" y1="235" x2="555" y2="235" stroke="#E4E4E7" stroke-width="1"/>
+          <line x1="48" y1="170" x2="555" y2="170" stroke="#E4E4E7" stroke-width="1"/>
+          <line x1="48" y1="105" x2="555" y2="105" stroke="#E4E4E7" stroke-width="1"/>
+          <line x1="48" y1="40" x2="555" y2="40" stroke="#E4E4E7" stroke-width="1"/>
+
+          <text x="38" y="304" text-anchor="end" font-size="11.5" fill="#52525B">80%</text>
+          <text x="38" y="239" text-anchor="end" font-size="11.5" fill="#52525B">85%</text>
+          <text x="38" y="174" text-anchor="end" font-size="11.5" fill="#52525B">90%</text>
+          <text x="38" y="109" text-anchor="end" font-size="11.5" fill="#52525B">95%</text>
+          <text x="38" y="44" text-anchor="end" font-size="11.5" fill="#52525B">100%</text>
+
+          <!-- In-house curve: 88.2(193.4), 91.0(157), 93.4(125.8), 95.1(103.7), 96.4(86.8), 97.2(76.4) -->
+          <!-- Industry avg:   86.5(215.5), 88.0(196), 89.6(175.2), 91.0(157),   92.2(141.4), 93.0(131) -->
+          <polygon points="50,193.4 150,157 250,125.8 350,103.7 450,86.8 550,76.4 550,131 450,141.4 350,157 250,175.2 150,196 50,215.5" fill="#B45309" fill-opacity="0.065"/>
+
+          <!-- Layer 2: Lines -->
+          <polyline points="50,215.5 150,196 250,175.2 350,157 450,141.4 550,131" fill="none" stroke="#A1A1AA" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <polyline points="50,193.4 150,157 250,125.8 350,103.7 450,86.8 550,76.4" fill="none" stroke="#B45309" stroke-width="2.5"/>
+
+          <circle cx="450" cy="86.8" r="3.5" fill="#FFFFFF" stroke="#B45309" stroke-width="2"/>
+          <circle cx="550" cy="76.4" r="4" fill="#B45309"/>
+          <circle cx="550" cy="131" r="3.5" fill="#A1A1AA"/>
+
+          <!-- Gap bracket at 27Q1E (x=450) -->
+          <line x1="450" y1="93" x2="450" y2="136" stroke="#B45309" stroke-width="1.2"/>
+          <rect x="380" y="106" width="64" height="18" fill="#FFFFFF" fill-opacity="0.92"/>
+          <text x="442" y="119" text-anchor="end" font-size="12" font-weight="700" fill="#B45309">+4.2 pp</text>
+
+          <!-- Layer 3: Direct End Labels -->
+          <text x="562" y="74" font-size="13" font-weight="700" fill="#B45309">自研封装 97.2%</text>
+          <text x="562" y="89" font-size="11.5" fill="#52525B">双面银烧结产线</text>
+
+          <text x="562" y="129" font-size="12.5" font-weight="600" fill="#52525B">行业均值 93.0%</text>
+          <text x="562" y="144" font-size="11.5" fill="#A1A1AA">Tier-1 公开水平</text>
+
+          <!-- X ticks -->
+          <text x="50" y="324" text-anchor="middle" font-size="12" fill="#52525B">25 Q1</text>
+          <text x="150" y="324" text-anchor="middle" font-size="12" fill="#52525B">25 Q3</text>
+          <text x="250" y="324" text-anchor="middle" font-size="12" fill="#52525B">26 Q1</text>
+          <text x="350" y="324" text-anchor="middle" font-size="12" fill="#52525B">26 Q3</text>
+          <text x="450" y="324" text-anchor="middle" font-size="12" font-weight="700" fill="#18181B">27 Q1E</text>
+          <text x="550" y="324" text-anchor="middle" font-size="12" fill="#52525B">27 Q3E</text>
+        </svg>
+      </section>
+      <section>
+        <div class="exhibit-head">
+          <span class="exhibit-title">制造良率壁垒来源</span>
+          <span class="exhibit-unit">工艺护城河</span>
+        </div>
+        <div class="kpi-callout">
+          <div>
+            <div class="kc-lbl">单颗模块良率收益</div>
+            <div class="kc-val focal">-145<span class="unit">元</span></div>
+          </div>
+          <div>
+            <div class="kc-lbl">产线节拍 OEE</div>
+            <div class="kc-val">86.5<span class="unit">%</span></div>
+          </div>
+        </div>
+        <div class="note-item">
+          <h2>银烧结空洞率控制在 1.5% 以内</h2>
+          <p>引入 100% 在线 X-Ray 与超声扫描，在灌封前拦截微裂纹，将高价值裸芯片的后端报废损耗削减 62%。</p>
+        </div>
+        <div class="note-item">
+          <h2>全自动产线具备跨洲快速复制能力</h2>
+          <p>常州母厂已将 32 道封测工艺参数数字化封版，可直接作为标准黑盒产线整体平移至匈牙利工厂。</p>
+        </div>
+      </section>
+    </div>
+    <div class="takeaway-bar">
+      <span class="tag">制造判断</span>
+      <span>自研封测线已跨越爬坡亏损期，良率优势叠加折旧摊薄，将于 2027 Q2 起正式转为正向毛利贡献中心。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 星驰功率半导体制造工程部 2025–2027 产线追踪统计</span>
+    <span>04 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

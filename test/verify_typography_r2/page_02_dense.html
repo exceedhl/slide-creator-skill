@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>高密工程门禁表</title>
+<style>
+:root {
+  --primary: #0F172A;
+  --accent: #00A3A6;
+  --accent-dark: #0E7490;
+  --accent-light: #22D3EE;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F6F8FA;
+  --bg-surface-tint: #F2F8F9;
+  --bg-dark: #0B0E14;
+  --text-main: #1E293B;
+  --text-light: #64748B;
+  --grid-line: #E2E8F0;
+  --data-muted: #94A3B8;
+  --data-neg: #DC2626;
+  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif;
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 46px 64px 36px 64px; gap: 18px; border-radius: 0;
+  font-family: var(--font-family); background: var(--bg-base); color: var(--text-main);
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 10px; position: relative; }
+.horizon-tick { width: 32px; height: 2px; background: var(--accent); margin-bottom: 10px; }
+h1 { margin: 0 0 6px 0; font-size: 26px; font-weight: 700; color: var(--primary); letter-spacing: -0.02em; line-height: 1.25; }
+p.lead { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-light); }
+/* 高密度门禁页：正文 13.5px，表格 12.5px */
+p, li { font-size: 13.5px; line-height: 1.58; color: var(--text-main); margin: 0 0 8px 0; }
+strong { color: var(--primary); font-weight: 600; }
+.kpi-num { font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 18px; }
+.kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-bottom: 14px; border-bottom: 1px solid var(--grid-line); }
+.kpi-strip > div:not(:first-child) { border-left: 1px solid var(--grid-line); padding-left: 22px; }
+.split-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.38fr 0.72fr; gap: 40px; align-items: start; }
+.sec-title { font-size: 14.5px; font-weight: 700; color: var(--primary); margin: 0 0 10px 0; display: flex; justify-content: space-between; align-items: baseline; }
+.sec-unit { font-size: 12px; font-weight: 400; color: var(--text-light); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { background: var(--bg-surface); text-align: left; padding: 9px 12px; font-size: 12.5px; font-weight: 600; color: var(--primary); border-bottom: 1.5px solid var(--primary); }
+td { border-bottom: 1px solid var(--grid-line); padding: 9px 12px; font-size: 12.5px; line-height: 1.45; color: var(--text-main); }
+th.num-col, td.num-col { text-align: right; }
+th.status-col, td.status-col { padding-left: 22px; }
+tr.focus-row td { background: var(--bg-surface-tint); font-weight: 600; color: var(--primary); }
+.status { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 500; }
+.dot { width: 7px; height: 7px; display: inline-block; flex: 0 0 auto; }
+.dot.pass { background: var(--accent); }
+.dot.fail { background: var(--data-neg); }
+.dot.pending { background: var(--data-muted); }
+.notes { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.notes li { padding-top: 10px; border-top: 1px solid var(--grid-line); margin: 0; }
+.notes li:first-child { padding-top: 0; border-top: none; }
+.note-h { font-size: 13.5px; font-weight: 600; color: var(--primary); margin-bottom: 4px; }
+.nio-summary { background: var(--bg-surface-tint); padding: 12px 18px; display: flex; align-items: baseline; gap: 14px; font-size: 13.5px; line-height: 1.5; color: var(--text-main); margin-top: auto; }
+.nio-summary .tag { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <div class="horizon-tick"></div>
+    <h1>六项核心门禁中五项已达标，仅电池均温策略延后至下一班车</h1>
+    <p class="lead">高密度工程门禁页（正文 13.5px / 表格 12.5px · 35°C 高温台架与吐鲁番路试复核）</p>
+  </header>
+  <main class="slide-main">
+    <section class="kpi-strip">
+      <div>
+        <div style="font-size:12px; color:var(--text-light); margin-bottom:4px;">01 / 座舱预冷时间</div>
+        <div class="kpi-num" style="font-size:32px; color:var(--accent);">4.5<span style="font-size:13px; font-weight:400; color:var(--text-light); margin-left:3px;">分钟</span></div>
+      </div>
+      <div>
+        <div style="font-size:12px; color:var(--text-light); margin-bottom:4px;">02 / 电池模组温差</div>
+        <div class="kpi-num" style="font-size:32px; color:var(--data-neg);">3.2<span style="font-size:13px; font-weight:400; color:var(--text-light); margin-left:3px;">°C</span></div>
+      </div>
+      <div>
+        <div style="font-size:12px; color:var(--text-light); margin-bottom:4px;">03 / 巡航压缩机功耗</div>
+        <div class="kpi-num" style="font-size:32px; color:var(--primary);">1.8<span style="font-size:13px; font-weight:400; color:var(--text-light); margin-left:3px;">kW</span></div>
+      </div>
+      <div>
+        <div style="font-size:12px; color:var(--text-light); margin-bottom:4px;">04 / 故障诊断覆盖</div>
+        <div class="kpi-num" style="font-size:32px; color:var(--primary);">12<span style="font-size:13px; font-weight:400; color:var(--text-light); margin-left:3px;">项</span></div>
+      </div>
+    </section>
+
+    <div class="split-body">
+      <section>
+        <div class="sec-title"><span>NT3.2 冻结门禁核查清单</span><span class="sec-unit">台架 + 路试双口径</span></div>
+        <table>
+          <thead>
+            <tr>
+              <th>门禁指标</th>
+              <th class="num-col">目标上限</th>
+              <th class="num-col">实测均值</th>
+              <th class="status-col">核查状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="focus-row">
+              <td>35°C 座舱暴晒预冷至 24°C</td>
+              <td class="num-col">4.8 min</td>
+              <td class="num-col">4.5 min</td>
+              <td class="status-col"><span class="status"><span class="dot pass"></span>通过</span></td>
+            </tr>
+            <tr>
+              <td>120 km/h 巡航压缩机均值功耗</td>
+              <td class="num-col">2.0 kW</td>
+              <td class="num-col">1.8 kW</td>
+              <td class="status-col"><span class="status"><span class="dot pass"></span>通过</span></td>
+            </tr>
+            <tr>
+              <td>快充末端电池模组最大温差</td>
+              <td class="num-col">2.8 °C</td>
+              <td class="num-col" style="color:var(--data-neg); font-weight:600;">3.2 °C</td>
+              <td class="status-col"><span class="status"><span class="dot fail"></span>延至 NT3.3</span></td>
+            </tr>
+            <tr>
+              <td>电子膨胀阀阶跃响应超调量</td>
+              <td class="num-col">5.0 %</td>
+              <td class="num-col">3.4 %</td>
+              <td class="status-col"><span class="status"><span class="dot pass"></span>通过</span></td>
+            </tr>
+            <tr>
+              <td>热泵四通阀冷媒切换噪声</td>
+              <td class="num-col">42.0 dB</td>
+              <td class="num-col">39.6 dB</td>
+              <td class="status-col"><span class="status"><span class="dot pass"></span>通过</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <div class="sec-title"><span>关键偏差解释</span><span class="sec-unit">工程归因</span></div>
+        <ul class="notes">
+          <li>
+            <div class="note-h">预冷算法提前收敛</div>
+            <p>新增前馈太阳辐射补偿后，压缩机无需满载振荡，预冷耗时缩短 0.3 分钟且未增加额外噪声。</p>
+          </li>
+          <li>
+            <div class="note-h">快充均温受限于水泵标定</div>
+            <p>末端冷板流量分配在 4C 峰值下仍有 0.4°C 偏高，需要配合新版阀体曲线在 NT3.3 一并验证。</p>
+          </li>
+          <li>
+            <div class="note-h">不影响现行量产安全边界</div>
+            <p>实测 3.2°C 远低于热失控预警阈值，保持 NT3.1 成熟保护策略即可平稳交付。</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="nio-summary">
+      <span class="tag">门禁决议</span>
+      <span>批准 NT3.2 按既定窗口冻结预冷、功耗与噪声标定包；电池均温优化转入 NT3.3 候车验证。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 整车热管理台架与软件门禁记录</span>
+    <span>02 / 04</span>
+  </footer>
+</div>
+</body>
+</html>

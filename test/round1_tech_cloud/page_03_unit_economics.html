@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #051C2C;
+  --accent: #0077C8;
+  --accent-light: #00A3E0;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F8FAFC;
+  --table-header: #F1F5F9;
+  --text-main: #1E293B;
+  --text-light: #52637A;
+  --grid-line: #E2E8F0;
+  --font-serif: "Georgia", "Songti SC", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 48px 56px; gap: 20px;
+  background: var(--bg-base); color: var(--text-main); font-family: var(--font-sans);
+}
+.slide-header, .slide-footer { flex: 0 0 auto; }
+.slide-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+h1 { font-family: var(--font-serif); font-size: 26px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.25; }
+h2 { font-family: var(--font-serif); font-size: 18px; font-weight: 700; margin: 0 0 10px 0; color: var(--primary); }
+p.lead { font-size: 13.5px; line-height: 1.5; color: var(--text-light); margin: 0; }
+p, li { font-size: 12.5px; line-height: 1.55; color: var(--text-light); margin: 0 0 10px 0; }
+strong { color: var(--text-main); }
+.num { font-family: var(--font-serif); font-size: 22px; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 8px; display: inline-block; }
+.bar-list { display: flex; flex-direction: column; gap: 16px; margin: 18px 0; }
+.bar-row { display: grid; grid-template-columns: 140px 1fr 64px; align-items: center; gap: 12px; }
+.bar-label { font-size: 12.5px; color: var(--text-main); }
+.bar-track { height: 18px; background: var(--bg-surface); position: relative; }
+.bar-fill { height: 100%; background: var(--primary); }
+.bar-fill.accent { background: var(--accent); }
+.bar-val { font-size: 12.5px; font-weight: 700; color: var(--text-main); text-align: right; }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+th { background: var(--table-header); text-align: left; padding: 10px 12px; font-size: 12.5px; font-weight: 700; color: var(--primary); border-bottom: 2px solid var(--primary); }
+td { border-bottom: 1px solid var(--grid-line); padding: 11px 12px; font-size: 12px; line-height: 1.5; color: var(--text-main); }
+tr:last-child td { border-bottom: 1px solid var(--primary); }
+.slide-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>72% 的调用请求属于简单任务，路由分级可直接削减 38% 推理成本</h1>
+    <p class="lead">按任务复杂度拆解当前大模型 API 调用分布。统一路由至旗舰大模型造成了严重的算力过配。</p>
+  </header>
+  <main class="slide-main">
+    <section>
+      <span class="num">01</span>
+      <h2>各场景调用量占比与模型适配度</h2>
+      <p>文档摘要、字段提取与常规问答占总 Token 消耗的 72%，轻量蒸馏模型即可达到 98% 以上可用率。</p>
+      <div class="bar-list">
+        <div class="bar-row">
+          <div class="bar-label">文档摘要与归类</div>
+          <div class="bar-track"><div class="bar-fill accent" style="width:38%;"></div></div>
+          <div class="bar-val">38%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">结构化字段提取</div>
+          <div class="bar-track"><div class="bar-fill accent" style="width:21%;"></div></div>
+          <div class="bar-val">21%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">知识库单轮问答</div>
+          <div class="bar-track"><div class="bar-fill" style="width:13%;"></div></div>
+          <div class="bar-val">13%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">跨文档多步推理</div>
+          <div class="bar-track"><div class="bar-fill" style="width:19%;"></div></div>
+          <div class="bar-val">19%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">代码与复杂分析</div>
+          <div class="bar-track"><div class="bar-fill" style="width:9%;"></div></div>
+          <div class="bar-val">9%</div>
+        </div>
+      </div>
+      <p>当前所有请求无差别路由至旗舰模型，单百万 Token 综合成本高达 28.4 元，远高于行业最优路由水平。</p>
+    </section>
+    <section>
+      <span class="num">02</span>
+      <h2>三级动态路由方案的成本测算</h2>
+      <p>引入语义网关实现意图分级，配合高频提示词缓存，单百万 Token 综合成本可压降至 17.6 元。</p>
+      <table>
+        <thead>
+          <tr><th>路由层级</th><th>承接流量</th><th>单位成本</th><th>准确率</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>L1 语义缓存命中</td><td>18%</td><td>1.2 元/M</td><td>99.5%</td></tr>
+          <tr><td>L2 轻量蒸馏模型</td><td>54%</td><td>8.5 元/M</td><td>98.1%</td></tr>
+          <tr><td>L3 旗舰推理模型</td><td>28%</td><td>46.0 元/M</td><td>99.2%</td></tr>
+          <tr><td><strong>加权综合</strong></td><td><strong>100%</strong></td><td><strong>17.6 元/M</strong></td><td><strong>98.7%</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:14px;">仅推理架构优化一项，即可在不触动客户价格的前提下，将 AI 模块毛利率由 54.2% 抬升至 62.6%（+8.4 个百分点）。</p>
+    </section>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 平台架构部 2026 Q3 线上流量采样（N=1.4 亿次调用）</span>
+    <span>03 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

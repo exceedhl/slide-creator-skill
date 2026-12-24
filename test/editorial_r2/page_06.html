@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>封底宣言</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #171717;
+      --accent: #D92B04;
+      --accent-light: #F97316;
+      --accent-soft: rgba(217, 43, 4, 0.07);
+      --bg-base: #FAF8F4;
+      --bg-surface: #F2EFE9;
+      --bg-dark: #161615;
+      --text-main: #2A2927;
+      --text-light: #6B6863;
+      --grid-line: #DDD8CE;
+      --font-serif: "Playfair Display", "Baskerville", "Georgia", "Source Han Serif CN", "Songti SC", serif;
+      --font-sans: "Inter", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-family: var(--font-sans);
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      background: var(--bg-base); color: var(--text-main);
+      font-family: var(--font-family);
+      padding: 56px 68px 36px; gap: 0;
+      border-radius: 0; box-shadow: none;
+    }
+    .slide-header, .slide-footer { flex: 0 0 auto; position: relative; z-index: 1; }
+    .slide-main { flex: 1; min-height: 0; position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 12px; margin: 0;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent);
+    }
+    .eyebrow::before { content: ""; width: 20px; height: 1px; background: var(--accent); flex: 0 0 auto; }
+    .display-title {
+      font-family: var(--font-serif); font-size: 48px; font-weight: 600;
+      letter-spacing: -0.02em; line-height: 1.14; margin: 0; color: var(--primary);
+    }
+    .display-title em { font-style: italic; font-weight: 500; color: var(--accent); }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      padding-top: 14px; border-top: 1px solid var(--grid-line);
+      font-size: 12px; color: var(--text-light); letter-spacing: 0.03em; line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide cover">
+    <header class="slide-header" style="display:flex; justify-content:space-between; align-items:center;">
+      <p class="eyebrow">KUNSTHALLE · 2026</p>
+      <span style="font-size:12px; letter-spacing:0.14em; color:var(--text-light);">CLOSING NOTE</span>
+    </header>
+    <main class="slide-main" style="display:grid; grid-template-columns:1.5fr 1fr; gap:48px; align-items:center;">
+      <div>
+        <h1 class="display-title">
+          网格先于装饰，<br>比例先于收藏。<br><em>城市先于展墙。</em>
+        </h1>
+        <p style="margin:24px 0 0; font-size:18px; line-height:1.7; max-width:640px;">
+          Grid before ornament. Proportion before the collection. The city before the wall.
+        </p>
+      </div>
+      <div style="border-top:1px solid var(--primary); padding-top:16px; align-self:center;">
+        <p style="margin:0 0 10px; font-size:12px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent);">展览刊记 · Colophon</p>
+        <p style="margin:0; font-size:16px; line-height:1.7; color:var(--text-main);">KUNSTHALLE 2026</p>
+        <p style="margin:6px 0 0; font-size:15px; line-height:1.65; color:var(--text-light);">设计评审与建筑展陈提案</p>
+        <p style="margin:14px 0 0; font-size:15px; line-height:1.65; color:var(--text-main);">2026.03.18 — 2026.06.28</p>
+        <p style="margin:6px 0 0; font-size:15px; line-height:1.65; color:var(--text-light);">Basel Kunsthalle · 公共展厅</p>
+        <p style="margin:14px 0 0; font-size:13px; line-height:1.6; color:var(--text-light);">内部评审刊印 · 尺度均为示意</p>
+      </div>
+    </main>
+    <footer class="slide-footer">
+      <div>
+        <div>KUNSTHALLE 2026 · 展陈与公共空间评审委员会</div>
+        <div>© 2026 KUNSTHALLE. 内部提案刊印 · 数字均为示意。</div>
+      </div>
+      <span>06 / 06</span>
+    </footer>
+  </div>
+</body>
+</html>

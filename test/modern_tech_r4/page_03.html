@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FORMA 01 · Distortion Curve</title>
+  <style>
+    :root {
+      --primary: #F5F3EF;
+      --accent: #FB923C;
+      --accent-light: #FDBA74;
+      --accent-soft: rgba(251, 146, 60, 0.13);
+      --accent-border: rgba(251, 146, 60, 0.26);
+      --accent-glow: rgba(251, 146, 60, 0.06);
+      --bg-base: #141312;
+      --bg-surface: #1E1D1B;
+      --bg-surface-2: #272522;
+      --text-main: #D6D3CD;
+      --text-light: #9A958C;
+      --border: rgba(245, 243, 239, 0.09);
+      --specular: rgba(245, 243, 239, 0.08);
+      --grid-line: rgba(245, 243, 239, 0.08);
+      --card-shadow: inset 0 1px 0 var(--specular), 0 14px 32px -16px rgba(0, 0, 0, 0.6);
+      --data-pos: #4ADE80;
+      --data-neg: #FB7185;
+      --data-muted: #9A958C;
+      --font-family: "Helvetica Neue", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", "JetBrains Mono NL", Menlo, monospace;
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      background: var(--bg-base); color: var(--text-main);
+      font-family: var(--font-family);
+      -webkit-font-smoothing: antialiased;
+      padding: 46px 56px 34px; gap: 18px;
+    }
+    .slide-header, .slide-footer { flex: 0 0 auto; }
+    .slide-main { flex: 1; min-height: 0; }
+    h1 {
+      margin: 0; font-size: 32px; font-weight: 600;
+      letter-spacing: -0.03em; line-height: 1.12; color: var(--primary);
+    }
+    h1 .muted { color: var(--text-light); font-weight: 500; }
+    .lead { margin: 8px 0 0; font-size: 15.5px; line-height: 1.52; letter-spacing: -0.008em; color: var(--text-light); max-width: 920px; }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--text-light); letter-spacing: 0.04em;
+    }
+    .split-62 {
+      display: grid; grid-template-columns: 1.63fr 1fr; gap: 36px; height: 100%; min-height: 0;
+    }
+    .chart-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+    .exhibit-head {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 8px;
+    }
+    .exhibit-title { font-size: 14px; font-weight: 600; color: var(--primary); }
+    .legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-light); letter-spacing: 0.02em; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 16px; height: 2px; display: inline-block; }
+    .swatch.now { background: var(--accent); height: 2.5px; }
+    .swatch.prev { background: repeating-linear-gradient(90deg, rgba(154,149,140,0.6) 0 4px, transparent 4px 7px); }
+    .chart-geometry { width: 100%; height: 392px; display: block; }
+    .chart-labels {
+      position: relative; list-style: none; margin: 4px 0 0; padding: 0;
+      height: 20px; font-size: 12px; color: var(--text-light); letter-spacing: 0.04em;
+    }
+    .chart-labels li { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+    .insight-pane { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+    .insight { padding: 18px 0; border-bottom: 1px solid var(--grid-line); }
+    .insight:first-child { padding-top: 0; }
+    .insight:last-child { border-bottom: 0; }
+    .insight h2 { margin: 0 0 8px; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; color: var(--primary); }
+    .insight p { margin: 0; font-size: 15.5px; line-height: 1.52; letter-spacing: -0.008em; color: var(--text-main); }
+    .insight strong { color: var(--accent-light); font-weight: 600; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <header class="slide-header">
+      <h1>Distortion stays flat, <span class="muted">even as the room gets louder</span></h1>
+      <p class="lead">THD versus listening level. FORMA 01 holds a low, even curve; the previous chassis climbs once the room passes 85 dB.</p>
+    </header>
+    <main class="slide-main">
+      <div class="split-62">
+        <section class="chart-pane">
+          <div class="exhibit-head">
+            <div class="exhibit-title">THD · unit %</div>
+            <div class="legend">
+              <span><i class="swatch now"></i>FORMA 01</span>
+              <span><i class="swatch prev"></i>FORMA 00</span>
+            </div>
+          </div>
+          <svg class="chart-geometry" viewBox="0 0 720 400" aria-hidden="true">
+            <defs>
+              <linearGradient id="p03FormaArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <line x1="52" y1="36" x2="52" y2="340" stroke="rgba(245,243,239,0.06)" stroke-width="1"/>
+            <line x1="52" y1="340" x2="688" y2="340" stroke="rgba(245,243,239,0.10)" stroke-width="1.2"/>
+            <line x1="52" y1="264" x2="688" y2="264" stroke="rgba(245,243,239,0.06)" stroke-width="1"/>
+            <line x1="52" y1="188" x2="688" y2="188" stroke="rgba(245,243,239,0.06)" stroke-width="1"/>
+            <line x1="52" y1="112" x2="688" y2="112" stroke="rgba(245,243,239,0.06)" stroke-width="1"/>
+            <line x1="52" y1="36" x2="688" y2="36" stroke="rgba(245,243,239,0.06)" stroke-width="1"/>
+            <text x="44" y="344" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="Helvetica Neue, sans-serif">0</text>
+            <text x="44" y="268" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="Helvetica Neue, sans-serif">0.16</text>
+            <text x="44" y="192" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="Helvetica Neue, sans-serif">0.32</text>
+            <text x="44" y="116" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="Helvetica Neue, sans-serif">0.48</text>
+            <text x="44" y="40" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="Helvetica Neue, sans-serif">0.64</text>
+            <path d="M92,338 L230,337 L368,336 L506,333 L644,330 L644,340 L92,340 Z" fill="url(#p03FormaArea)"/>
+            <polyline fill="none" stroke="rgba(154,149,140,0.6)" stroke-width="1.5" stroke-dasharray="6 5"
+              points="92,302 230,283 368,240 506,160 644,46"/>
+            <polyline fill="none" stroke="var(--accent)" stroke-width="2.5"
+              points="92,338 230,337 368,336 506,333 644,330"/>
+            <circle cx="92" cy="302" r="3.2" fill="var(--data-muted)"/>
+            <circle cx="230" cy="283" r="3.2" fill="var(--data-muted)"/>
+            <circle cx="368" cy="240" r="3.2" fill="var(--data-muted)"/>
+            <circle cx="506" cy="160" r="3.2" fill="var(--data-muted)"/>
+            <circle cx="644" cy="46" r="3.2" fill="var(--data-muted)"/>
+            <circle cx="92" cy="338" r="4" fill="var(--accent)"/>
+            <circle cx="230" cy="337" r="4" fill="var(--accent)"/>
+            <circle cx="368" cy="336" r="4" fill="var(--accent)"/>
+            <circle cx="506" cy="333" r="4" fill="var(--accent)"/>
+            <circle cx="644" cy="330" r="4" fill="var(--accent)"/>
+            <line x1="644" y1="36" x2="644" y2="340" stroke="var(--accent-border)" stroke-width="1" stroke-dasharray="3 4"/>
+            <rect x="548" y="168" width="86" height="28" rx="8" fill="var(--bg-surface)" stroke="var(--accent-border)"/>
+            <text x="591" y="187" text-anchor="middle" fill="var(--accent-light)" font-size="13" font-weight="600" font-family="Helvetica Neue, sans-serif">-96%</text>
+            <text x="656" y="42" fill="var(--text-light)" font-size="13" font-family="Helvetica Neue, sans-serif">0.62</text>
+            <text x="656" y="324" fill="var(--accent-light)" font-size="13" font-family="Helvetica Neue, sans-serif">0.022</text>
+          </svg>
+          <ul class="chart-labels">
+            <li style="left:12.78%;">70 dB</li>
+            <li style="left:31.94%;">80 dB</li>
+            <li style="left:51.11%;">85 dB</li>
+            <li style="left:70.28%;">90 dB</li>
+            <li style="left:89.44%;">95 dB</li>
+          </ul>
+        </section>
+        <aside class="insight-pane">
+          <article class="insight">
+            <h2>The loud end stays clean</h2>
+            <p>At 95 dB, THD falls from <strong>0.62%</strong> to <strong>0.022%</strong>, a <strong>-96%</strong> delta. The previous chassis becomes audible; FORMA 01 does not.</p>
+          </article>
+          <article class="insight">
+            <h2>The curve is the product</h2>
+            <p>A flat distortion line means the enclosure, crossover, and driver were tuned together, not corrected after the fact.</p>
+          </article>
+          <article class="insight">
+            <h2>Service does not cost fidelity</h2>
+            <p>Front-access modules keep the same measured THD after a driver swap. Repair is part of the acoustic spec.</p>
+          </article>
+        </aside>
+      </div>
+    </main>
+    <footer class="slide-footer">
+      <span>Illustrative data · anechoic sample · x-axis listening level, y-axis THD (%) · not a published SLA</span>
+      <span style="font-family:var(--font-mono);">03 / 06</span>
+    </footer>
+  </div>
+</body>
+</html>

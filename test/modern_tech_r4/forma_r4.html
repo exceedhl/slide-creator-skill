@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORMA 01 — Modern Tech R4</title>
+    
+    <style>
+        body {
+            background-color: #f0f0f0; /* Default background outside slides */
+            padding: 40px 0;           /* Top/bottom padding for the whole page */
+            display: flex;
+            flex-direction: column;
+            align-items: center;       /* Center slides horizontally */
+            gap: 40px;                 /* Gap between slides */
+            margin: 0;
+        }
+        .slide {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Optional: add a shadow to make slides pop */
+            margin: 0 !important;      /* Override individual slide margins */
+        }
+        @media print {
+            body { background: #fff !important; padding: 0 !important; gap: 0 !important; }
+            .slide { box-shadow: none !important; margin: 0 !important; page-break-after: always; }
+        }
+/* Global Boilerplate Injected */
+
+    :root {
+      --border-default: #E2E8F0;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      margin: 0;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      /* background stays on the page so each slide can set its own */
+    }
+
+/* Slide Specific CSS */
+
+/* from: page_01.html (scoped) */
+#slide-auto-1593695688{--primary: #F5F3EF;--accent: #FB923C;--accent-light: #FDBA74;--accent-soft: rgba(251, 146, 60, 0.13);--accent-border: rgba(251, 146, 60, 0.26);--accent-glow: rgba(251, 146, 60, 0.06);--bg-base: #141312;--bg-surface: #1E1D1B;--bg-surface-2: #272522;--text-main: #D6D3CD;--text-light: #9A958C;--border: rgba(245, 243, 239, 0.09);--specular: rgba(245, 243, 239, 0.08);--grid-line: rgba(245, 243, 239, 0.08);--card-shadow: inset 0 1px 0 var(--specular), 0 14px 32px -16px rgba(0, 0, 0, 0.6);--data-pos: #4ADE80;--data-neg: #FB7185;--font-family: "Helvetica Neue", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;--font-mono: "SF Mono", ui-monospace, "JetBrains Mono", "JetBrains Mono NL", Menlo, monospace}
+#slide-auto-1593695688.slide,#slide-auto-1593695688.slide *,#slide-auto-1593695688.slide *::before,#slide-auto-1593695688.slide *::after{box-sizing:border-box}
+#slide-auto-1593695688.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family);-webkit-font-smoothing:antialiased}
+#slide-auto-1593695688.slide.cover{padding:56px 72px 36px;gap:0;justify-content:space-between}
+#slide-auto-1593695688 .slide-header{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center}
+#slide-auto-1593695688 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:24px}
+#slide-auto-1593695688 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light);letter-spacing:0.04em}
+#slide-auto-1593695688 .pill{display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:4px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-border);font-size:12px;font-weight:500;letter-spacing:0.04em}
+#slide-auto-1593695688 .status-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;flex:0 0 auto}
+#slide-auto-1593695688 .hero-title{margin:0;font-size:68px;font-weight:600;letter-spacing:-0.038em;line-height:1.04;color:var(--primary);max-width:940px}
+#slide-auto-1593695688 .hero-title .muted{color:var(--text-light);font-weight:500}
+#slide-auto-1593695688 .hero-lead{margin:0;font-size:19px;line-height:1.5;letter-spacing:-0.008em;color:var(--text-light);max-width:640px}
+#slide-auto-1593695688 .meta-kicker{font-family:var(--font-mono);font-size:12px;color:var(--text-light);letter-spacing:0.04em}
+#slide-auto-1593695688 .cover-foot{display:flex;flex-direction:column;gap:20px}
+#slide-auto-1593695688 .cover-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-top:20px;border-top:1px solid var(--grid-line)}
+#slide-auto-1593695688 .cover-specs .spec-k{font-family:var(--font-mono);font-size:12px;color:var(--text-light);margin-bottom:6px;letter-spacing:0.04em}
+#slide-auto-1593695688 .cover-specs .spec-v{font-size:15px;font-weight:500;color:var(--primary)}
+
+/* from: page_02.html (scoped) */
+#slide-auto-1622324839{--primary: #F5F3EF;--accent: #FB923C;--accent-light: #FDBA74;--accent-soft: rgba(251, 146, 60, 0.13);--accent-border: rgba(251, 146, 60, 0.26);--accent-glow: rgba(251, 146, 60, 0.06);--bg-base: #141312;--bg-surface: #1E1D1B;--bg-surface-2: #272522;--text-main: #D6D3CD;--text-light: #9A958C;--border: rgba(245, 243, 239, 0.09);--specular: rgba(245, 243, 239, 0.08);--grid-line: rgba(245, 243, 239, 0.08);--card-shadow: inset 0 1px 0 var(--specular), 0 14px 32px -16px rgba(0, 0, 0, 0.6);--data-pos: #4ADE80;--data-neg: #FB7185;--font-family: "Helvetica Neue", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;--font-mono: "SF Mono", ui-monospace, "JetBrains Mono", "JetBrains Mono NL", Menlo, monospace}
+#slide-auto-1622324839.slide,#slide-auto-1622324839.slide *,#slide-auto-1622324839.slide *::before,#slide-auto-1622324839.slide *::after{box-sizing:border-box}
+#slide-auto-1622324839.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family);-webkit-font-smoothing:antialiased;padding:46px 56px 34px;gap:20px}
+#slide-auto-1622324839 .slide-header,#slide-auto-1622324839 .slide-footer{flex:0 0 auto}
+#slide-auto-1622324839 .slide-main{flex:1;min-height:0}
+#slide-auto-1622324839 h1{margin:0;font-size:34px;font-weight:600;letter-spacing:-0.03em;line-height:1.12;color:var(--primary)}
+#slide-auto-1622324839 h1 .muted{color:var(--text-light);font-weight:500}
+#slide-auto-1622324839 h2{margin:0;font-size:19px;font-weight:600;letter-spacing:-0.015em;color:var(--primary);line-height:1.3}
+#slide-auto-1622324839 .lead{margin:8px 0 0;font-size:15.5px;line-height:1.52;letter-spacing:-0.008em;color:var(--text-light);max-width:860px}
+#slide-auto-1622324839 .kpi-num{font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-0.035em;line-height:1.02;color:var(--primary)}
+#slide-auto-1622324839 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light);letter-spacing:0.04em}
+#slide-auto-1622324839 .pill{display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:4px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-border);font-size:12px;font-weight:500;letter-spacing:0.04em}
+#slide-auto-1622324839 .bento-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--card-shadow);padding:22px 24px;display:flex;flex-direction:column;gap:12px;min-height:0}
+#slide-auto-1622324839 .bento-card.accent-tint{background:linear-gradient(160deg,var(--accent-soft) 0%,var(--bg-surface) 62%)}
+#slide-auto-1622324839 .status-badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500}
+#slide-auto-1622324839 .status-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;flex:0 0 auto}
+#slide-auto-1622324839 .status-dot.pos{background:var(--data-pos)}
+#slide-auto-1622324839 .hero-copy{margin:0;font-size:15px;line-height:1.52;letter-spacing:-0.008em;color:var(--text-light)}
+#slide-auto-1622324839 .compare-panel{background:var(--bg-surface-2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+#slide-auto-1622324839 .compare-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--text-light);letter-spacing:0.02em}
+#slide-auto-1622324839 .compare-head strong{color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+#slide-auto-1622324839 .bar-meta{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+#slide-auto-1622324839 .bar-track{height:6px;background:rgba(245,243,239,0.08);border-radius:999px;overflow:hidden}
+#slide-auto-1622324839 .bar-fill{height:100%;border-radius:999px}
+#slide-auto-1622324839 .aux-kicker{font-size:13px;font-weight:600;color:var(--text-light);letter-spacing:0.02em}
+#slide-auto-1622324839 .aux-note{margin:0;font-size:14.5px;line-height:1.5;letter-spacing:-0.008em;color:var(--text-light)}
+
+/* from: page_03.html (scoped) */
+#slide-auto-1650953990{--primary: #F5F3EF;--accent: #FB923C;--accent-light: #FDBA74;--accent-soft: rgba(251, 146, 60, 0.13);--accent-border: rgba(251, 146, 60, 0.26);--accent-glow: rgba(251, 146, 60, 0.06);--bg-base: #141312;--bg-surface: #1E1D1B;--bg-surface-2: #272522;--text-main: #D6D3CD;--text-light: #9A958C;--border: rgba(245, 243, 239, 0.09);--specular: rgba(245, 243, 239, 0.08);--grid-line: rgba(245, 243, 239, 0.08);--card-shadow: inset 0 1px 0 var(--specular), 0 14px 32px -16px rgba(0, 0, 0, 0.6);--data-pos: #4ADE80;--data-neg: #FB7185;--data-muted: #9A958C;--font-family: "Helvetica Neue", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;--font-mono: "SF Mono", ui-monospace, "JetBrains Mono", "JetBrains Mono NL", Menlo, monospace}
+#slide-auto-1650953990.slide,#slide-auto-1650953990.slide *,#slide-auto-1650953990.slide *::before,#slide-auto-1650953990.slide *::after{box-sizing:border-box}
+#slide-auto-1650953990.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family);-webkit-font-smoothing:antialiased;padding:46px 56px 34px;gap:18px}
+#slide-auto-1650953990 .slide-header,#slide-auto-1650953990 .slide-footer{flex:0 0 auto}
+#slide-auto-1650953990 .slide-main{flex:1;min-height:0}
+#slide-auto-1650953990 h1{margin:0;font-size:32px;font-weight:600;letter-spacing:-0.03em;line-height:1.12;color:var(--primary)}
+#slide-auto-1650953990 h1 .muted{color:var(--text-light);font-weight:500}
+#slide-auto-1650953990 .lead{margin:8px 0 0;font-size:15.5px;line-height:1.52;letter-spacing:-0.008em;color:var(--text-light);max-width:920px}
+#slide-auto-1650953990 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light);letter-spacing:0.04em}
+#slide-auto-1650953990 .split-62{display:grid;grid-template-columns:1.63fr 1fr;gap:36px;height:100%;min-height:0}
+#slide-auto-1650953990 .chart-pane{display:flex;flex-direction:column;min-width:0;min-height:0}
+#slide-auto-1650953990 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:8px}
+#slide-auto-1650953990 .exhibit-title{font-size:14px;font-weight:600;color:var(--primary)}
+#slide-auto-1650953990 .legend{display:flex;gap:16px;font-size:12px;color:var(--text-light);letter-spacing:0.02em}
+#slide-auto-1650953990 .legend span{display:inline-flex;align-items:center;gap:6px}
+#slide-auto-1650953990 .swatch{width:16px;height:2px;display:inline-block}
+#slide-auto-1650953990 .swatch.now{background:var(--accent);height:2.5px}
+#slide-auto-1650953990 .swatch.prev{background:repeating-linear-gradient(90deg,rgba(154,149,140,0.6)0 4px,transparent 4px 7px)}
+#slide-auto-1650953990 .chart-geometry{width:100%;height:392px;display:block}
+#slide-auto-1650953990 .chart-labels{position:relative;list-style:none;margin:4px 0 0;padding:0;height:20px;font-size:12px;color:var(--text-light);letter-spacing:0.04em}
+#slide-auto-1650953990 .chart-labels li{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+#slide-auto-1650953990 .insight-pane{display:flex;flex-direction:column;justify-content:center;min-width:0}
+#slide-auto-1650953990 .insight{padding:18px 0;border-bottom:1px solid var(--grid-line)}
+#slide-auto-1650953990 .insight:first-child{padding-top:0}
+#slide-auto-1650953990 .insight:last-child{border-bottom:0}
+#slide-auto-1650953990 .insight h2{margin:0 0 8px;font-size:18px;font-weight:600;letter-spacing:-0.015em;color:var(--primary)}
+#slide-auto-1650953990 .insight p{margin:0;font-size:15.5px;line-height:1.52;letter-spacing:-0.008em;color:var(--text-main)}
+#slide-auto-1650953990 .insight strong{color:var(--accent-light);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* from: page_04.html (scoped) */
+#slide-auto-1679583141{--primary: #1C1917;--accent: #EA580C;--accent-light: #FB923C;--accent-soft: rgba(234, 88, 12, 0.08);--accent-border: rgba(234, 88, 12, 0.24);--accent-glow: rgba(234, 88, 12, 0.06);--bg-base: #F6F4EF;--bg-surface: #FFFFFF;--bg-surface-2: #EDE9E0;--text-main: #44403C;--text-light: #78716C;--border: rgba(28, 25, 23, 0.08);--specular: rgba(255, 255, 255, 0.95);--grid-line: rgba(28, 25, 23, 0.07);--card-shadow: 0 1px 2px rgba(28, 25, 23, 0.03), 0 12px 28px -12px rgba(28, 25, 23, 0.06);--data-pos: #3F6F62;--data-neg: #C2410C;--font-family: "Avenir Next", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif}
+#slide-auto-1679583141.slide,#slide-auto-1679583141.slide *,#slide-auto-1679583141.slide *::before,#slide-auto-1679583141.slide *::after{box-sizing:border-box}
+#slide-auto-1679583141.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family);-webkit-font-smoothing:antialiased;padding:46px 56px 34px;gap:20px}
+#slide-auto-1679583141 .slide-header,#slide-auto-1679583141 .slide-footer{flex:0 0 auto}
+#slide-auto-1679583141 .slide-main{flex:1;min-height:0}
+#slide-auto-1679583141 h1{margin:0;font-size:32px;font-weight:600;letter-spacing:-0.025em;line-height:1.16;color:var(--primary)}
+#slide-auto-1679583141 h1 .muted{color:var(--text-light);font-weight:500}
+#slide-auto-1679583141 h2{margin:0;font-size:19px;font-weight:600;letter-spacing:-0.015em;color:var(--primary);line-height:1.3}
+#slide-auto-1679583141 .lead{margin:8px 0 0;font-size:15.5px;line-height:1.62;color:var(--text-light);max-width:860px}
+#slide-auto-1679583141 .kpi-num{font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-0.035em;line-height:1.02;color:var(--primary)}
+#slide-auto-1679583141 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+#slide-auto-1679583141 .pill{display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:4px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-border);font-size:12px;font-weight:500;letter-spacing:0.02em}
+#slide-auto-1679583141 .bento-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--card-shadow);padding:22px 24px;display:flex;flex-direction:column;gap:12px;min-height:0}
+#slide-auto-1679583141 .bento-card.accent-tint{background:linear-gradient(160deg,var(--accent-soft) 0%,var(--bg-surface) 62%)}
+#slide-auto-1679583141 .status-badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500}
+#slide-auto-1679583141 .status-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;flex:0 0 auto}
+#slide-auto-1679583141 .status-dot.pos{background:var(--data-pos)}
+#slide-auto-1679583141 .hero-copy{margin:0;font-size:15px;line-height:1.62;color:var(--text-light)}
+#slide-auto-1679583141 .compare-panel{background:rgba(255,255,255,0.78);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+#slide-auto-1679583141 .compare-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--text-light)}
+#slide-auto-1679583141 .compare-head strong{color:var(--accent);font-weight:600}
+#slide-auto-1679583141 .bar-meta{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+#slide-auto-1679583141 .bar-track{height:6px;background:var(--bg-surface-2);border-radius:999px;overflow:hidden}
+#slide-auto-1679583141 .bar-fill{height:100%;border-radius:999px}
+#slide-auto-1679583141 .aux-kicker{font-size:13px;font-weight:600;color:var(--text-light)}
+#slide-auto-1679583141 .aux-note{margin:0;font-size:14.5px;line-height:1.55;color:var(--text-light)}
+
+/* from: page_05.html (scoped) */
+#slide-auto-1708212292{--primary: #1C1917;--accent: #EA580C;--accent-light: #FB923C;--accent-soft: rgba(234, 88, 12, 0.08);--accent-border: rgba(234, 88, 12, 0.24);--accent-glow: rgba(234, 88, 12, 0.06);--bg-base: #F6F4EF;--bg-surface: #FFFFFF;--bg-surface-2: #EDE9E0;--text-main: #44403C;--text-light: #78716C;--border: rgba(28, 25, 23, 0.08);--specular: rgba(255, 255, 255, 0.95);--grid-line: rgba(28, 25, 23, 0.07);--card-shadow: 0 1px 2px rgba(28, 25, 23, 0.03), 0 12px 28px -12px rgba(28, 25, 23, 0.06);--data-pos: #3F6F62;--data-neg: #C2410C;--charcoal: #141312;--charcoal-primary: #F5F3EF;--charcoal-text: #D6D3CD;--charcoal-muted: #9A958C;--charcoal-accent: #FDBA74;--charcoal-line: rgba(245, 243, 239, 0.10);--font-family: "Avenir Next", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif}
+#slide-auto-1708212292.slide,#slide-auto-1708212292.slide *,#slide-auto-1708212292.slide *::before,#slide-auto-1708212292.slide *::after{box-sizing:border-box}
+#slide-auto-1708212292.slide{width:1280px;height:720px;overflow:hidden;position:relative;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family);-webkit-font-smoothing:antialiased}
+#slide-auto-1708212292.slide.split-bleed{padding:0;gap:0;display:grid}
+#slide-auto-1708212292.slide.split-bleed.bleed-right{grid-template-columns:1.85fr 1fr}
+#slide-auto-1708212292 .bleed-pane-light{background:var(--bg-base);padding:46px 40px 36px 56px;display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0}
+#slide-auto-1708212292 .bleed-pane-dark{background:var(--charcoal);color:var(--charcoal-primary);padding:46px 44px 36px 40px;display:flex;flex-direction:column;gap:16px;min-width:0;min-height:0}
+#slide-auto-1708212292 .bleed-pane-light h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-0.025em;line-height:1.22;color:var(--primary)}
+#slide-auto-1708212292 .bleed-pane-light h1 .muted{color:var(--text-light);font-weight:500}
+#slide-auto-1708212292 .pane-lead{margin:8px 0 0;font-size:14.5px;line-height:1.55;color:var(--text-light)}
+#slide-auto-1708212292 .arch{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:8px}
+#slide-auto-1708212292 .arch-layer{display:grid;grid-template-columns:88px 1fr;gap:12px;align-items:center}
+#slide-auto-1708212292 .layer-name{font-size:12px;font-weight:600;color:var(--text-light)}
+#slide-auto-1708212292 .layer-mods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#slide-auto-1708212292 .mod{background:var(--bg-surface);border:1px solid var(--border);border-radius:12px;padding:11px 12px 10px}
+#slide-auto-1708212292 .mod b{display:block;font-size:14.5px;font-weight:600;color:var(--primary)}
+#slide-auto-1708212292 .mod span{display:block;margin-top:3px;font-size:12px;line-height:1.4;color:var(--text-light)}
+#slide-auto-1708212292 .focus-box{background:var(--accent-soft);border:1px dashed var(--accent-border);border-radius:14px;padding:14px 16px}
+#slide-auto-1708212292 .focus-tag{margin:0 0 10px;font-size:12px;font-weight:600;color:var(--accent)}
+#slide-auto-1708212292 .arch-links{display:grid;grid-template-columns:88px 1fr;gap:12px;height:20px}
+#slide-auto-1708212292 .arch-links .arrows{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#slide-auto-1708212292 .arch-links svg{width:100%;height:20px;display:block}
+#slide-auto-1708212292 .slide-footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+#slide-auto-1708212292 .bleed-pane-dark .slide-footer{color:var(--charcoal-muted)}
+#slide-auto-1708212292 .dark-kicker{font-size:12px;font-weight:600;color:var(--charcoal-accent)}
+#slide-auto-1708212292 .bleed-pane-dark h2{margin:10px 0 0;font-size:26px;font-weight:600;letter-spacing:-0.025em;line-height:1.2;color:var(--charcoal-primary)}
+#slide-auto-1708212292 .dark-num{font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-0.035em;line-height:1.02;color:#FFFFFF;font-size:56px}
+#slide-auto-1708212292 .dark-num span{font-size:18px;font-weight:500;color:var(--charcoal-muted);margin-left:4px}
+#slide-auto-1708212292 .dark-copy{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--charcoal-muted)}
+#slide-auto-1708212292 .dark-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+#slide-auto-1708212292 .dark-list li{font-size:15.5px;line-height:1.55;color:var(--charcoal-text)}
+#slide-auto-1708212292 .dark-list strong{color:var(--charcoal-primary);font-weight:600}
+#slide-auto-1708212292 .dark-specs{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;padding-top:16px;border-top:1px solid var(--charcoal-line)}
+#slide-auto-1708212292 .dark-specs .spec-k{font-size:12px;color:var(--charcoal-muted);margin-bottom:4px}
+#slide-auto-1708212292 .dark-specs .spec-v{font-size:14px;font-weight:500;color:var(--charcoal-primary)}
+
+/* from: page_06.html (scoped) */
+#slide-auto-1736841443{--primary: #1C1917;--accent: #EA580C;--accent-light: #FB923C;--accent-soft: rgba(234, 88, 12, 0.08);--accent-border: rgba(234, 88, 12, 0.24);--accent-glow: rgba(234, 88, 12, 0.06);--bg-base: #F6F4EF;--bg-surface: #FFFFFF;--bg-surface-2: #EDE9E0;--text-main: #44403C;--text-light: #78716C;--border: rgba(28, 25, 23, 0.08);--specular: rgba(255, 255, 255, 0.95);--grid-line: rgba(28, 25, 23, 0.07);--card-shadow: 0 1px 2px rgba(28, 25, 23, 0.03), 0 12px 28px -12px rgba(28, 25, 23, 0.06);--data-pos: #3F6F62;--data-neg: #C2410C;--font-family: "Avenir Next", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif}
+#slide-auto-1736841443.slide,#slide-auto-1736841443.slide *,#slide-auto-1736841443.slide *::before,#slide-auto-1736841443.slide *::after{box-sizing:border-box}
+#slide-auto-1736841443.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family);-webkit-font-smoothing:antialiased;padding:46px 56px 34px;gap:18px}
+#slide-auto-1736841443 .slide-header,#slide-auto-1736841443 .slide-footer{flex:0 0 auto}
+#slide-auto-1736841443 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:18px}
+#slide-auto-1736841443 h1{margin:0;font-size:30px;font-weight:600;letter-spacing:-0.025em;line-height:1.16;color:var(--primary)}
+#slide-auto-1736841443 h1 .muted{color:var(--text-light);font-weight:500}
+#slide-auto-1736841443 .lead{margin:8px 0 0;font-size:15px;line-height:1.55;color:var(--text-light)}
+#slide-auto-1736841443 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+#slide-auto-1736841443 .kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-bottom:16px;border-bottom:1px solid var(--grid-line)}
+#slide-auto-1736841443 .kpi-strip>div:not(:first-child){border-left:1px solid var(--grid-line);padding-left:22px}
+#slide-auto-1736841443 .kpi-label{font-size:12.5px;font-weight:600;color:var(--text-light)}
+#slide-auto-1736841443 .kpi-num{margin-top:8px;font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-0.035em;line-height:1.02;color:var(--primary);font-size:36px}
+#slide-auto-1736841443 .kpi-num.focus{color:var(--accent)}
+#slide-auto-1736841443 .kpi-num span{font-size:15px;font-weight:500;color:var(--text-light);margin-left:3px}
+#slide-auto-1736841443 .kpi-note{margin-top:6px;font-size:12.5px;color:var(--text-light)}
+#slide-auto-1736841443 .surface-panel{flex:0 0 auto;background:var(--bg-surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--card-shadow);padding:18px 24px}
+#slide-auto-1736841443 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#slide-auto-1736841443 th{text-align:left;padding:11px 14px;font-size:12.5px;font-weight:600;color:var(--text-light);border-bottom:1px solid var(--border)}
+#slide-auto-1736841443 td{padding:14px 16px;font-size:13.5px;line-height:1.45;color:var(--text-main);border-bottom:1px solid var(--grid-line)}
+#slide-auto-1736841443 tr:last-child td{border-bottom:none}
+#slide-auto-1736841443 th.num,#slide-auto-1736841443 td.num{text-align:right}
+#slide-auto-1736841443 th.status-col,#slide-auto-1736841443 td.status-col{padding-left:24px}
+#slide-auto-1736841443 tr.highlight td{color:var(--primary);font-weight:600;background:var(--accent-soft)}
+#slide-auto-1736841443 tr.highlight td .status-pos{color:var(--data-pos)}
+#slide-auto-1736841443 .status-badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500}
+#slide-auto-1736841443 .status-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;flex:0 0 auto}
+#slide-auto-1736841443 .status-dot.pos{background:var(--data-pos)}
+#slide-auto-1736841443 .status-pos{color:var(--data-pos)}
+#slide-auto-1736841443 .takeaway{margin:14px 0 0;font-size:14.5px;line-height:1.55;color:var(--text-main)}
+
+    </style>
+</head>
+<body>
+
+<!-- from: page_01.html -->
+<div id="slide-auto-1593695688" class="slide cover">
+    <header class="slide-header">
+      <span class="pill"><span class="status-dot"></span>FORMA 01 · ACOUSTIC SYSTEM</span>
+      <span class="meta-kicker">INDUSTRIAL DESIGN REVIEW</span>
+    </header>
+    <main class="slide-main">
+      <h1 class="hero-title">
+        Less, but quieter.<br>
+        <span class="muted">A modular system for rooms that listen.</span>
+      </h1>
+      <p class="hero-lead">
+        Bead-blasted aluminum, wool absorbers, and a serviceable chassis. Every surface is tuned for decades of quiet clarity.
+      </p>
+    </main>
+    <div class="cover-foot">
+      <section class="cover-specs">
+        <div>
+          <div class="spec-k">01 / ENCLOSURE</div>
+          <div class="spec-v">4.2 mm Bead-Blasted Aluminum</div>
+        </div>
+        <div>
+          <div class="spec-k">02 / DISTORTION</div>
+          <div class="spec-v">0.004% THD at Reference Output</div>
+        </div>
+        <div>
+          <div class="spec-k">03 / SERVICEABILITY</div>
+          <div class="spec-v">100% Modular · Zero Adhesive</div>
+        </div>
+      </section>
+      <footer class="slide-footer">
+        <span>FORMA Lab · Munich &amp; Copenhagen · Illustrative specs</span>
+        <span style="font-family:var(--font-mono);">01 / 06</span>
+      </footer>
+    </div>
+  </div>
+
+<!-- from: page_02.html -->
+<div id="slide-auto-1622324839" class="slide">
+    <header class="slide-header">
+      <h1>The chassis stays quiet, <span class="muted">so the room can speak</span></h1>
+      <p class="lead">A serviceable acoustic core: lower distortion, shorter decay, and a cabinet that can be opened without adhesive.</p>
+    </header>
+    <main class="slide-main" style="display:grid; grid-template-columns:1.65fr 1fr 1fr; grid-template-rows:1fr 1fr; gap:16px;">
+      <section class="bento-card accent-tint" style="grid-row:1 / 3; justify-content:space-between;">
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <span class="pill">Acoustic core</span>
+          <h2 style="font-size:22px;">Reference distortion, held flat</h2>
+          <p class="hero-copy">The driver, crossover, and enclosure are tuned as one assembly. Distortion stays below the previous generation even at high listening levels.</p>
+        </div>
+        <div class="compare-panel">
+          <div class="compare-head">
+            <span>THD at 90 dB reference</span>
+            <strong>-96%</strong>
+          </div>
+          <div>
+            <div class="bar-meta">
+              <span style="color:var(--primary); font-weight:600;">FORMA 01</span>
+              <span style="color:var(--accent); font-weight:600; font-variant-numeric:tabular-nums;">0.014%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:4%; background:var(--accent);"></div></div>
+          </div>
+          <div>
+            <div class="bar-meta">
+              <span style="color:var(--text-light);">FORMA 00 baseline</span>
+              <span style="color:var(--text-light); font-variant-numeric:tabular-nums;">0.38%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%; background:rgba(154, 149, 140, 0.45);"></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="kpi-num" style="font-size:56px; color:var(--accent);">0.004<span style="font-size:18px; font-weight:500; color:var(--text-light); margin-left:4px;">%</span></div>
+          <div style="font-size:13px; color:var(--text-light); margin-top:4px;">THD at reference output · anechoic sample, illustrative</div>
+        </div>
+      </section>
+      <section class="bento-card" style="justify-content:center;">
+        <div class="aux-kicker">Decay time</div>
+        <div class="kpi-num" style="font-size:44px;">0.42<span style="font-size:16px; color:var(--text-light); margin-left:3px;">s</span></div>
+        <p class="aux-note">RT60 in a 48 m² treated listening room</p>
+      </section>
+      <section class="bento-card" style="justify-content:center;">
+        <div class="aux-kicker">Absorption</div>
+        <div class="kpi-num" style="font-size:44px;">0.86<span style="font-size:16px; color:var(--text-light); margin-left:2px;">NRC</span></div>
+        <p class="aux-note">Wool panel average across speech bands</p>
+      </section>
+      <section class="bento-card" style="grid-column:2 / 4; justify-content:center;">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px;">
+          <h2>Serviceable, adhesive-free assembly</h2>
+          <span class="status-badge" style="color:var(--data-pos);"><span class="status-dot pos"></span>Field repairable</span>
+        </div>
+        <p class="aux-note" style="font-size:15px; max-width:620px;">
+          Drivers, baffles, and wool modules unbolt from the front. No glue line, no sealed cavity, no discarded chassis.
+        </p>
+      </section>
+    </main>
+    <footer class="slide-footer">
+      <span>Illustrative data · 48 m² treated room · anechoic THD sample · not a published SLA</span>
+      <span style="font-family:var(--font-mono);">02 / 06</span>
+    </footer>
+  </div>
+
+<!-- from: page_03.html -->
+<div id="slide-auto-1650953990" class="slide">
+    <header class="slide-header">
+      <h1>Distortion stays flat, <span class="muted">even as the room gets louder</span></h1>
+      <p class="lead">THD versus listening level. FORMA 01 holds a low, even curve; the previous chassis climbs once the room passes 85 dB.</p>
+    </header>
+    <main class="slide-main">
+      <div class="split-62">
+        <section class="chart-pane">
+          <div class="exhibit-head">
+            <div class="exhibit-title">THD · unit %</div>
+            <div class="legend">
+              <span><i class="swatch now"></i>FORMA 01</span>
+              <span><i class="swatch prev"></i>FORMA 00</span>
+            </div>
+          </div>
+          <svg class="chart-geometry" viewBox="0 0 720 400" aria-hidden="true">
+            <defs>
+              <linearGradient id="p03FormaArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.15"></stop>
+                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"></stop>
+              </linearGradient>
+            </defs>
+            <line x1="52" y1="36" x2="52" y2="340" stroke="rgba(245,243,239,0.06)" stroke-width="1"></line>
+            <line x1="52" y1="340" x2="688" y2="340" stroke="rgba(245,243,239,0.10)" stroke-width="1.2"></line>
+            <line x1="52" y1="264" x2="688" y2="264" stroke="rgba(245,243,239,0.06)" stroke-width="1"></line>
+            <line x1="52" y1="188" x2="688" y2="188" stroke="rgba(245,243,239,0.06)" stroke-width="1"></line>
+            <line x1="52" y1="112" x2="688" y2="112" stroke="rgba(245,243,239,0.06)" stroke-width="1"></line>
+            <line x1="52" y1="36" x2="688" y2="36" stroke="rgba(245,243,239,0.06)" stroke-width="1"></line>
+            <text x="44" y="344" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="Helvetica Neue, sans-serif">0</text>
+            <text x="44" y="268" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="Helvetica Neue, sans-serif">0.16</text>
+            <text x="44" y="192" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="Helvetica Neue, sans-serif">0.32</text>
+            <text x="44" y="116" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="Helvetica Neue, sans-serif">0.48</text>
+            <text x="44" y="40" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="Helvetica Neue, sans-serif">0.64</text>
+            <path d="M92,338 L230,337 L368,336 L506,333 L644,330 L644,340 L92,340 Z" fill="url(#p03FormaArea)"></path>
+            <polyline fill="none" stroke="rgba(154,149,140,0.6)" stroke-width="1.5" stroke-dasharray="6 5" points="92,302 230,283 368,240 506,160 644,46"></polyline>
+            <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="92,338 230,337 368,336 506,333 644,330"></polyline>
+            <circle cx="92" cy="302" r="3.2" fill="var(--data-muted)"></circle>
+            <circle cx="230" cy="283" r="3.2" fill="var(--data-muted)"></circle>
+            <circle cx="368" cy="240" r="3.2" fill="var(--data-muted)"></circle>
+            <circle cx="506" cy="160" r="3.2" fill="var(--data-muted)"></circle>
+            <circle cx="644" cy="46" r="3.2" fill="var(--data-muted)"></circle>
+            <circle cx="92" cy="338" r="4" fill="var(--accent)"></circle>
+            <circle cx="230" cy="337" r="4" fill="var(--accent)"></circle>
+            <circle cx="368" cy="336" r="4" fill="var(--accent)"></circle>
+            <circle cx="506" cy="333" r="4" fill="var(--accent)"></circle>
+            <circle cx="644" cy="330" r="4" fill="var(--accent)"></circle>
+            <line x1="644" y1="36" x2="644" y2="340" stroke="var(--accent-border)" stroke-width="1" stroke-dasharray="3 4"></line>
+            <rect x="548" y="168" width="86" height="28" rx="8" fill="var(--bg-surface)" stroke="var(--accent-border)"></rect>
+            <text x="591" y="187" text-anchor="middle" fill="var(--accent-light)" font-size="13" font-weight="600" font-family="Helvetica Neue, sans-serif">-96%</text>
+            <text x="656" y="42" fill="var(--text-light)" font-size="13" font-family="Helvetica Neue, sans-serif">0.62</text>
+            <text x="656" y="324" fill="var(--accent-light)" font-size="13" font-family="Helvetica Neue, sans-serif">0.022</text>
+          </svg>
+          <ul class="chart-labels">
+            <li style="left:12.78%;">70 dB</li>
+            <li style="left:31.94%;">80 dB</li>
+            <li style="left:51.11%;">85 dB</li>
+            <li style="left:70.28%;">90 dB</li>
+            <li style="left:89.44%;">95 dB</li>
+          </ul>
+        </section>
+        <aside class="insight-pane">
+          <article class="insight">
+            <h2>The loud end stays clean</h2>
+            <p>At 95 dB, THD falls from <strong>0.62%</strong> to <strong>0.022%</strong>, a <strong>-96%</strong> delta. The previous chassis becomes audible; FORMA 01 does not.</p>
+          </article>
+          <article class="insight">
+            <h2>The curve is the product</h2>
+            <p>A flat distortion line means the enclosure, crossover, and driver were tuned together, not corrected after the fact.</p>
+          </article>
+          <article class="insight">
+            <h2>Service does not cost fidelity</h2>
+            <p>Front-access modules keep the same measured THD after a driver swap. Repair is part of the acoustic spec.</p>
+          </article>
+        </aside>
+      </div>
+    </main>
+    <footer class="slide-footer">
+      <span>Illustrative data · anechoic sample · x-axis listening level, y-axis THD (%) · not a published SLA</span>
+      <span style="font-family:var(--font-mono);">03 / 06</span>
+    </footer>
+  </div>
+
+<!-- from: page_04.html -->
+<div id="slide-auto-1679583141" class="slide">
+    <header class="slide-header">
+      <h1>让房间回到自然光与安静，<span class="muted">A calmer spatial rhythm</span></h1>
+      <p class="lead">北欧低能耗采光与模块化声学饰面一起工作。停留更久，人工照明与混响同时下降。</p>
+    </header>
+    <main class="slide-main" style="display:grid; grid-template-columns:1.65fr 1fr 1fr; grid-template-rows:1fr 1fr; gap:16px;">
+      <section class="bento-card accent-tint" style="grid-row:1 / 3; justify-content:space-between;">
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <span class="pill">自然采光与声学</span>
+          <h2 style="font-size:22px;">昼光自适应，混响同步收敛</h2>
+          <p class="hero-copy">天窗漫射与羊毛吸音板按同一套模数安装。白天少开灯，夜晚仍保持可对话的安静。</p>
+        </div>
+        <div class="compare-panel">
+          <div class="compare-head">
+            <span>日间人工照明能耗对比 · Daylight load</span>
+            <strong>-46%</strong>
+          </div>
+          <div>
+            <div class="bar-meta">
+              <span style="color:var(--primary); font-weight:600;">FORMA 空间方案</span>
+              <span style="color:var(--accent); font-weight:600;">34 kWh/m²</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:54%; background:var(--accent);"></div></div>
+          </div>
+          <div>
+            <div class="bar-meta">
+              <span style="color:var(--text-light);">常规精装均值</span>
+              <span style="color:var(--text-light);">63 kWh/m²</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%; background:rgba(120, 113, 108, 0.32);"></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="kpi-num" style="font-size:54px; color:var(--accent);">46<span style="font-size:20px; font-weight:500; color:var(--text-light); margin-left:3px;">%</span></div>
+          <div style="font-size:13px; color:var(--text-light); margin-top:4px;">年均照明负荷下降 · 模拟运营口径（示意）</div>
+        </div>
+      </section>
+      <section class="bento-card" style="justify-content:center;">
+        <div class="aux-kicker">停留时长 · Dwell</div>
+        <div class="kpi-num" style="font-size:44px;">2.4<span style="font-size:16px; color:var(--text-light); margin-left:4px;">hrs</span></div>
+        <p class="aux-note">会客与阅读场景的平均停留提升</p>
+      </section>
+      <section class="bento-card" style="justify-content:center;">
+        <div class="aux-kicker">再生饰面 · Materials</div>
+        <div class="kpi-num" style="font-size:44px;">68<span style="font-size:16px; color:var(--text-light); margin-left:2px;">%</span></div>
+        <p class="aux-note">FSC 橡木与循环羊毛毡占比</p>
+      </section>
+      <section class="bento-card" style="grid-column:2 / 4; justify-content:center;">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px;">
+          <h2>可对话的公共声学 · Speech clarity</h2>
+          <span class="status-badge" style="color:var(--data-pos);"><span class="status-dot pos"></span>WELL 金级预认证</span>
+        </div>
+        <p class="aux-note" style="font-size:15px; max-width:620px;">
+          取消密集灯箱与硬质反射面，用木质导视和低位光线串联聆听、会客与阅读角。
+        </p>
+      </section>
+    </main>
+    <footer class="slide-footer">
+      <span>示意数据 · 空间体验模拟运营口径 · FORMA Nordic Studio</span>
+      <span>04 / 06</span>
+    </footer>
+  </div>
+
+<!-- from: page_05.html -->
+<div id="slide-auto-1708212292" class="slide split-bleed bleed-right">
+    <section class="bleed-pane-light">
+      <header>
+        <h1>一套模数，<span class="muted">把声学与空间装进同一层</span></h1>
+        <p class="pane-lead">体验层进入房间，声学核心处理反射，空间控制调节光与气候，材料基座负责可更换饰面。</p>
+      </header>
+      <div class="arch">
+        <div class="arch-layer">
+          <div class="layer-name">体验层</div>
+          <div class="layer-mods">
+            <div class="mod"><b>Listening</b><span>聆听与会客</span></div>
+            <div class="mod"><b>Lounge</b><span>停留与阅读</span></div>
+            <div class="mod"><b>Gallery</b><span>展示与导视</span></div>
+          </div>
+        </div>
+        <div class="arch-links">
+          <div></div>
+          <div class="arrows">
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--accent)" stroke-width="1.2"></path><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--accent)" stroke-width="1.2"></path></svg>
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--accent)" stroke-width="1.2"></path><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--accent)" stroke-width="1.2"></path></svg>
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--accent)" stroke-width="1.2"></path><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--accent)" stroke-width="1.2"></path></svg>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="layer-name">声学核心</div>
+          <div class="focus-box">
+            <div class="focus-tag">声学边界 · Acoustic Boundary</div>
+            <div class="layer-mods">
+              <div class="mod"><b>Absorber</b><span>羊毛吸音模块</span></div>
+              <div class="mod"><b>Diffuser</b><span>橡木扩散面</span></div>
+              <div class="mod"><b>Isolator</b><span>浮筑隔振层</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="arch-links">
+          <div></div>
+          <div class="arrows">
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--accent)" stroke-width="1.2"></path><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--accent)" stroke-width="1.2"></path></svg>
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--accent)" stroke-width="1.2"></path><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--accent)" stroke-width="1.2"></path></svg>
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--accent)" stroke-width="1.2"></path><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--accent)" stroke-width="1.2"></path></svg>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="layer-name">空间控制</div>
+          <div class="layer-mods">
+            <div class="mod"><b>Daylight</b><span>天窗漫射调节</span></div>
+            <div class="mod"><b>Climate</b><span>低能耗新风</span></div>
+            <div class="mod"><b>Scene</b><span>场景灯光预设</span></div>
+          </div>
+        </div>
+        <div class="arch-links">
+          <div></div>
+          <div class="arrows">
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--text-light)" stroke-width="1.2"></path><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--text-light)" stroke-width="1.2"></path></svg>
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--text-light)" stroke-width="1.2"></path><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--text-light)" stroke-width="1.2"></path></svg>
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--text-light)" stroke-width="1.2"></path><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--text-light)" stroke-width="1.2"></path></svg>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="layer-name">材料基座</div>
+          <div class="layer-mods">
+            <div class="mod"><b>Oak</b><span>FSC 橡木饰面</span></div>
+            <div class="mod"><b>Wool</b><span>循环羊毛毡</span></div>
+            <div class="mod"><b>Stone</b><span>再生水磨石</span></div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>构成示意 · 虚线框仅包裹声学核心节点</span>
+        <span></span>
+      </footer>
+    </section>
+    <aside class="bleed-pane-dark">
+      <div>
+        <div class="dark-kicker">核心结论 · Core note</div>
+        <h2>安静来自可更换的声学层，而非一次性装修。</h2>
+      </div>
+      <div>
+        <div class="dark-num">0.42<span>s</span></div>
+        <p class="dark-copy">示意：48 m² 处理房间 RT60</p>
+      </div>
+      <ul class="dark-list">
+        <li><strong>吸音可拆换。</strong> 羊毛模块按模数更换，不拆吊顶。</li>
+        <li><strong>采光先于照明。</strong> 天窗承担日间主光，灯具只做补光。</li>
+        <li><strong>材料可追溯。</strong> 橡木、羊毛与石材均有批次记录。</li>
+      </ul>
+      <div class="dark-specs">
+        <div><div class="spec-k">混响 RT60</div><div class="spec-v">0.42 s 处理房间</div></div>
+        <div><div class="spec-k">吸音 NRC</div><div class="spec-v">0.86 羊毛均值</div></div>
+        <div><div class="spec-k">照明负荷</div><div class="spec-v">-46% 日间能耗</div></div>
+        <div><div class="spec-k">再生饰面</div><div class="spec-v">68% 可追溯材料</div></div>
+      </div>
+      <footer class="slide-footer">
+        <span>FORMA 01 Spatial</span>
+        <span>05 / 06</span>
+      </footer>
+    </aside>
+  </div>
+
+<!-- from: page_06.html -->
+<div id="slide-auto-1736841443" class="slide">
+    <header class="slide-header">
+      <h1>材料与环保门禁全部通过，<span class="muted">Ready for the room</span></h1>
+      <p class="lead">面向交付房间的声学、材料、照明与可维修口径。下表为发布前冻结样本。</p>
+    </header>
+    <main class="slide-main">
+      <div class="kpi-strip">
+        <div>
+          <div class="kpi-label">参考失真 · THD</div>
+          <div class="kpi-num focus">0.004<span>%</span></div>
+          <div class="kpi-note">目标 ≤ 0.010%</div>
+        </div>
+        <div>
+          <div class="kpi-label">混响时间 · RT60</div>
+          <div class="kpi-num">0.42<span>s</span></div>
+          <div class="kpi-note">48 m² 处理房间</div>
+        </div>
+        <div>
+          <div class="kpi-label">再生饰面 · Recycled</div>
+          <div class="kpi-num">68<span>%</span></div>
+          <div class="kpi-note">橡木、羊毛与石材</div>
+        </div>
+        <div>
+          <div class="kpi-label">照明负荷下降</div>
+          <div class="kpi-num">46<span>%</span></div>
+          <div class="kpi-note">相对常规精装均值</div>
+        </div>
+      </div>
+      <section class="surface-panel">
+        <table>
+          <thead>
+            <tr>
+              <th>门禁项 · Gate</th>
+              <th>口径</th>
+              <th class="num">目标</th>
+              <th class="num">实测</th>
+              <th class="status-col">状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight">
+              <td>参考失真 THD</td>
+              <td>消声室参考输出</td>
+              <td class="num">≤ 0.010%</td>
+              <td class="num">0.004%</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>通过</span></td>
+            </tr>
+            <tr>
+              <td>混响 RT60</td>
+              <td>48 m² 处理房间</td>
+              <td class="num">≤ 0.50 s</td>
+              <td class="num">0.42 s</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>通过</span></td>
+            </tr>
+            <tr>
+              <td>再生饰面占比</td>
+              <td>可追溯批次材料</td>
+              <td class="num">≥ 60%</td>
+              <td class="num">68%</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>通过</span></td>
+            </tr>
+            <tr>
+              <td>VOC 释放</td>
+              <td>室内空气 28 天</td>
+              <td class="num">≤ 0.50 mg/m³</td>
+              <td class="num">0.18 mg/m³</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>通过</span></td>
+            </tr>
+            <tr>
+              <td>可维修指数</td>
+              <td>前开式模块更换</td>
+              <td class="num">≥ 8 / 10</td>
+              <td class="num">9.2 / 10</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>通过</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="takeaway">五项门禁全部落在目标内侧。对外承诺仍以交付文件为准，本页数字仅用于发布评审。</p>
+      </section>
+    </main>
+    <footer class="slide-footer">
+      <span>示意数据 · 样本：6 间样板房 / 2026-11 至 2026-12 冻结窗口 · 单位见表内</span>
+      <span>06 / 06</span>
+    </footer>
+  </div>
+
+
+</body>
+</html>

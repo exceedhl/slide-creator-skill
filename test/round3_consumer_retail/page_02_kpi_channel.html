@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #1C1917;
+  --accent: #C2410C;
+  --accent-light: #EA580C;
+  --bg-base: #FFFFFF;
+  --bg-surface: #FAFAF9;
+  --table-header: #F5F5F4;
+  --text-main: #292524;
+  --text-light: #57534E;
+  --grid-line: #E7E5E4;
+  --data-muted: #A8A29E;
+  --data-neg: #991B1B;
+  --font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 44px 56px 34px 56px; gap: 16px;
+  background: var(--bg-base); color: var(--text-main); font-family: var(--font-sans);
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 12px; border-bottom: 1px solid var(--grid-line); }
+h1 { font-family: var(--font-serif); font-size: 25px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.25; }
+p.lead { font-size: 13.5px; line-height: 1.48; color: var(--text-light); margin: 0; }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 18px; }
+.kpi-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;
+  padding-bottom: 16px; border-bottom: 1px solid var(--grid-line);
+}
+.kpi-cell .k-lbl { font-size: 12px; font-weight: 600; color: var(--text-light); margin-bottom: 4px; }
+.kpi-cell .kpi-num { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; color: var(--primary); line-height: 1.1; }
+.kpi-cell .kpi-num.accent { color: var(--accent); }
+.kpi-cell .kpi-num .unit { font-size: 13px; font-weight: 600; margin-left: 2px; }
+.kpi-cell .k-sub { font-size: 12px; color: var(--text-light); margin-top: 4px; }
+.split-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.32fr 0.78fr; gap: 38px; align-items: start; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 7px; margin-bottom: 10px; border-bottom: 1.5px solid var(--primary); }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-unit { font-size: 12px; color: var(--text-light); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { background: var(--table-header); text-align: left; padding: 8px 11px; font-size: 12.5px; font-weight: 700; color: var(--primary); border-bottom: 2px solid var(--primary); }
+td { border-bottom: 1px solid var(--grid-line); padding: 9px 11px; font-size: 12.5px; line-height: 1.4; color: var(--text-main); }
+th.num-col, td.num-col { text-align: right; }
+tr.total-row td { background: var(--bg-surface); font-weight: 700; color: var(--primary); border-top: 1.5px solid var(--primary); border-bottom: 1.5px solid var(--primary); }
+p { font-size: 13.5px; line-height: 1.56; color: var(--text-main); margin: 0 0 11px 0; }
+strong { color: var(--primary); font-weight: 700; }
+.takeaway-bar {
+  margin-top: auto; background: var(--bg-surface); border-top: 2px solid var(--primary);
+  padding: 11px 16px; display: flex; align-items: baseline; gap: 14px;
+  font-size: 13px; line-height: 1.48; color: var(--text-main);
+}
+.takeaway-bar .tag { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>海外 DTC 贡献 54% 的渠道利润，国内直营门店正陷入固定租金拖累</h1>
+    <p class="lead">2026 年全渠道损益结构拆解。北美与欧洲线上直营客单价高出国内 2.1 倍，而国内尾部门店持续失血。</p>
+  </header>
+  <main class="slide-main">
+    <section class="kpi-strip">
+      <div class="kpi-cell">
+        <div class="k-lbl">海外 DTC 同比增速</div>
+        <div class="kpi-num accent">+64<span class="unit">%</span></div>
+        <div class="k-sub">北美复购率达 41%</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="k-lbl">海外 DTC 渠道利润率</div>
+        <div class="kpi-num accent">24.8<span class="unit">%</span></div>
+        <div class="k-sub">高于国内直营 19.6pp</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="k-lbl">国内同店销售增速</div>
+        <div class="kpi-num">-6.8<span class="unit">%</span></div>
+        <div class="k-sub">二三线购物中心客流下滑</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="k-lbl">亏损门店数量占比</div>
+        <div class="kpi-num">28<span class="unit">%</span></div>
+        <div class="k-sub">34 家门店吞噬 0.42 亿利润</div>
+      </div>
+    </section>
+    <section class="split-body">
+      <div>
+        <div class="exhibit-head">
+          <span class="exhibit-title">2026 年分渠道营收与贡献利润表现</span>
+          <span class="exhibit-unit">模拟口径 · 单位：亿元</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>业务渠道</th><th class="num-col">营收</th><th class="num-col">同比</th><th class="num-col">毛利率</th><th class="num-col">渠道利润率</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>海外 DTC 独立站</td><td class="num-col">5.76</td><td class="num-col">+64%</td><td class="num-col">68.5%</td><td class="num-col">24.8%</td></tr>
+            <tr><td>国内电商平台</td><td class="num-col">4.65</td><td class="num-col">+11%</td><td class="num-col">56.2%</td><td class="num-col">12.4%</td></tr>
+            <tr><td>国内直营门店 (122 家)</td><td class="num-col">6.32</td><td class="num-col">-5%</td><td class="num-col">61.0%</td><td class="num-col">5.2%</td></tr>
+            <tr><td>海外买手店与批发</td><td class="num-col">1.87</td><td class="num-col">+29%</td><td class="num-col">48.0%</td><td class="num-col">16.5%</td></tr>
+            <tr class="total-row"><td>集团全渠道合计</td><td class="num-col">18.60</td><td class="num-col">+17%</td><td class="num-col">60.8%</td><td class="num-col">11.2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="exhibit-head">
+          <span class="exhibit-title">盈利分化根因诊断</span>
+          <span class="exhibit-unit">渠道结构洞察</span>
+        </div>
+        <p><strong>定价权在海外充分兑现</strong>：同等材质家居织物在欧美市场溢价显著，扣除头程海运与海外仓履约后仍保持近 25% 净利。</p>
+        <p><strong>国内门店固定费用刚性</strong>：租金与导购编制占门店营收 39%，客流一旦下滑 5% 即触发经营杠杆反向放大。</p>
+        <p><strong>SKU 过度膨胀拖累现金</strong>：过去两年盲目扩充 1,400 个季节性 SKU，导致尾货折扣率走高、周转天数拉长至 84 天。</p>
+      </div>
+    </section>
+    <div class="takeaway-bar">
+      <span class="tag">核心判断</span>
+      <span>集团已具备清晰的全球化品牌溢价能力，当前利润率偏低并非产品力问题，而是国内尾部门店与长尾 SKU 拖累所致。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 集团财务中心 2026 年度全渠道管理会计预估口径</span>
+    <span>02 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

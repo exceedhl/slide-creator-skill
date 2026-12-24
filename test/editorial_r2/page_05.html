@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>展厅参数</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #171717;
+      --accent: #D92B04;
+      --accent-light: #F97316;
+      --accent-soft: rgba(217, 43, 4, 0.07);
+      --bg-base: #FAF8F4;
+      --bg-surface: #F2EFE9;
+      --bg-dark: #161615;
+      --text-main: #2A2927;
+      --text-light: #6B6863;
+      --grid-line: #DDD8CE;
+      --font-serif: "Playfair Display", "Baskerville", "Georgia", "Source Han Serif CN", "Songti SC", serif;
+      --font-sans: "Inter", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-family: var(--font-sans);
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      background: var(--bg-base); color: var(--text-main);
+      font-family: var(--font-family);
+      padding: 50px 64px 36px; gap: 20px;
+      border-radius: 0; box-shadow: none;
+    }
+    .slide-header, .slide-footer { flex: 0 0 auto; position: relative; z-index: 1; }
+    .slide-main { flex: 1; min-height: 0; position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 12px; margin: 0 0 12px;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent);
+    }
+    .eyebrow::before { content: ""; width: 20px; height: 1px; background: var(--accent); flex: 0 0 auto; }
+    h1 {
+      font-family: var(--font-serif); font-size: 34px; font-weight: 600;
+      letter-spacing: -0.02em; line-height: 1.18; margin: 0; color: var(--primary);
+    }
+    h1 em { font-style: italic; font-weight: 500; color: var(--accent); }
+    .side-index {
+      writing-mode: vertical-rl; transform: rotate(180deg);
+      font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--text-light); border-left: 1px solid var(--grid-line); padding-left: 10px;
+      align-self: stretch; display: flex; justify-content: space-between;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      text-align: left; padding: 16px 12px 16px 0;
+      border-bottom: 1px solid var(--grid-line);
+      font-size: 15px; line-height: 1.45; vertical-align: baseline;
+    }
+    th {
+      font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-light); border-bottom: 1px solid var(--primary); padding-top: 0;
+    }
+    td.num {
+      font-family: var(--font-serif); font-size: 22px; font-weight: 500;
+      color: var(--primary); font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .editor-note {
+      padding-top: 16px; border-top: 1px solid var(--primary);
+    }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 12px; border-top: 1px solid var(--grid-line);
+      font-size: 12px; color: var(--text-light); letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <header class="slide-header">
+      <p class="eyebrow">05 / Hall Parameters</p>
+      <h1>把展厅尺度写成<em>可核对的纪律</em></h1>
+    </header>
+    <main class="slide-main" style="display:grid; grid-template-columns:28px 1.45fr 0.85fr; gap:28px; align-items:stretch;">
+      <div class="side-index">
+        <span>KUNSTHALLE</span>
+        <span>2026</span>
+      </div>
+      <div style="display:flex; flex-direction:column; justify-content:center; min-height:0;">
+        <table>
+          <thead>
+            <tr>
+              <th>参数 Parameter</th>
+              <th>取值 Value</th>
+              <th>口径 Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>悬挂模数 Hanging module</td>
+              <td class="num">1.2 m</td>
+              <td>主展厅墙面竖向节奏 · 示意</td>
+            </tr>
+            <tr>
+              <td>视平线 Eye datum</td>
+              <td class="num">1.55 m</td>
+              <td>作品中心距完成地面 · 示意</td>
+            </tr>
+            <tr>
+              <td>主通道净宽 Clear aisle</td>
+              <td class="num">2.4 m</td>
+              <td>通行与疏散共用宽度 · 示意</td>
+            </tr>
+            <tr>
+              <td>驻足带 Dwell band</td>
+              <td class="num">1.8 m</td>
+              <td>作品前观看进深 · 示意</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin:14px 0 0; font-size:12px; line-height:1.5; color:var(--text-light);">
+          来源：KUNSTHALLE 2026 设计评审内部测算。单位见表内。样本范围：主展厅标准层。全部数值为示意，非正式施工图。
+        </p>
+      </div>
+      <aside style="display:flex; flex-direction:column; justify-content:center; min-height:0;">
+        <div class="editor-note">
+          <p style="margin:0 0 12px; font-size:12px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:var(--accent);">编者按 · Note</p>
+          <p style="margin:0; font-family:var(--font-serif); font-size:20px; line-height:1.5; color:var(--primary);">
+            参数不是展签。它们是让网格、比例与公共通行互相校对的尺子。
+          </p>
+          <p style="margin:14px 0 0; font-size:15.5px; line-height:1.68;">
+            These figures are rulers. They keep the hang, the view, and the civic aisle in one conversation.
+          </p>
+        </div>
+      </aside>
+    </main>
+    <footer class="slide-footer">
+      <span>KUNSTHALLE 2026 · 展厅参数 · 示意数据</span>
+      <span>05 / 06</span>
+    </footer>
+  </div>
+</body>
+</html>

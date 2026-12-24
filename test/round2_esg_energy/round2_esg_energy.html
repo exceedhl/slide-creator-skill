@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>远景绿储电网侧储能盈利重构战略 (Round 2)</title>
+    
+    <style>
+        body {
+            background-color: #f0f0f0; /* Default background outside slides */
+            padding: 40px 0;           /* Top/bottom padding for the whole page */
+            display: flex;
+            flex-direction: column;
+            align-items: center;       /* Center slides horizontally */
+            gap: 40px;                 /* Gap between slides */
+            margin: 0;
+        }
+        .slide {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Optional: add a shadow to make slides pop */
+            margin: 0 !important;      /* Override individual slide margins */
+        }
+        @media print {
+            body { background: #fff !important; padding: 0 !important; gap: 0 !important; }
+            .slide { box-shadow: none !important; margin: 0 !important; page-break-after: always; }
+        }
+/* Global Boilerplate Injected */
+
+    :root {
+      --border-default: #E2E8F0;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      margin: 0;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      /* background stays on the page so each slide can set its own */
+    }
+
+/* Slide Specific CSS */
+
+/* from: page_01_cover.html (scoped) */
+#slide-auto-1361308368{--primary: #0F291E;--accent: #059669;--accent-light: #10B981;--bg-base: #FFFFFF;--bg-surface: #F6F9F7;--table-header: #ECF3EF;--text-main: #1C2B24;--text-light: #52665C;--grid-line: #DCE6E0;--data-muted: #94A89E;--data-neg: #B91C1C;--font-serif: "Georgia", "Songti SC", "SimSun", serif;--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;--font-family: var(--font-sans)}
+#slide-auto-1361308368.slide,#slide-auto-1361308368.slide *,#slide-auto-1361308368.slide *::before,#slide-auto-1361308368.slide *::after{box-sizing:border-box}
+#slide-auto-1361308368.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:56px 68px 40px 68px;gap:20px;background:var(--primary);color:#FFFFFF;font-family:var(--font-sans)}
+#slide-auto-1361308368 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between}
+#slide-auto-1361308368 .cover-hero{padding-top:28px}
+#slide-auto-1361308368 .cover-accent-rule{width:56px;height:4px;background:var(--accent-light);margin-bottom:24px}
+#slide-auto-1361308368.slide.cover h1{font-family:var(--font-serif);font-size:40px;font-weight:700;line-height:1.24;color:#FFFFFF;margin:0 0 18px 0;max-width:960px;letter-spacing:-0.01em}
+#slide-auto-1361308368.slide.cover .subtitle{font-size:15.5px;line-height:1.6;color:rgba(255,255,255,0.78);margin:0;max-width:800px}
+#slide-auto-1361308368 .cover-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;padding-top:26px;border-top:1px solid rgba(255,255,255,0.2)}
+#slide-auto-1361308368 .kpi-label{font-size:12.5px;color:var(--accent-light);font-weight:600;margin-bottom:8px}
+#slide-auto-1361308368 .kpi-num{font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:34px;font-weight:800;color:#FFFFFF;line-height:1.1;letter-spacing:-0.02em;margin-bottom:6px}
+#slide-auto-1361308368 .kpi-num .unit{font-size:15px;font-weight:600;color:rgba(255,255,255,0.85);margin-left:2px}
+#slide-auto-1361308368 .kpi-note{font-size:12px;color:rgba(255,255,255,0.68)}
+#slide-auto-1361308368 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid rgba(255,255,255,0.14);font-size:12px;color:rgba(255,255,255,0.6)}
+
+/* from: page_02_kpi_overview.html (scoped) */
+#slide-auto--1489402792{--primary: #0F291E;--accent: #059669;--accent-light: #10B981;--bg-base: #FFFFFF;--bg-surface: #F6F9F7;--table-header: #ECF3EF;--text-main: #1C2B24;--text-light: #52665C;--grid-line: #DCE6E0;--data-muted: #94A89E;--data-neg: #B91C1C;--font-serif: "Georgia", "Songti SC", "SimSun", serif;--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;--font-family: var(--font-sans)}
+#slide-auto--1489402792.slide,#slide-auto--1489402792.slide *,#slide-auto--1489402792.slide *::before,#slide-auto--1489402792.slide *::after{box-sizing:border-box}
+#slide-auto--1489402792.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:44px 56px 34px 56px;gap:16px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-sans)}
+#slide-auto--1489402792 .slide-header{flex:0 0 auto;padding-bottom:12px;border-bottom:1px solid var(--grid-line)}
+#slide-auto--1489402792 h1{font-family:var(--font-serif);font-size:25px;font-weight:700;letter-spacing:-0.01em;margin:0 0 6px 0;color:var(--primary);line-height:1.25}
+#slide-auto--1489402792 p.lead{font-size:13.5px;line-height:1.48;color:var(--text-light);margin:0}
+#slide-auto--1489402792 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:18px}
+#slide-auto--1489402792 .kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding-bottom:16px;border-bottom:1px solid var(--grid-line)}
+#slide-auto--1489402792 .kpi-cell .k-lbl{font-size:12px;font-weight:600;color:var(--text-light);margin-bottom:4px}
+#slide-auto--1489402792 .kpi-cell .kpi-num{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-0.02em;color:var(--primary);line-height:1.1}
+#slide-auto--1489402792 .kpi-cell .kpi-num.accent{color:var(--accent)}
+#slide-auto--1489402792 .kpi-cell .kpi-num .unit{font-size:13px;font-weight:600;margin-left:2px}
+#slide-auto--1489402792 .kpi-cell .k-sub{font-size:12px;color:var(--text-light);margin-top:4px}
+#slide-auto--1489402792 .split-body{flex:1;min-height:0;display:grid;grid-template-columns:1.25fr 0.75fr;gap:38px;align-items:start}
+#slide-auto--1489402792 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:7px;margin-bottom:10px;border-bottom:1.5px solid var(--primary)}
+#slide-auto--1489402792 .exhibit-title{font-size:14px;font-weight:700;color:var(--primary)}
+#slide-auto--1489402792 .exhibit-unit{font-size:12px;color:var(--text-light)}
+#slide-auto--1489402792 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#slide-auto--1489402792 th{background:var(--table-header);text-align:left;padding:8px 11px;font-size:12.5px;font-weight:700;color:var(--primary);border-bottom:2px solid var(--primary)}
+#slide-auto--1489402792 td{border-bottom:1px solid var(--grid-line);padding:9px 11px;font-size:12.5px;line-height:1.4;color:var(--text-main)}
+#slide-auto--1489402792 th.num-col,#slide-auto--1489402792 td.num-col{text-align:right}
+#slide-auto--1489402792 tr.total-row td{background:var(--bg-surface);font-weight:700;color:var(--primary);border-top:1.5px solid var(--primary);border-bottom:1.5px solid var(--primary)}
+#slide-auto--1489402792 p{font-size:13.5px;line-height:1.56;color:var(--text-main);margin:0 0 11px 0}
+#slide-auto--1489402792 strong{color:var(--primary);font-weight:700}
+#slide-auto--1489402792 .takeaway-bar{margin-top:auto;background:var(--bg-surface);border-top:2px solid var(--primary);padding:11px 16px;display:flex;align-items:baseline;gap:14px;font-size:13px;line-height:1.48;color:var(--text-main)}
+#slide-auto--1489402792 .takeaway-bar .tag{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--accent);letter-spacing:0.04em}
+#slide-auto--1489402792 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--grid-line);font-size:12px;color:var(--text-light)}
+
+/* from: page_03_waterfall.html (scoped) */
+#slide-auto-774671123{--primary: #0F291E;--accent: #059669;--accent-light: #10B981;--bg-base: #FFFFFF;--bg-surface: #F6F9F7;--table-header: #ECF3EF;--text-main: #1C2B24;--text-light: #52665C;--grid-line: #DCE6E0;--data-muted: #94A89E;--data-neg: #B91C1C;--font-serif: "Georgia", "Songti SC", "SimSun", serif;--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;--font-family: var(--font-sans)}
+#slide-auto-774671123.slide,#slide-auto-774671123.slide *,#slide-auto-774671123.slide *::before,#slide-auto-774671123.slide *::after{box-sizing:border-box}
+#slide-auto-774671123.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:44px 56px 34px 56px;gap:16px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-sans)}
+#slide-auto-774671123 .slide-header{flex:0 0 auto;padding-bottom:12px;border-bottom:1px solid var(--grid-line)}
+#slide-auto-774671123 h1{font-family:var(--font-serif);font-size:25px;font-weight:700;letter-spacing:-0.01em;margin:0 0 6px 0;color:var(--primary);line-height:1.25}
+#slide-auto-774671123 p.lead{font-size:13.5px;line-height:1.48;color:var(--text-light);margin:0}
+#slide-auto-774671123 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:16px}
+#slide-auto-774671123 .bridge-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.45fr 0.75fr;gap:38px;align-items:stretch}
+#slide-auto-774671123 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:7px;margin-bottom:12px;border-bottom:1.5px solid var(--primary)}
+#slide-auto-774671123 .exhibit-title{font-size:14px;font-weight:700;color:var(--primary)}
+#slide-auto-774671123 .exhibit-unit{font-size:12px;color:var(--text-light)}
+#slide-auto-774671123 .chart-wrap{display:flex;flex-direction:column;flex:1}
+#slide-auto-774671123 .x-labels{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px;text-align:center}
+#slide-auto-774671123 .x-labels div{font-size:12px;line-height:1.35;color:var(--text-main);font-weight:500}
+#slide-auto-774671123 .lever-list{display:flex;flex-direction:column;gap:16px}
+#slide-auto-774671123 .lever-item{padding-top:10px;border-top:1px solid var(--grid-line)}
+#slide-auto-774671123 .lever-item:first-child{border-top:none;padding-top:0}
+#slide-auto-774671123 .lever-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+#slide-auto-774671123 .lever-name{font-size:14px;font-weight:700;color:var(--primary)}
+#slide-auto-774671123 .lever-delta{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent)}
+#slide-auto-774671123 .lever-delta.neg{color:var(--data-neg)}
+#slide-auto-774671123 .lever-desc{font-size:13px;line-height:1.52;color:var(--text-main);margin:0}
+#slide-auto-774671123 .takeaway-bar{margin-top:auto;background:var(--bg-surface);border-top:2px solid var(--primary);padding:11px 16px;display:flex;align-items:baseline;gap:14px;font-size:13px;line-height:1.48;color:var(--text-main)}
+#slide-auto-774671123 .takeaway-bar .tag{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--accent);letter-spacing:0.04em}
+#slide-auto-774671123 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--grid-line);font-size:12px;color:var(--text-light)}
+
+/* from: page_04_bar_comparison.html (scoped) */
+#slide-auto-1981494073{--primary: #0F291E;--accent: #059669;--accent-light: #10B981;--bg-base: #FFFFFF;--bg-surface: #F6F9F7;--table-header: #ECF3EF;--text-main: #1C2B24;--text-light: #52665C;--grid-line: #DCE6E0;--data-muted: #94A89E;--data-neg: #B91C1C;--font-serif: "Georgia", "Songti SC", "SimSun", serif;--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;--font-family: var(--font-sans)}
+#slide-auto-1981494073.slide,#slide-auto-1981494073.slide *,#slide-auto-1981494073.slide *::before,#slide-auto-1981494073.slide *::after{box-sizing:border-box}
+#slide-auto-1981494073.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:44px 56px 34px 56px;gap:16px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-sans)}
+#slide-auto-1981494073 .slide-header{flex:0 0 auto;padding-bottom:12px;border-bottom:1px solid var(--grid-line)}
+#slide-auto-1981494073 h1{font-family:var(--font-serif);font-size:25px;font-weight:700;letter-spacing:-0.01em;margin:0 0 6px 0;color:var(--primary);line-height:1.25}
+#slide-auto-1981494073 p.lead{font-size:13.5px;line-height:1.48;color:var(--text-light);margin:0}
+#slide-auto-1981494073 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:16px}
+#slide-auto-1981494073 .asym-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.55fr 0.95fr;gap:40px;align-items:stretch}
+#slide-auto-1981494073 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:7px;margin-bottom:14px;border-bottom:1.5px solid var(--primary)}
+#slide-auto-1981494073 .exhibit-title{font-size:14px;font-weight:700;color:var(--primary)}
+#slide-auto-1981494073 .exhibit-unit{font-size:12px;color:var(--text-light)}
+#slide-auto-1981494073 .insight-block{padding-top:14px;border-top:1px solid var(--grid-line);margin-bottom:14px}
+#slide-auto-1981494073 .insight-block:first-of-type{border-top:none;padding-top:0}
+#slide-auto-1981494073 .insight-block h2{font-family:var(--font-serif);font-size:16.5px;font-weight:700;color:var(--primary);margin:0 0 6px 0}
+#slide-auto-1981494073 .insight-block p{font-size:13.5px;line-height:1.56;color:var(--text-main);margin:0}
+#slide-auto-1981494073 .kpi-inline{display:flex;gap:28px;padding:12px 0;border-top:1px solid var(--grid-line);border-bottom:1px solid var(--grid-line);margin-bottom:14px}
+#slide-auto-1981494073 .kpi-inline .ki-lbl{font-size:12px;color:var(--text-light);margin-bottom:2px}
+#slide-auto-1981494073 .kpi-inline .ki-val{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent);line-height:1.1}
+#slide-auto-1981494073 .kpi-inline .ki-val.dark{color:var(--primary)}
+#slide-auto-1981494073 .takeaway-bar{margin-top:auto;background:var(--bg-surface);border-top:2px solid var(--primary);padding:11px 16px;display:flex;align-items:baseline;gap:14px;font-size:13px;line-height:1.48;color:var(--text-main)}
+#slide-auto-1981494073 .takeaway-bar .tag{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--accent);letter-spacing:0.04em}
+#slide-auto-1981494073 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--grid-line);font-size:12px;color:var(--text-light)}
+
+/* from: page_05_three_pillars.html (scoped) */
+#slide-auto-948891579{--primary: #0F291E;--accent: #059669;--accent-light: #10B981;--bg-base: #FFFFFF;--bg-surface: #F6F9F7;--table-header: #ECF3EF;--text-main: #1C2B24;--text-light: #52665C;--grid-line: #DCE6E0;--data-muted: #94A89E;--data-neg: #B91C1C;--font-serif: "Georgia", "Songti SC", "SimSun", serif;--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;--font-family: var(--font-sans)}
+#slide-auto-948891579.slide,#slide-auto-948891579.slide *,#slide-auto-948891579.slide *::before,#slide-auto-948891579.slide *::after{box-sizing:border-box}
+#slide-auto-948891579.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:44px 56px 34px 56px;gap:16px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-sans)}
+#slide-auto-948891579 .slide-header{flex:0 0 auto;padding-bottom:12px;border-bottom:1px solid var(--grid-line)}
+#slide-auto-948891579 h1{font-family:var(--font-serif);font-size:25px;font-weight:700;letter-spacing:-0.01em;margin:0 0 6px 0;color:var(--primary);line-height:1.25}
+#slide-auto-948891579 p.lead{font-size:13.5px;line-height:1.48;color:var(--text-light);margin:0}
+#slide-auto-948891579 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:18px}
+#slide-auto-948891579 .pillars{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;align-items:start;padding-top:6px}
+#slide-auto-948891579 .pillar{border-top:2px solid var(--primary);padding-top:14px}
+#slide-auto-948891579 .num{font-size:13px;font-weight:800;color:var(--accent);letter-spacing:0.05em;display:block;margin-bottom:6px}
+#slide-auto-948891579 .pillar h2{font-family:var(--font-serif);font-size:18px;font-weight:700;color:var(--primary);margin:0 0 12px 0}
+#slide-auto-948891579 .anchor-box{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--grid-line)}
+#slide-auto-948891579 .kpi-num{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-0.02em;color:var(--accent);line-height:1.1}
+#slide-auto-948891579 .kpi-num .unit{font-size:14px;font-weight:600;margin-left:2px}
+#slide-auto-948891579 .anchor-sub{font-size:12.5px;color:var(--text-light);margin-top:4px}
+#slide-auto-948891579 .pillar p{font-size:13.5px;line-height:1.58;color:var(--text-main);margin:0 0 11px 0}
+#slide-auto-948891579 strong{color:var(--primary);font-weight:700}
+#slide-auto-948891579 .takeaway-bar{margin-top:auto;background:var(--bg-surface);border-top:2px solid var(--primary);padding:11px 16px;display:flex;align-items:baseline;gap:14px;font-size:13px;line-height:1.48;color:var(--text-main)}
+#slide-auto-948891579 .takeaway-bar .tag{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--accent);letter-spacing:0.04em}
+#slide-auto-948891579 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--grid-line);font-size:12px;color:var(--text-light)}
+
+/* from: page_06_roadmap_harvey.html (scoped) */
+#slide-auto--253742212{--primary: #0F291E;--accent: #059669;--accent-light: #10B981;--bg-base: #FFFFFF;--bg-surface: #F6F9F7;--table-header: #ECF3EF;--text-main: #1C2B24;--text-light: #52665C;--grid-line: #DCE6E0;--data-muted: #94A89E;--data-neg: #B91C1C;--font-serif: "Georgia", "Songti SC", "SimSun", serif;--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;--font-family: var(--font-sans)}
+#slide-auto--253742212.slide,#slide-auto--253742212.slide *,#slide-auto--253742212.slide *::before,#slide-auto--253742212.slide *::after{box-sizing:border-box}
+#slide-auto--253742212.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:44px 56px 34px 56px;gap:16px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-sans)}
+#slide-auto--253742212 .slide-header{flex:0 0 auto;padding-bottom:12px;border-bottom:1px solid var(--grid-line)}
+#slide-auto--253742212 h1{font-family:var(--font-serif);font-size:25px;font-weight:700;letter-spacing:-0.01em;margin:0 0 6px 0;color:var(--primary);line-height:1.25}
+#slide-auto--253742212 p.lead{font-size:13.5px;line-height:1.48;color:var(--text-light);margin:0}
+#slide-auto--253742212 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:20px}
+#slide-auto--253742212 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:7px;margin-bottom:10px;border-bottom:1.5px solid var(--primary)}
+#slide-auto--253742212 .exhibit-title{font-size:14px;font-weight:700;color:var(--primary)}
+#slide-auto--253742212 .exhibit-unit{font-size:12px;color:var(--text-light)}
+#slide-auto--253742212 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#slide-auto--253742212 th{background:var(--table-header);text-align:left;padding:9px 12px;font-size:12.5px;font-weight:700;color:var(--primary);border-bottom:2px solid var(--primary)}
+#slide-auto--253742212 td{border-bottom:1px solid var(--grid-line);padding:10px 12px;font-size:12.5px;line-height:1.45;color:var(--text-main);vertical-align:middle}
+#slide-auto--253742212 tr:last-child td{border-bottom:1.5px solid var(--primary)}
+#slide-auto--253742212 .hb-cell{display:flex;align-items:center;gap:8px}
+#slide-auto--253742212 .hb-legend{display:flex;gap:18px;align-items:center;font-size:12px;color:var(--text-light)}
+#slide-auto--253742212 .hb-legend span{display:inline-flex;align-items:center;gap:5px}
+#slide-auto--253742212 .gov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding-top:14px;border-top:1px solid var(--grid-line)}
+#slide-auto--253742212 .gov-item .num{font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:0.04em;margin-bottom:5px;display:block}
+#slide-auto--253742212 .gov-item h2{font-family:var(--font-serif);font-size:16px;font-weight:700;color:var(--primary);margin:0 0 6px 0}
+#slide-auto--253742212 .gov-item p{font-size:13px;line-height:1.55;color:var(--text-main);margin:0}
+#slide-auto--253742212 .takeaway-bar{margin-top:auto;background:var(--bg-surface);border-top:2px solid var(--primary);padding:11px 16px;display:flex;align-items:baseline;gap:14px;font-size:13px;line-height:1.48;color:var(--text-main)}
+#slide-auto--253742212 .takeaway-bar .tag{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--accent);letter-spacing:0.04em}
+#slide-auto--253742212 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--grid-line);font-size:12px;color:var(--text-light)}
+
+    </style>
+</head>
+<body>
+
+<!-- from: page_01_cover.html -->
+<div id="slide-auto-1361308368" class="slide cover">
+  <main class="slide-main">
+    <div class="cover-hero">
+      <div class="cover-accent-rule"></div>
+      <h1>系统集成降本与现货套利双轨并行，电网侧储能项目资本金 IRR 可跃升至 11.4%</h1>
+      <p class="subtitle">远景绿储 2026–2028 年电网侧独立储能投资与运营重构方案。通过标准化构网型集成与 AI 现货竞价，突破当前 5.8% 的行业回报瓶颈。</p>
+    </div>
+    <div class="cover-kpis">
+      <div>
+        <div class="kpi-label">规划并网装机规模</div>
+        <div class="kpi-num">4.8<span class="unit">GWh</span></div>
+        <div class="kpi-note">覆盖华东、华南与西北 6 省</div>
+      </div>
+      <div>
+        <div class="kpi-label">目标单位 EPC 造价</div>
+        <div class="kpi-num">0.68<span class="unit">元/Wh</span></div>
+        <div class="kpi-note">较 2025 基准下降 -22%</div>
+      </div>
+      <div>
+        <div class="kpi-label">重构后资本金 IRR</div>
+        <div class="kpi-num">11.4<span class="unit">%</span></div>
+        <div class="kpi-note">较基准提升 +5.6 个百分点</div>
+      </div>
+      <div>
+        <div class="kpi-label">全生命周期度电成本</div>
+        <div class="kpi-num">0.29<span class="unit">元/kWh</span></div>
+        <div class="kpi-note">具备跨省现货稳定套利空间</div>
+      </div>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 集团能源战略与投委会评估口径 · 2026 Q4</span>
+    <span>01 / 06</span>
+  </footer>
+</div>
+
+<!-- from: page_02_kpi_overview.html -->
+<div id="slide-auto--1489402792" class="slide">
+  <header class="slide-header">
+    <h1>单一容量租赁模式已触顶，现货市场套利贡献 62% 的盈利弹性</h1>
+    <p class="lead">2025–2026 年已投运 1.2 GWh 电站收益复盘。仅靠容量租赁已无法覆盖融资成本，交易型收益成为分水岭。</p>
+  </header>
+  <main class="slide-main">
+    <section class="kpi-strip">
+      <div class="kpi-cell">
+        <div class="k-lbl">在运电站平均等效利用</div>
+        <div class="kpi-num">312<span class="unit">次/年</span></div>
+        <div class="k-sub">距设计上限仍有 +38% 空间</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="k-lbl">容量租赁均价跌幅</div>
+        <div class="kpi-num">-24<span class="unit">%</span></div>
+        <div class="k-sub">由 320 降至 243 元/kW·年</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="k-lbl">峰谷价差平均捕捉率</div>
+        <div class="kpi-num accent">78.5<span class="unit">%</span></div>
+        <div class="k-sub">AI 策略较人工调度高 +19pp</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="k-lbl">现货套利贡献占比</div>
+        <div class="kpi-num accent">62<span class="unit">%</span></div>
+        <div class="k-sub">取代租赁成为第一收入来源</div>
+      </div>
+    </section>
+    <section class="split-body">
+      <div>
+        <div class="exhibit-head">
+          <span class="exhibit-title">200MW/400MWh 标杆电站年度收益结构对比</span>
+          <span class="exhibit-unit">模拟口径 · 单位：万元/年</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>收益项</th><th class="num-col">传统租赁型</th><th class="num-col">现货交易型</th><th class="num-col">年度增量</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>容量租赁与容量补偿</td><td class="num-col">4,860</td><td class="num-col">3,920</td><td class="num-col">-940</td></tr>
+            <tr><td>电力现货峰谷套利</td><td class="num-col">2,140</td><td class="num-col">8,460</td><td class="num-col">+6,320</td></tr>
+            <tr><td>一次调频与辅助服务</td><td class="num-col">980</td><td class="num-col">1,450</td><td class="num-col">+470</td></tr>
+            <tr><td>运维与充放电损耗</td><td class="num-col">-1,820</td><td class="num-col">-2,310</td><td class="num-col">-490</td></tr>
+            <tr class="total-row"><td>电站年度 EBITDA</td><td class="num-col">6,160</td><td class="num-col">11,520</td><td class="num-col">+5,360</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="exhibit-head">
+          <span class="exhibit-title">核心经营诊断</span>
+          <span class="exhibit-unit">商业模式拐点</span>
+        </div>
+        <p><strong>租赁市场陷入价格内卷</strong>：新能源配储指标松动叠加民营资本涌入，纯租赁项目资本金 IRR 已跌破 6% 门槛。</p>
+        <p><strong>交易能力直接决定资产估值</strong>：在广东、山东与山西现货市场，高准确率电价预测可把日均套利价差放大至 0.58 元/kWh。</p>
+        <p><strong>资产配置逻辑必须重写</strong>：新建项目严禁按“保底租赁”立项，必须优先卡位现货价差波动大、网架阻塞明显的节点。</p>
+      </div>
+    </section>
+    <div class="takeaway-bar">
+      <span class="tag">战略判断</span>
+      <span>独立储能已从“类基建固定收益资产”演进为“电力市场交易型资产”，2027 年起所有新立项必须以现货交易能力为第一评估准绳。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 集团能源战略与投委会评估口径 · 2026 Q4</span>
+    <span>02 / 06</span>
+  </footer>
+</div>
+
+<!-- from: page_03_waterfall.html -->
+<div id="slide-auto-774671123" class="slide">
+  <header class="slide-header">
+    <h1>三项确定性杠杆合力抬升 IRR +5.6pp，彻底跨过 10% 投委会门槛</h1>
+    <p class="lead">200MW/400MWh 标杆电站资本金 IRR 桥接拆解。EPC 集采降本与 AI 现货竞价贡献近九成增量，完全对冲质保与运维追加投入。</p>
+  </header>
+  <main class="slide-main">
+    <div class="bridge-grid">
+      <section class="chart-wrap">
+        <div class="exhibit-head">
+          <span class="exhibit-title">资本金内部收益率 (Equity IRR) 跃升桥接</span>
+          <span class="exhibit-unit">单位：% / 百分点 (pp) · 20 年生命周期模拟</span>
+        </div>
+        <!-- Waterfall SVG: 0% to 14% scale, plot height 260px (y=40 to y=300), 1% = 18.57px -->
+        <svg viewBox="0 0 720 318" style="width:100%; height:auto; display:block;">
+          <!-- Horizontal faint grid lines -->
+          <line x1="20" y1="300" x2="700" y2="300" stroke="#0F291E" stroke-width="1.5"></line>
+          <line x1="20" y1="225.7" x2="700" y2="225.7" stroke="#DCE6E0" stroke-width="1" stroke-dasharray="3,3"></line>
+          <line x1="20" y1="151.4" x2="700" y2="151.4" stroke="#DCE6E0" stroke-width="1" stroke-dasharray="3,3"></line>
+          <line x1="20" y1="77.1" x2="700" y2="77.1" stroke="#DCE6E0" stroke-width="1" stroke-dasharray="3,3"></line>
+          <!-- Hurdle Rate 10% reference line: 300 - 10*18.57 = 114.3 -->
+          <line x1="20" y1="114.3" x2="700" y2="114.3" stroke="#059669" stroke-width="1.2" stroke-dasharray="5,4"></line>
+          <text x="698" y="108" text-anchor="end" font-size="11.5" font-weight="700" fill="#059669">投委会门槛 10.0%</text>
+
+          <!-- Bar 1: 2025 Baseline 5.8% -> h=107.7, y=192.3 -->
+          <rect x="40" y="192.3" width="76" height="107.7" fill="#0F291E"></rect>
+          <text x="78" y="182" text-anchor="middle" font-size="14" font-weight="800" fill="#0F291E">5.8%</text>
+
+          <!-- Connector 1->2 -->
+          <line x1="116" y1="192.3" x2="156" y2="192.3" stroke="#94A89E" stroke-width="1" stroke-dasharray="3,2"></line>
+
+          <!-- Bar 2: EPC CapEx -22% (+2.4pp -> 8.2%) -> y=147.7, h=44.6 -->
+          <rect x="156" y="147.7" width="76" height="44.6" fill="#059669"></rect>
+          <text x="194" y="138" text-anchor="middle" font-size="13.5" font-weight="800" fill="#059669">+2.4pp</text>
+
+          <!-- Connector 2->3 -->
+          <line x1="232" y1="147.7" x2="272" y2="147.7" stroke="#94A89E" stroke-width="1" stroke-dasharray="3,2"></line>
+
+          <!-- Bar 3: AI Spot Trading (+2.7pp -> 10.9%) -> y=97.6, h=50.1 -->
+          <rect x="272" y="97.6" width="76" height="50.1" fill="#059669"></rect>
+          <text x="310" y="88" text-anchor="middle" font-size="13.5" font-weight="800" fill="#059669">+2.7pp</text>
+
+          <!-- Connector 3->4 -->
+          <line x1="348" y1="97.6" x2="388" y2="97.6" stroke="#94A89E" stroke-width="1" stroke-dasharray="3,2"></line>
+
+          <!-- Bar 4: Grid-Forming & Aux (+1.2pp -> 12.1%) -> y=75.3, h=22.3 -->
+          <rect x="388" y="75.3" width="76" height="22.3" fill="#10B981"></rect>
+          <text x="426" y="65" text-anchor="middle" font-size="13.5" font-weight="800" fill="#059669">+1.2pp</text>
+
+          <!-- Connector 4->5 -->
+          <line x1="464" y1="75.3" x2="504" y2="75.3" stroke="#94A89E" stroke-width="1" stroke-dasharray="3,2"></line>
+
+          <!-- Bar 5: O&M & Degradation (-0.7pp -> 11.4%) -> y=75.3, h=13.0 -->
+          <rect x="504" y="75.3" width="76" height="13.0" fill="#B91C1C"></rect>
+          <text x="542" y="65" text-anchor="middle" font-size="13.5" font-weight="800" fill="#B91C1C">-0.7pp</text>
+
+          <!-- Connector 5->6 -->
+          <line x1="580" y1="88.3" x2="620" y2="88.3" stroke="#94A89E" stroke-width="1" stroke-dasharray="3,2"></line>
+
+          <!-- Bar 6: Target IRR 11.4% -> y=88.3, h=211.7 -->
+          <rect x="620" y="88.3" width="76" height="211.7" fill="#0F291E"></rect>
+          <text x="658" y="78" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0F291E">11.4%</text>
+        </svg>
+        <div class="x-labels">
+          <div>2025 基准<br>电站 IRR</div>
+          <div>构网集采<br>EPC 降本</div>
+          <div>AI 现货<br>竞价策略</div>
+          <div>一次调频<br>辅助服务</div>
+          <div>高循环运维<br>衰减拨备</div>
+          <div><strong>2027 目标<br>电站 IRR</strong></div>
+        </div>
+      </section>
+      <section>
+        <div class="exhibit-head">
+          <span class="exhibit-title">核心价值杠杆拆解</span>
+          <span class="exhibit-unit">按贡献度排序</span>
+        </div>
+        <div class="lever-list">
+          <div class="lever-item">
+            <div class="lever-head"><span class="lever-name">1. AI 现货竞价引擎</span><span class="lever-delta">+2.7 pp</span></div>
+            <p class="lever-desc">基于气象与节点负荷的日前/日内双层报价模型，将日均有效两充两放价差提升 0.14 元/kWh。</p>
+          </div>
+          <div class="lever-item">
+            <div class="lever-head"><span class="lever-name">2. 5MWh 标准舱集采</span><span class="lever-delta">+2.4 pp</span></div>
+            <p class="lever-desc">统一 314Ah 电芯与液冷预制舱规格，取消非标土建定制，单位 EPC 造价由 0.87 压降至 0.68 元/Wh。</p>
+          </div>
+          <div class="lever-item">
+            <div class="lever-head"><span class="lever-name">3. 构网型辅助服务溢价</span><span class="lever-delta">+1.2 pp</span></div>
+            <p class="lever-desc">配置构网型 PCS 提供虚拟惯量支撑，在西北与华东高比例风光节点获取调频补偿加成。</p>
+          </div>
+          <div class="lever-item">
+            <div class="lever-head"><span class="lever-name">4. 高频循环衰减拨备</span><span class="lever-delta neg">-0.7 pp</span></div>
+            <p class="lever-desc">日均循环由 1.2 次升至 1.8 次，提前预留第 10 年电芯补容资本金，确保长期现金流真实稳健。</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="takeaway-bar">
+      <span class="tag">核心结论</span>
+      <span>即便剔除辅助服务溢价，仅靠“集采降本 + AI 现货交易”两项可控抓手，项目 IRR 即可达到 10.2%，具备强抗周期安全垫。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 投融资模型测算（资本金比例 20%，贷款利率 3.45%，15 年期）</span>
+    <span>03 / 06</span>
+  </footer>
+</div>
+
+<!-- from: page_04_bar_comparison.html -->
+<div id="slide-auto-1981494073" class="slide">
+  <header class="slide-header">
+    <h1>广东、山东与山西现货净价差领先全国，应承接 75% 新增资本开支</h1>
+    <p class="lead">六大重点省级电网“现货峰谷净价差 vs. 全生命周期度电成本 (LCOS)”对比。仅三省具备持续高回报扩张条件。</p>
+  </header>
+  <main class="slide-main">
+    <div class="asym-grid">
+      <section>
+        <div class="exhibit-head">
+          <span class="exhibit-title">各省现货日均峰谷净价差对比（vs. 目标 LCOS 0.29 元）</span>
+          <span class="exhibit-unit">单位：元/kWh · 2026 Q1-Q3 模拟</span>
+        </div>
+        <svg viewBox="0 0 680 340" style="width:100%; height:auto; display:block;">
+          <!-- Scale: x=140 is 0.00, x=600 is 0.70 (1 unit = 657px; 0.10 = 65.7px) -->
+          <!-- Vertical grid lines -->
+          <line x1="140" y1="16" x2="140" y2="306" stroke="#0F291E" stroke-width="1.5"></line>
+          <line x1="271.4" y1="16" x2="271.4" y2="306" stroke="#DCE6E0" stroke-width="1"></line>
+          <line x1="402.8" y1="16" x2="402.8" y2="306" stroke="#DCE6E0" stroke-width="1"></line>
+          <line x1="534.2" y1="16" x2="534.2" y2="306" stroke="#DCE6E0" stroke-width="1"></line>
+          <!-- LCOS Reference Line at 0.29 -> 140 + 0.29*657.1 = 330.6 -->
+          <line x1="330.6" y1="10" x2="330.6" y2="306" stroke="#0F291E" stroke-width="1.5" stroke-dasharray="5,4"></line>
+          <text x="330.6" y="328" text-anchor="middle" font-size="12" font-weight="700" fill="#0F291E">目标 LCOS 0.29</text>
+          <text x="140" y="328" text-anchor="middle" font-size="11.5" fill="#52665C">0.00</text>
+          <text x="271.4" y="328" text-anchor="middle" font-size="11.5" fill="#52665C">0.20</text>
+          <text x="402.8" y="328" text-anchor="middle" font-size="11.5" fill="#52665C">0.40</text>
+          <text x="534.2" y="328" text-anchor="middle" font-size="11.5" fill="#52665C">0.60</text>
+
+          <!-- Row 1: 广东 0.62 -> w=407.4 -->
+          <text x="128" y="54" text-anchor="end" font-size="13.5" font-weight="700" fill="#0F291E">广东电网</text>
+          <rect x="140" y="36" width="407.4" height="26" fill="#059669"></rect>
+          <text x="557" y="54" font-size="13.5" font-weight="800" fill="#059669">0.62</text>
+
+          <!-- Row 2: 山东 0.57 -> w=374.5 -->
+          <text x="128" y="102" text-anchor="end" font-size="13.5" font-weight="700" fill="#0F291E">山东电网</text>
+          <rect x="140" y="84" width="374.5" height="26" fill="#059669"></rect>
+          <text x="524" y="102" font-size="13.5" font-weight="800" fill="#059669">0.57</text>
+
+          <!-- Row 3: 山西 0.51 -> w=335.1 -->
+          <text x="128" y="150" text-anchor="end" font-size="13.5" font-weight="700" fill="#0F291E">山西电网</text>
+          <rect x="140" y="132" width="335.1" height="26" fill="#059669"></rect>
+          <text x="485" y="150" font-size="13.5" font-weight="800" fill="#059669">0.51</text>
+
+          <!-- Row 4: 江苏 0.39 -> w=256.3 -->
+          <text x="128" y="198" text-anchor="end" font-size="13" fill="#1C2B24">江苏电网</text>
+          <rect x="140" y="180" width="256.3" height="26" fill="#0F291E"></rect>
+          <text x="406" y="198" font-size="13" font-weight="700" fill="#0F291E">0.39</text>
+
+          <!-- Row 5: 内蒙古 0.31 -> w=203.7 -->
+          <text x="128" y="246" text-anchor="end" font-size="13" fill="#52665C">蒙西电网</text>
+          <rect x="140" y="228" width="203.7" height="26" fill="#94A89E"></rect>
+          <text x="353" y="246" font-size="13" font-weight="700" fill="#52665C">0.31</text>
+
+          <!-- Row 6: 甘肃 0.24 -> w=157.7 -->
+          <text x="128" y="294" text-anchor="end" font-size="13" fill="#52665C">甘肃电网</text>
+          <rect x="140" y="276" width="157.7" height="26" fill="#94A89E"></rect>
+          <text x="307" y="294" font-size="13" font-weight="700" fill="#52665C">0.24</text>
+
+          <!-- Callout Bracket on top 3 -->
+          <path d="M 608 38 L 620 38 L 620 156 L 608 156" fill="none" stroke="#059669" stroke-width="1.5"></path>
+          <text x="630" y="92" font-size="12.5" font-weight="800" fill="#059669">优先</text>
+          <text x="630" y="110" font-size="12.5" font-weight="800" fill="#059669">重仓区</text>
+        </svg>
+      </section>
+      <section>
+        <div class="exhibit-head">
+          <span class="exhibit-title">区域资本配置原则</span>
+          <span class="exhibit-unit">2027–2028 CapEx</span>
+        </div>
+        <div class="kpi-inline">
+          <div>
+            <div class="ki-lbl">核心三省 CapEx 占比</div>
+            <div class="ki-val">75%</div>
+          </div>
+          <div>
+            <div class="ki-lbl">单省最高净价差</div>
+            <div class="ki-val dark">0.33 元</div>
+          </div>
+        </div>
+        <div class="insight-block">
+          <h2>第一梯队（粤、鲁、晋）：重仓现货套利</h2>
+          <p>午间光伏深谷频繁出现零电价或负电价，晚高峰顶峰电价坚挺，净价差覆盖 LCOS 后仍有 0.22–0.33 元/kWh 净利空间。</p>
+        </div>
+        <div class="insight-block">
+          <h2>第二梯队（苏、蒙西）：仅做高门槛精选</h2>
+          <p>仅审批具备地方容量补偿叠加的 220kV 枢纽站，禁止参与低价竞争性配储项目。</p>
+        </div>
+        <div class="insight-block">
+          <h2>红灯暂停区（甘、青等）：暂缓纯投资</h2>
+          <p>现货日均价差低于 0.29 元度电成本线，存量项目转为轻资产代运维输出，不再新增重资产资本开支。</p>
+        </div>
+      </section>
+    </div>
+    <div class="takeaway-bar">
+      <span class="tag">资源纪律</span>
+      <span>严禁“撒胡椒面”式全国铺点；2027 年 3.6 GWh 新增指标须 100% 锁定在现货净价差 ≥ 0.45 元/kWh 的核心变电站节点。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 各地电力交易中心 2026 Q1-Q3 现货出清均价统计与内部 LCOS 测算</span>
+    <span>04 / 06</span>
+  </footer>
+</div>
+
+<!-- from: page_05_three_pillars.html -->
+<div id="slide-auto-948891579" class="slide">
+  <header class="slide-header">
+    <h1>构建“标准硬件、智能交易、绿电融资”三大能力支柱锁定长期护城河</h1>
+    <p class="lead">将单站工程红利沉淀为可复制的集团级平台能力，确保 4.8 GWh 规模化扩张不出现运维失控与利差收窄。</p>
+  </header>
+  <main class="slide-main">
+    <div class="pillars">
+      <section class="pillar">
+        <span class="num">PILLAR 01</span>
+        <h2>标准化构网型硬件平台</h2>
+        <div class="anchor-box">
+          <div class="kpi-num">-22<span class="unit">%</span></div>
+          <div class="anchor-sub">单位 EPC 造价压降至 0.68 元/Wh</div>
+        </div>
+        <p><strong>单舱规格冻结</strong>：全集团统一 5MWh 液冷标准舱与 314Ah 长寿命电芯，缩短并网交付周期至 120 天。</p>
+        <p><strong>构网型 PCS 标配</strong>：主动支撑电网频率与电压，直接解锁高比例新能源省份的辅助服务入场券。</p>
+        <p><strong>框架长协锁价</strong>：与头部两家供应商签订 3 GWh 年度保供协议，平抑碳酸锂价格周期波动。</p>
+      </section>
+      <section class="pillar">
+        <span class="num">PILLAR 02</span>
+        <h2>AI 电力现货交易中台</h2>
+        <div class="anchor-box">
+          <div class="kpi-num">78.5<span class="unit">%</span></div>
+          <div class="anchor-sub">峰谷价差捕捉率目标（+19pp）</div>
+        </div>
+        <p><strong>多源气象电价预测</strong>：融合数值天气预报与节点阻塞历史，实现未来 72 小时分时电价高精度预测。</p>
+        <p><strong>寿命—收益联合优化</strong>：动态权衡单次循环收益与电芯衰减成本，自动规避低价差无效充放电。</p>
+        <p><strong>集团级集中交易席位</strong>：改变各省分散人工报价模式，由总部交易台统一复盘并下发策略参数。</p>
+      </section>
+      <section class="pillar">
+        <span class="num">PILLAR 03</span>
+        <h2>绿色金融与轻资产循环</h2>
+        <div class="anchor-box">
+          <div class="kpi-num">3.45<span class="unit">%</span></div>
+          <div class="anchor-sub">目标长期绿色银团综合融资利率</div>
+        </div>
+        <p><strong>碳减排挂钩贷款</strong>：接入省级电网碳排因子核证体系，获取绿色金融贴息 35–50 bps。</p>
+        <p><strong>Pre-REITs 滚动退出</strong>：成熟稳定运营满 24 个月的电站装入基础设施基金，回笼资本金滚动开发。</p>
+        <p><strong>代运维服务变现</strong>：面向高风险低价差省份外部业主，输出交易软件与托管服务，赚取轻资产分成。</p>
+      </section>
+    </div>
+    <div class="takeaway-bar">
+      <span class="tag">组织协同</span>
+      <span>三大支柱须同步推进：硬件集采降本是地基，AI 交易中台决定收益上限，绿色金融循环决定集团装机扩张速度。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 集团战略发展部与工程建设中心联合规划口径</span>
+    <span>05 / 06</span>
+  </footer>
+</div>
+
+<!-- from: page_06_roadmap_harvey.html -->
+<div id="slide-auto--253742212" class="slide">
+  <header class="slide-header">
+    <h1>12 个月分三阶段落地，优先跑通粤鲁现货交易再扩大集采放量</h1>
+    <p class="lead">执行路径以“先验证单站交易模型、后释放重资产投资”为原则，每阶段设置硬性投委会放行门禁。</p>
+  </header>
+  <main class="slide-main">
+    <section>
+      <div class="exhibit-head">
+        <span class="exhibit-title">2027 年度关键里程碑与当前就绪度评估</span>
+        <div class="hb-legend">
+          <span><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#059669" stroke="#0F291E" stroke-width="1.2"></circle></svg> 已就绪</span>
+          <span><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#0F291E" stroke-width="1.2"></circle><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="#059669"></path></svg> 推进中</span>
+          <span><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#0F291E" stroke-width="1.2"></circle></svg> 待启动</span>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th style="width:13%;">时间窗口</th><th style="width:35%;">核心交付事项</th><th style="width:14%;">牵头人</th><th style="width:12%;">就绪度</th><th style="width:26%;">投委会放行门禁</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Q1 (1–3 月)</strong></td>
+            <td>上线 AI 现货交易中台 V2；在广东、山东 3 座在运电站全量实盘切换</td>
+            <td>数字交易部</td>
+            <td><div class="hb-cell"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#059669" stroke="#0F291E" stroke-width="1.2"></circle></svg><span>已就绪</span></div></td>
+            <td>连续 60 天峰谷捕捉率 ≥ 75%</td>
+          </tr>
+          <tr>
+            <td><strong>Q2 (4–6 月)</strong></td>
+            <td>完成 3 GWh 5MWh 标准液冷舱集采定标；锁定粤鲁晋首批 1.8 GWh 接入指标</td>
+            <td>供应链与开发</td>
+            <td><div class="hb-cell"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#0F291E" stroke-width="1.2"></circle><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="#059669"></path></svg><span>推进中</span></div></td>
+            <td>含土建 EPC 落地价 ≤ 0.70 元/Wh</td>
+          </tr>
+          <tr>
+            <td><strong>Q3 (7–9 月)</strong></td>
+            <td>完成首期 15 亿元绿色银团签约；首批 1.2 GWh 构网型电站开工建设</td>
+            <td>财务与工程</td>
+            <td><div class="hb-cell"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#0F291E" stroke-width="1.2"></circle><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="#059669"></path></svg><span>推进中</span></div></td>
+            <td>综合融资利率 ≤ 3.50%</td>
+          </tr>
+          <tr>
+            <td><strong>Q4 (10–12 月)</strong></td>
+            <td>启动存量成熟电站 Pre-REITs 估值与资产包剥离；年度 IRR 全面复盘</td>
+            <td>资本运作部</td>
+            <td><div class="hb-cell"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#0F291E" stroke-width="1.2"></circle></svg><span>待启动</span></div></td>
+            <td>回笼资本金 ≥ 6 亿元，IRR ≥ 11%</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="gov-grid">
+      <div class="gov-item">
+        <span class="num">01 / 价格风险护栏</span>
+        <h2>政策与价差压力测试</h2>
+        <p>所有新项目须通过“峰谷价差收窄 15%”极端情景测算，资本金 IRR 仍不低于 8.5% 方可放行。</p>
+      </div>
+      <div class="gov-item">
+        <span class="num">02 / 安全质量底线</span>
+        <h2>全生命周期热失控红线</h2>
+        <p>电芯与 PACK 供应商实行一票否决制，强制接入集团 BMS 云端预警平台，实现 7×24 毫秒级故障隔离。</p>
+      </div>
+      <div class="gov-item">
+        <span class="num">03 / 考核机制对齐</span>
+        <h2>开发与交易联合背指标</h2>
+        <p>废止纯按“装机规模”发奖金的做法，开发团队 40% 绩效递延至电站投运满 12 个月后按实际 IRR 兑现。</p>
+      </div>
+    </section>
+    <div class="takeaway-bar">
+      <span class="tag">即刻行动</span>
+      <span>本周投委会需批复两项前置授权：3 GWh 标准舱集采招标书，以及数字交易部增配 6 名电力现货算法研究员编制。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 集团 PMO 储能转型专项工作组 · 2026 Q4</span>
+    <span>06 / 06</span>
+  </footer>
+</div>
+
+
+</body>
+</html>

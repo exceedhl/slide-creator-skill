@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #18181B;
+  --accent: #B45309;
+  --accent-light: #D97706;
+  --bg-base: #FFFFFF;
+  --bg-surface: #FAFAFA;
+  --table-header: #F4F4F5;
+  --text-main: #27272A;
+  --text-light: #52525B;
+  --grid-line: #E4E4E7;
+  --data-muted: #A1A1AA;
+  --data-neg: #52525B;
+  --font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 46px 64px 36px 64px; gap: 18px;
+  background: var(--bg-base); color: var(--text-main); font-family: var(--font-sans);
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 14px; border-bottom: 1px solid var(--grid-line); position: relative; }
+.slide-header::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 44px; height: 2px; background: var(--accent); }
+h1 { font-family: var(--font-serif); font-size: 25.5px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.26; }
+p.lead { font-size: 13.5px; line-height: 1.5; color: var(--text-light); margin: 0; }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 26px; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.hb-legend { display: flex; gap: 18px; align-items: center; font-size: 12px; color: var(--text-light); }
+.hb-legend span { display: inline-flex; align-items: center; gap: 5px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { background: var(--table-header); text-align: left; padding: 10px 12px; font-size: 12.5px; font-weight: 600; color: var(--primary); border-top: 1.5px solid var(--primary); border-bottom: 1px solid var(--primary); }
+td { border-bottom: 1px solid var(--grid-line); padding: 11px 12px; font-size: 12.5px; line-height: 1.48; color: var(--text-main); vertical-align: middle; }
+tr:last-child td { border-bottom: 1.5px solid var(--primary); }
+.hb-cell { display: flex; align-items: center; gap: 8px; }
+.gov-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 38px; padding-top: 18px; border-top: 1px solid var(--grid-line); }
+.gov-item .num { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.05em; margin-bottom: 6px; display: block; }
+.gov-item h2 { font-family: var(--font-serif); font-size: 16.5px; font-weight: 700; color: var(--primary); margin: 0 0 8px 0; }
+.gov-item p { font-size: 13.5px; line-height: 1.6; color: var(--text-main); margin: 0; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>18 个月锁定欧洲 SOP 量产节点，四道质量与资本门禁严控爬坡风险</h1>
+    <p class="lead">围绕德系主机厂 2028 Q2 量产窗口倒排工期，实行“常州母厂先验证、匈牙利平移复制”的零试错推进节奏。</p>
+  </header>
+  <main class="slide-main">
+    <section>
+      <div class="exhibit-head">
+        <span class="exhibit-title">2027–2028 关键工程与欧洲建厂里程碑</span>
+        <div class="hb-legend">
+          <span><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#B45309" stroke="#18181B" stroke-width="1.2"/></svg> 已完成</span>
+          <span><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.2"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="#B45309"/></svg> 推进中</span>
+          <span><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.2"/></svg> 待启动</span>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th style="width:14%;">关键节点</th><th style="width:36%;">核心工程与建厂交付</th><th style="width:13%;">责任中心</th><th style="width:12%;">就绪度</th><th style="width:25%;">放行质量门禁</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>2027 Q1</strong></td>
+            <td>完成 8 英寸 SiC 裸片车规 AQG324 认证；冻结一体压铸壳体图纸</td>
+            <td>研发与质量</td>
+            <td><div class="hb-cell"><svg width="15" height="15" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#B45309" stroke="#18181B" stroke-width="1.2"/></svg><span>已完成</span></div></td>
+            <td>功率循环寿命 ≥ 15 万次</td>
+          </tr>
+          <tr>
+            <td><strong>2027 Q2</strong></td>
+            <td>匈牙利德布勒森厂房改造完工；首批银烧结封测设备海运进场</td>
+            <td>海外制造部</td>
+            <td><div class="hb-cell"><svg width="15" height="15" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.2"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="#B45309"/></svg><span>推进中</span></div></td>
+            <td>设备装机 OEE 验收 ≥ 85%</td>
+          </tr>
+          <tr>
+            <td><strong>2027 Q4</strong></td>
+            <td>完成欧系主机厂 VDA6.3 过程审核与 B 样小批量试产交付</td>
+            <td>质量与客户</td>
+            <td><div class="hb-cell"><svg width="15" height="15" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.2"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="#B45309"/></svg><span>推进中</span></div></td>
+            <td>直通良率 ≥ 95%，零 A 类缺陷</td>
+          </tr>
+          <tr>
+            <td><strong>2028 Q2</strong></td>
+            <td>欧洲产线正式 SOP 爬坡；单台 BOM 全面兑现 3,420 元目标</td>
+            <td>欧洲事业部</td>
+            <td><div class="hb-cell"><svg width="15" height="15" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#18181B" stroke-width="1.2"/></svg><span>待启动</span></div></td>
+            <td>本土化率 ≥ 54%，毛利率 ≥ 24%</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="gov-grid">
+      <div class="gov-item">
+        <span class="num">01 / 零缺陷质量红线</span>
+        <h2>车规认证一票否决</h2>
+        <p>任何降本方案须同步通过 1,000 小时高温高湿反偏（H3TRB）测试，严禁以牺牲可靠性换取短期 BOM 降幅。</p>
+      </div>
+      <div class="gov-item">
+        <span class="num">02 / 资本开支纪律</span>
+        <h2>按定点订单分期释放 CapEx</h2>
+        <p>匈牙利二期 30 万台产能产线严格与第二家欧系主机厂书面定点函绑定，避免重资产提前空转摊薄利润。</p>
+      </div>
+      <div class="gov-item">
+        <span class="num">03 / 双源供应韧性</span>
+        <h2>关键芯片保持 60/40 份额</h2>
+        <p>8 英寸 SiC 晶圆维持国内外两家合格供应商动态分配，确保单一区域地缘或物流扰动下产线零停工。</p>
+      </div>
+    </section>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 星驰电驱 PMO 欧洲项目组 · 2026 Q4 里程碑规划</span>
+    <span>06 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

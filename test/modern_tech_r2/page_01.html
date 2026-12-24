@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kestrel Workspace 3.0</title>
+  <style>
+    :root {
+      --primary: #F7F8F8;
+      --accent: #2997FF;
+      --accent-light: #7CC4FF;
+      --accent-soft: rgba(41, 151, 255, 0.13);
+      --bg-base: #08090A;
+      --bg-surface: #111215;
+      --bg-surface-2: #181A1F;
+      --text-main: #D0D6E0;
+      --text-light: #8A8F98;
+      --border: rgba(255, 255, 255, 0.09);
+      --specular: rgba(255, 255, 255, 0.10);
+      --grid-line: rgba(255, 255, 255, 0.08);
+      --card-shadow: inset 0 1px 0 var(--specular), 0 16px 36px -18px rgba(0, 0, 0, 0.7);
+      --data-pos: #34D399;
+      --data-neg: #F87171;
+      --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      background: var(--bg-base); color: var(--text-main);
+      font-family: var(--font-family);
+    }
+    .slide.cover.dark-stage {
+      padding: 56px 72px 36px; gap: 0; justify-content: space-between;
+    }
+    .slide.cover.dark-stage::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background: radial-gradient(ellipse 70% 42% at 50% -8%, rgba(41, 151, 255, 0.14), transparent 70%);
+    }
+    .slide-header, .slide-footer, .slide-main, .cover-foot { position: relative; z-index: 1; }
+    .slide-header { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .slide-main {
+      flex: 1; min-height: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 24px;
+    }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--text-light);
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+      padding: 4px 11px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid rgba(41, 151, 255, 0.18);
+      font-size: 12px; font-weight: 500; letter-spacing: 0.02em;
+    }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; flex: 0 0 auto; }
+    .hero-title {
+      margin: 0; font-size: 64px; font-weight: 600;
+      letter-spacing: -0.035em; line-height: 1.06; color: var(--primary); max-width: 940px;
+    }
+    .hero-title .muted { color: var(--text-light); font-weight: 500; }
+    .hero-lead { margin: 0; font-size: 19px; line-height: 1.55; color: var(--text-light); max-width: 640px; }
+    .meta-kicker { font-family: var(--font-mono); font-size: 12px; color: var(--text-light); letter-spacing: 0.04em; }
+    .cover-foot { display: flex; flex-direction: column; gap: 20px; }
+    .cover-specs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+      padding-top: 20px; border-top: 1px solid var(--grid-line);
+    }
+    .cover-specs .spec-k { font-family: var(--font-mono); font-size: 12px; color: var(--text-light); margin-bottom: 6px; }
+    .cover-specs .spec-v { font-size: 15px; font-weight: 500; color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="slide cover dark-stage">
+    <header class="slide-header">
+      <span class="pill"><span class="status-dot"></span>Kestrel Workspace 3.0 · 2026 Winter</span>
+      <span class="meta-kicker">KESTREL LABS · ENGINEERING BRIEF</span>
+    </header>
+    <main class="slide-main">
+      <h1 class="hero-title">
+        端云协同智能引擎。<br>
+        <span class="muted">化繁为简，快如直觉。</span>
+      </h1>
+      <p class="hero-lead">
+        端侧先完成检索、推理与草拟，云端只同步增量与策略。企业协作第一次接近本地应用的响应速度。
+      </p>
+    </main>
+    <div class="cover-foot">
+      <section class="cover-specs">
+        <div>
+          <div class="spec-k">01 / SYNC ENGINE</div>
+          <div class="spec-v">18ms P99 本地优先增量同步</div>
+        </div>
+        <div>
+          <div class="spec-k">02 / ON-DEVICE AI</div>
+          <div class="spec-v">92% 常规推理在终端闭环</div>
+        </div>
+        <div>
+          <div class="spec-k">03 / SECURITY</div>
+          <div class="spec-v">端到端零信任 · 密钥不出设备</div>
+        </div>
+      </section>
+      <footer class="slide-footer">
+        <span>Kestrel Labs · 产品与工程委员会 · 规格为示意口径</span>
+        <span style="font-family:var(--font-mono);">01 / 06</span>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

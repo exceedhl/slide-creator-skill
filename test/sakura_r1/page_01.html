@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>KODAMA WM-84</title>
+  <style>
+    :root {
+      --ink: #332014;
+      --ink-light: #6E5644;
+      --paper: #F2E8CF;
+      --paper-bright: #FAF4E4;
+      --red: #DF3626;
+      --pink: #E04384;
+      --orange: #EB8A2B;
+      --yellow: #EAB628;
+      --green: #389643;
+      --blue: #3680B8;
+      --primary: var(--ink);
+      --accent: var(--red);
+      --bg-base: var(--paper);
+      --bg-surface: var(--paper-bright);
+      --text-main: var(--ink);
+      --text-light: var(--ink-light);
+      --grid-line: rgba(51, 32, 20, 0.22);
+      --font-display: "Big Shoulders Display", "DIN Condensed", "Avenir Next Condensed", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-family: "Albert Sans", "Helvetica Neue", -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-mono: "JetBrains Mono", "JetBrains Mono NL", "SF Mono", ui-monospace, Menlo, monospace;
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      background: var(--paper); color: var(--ink);
+      font-family: var(--font-family);
+      padding: 0; gap: 0;
+      border-radius: 0;
+    }
+    .slide::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.30; z-index: 0;
+      background-image: radial-gradient(circle at 1px 1px, rgba(51,32,20,0.22) 0.9px, transparent 1.5px);
+      background-size: 5px 5px;
+    }
+    .slide-header, .slide-footer, .slide-main, .stripe { position: relative; z-index: 1; }
+    .slide-header, .slide-footer { flex: 0 0 auto; }
+    .slide-main { flex: 1; min-height: 0; }
+    .stripe {
+      height: 12px; width: 100%; flex: 0 0 auto;
+      background: linear-gradient(90deg,
+        var(--red) 0 16.66%, var(--pink) 16.66% 33.33%, var(--orange) 33.33% 50%,
+        var(--yellow) 50% 66.66%, var(--green) 66.66% 83.33%, var(--blue) 83.33% 100%);
+    }
+    .mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; }
+    .stamp {
+      display: inline-grid; place-items: center; padding: 8px 14px;
+      border: 2px solid var(--ink); background: var(--red); color: var(--paper-bright);
+      font-family: var(--font-display); font-size: 26px; font-weight: 900; line-height: 1;
+      box-shadow: 3px 3px 0 var(--ink); transform: rotate(-6deg);
+    }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 52px 28px; border-top: 1.5px solid var(--ink);
+      font-family: var(--font-mono); font-size: 12px; color: var(--ink-light);
+    }
+  </style>
+</head>
+<body>
+  <div class="slide cover">
+    <div class="stripe"></div>
+    <header class="slide-header" style="display:flex; justify-content:space-between; align-items:flex-start; padding:28px 52px 0;">
+      <p class="mono" style="margin:0; color:var(--red); font-weight:700;">CAT. NO. 84 // PORTABLE CASSETTE DECK</p>
+      <span class="stamp">JIS 90</span>
+    </header>
+    <main class="slide-main" style="display:flex; flex-direction:column; justify-content:center; padding:12px 52px 20px;">
+      <p class="mono" style="margin:0 0 10px; color:var(--ink-light);">KODAMA AUDIO · 1984 CATALOG</p>
+      <h1 style="margin:0; font-family:var(--font-display); font-size:92px; font-weight:900; line-height:0.90; letter-spacing:-0.025em; text-transform:uppercase; color:var(--ink);">KODAMA WM-84</h1>
+      <p style="margin:14px 0 0; font-size:28px; font-weight:800; line-height:1.12; color:var(--ink);">石英直驱便携磁带机目录</p>
+      <p style="margin:10px 0 0; font-size:17px; line-height:1.55; color:var(--ink-light); max-width:720px;">
+        Quartz direct-drive portable cassette deck. A bilingual catalog of transport, headroom, and chassis.
+      </p>
+    </main>
+    <div style="position:relative; z-index:1; display:grid; grid-template-columns:1fr 1fr 1fr; border-top:1.5px solid var(--ink);">
+      <div style="padding:16px 24px 16px 52px; border-right:1.5px solid var(--ink);">
+        <div class="mono" style="color:var(--ink-light);">WOW &amp; FLUTTER</div>
+        <div style="margin-top:4px; font-family:var(--font-display); font-size:32px; font-weight:900; line-height:1;">0.035<span class="mono" style="margin-left:6px; font-size:12px;">% WRMS</span></div>
+      </div>
+      <div style="padding:16px 24px; border-right:1.5px solid var(--ink);">
+        <div class="mono" style="color:var(--ink-light);">HEADROOM</div>
+        <div style="margin-top:4px; font-family:var(--font-display); font-size:32px; font-weight:900; line-height:1;">+8.0<span class="mono" style="margin-left:6px; font-size:12px;">dB</span></div>
+      </div>
+      <div style="padding:16px 52px 16px 24px;">
+        <div class="mono" style="color:var(--ink-light);">CHASSIS MASS</div>
+        <div style="margin-top:4px; font-family:var(--font-display); font-size:32px; font-weight:900; line-height:1;">240<span class="mono" style="margin-left:6px; font-size:12px;">g</span></div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>KODAMA AUDIO · WM-84 CATALOG · 规格为目录示意</span>
+      <span>01 / 05</span>
+    </footer>
+  </div>
+</body>
+</html>

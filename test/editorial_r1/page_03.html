@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>工艺与主张</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #171717;
+      --accent: #8B6914;
+      --accent-light: #C6A454;
+      --accent-soft: rgba(139, 105, 20, 0.08);
+      --bg-base: #FAF8F4;
+      --bg-surface: #F2EFE9;
+      --bg-dark: #161615;
+      --text-main: #2A2927;
+      --text-light: #6B6863;
+      --grid-line: #DDD8CE;
+      --font-serif: "Playfair Display", "Baskerville", "Georgia", "Source Han Serif CN", "Songti SC", serif;
+      --font-sans: "Inter", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-family: var(--font-sans);
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      background: var(--bg-base); color: var(--text-main);
+      font-family: var(--font-family);
+      padding: 0; gap: 0; display: grid;
+      grid-template-columns: 1.85fr 1fr;
+      border-radius: 0; box-shadow: none;
+    }
+    .bleed-pane-light {
+      background: var(--bg-base);
+      padding: 46px 48px 36px 64px;
+      display: flex; flex-direction: column; gap: 18px; min-width: 0; min-height: 0;
+    }
+    .bleed-pane-dark {
+      background: var(--bg-dark); color: #FAF8F4;
+      padding: 46px 52px 36px 44px;
+      display: flex; flex-direction: column; gap: 18px; min-width: 0; min-height: 0;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 12px; margin: 0;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent);
+    }
+    .eyebrow::before { content: ""; width: 20px; height: 1px; background: var(--accent); flex: 0 0 auto; }
+    .bleed-pane-dark .eyebrow { color: var(--accent-light); }
+    .bleed-pane-dark .eyebrow::before { background: var(--accent-light); }
+    h1 {
+      font-family: var(--font-serif); font-size: 28px; font-weight: 600;
+      letter-spacing: -0.02em; line-height: 1.22; margin: 0; color: var(--primary);
+    }
+    h1 em { font-style: italic; font-weight: 500; color: var(--accent); }
+    .step {
+      display: grid; grid-template-columns: 44px 1fr; gap: 14px;
+      padding: 12px 0; border-top: 1px solid var(--grid-line);
+    }
+    .step:last-child { border-bottom: 1px solid var(--grid-line); }
+    .step-num {
+      font-family: var(--font-serif); font-size: 22px; font-weight: 500;
+      color: var(--accent); line-height: 1.2;
+    }
+    .kpi-num {
+      font-family: var(--font-serif); font-variant-numeric: tabular-nums;
+      font-weight: 500; letter-spacing: -0.03em; line-height: 1.02; color: #FAF8F4;
+    }
+    .pane-footer {
+      margin-top: auto; padding-top: 12px; border-top: 1px solid var(--grid-line);
+      font-size: 12px; color: var(--text-light); letter-spacing: 0.03em;
+      display: flex; justify-content: space-between;
+    }
+    .bleed-pane-dark .pane-footer {
+      border-top-color: rgba(250,248,244,0.16); color: rgba(250,248,244,0.52);
+    }
+  </style>
+</head>
+<body>
+  <div class="slide split-bleed bleed-right">
+    <section class="bleed-pane-light">
+      <p class="eyebrow">03 / Craft Sequence</p>
+      <h1>四步把原材收成<em>可被光线阅读的墙</em></h1>
+      <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:center;">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div>
+            <div style="font-size:16px; font-weight:600; color:var(--primary);">选材 · Select</div>
+            <p style="margin:4px 0 0; font-size:15px; line-height:1.6; color:var(--text-main);">本地哑光莱姆石与未漂白白橡，拒绝烤漆覆面。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div>
+            <div style="font-size:16px; font-weight:600; color:var(--primary);">开料 · Cut</div>
+            <p style="margin:4px 0 0; font-size:15px; line-height:1.6; color:var(--text-main);">板材按 60/40 立面模数下料，阴角统一 3 mm。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div>
+            <div style="font-size:16px; font-weight:600; color:var(--primary);">装配 · Assemble</div>
+            <p style="margin:4px 0 0; font-size:15px; line-height:1.6; color:var(--text-main);">干挂可逆节点，十年后仍可拆换而不伤基材。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div>
+            <div style="font-size:16px; font-weight:600; color:var(--primary);">受光 · Light</div>
+            <p style="margin:4px 0 0; font-size:15px; line-height:1.6; color:var(--text-main);">北向漫射校准，让纹理先于装饰被看见。</p>
+          </div>
+        </div>
+      </div>
+      <div class="pane-footer">
+        <span>工艺拆解 · 材料路径示意</span>
+        <span>03 / 06</span>
+      </div>
+    </section>
+    <section class="bleed-pane-dark">
+      <p class="eyebrow">Core Claim</p>
+      <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:center; gap:22px;">
+        <div class="kpi-num" style="font-size:72px;">3.2<span style="font-size:22px; margin-left:6px; color:var(--accent-light);">m</span></div>
+        <p style="margin:0; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(250,248,244,0.52);">净空层高 · Clear Height · 示意</p>
+        <div style="height:1px; background:rgba(250,248,244,0.18);"></div>
+        <p style="margin:0; font-family:var(--font-serif); font-size:26px; line-height:1.35; color:#FAF8F4;">
+          光先于装饰抵达墙面。
+        </p>
+        <p style="margin:0; font-size:16px; line-height:1.68; color:rgba(250,248,244,0.74);">
+          Light reaches the wall before any finish does. Height is kept so daylight can travel the full depth of the room.
+        </p>
+      </div>
+      <div class="pane-footer">
+        <span>ATELIER MONO</span>
+        <span>03 / 06</span>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

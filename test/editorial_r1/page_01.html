@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>ATELIER MONO 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #171717;
+      --accent: #8B6914;
+      --accent-light: #C6A454;
+      --accent-soft: rgba(139, 105, 20, 0.08);
+      --bg-base: #FAF8F4;
+      --bg-surface: #F2EFE9;
+      --bg-dark: #161615;
+      --text-main: #2A2927;
+      --text-light: #6B6863;
+      --grid-line: #DDD8CE;
+      --font-serif: "Playfair Display", "Baskerville", "Georgia", "Source Han Serif CN", "Songti SC", serif;
+      --font-sans: "Inter", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-family: var(--font-sans);
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      background: var(--bg-dark); color: #FAF8F4;
+      font-family: var(--font-family);
+      padding: 56px 68px 36px; gap: 0;
+      border-radius: 0; box-shadow: none;
+    }
+    .slide-header, .slide-footer { flex: 0 0 auto; position: relative; z-index: 1; }
+    .slide-main { flex: 1; min-height: 0; position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 12px; margin: 0;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent-light);
+    }
+    .eyebrow::before { content: ""; width: 20px; height: 1px; background: var(--accent-light); flex: 0 0 auto; }
+    .display-title {
+      font-family: var(--font-serif); font-size: 58px; font-weight: 600;
+      letter-spacing: -0.02em; line-height: 1.12; margin: 0; color: #FAF8F4;
+      text-wrap: balance;
+    }
+    .display-title em { font-style: italic; font-weight: 500; color: var(--accent-light); }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 14px; border-top: 1px solid rgba(250,248,244,0.16);
+      font-size: 12px; color: rgba(250,248,244,0.52); letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide cover">
+    <header class="slide-header" style="display:flex; justify-content:space-between; align-items:center;">
+      <p class="eyebrow">ATELIER MONO · 2026</p>
+      <span style="font-size:12px; letter-spacing:0.14em; color:rgba(250,248,244,0.52);">SHANGHAI · KYOTO</span>
+    </header>
+    <main class="slide-main" style="display:grid; grid-template-columns:1.55fr 0.75fr; gap:48px; align-items:end; padding-bottom:28px;">
+      <div>
+        <p style="margin:0 0 18px; font-size:13px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(250,248,244,0.48);">Material Honesty &amp; Light Order</p>
+        <h1 class="display-title">
+          材料诚实，<br>是光影的<em>第一秩序</em>
+        </h1>
+      </div>
+      <div style="border-top:1px solid rgba(250,248,244,0.22); padding-top:16px;">
+        <p style="margin:0; font-size:16px; line-height:1.68; color:rgba(250,248,244,0.74);">
+          一座以原材、比例与低能耗为纪律的年度建筑与品牌提案。
+        </p>
+        <p style="margin:10px 0 0; font-size:14px; line-height:1.6; color:rgba(250,248,244,0.48);">
+          An annual proposal on raw materials, proportion, and low-energy architecture.
+        </p>
+      </div>
+    </main>
+    <footer class="slide-footer">
+      <span>ATELIER MONO · 建筑与品牌叙事</span>
+      <span>ISSUE 2026 · 01 / 06</span>
+    </footer>
+  </div>
+</body>
+</html>

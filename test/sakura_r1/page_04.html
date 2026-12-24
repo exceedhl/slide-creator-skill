@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>规格说明书</title>
+  <style>
+    :root {
+      --ink: #332014;
+      --ink-light: #6E5644;
+      --paper: #F2E8CF;
+      --paper-bright: #FAF4E4;
+      --red: #DF3626;
+      --pink: #E04384;
+      --orange: #EB8A2B;
+      --yellow: #EAB628;
+      --green: #389643;
+      --blue: #3680B8;
+      --primary: var(--ink);
+      --accent: var(--red);
+      --bg-base: var(--paper);
+      --bg-surface: var(--paper-bright);
+      --text-main: var(--ink);
+      --text-light: var(--ink-light);
+      --grid-line: rgba(51, 32, 20, 0.22);
+      --font-display: "Big Shoulders Display", "DIN Condensed", "Avenir Next Condensed", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-family: "Albert Sans", "Helvetica Neue", -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-mono: "JetBrains Mono", "JetBrains Mono NL", "SF Mono", ui-monospace, Menlo, monospace;
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      background: var(--paper); color: var(--ink);
+      font-family: var(--font-family);
+      padding: 36px 52px 32px; gap: 16px;
+      border-radius: 0;
+    }
+    .slide::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.30; z-index: 0;
+      background-image: radial-gradient(circle at 1px 1px, rgba(51,32,20,0.22) 0.9px, transparent 1.5px);
+      background-size: 5px 5px;
+    }
+    .slide-header, .slide-footer, .slide-main { position: relative; z-index: 1; }
+    .slide-header, .slide-footer { flex: 0 0 auto; }
+    .slide-main { flex: 1; min-height: 0; }
+    h1 {
+      font-family: var(--font-family); font-weight: 800; color: var(--ink);
+      font-size: 36px; line-height: 1.12; margin: 0;
+    }
+    .mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; }
+    table { width: 100%; border-collapse: collapse; border: 1.5px solid var(--ink); background: var(--paper-bright); font-variant-numeric: tabular-nums; }
+    th { background: var(--ink); color: var(--paper-bright); text-align: left; padding: 9px 14px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; }
+    td { padding: 10px 14px; font-size: 13.5px; border-bottom: 1px solid var(--grid-line); color: var(--ink); }
+    tr:last-child td { border-bottom: none; }
+    th.num, td.num { text-align: right; font-family: var(--font-mono); }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 10px; border-top: 1.5px solid var(--ink);
+      font-family: var(--font-mono); font-size: 12px; color: var(--ink-light);
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <header class="slide-header">
+      <p class="mono" style="margin:0 0 6px; color:var(--red); font-weight:700;">SPEC // 04 · SERVICE SHEET</p>
+      <h1>WM-84 器材说明书规格表</h1>
+    </header>
+    <main class="slide-main" style="display:grid; grid-template-columns:0.78fr 1.22fr; gap:22px; align-items:stretch;">
+      <section style="border:1.5px solid var(--ink); background:var(--paper-bright); padding:16px 16px 12px; display:flex; flex-direction:column; min-height:0;">
+        <div class="mono" style="display:flex; justify-content:space-between; margin-bottom:8px;">
+          <span>FREQ. RESPONSE · 示意</span>
+          <span style="color:var(--red); font-weight:700;">20 Hz–18 kHz</span>
+        </div>
+        <svg viewBox="0 0 280 220" style="width:100%; flex:1; min-height:0;" aria-hidden="true">
+          <line x1="28" y1="16" x2="28" y2="188" stroke="var(--ink)" stroke-width="1.5"/>
+          <line x1="28" y1="188" x2="268" y2="188" stroke="var(--ink)" stroke-width="1.5"/>
+          <line x1="28" y1="70" x2="268" y2="70" stroke="var(--grid-line)" stroke-width="1"/>
+          <line x1="28" y1="118" x2="268" y2="118" stroke="var(--grid-line)" stroke-width="1"/>
+          <polyline fill="none" stroke="var(--red)" stroke-width="2.2"
+            points="36,118 58,108 86,96 118,90 150,88 182,92 210,104 236,128 258,156"/>
+          <polyline fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"
+            points="36,124 58,116 86,106 118,102 150,100 182,104 210,116 236,138 258,164"/>
+        </svg>
+        <div style="display:flex; justify-content:space-between; margin-top:6px;" class="mono">
+          <span>20 Hz</span><span>1 kHz</span><span>18 kHz</span>
+        </div>
+        <p style="margin:10px 0 0; font-size:13px; line-height:1.5; color:var(--ink-light);">实线为金属带示意曲线，虚线为普通带。非正式实验室测绘。</p>
+      </section>
+      <div style="display:flex; flex-direction:column; min-height:0;">
+        <table>
+          <thead>
+            <tr>
+              <th>项目 ITEM</th>
+              <th>条件 CONDITION</th>
+              <th class="num">数值 VALUE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>抖晃率 Wow &amp; flutter</td>
+              <td>WRMS · 石英锁定</td>
+              <td class="num">0.035 %</td>
+            </tr>
+            <tr>
+              <td>频率响应 Frequency</td>
+              <td>金属带 · −3 dB</td>
+              <td class="num">20–18k Hz</td>
+            </tr>
+            <tr>
+              <td>信噪比 S/N ratio</td>
+              <td>杜比关 · 金属带</td>
+              <td class="num">58 dB</td>
+            </tr>
+            <tr>
+              <td>动态余量 Headroom</td>
+              <td>甲类前置峰值</td>
+              <td class="num">+8.0 dB</td>
+            </tr>
+            <tr>
+              <td>冷启动 Cold start</td>
+              <td>至恒速锁定</td>
+              <td class="num">0.4 s</td>
+            </tr>
+            <tr>
+              <td>机身质量 Chassis</td>
+              <td>含电池 · 目录值</td>
+              <td class="num">240 g</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin:12px 0 0; font-size:12px; line-height:1.5; color:var(--ink-light);">
+          来源：KODAMA WM-84 目录内部测算。单位见表内。样本：量产样机目录页。全部数值与曲线为示意，非正式计量报告。
+        </p>
+      </div>
+    </main>
+    <footer class="slide-footer">
+      <span>KODAMA WM-84 · 规格说明书 · 示意数据</span>
+      <span>04 / 05</span>
+    </footer>
+  </div>
+</body>
+</html>

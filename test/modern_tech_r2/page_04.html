@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kestrel Workspace 3.0 · 架构</title>
+  <style>
+    :root {
+      --primary: #1D1D1F;
+      --accent: #0071E3;
+      --accent-light: #2997FF;
+      --accent-soft: rgba(0, 113, 227, 0.08);
+      --bg-base: #F5F5F7;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #ECEEF2;
+      --text-main: #3A3A3C;
+      --text-light: #6E6E73;
+      --border: rgba(0, 0, 0, 0.08);
+      --specular: rgba(255, 255, 255, 0.9);
+      --grid-line: rgba(0, 0, 0, 0.07);
+      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 12px 28px -12px rgba(0, 0, 0, 0.07);
+      --data-pos: #059669;
+      --data-neg: #DC2626;
+      --obsidian: #08090A;
+      --obsidian-primary: #F7F8F8;
+      --obsidian-text: #D0D6E0;
+      --obsidian-muted: #8A8F98;
+      --obsidian-accent: #2997FF;
+      --obsidian-line: rgba(255, 255, 255, 0.10);
+      --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      background: var(--bg-surface); color: var(--text-main);
+      font-family: var(--font-family);
+    }
+    .slide.split-bleed { padding: 0; gap: 0; display: grid; }
+    .slide.split-bleed.bleed-right { grid-template-columns: 1.85fr 1fr; }
+    .bleed-pane-light {
+      background: var(--bg-surface);
+      padding: 46px 40px 36px 56px;
+      display: flex; flex-direction: column; gap: 14px; min-width: 0; min-height: 0;
+    }
+    .bleed-pane-dark {
+      background: var(--obsidian); color: var(--obsidian-primary);
+      padding: 46px 44px 36px 40px;
+      display: flex; flex-direction: column; gap: 16px; min-width: 0; min-height: 0;
+    }
+    .bleed-pane-light h1 {
+      margin: 0; font-size: 26px; font-weight: 600;
+      letter-spacing: -0.025em; line-height: 1.22; color: var(--primary);
+    }
+    .bleed-pane-light h1 .muted { color: var(--text-light); font-weight: 500; }
+    .pane-lead { margin: 8px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--text-light); }
+    .arch { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+    .arch-layer { display: grid; grid-template-columns: 84px 1fr; gap: 12px; align-items: stretch; }
+    .layer-name {
+      display: flex; align-items: center; font-size: 12px; font-weight: 600;
+      color: var(--text-light);
+    }
+    .layer-mods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .mod {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px 10px;
+    }
+    .mod b { display: block; font-size: 14.5px; font-weight: 600; color: var(--primary); }
+    .mod span { display: block; margin-top: 3px; font-size: 12px; line-height: 1.4; color: var(--text-light); }
+    .focus-wrap {
+      background: var(--accent-soft);
+      border: 1px dashed rgba(0, 113, 227, 0.35);
+      border-radius: 14px;
+      padding: 12px 12px 12px 0;
+    }
+    .focus-wrap .arch-layer { grid-template-columns: 84px 1fr; }
+    .focus-tag {
+      margin: 0 0 8px 96px; font-size: 12px; font-weight: 600; color: var(--accent);
+    }
+    .focus-wrap .mod { background: var(--bg-surface); }
+    .arch-links {
+      display: grid; grid-template-columns: 84px 1fr; gap: 12px; height: 22px;
+    }
+    .arch-links .arrows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .arch-links svg { width: 100%; height: 22px; display: block; }
+    .slide-footer {
+      margin-top: auto; display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--text-light);
+    }
+    .bleed-pane-dark .slide-footer { color: var(--obsidian-muted); }
+    .dark-kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--obsidian-accent); }
+    .bleed-pane-dark h2 {
+      margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.03em;
+      line-height: 1.18; color: var(--obsidian-primary);
+    }
+    .dark-num {
+      font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: -0.035em;
+      line-height: 1.02; color: #FFFFFF; font-size: 56px;
+    }
+    .dark-num span { font-size: 18px; font-weight: 500; color: var(--obsidian-muted); margin-left: 4px; }
+    .dark-copy { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--obsidian-muted); }
+    .dark-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .dark-list li { font-size: 15.5px; line-height: 1.5; color: var(--obsidian-text); }
+    .dark-list strong { color: var(--obsidian-primary); font-weight: 600; }
+    .dark-specs {
+      margin-top: auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px;
+      padding-top: 16px; border-top: 1px solid var(--obsidian-line);
+    }
+    .dark-specs .spec-k { font-family: var(--font-mono); font-size: 12px; color: var(--obsidian-muted); margin-bottom: 4px; }
+    .dark-specs .spec-v { font-size: 14px; font-weight: 500; color: var(--obsidian-primary); }
+  </style>
+</head>
+<body>
+  <div class="slide split-bleed bleed-right">
+    <section class="bleed-pane-light">
+      <header>
+        <h1>一次协作请求，<span class="muted">默认在端侧完成闭环</span></h1>
+        <p class="pane-lead">体验层发起，边缘运行时决策，控制面授权，云端只承接增量与必要补全。</p>
+      </header>
+      <div class="arch">
+        <div class="arch-layer">
+          <div class="layer-name">体验层</div>
+          <div class="layer-mods">
+            <div class="mod"><b>Workspace</b><span>桌面主工作台</span></div>
+            <div class="mod"><b>Mobile</b><span>移动审阅与批注</span></div>
+            <div class="mod"><b>CLI / API</b><span>自动化入口</span></div>
+          </div>
+        </div>
+        <div class="arch-links">
+          <div></div>
+          <div class="arrows">
+            <svg viewBox="0 0 40 22" fill="none" aria-hidden="true"><path d="M20 0 V16" stroke="var(--accent)" stroke-width="1.2"/><path d="M16.5 12 L20 16 L23.5 12" stroke="var(--accent)" stroke-width="1.2"/></svg>
+            <svg viewBox="0 0 40 22" fill="none" aria-hidden="true"><path d="M20 0 V16" stroke="var(--accent)" stroke-width="1.2"/><path d="M16.5 12 L20 16 L23.5 12" stroke="var(--accent)" stroke-width="1.2"/></svg>
+            <svg viewBox="0 0 40 22" fill="none" aria-hidden="true"><path d="M20 0 V16" stroke="var(--accent)" stroke-width="1.2"/><path d="M16.5 12 L20 16 L23.5 12" stroke="var(--accent)" stroke-width="1.2"/></svg>
+          </div>
+        </div>
+        <div class="focus-wrap">
+          <div class="focus-tag">端侧闭环 · Local Boundary</div>
+          <div class="arch-layer">
+            <div class="layer-name">边缘运行时</div>
+            <div class="layer-mods">
+              <div class="mod"><b>Local Index</b><span>本地全文与向量索引</span></div>
+              <div class="mod"><b>On-device Infer</b><span>端侧检索与草拟</span></div>
+              <div class="mod"><b>Sync Agent</b><span>增量日志与冲突合并</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="arch-links">
+          <div></div>
+          <div class="arrows">
+            <svg viewBox="0 0 40 22" fill="none" aria-hidden="true"><path d="M20 0 V16" stroke="var(--accent)" stroke-width="1.2"/><path d="M16.5 12 L20 16 L23.5 12" stroke="var(--accent)" stroke-width="1.2"/></svg>
+            <svg viewBox="0 0 40 22" fill="none" aria-hidden="true"><path d="M20 0 V16" stroke="var(--accent)" stroke-width="1.2"/><path d="M16.5 12 L20 16 L23.5 12" stroke="var(--accent)" stroke-width="1.2"/></svg>
+            <svg viewBox="0 0 40 22" fill="none" aria-hidden="true"><path d="M20 0 V16" stroke="var(--accent)" stroke-width="1.2"/><path d="M16.5 12 L20 16 L23.5 12" stroke="var(--accent)" stroke-width="1.2"/></svg>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="layer-name">控制面</div>
+          <div class="layer-mods">
+            <div class="mod"><b>Identity</b><span>设备身份与会话</span></div>
+            <div class="mod"><b>Policy</b><span>租户策略与审计</span></div>
+            <div class="mod"><b>Telemetry</b><span>匿名性能回执</span></div>
+          </div>
+        </div>
+        <div class="arch-links">
+          <div></div>
+          <div class="arrows">
+            <svg viewBox="0 0 40 22" fill="none" aria-hidden="true"><path d="M20 0 V16" stroke="var(--text-light)" stroke-width="1.2"/><path d="M16.5 12 L20 16 L23.5 12" stroke="var(--text-light)" stroke-width="1.2"/></svg>
+            <svg viewBox="0 0 40 22" fill="none" aria-hidden="true"><path d="M20 0 V16" stroke="var(--text-light)" stroke-width="1.2"/><path d="M16.5 12 L20 16 L23.5 12" stroke="var(--text-light)" stroke-width="1.2"/></svg>
+            <svg viewBox="0 0 40 22" fill="none" aria-hidden="true"><path d="M20 0 V16" stroke="var(--text-light)" stroke-width="1.2"/><path d="M16.5 12 L20 16 L23.5 12" stroke="var(--text-light)" stroke-width="1.2"/></svg>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="layer-name">云织层</div>
+          <div class="layer-mods">
+            <div class="mod"><b>Object Store</b><span>密文差异块存储</span></div>
+            <div class="mod"><b>Vector Index</b><span>跨端共享检索</span></div>
+            <div class="mod"><b>Model Gateway</b><span>必要时云端补全</span></div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>架构示意 · 虚线框标出端侧闭环边界</span>
+        <span></span>
+      </footer>
+    </section>
+    <aside class="bleed-pane-dark">
+      <div>
+        <div class="dark-kicker">核心结论</div>
+        <h2 style="margin-top:10px;">端侧先决策，云端只做增量。</h2>
+      </div>
+      <div>
+        <div class="dark-num">92<span>%</span></div>
+        <p class="dark-copy">示意：请求在端侧闭环的比例</p>
+      </div>
+      <ul class="dark-list">
+        <li><strong>密钥与原文不出设备。</strong> 云端只保存密文差异块。</li>
+        <li><strong>弱网仍可检索与草拟。</strong> 控制面恢复后再补齐策略。</li>
+        <li><strong>审计留在控制面。</strong> 性能回执默认匿名、可关闭。</li>
+      </ul>
+      <div class="dark-specs">
+        <div><div class="spec-k">P99 LATENCY</div><div class="spec-v">18 ms 交互响应</div></div>
+        <div><div class="spec-k">OFFLINE</div><div class="spec-v">72 h 本地可工作</div></div>
+        <div><div class="spec-k">TRUST</div><div class="spec-v">零信任 · 密钥不出设备</div></div>
+        <div><div class="spec-k">SYNC</div><div class="spec-v">540 ms 弱网收敛</div></div>
+      </div>
+      <footer class="slide-footer">
+        <span>Kestrel 3.0 Architecture</span>
+        <span style="font-family:var(--font-mono);">04 / 06</span>
+      </footer>
+    </aside>
+  </div>
+</body>
+</html>

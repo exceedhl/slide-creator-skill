@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #0B1F33;
+  --accent: #005EA2;
+  --accent-light: #38BDF8;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F8FAFC;
+  --table-header: #F1F5F9;
+  --text-main: #1E293B;
+  --text-light: #52637A;
+  --grid-line: #E2E8F0;
+  --data-muted: #94A3B8;
+  --data-neg: #9F1239;
+  --font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  font-family: var(--font-sans); color: var(--text-main);
+}
+.slide.split-bleed { padding: 0; gap: 0; display: grid; }
+.slide.split-bleed.bleed-left { grid-template-columns: 1fr 1.85fr; }
+.bleed-pane-dark {
+  background: var(--primary); color: #FFFFFF; padding: 46px 44px 36px 56px;
+  display: flex; flex-direction: column; gap: 20px; min-width: 0; min-height: 0;
+}
+.bleed-pane-light {
+  background: var(--bg-base); padding: 46px 64px 36px 48px;
+  display: flex; flex-direction: column; gap: 20px; min-width: 0; min-height: 0;
+}
+.accent-tick { width: 40px; height: 2.5px; background: var(--accent-light); margin-bottom: 18px; }
+.bleed-pane-dark h1 {
+  font-family: var(--font-serif); font-size: 27px; font-weight: 700; line-height: 1.32;
+  color: #FFFFFF; margin: 0 0 14px 0; letter-spacing: -0.015em;
+}
+.bleed-pane-dark .dark-lead { font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,0.74); margin: 0; }
+.dark-kpis { margin-top: auto; display: flex; flex-direction: column; gap: 18px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.16); }
+.dk-lbl { font-size: 12px; color: var(--accent-light); font-weight: 600; margin-bottom: 4px; }
+.dk-val { font-size: 34px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: #FFFFFF; line-height: 1.08; }
+.dk-val .unit { font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.72); margin-left: 3px; }
+.dk-sub { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 3px; }
+
+.right-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 22px; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-unit { font-size: 12px; color: var(--text-light); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { background: var(--table-header); text-align: left; padding: 10px 12px; font-size: 12.5px; font-weight: 600; color: var(--primary); border-top: 1.5px solid var(--primary); border-bottom: 1px solid var(--primary); }
+td { border-bottom: 1px solid var(--grid-line); padding: 11px 12px; font-size: 12.5px; line-height: 1.48; color: var(--text-main); }
+th.num-col, td.num-col { text-align: right; }
+tr.total-row td { background: var(--bg-surface); font-weight: 700; color: var(--primary); border-top: 1px solid var(--primary); border-bottom: 1.5px solid var(--primary); }
+
+.arch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding-top: 16px; border-top: 1px solid var(--grid-line); }
+.arch-item .num { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; margin-bottom: 5px; display: block; }
+.arch-item h2 { font-family: var(--font-serif); font-size: 16.5px; font-weight: 700; color: var(--primary); margin: 0 0 6px 0; }
+.arch-item p { font-size: 13.5px; line-height: 1.6; color: var(--text-main); margin: 0; }
+
+.slide-footer {
+  flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center;
+  padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light);
+}
+.bleed-pane-dark .slide-footer { border-top-color: rgba(255,255,255,0.14); color: rgba(255,255,255,0.56); }
+.bleed-pane-light .slide-footer { justify-content: flex-end; }
+</style>
+</head>
+<body>
+<div class="slide split-bleed bleed-left">
+  <aside class="bleed-pane-dark">
+    <div>
+      <div class="accent-tick"></div>
+      <h1>从单卡静态绑定转向异构解耦架构，单位算力产出翻倍</h1>
+      <p class="dark-lead">传统同构集群让昂贵的旗舰训练卡长时间空转于低算力解码阶段。PD 分离架构按计算密度精准匹配硬件资源。</p>
+    </div>
+    <div class="dark-kpis">
+      <div>
+        <div class="dk-lbl">单卡有效 Token 吞吐</div>
+        <div class="dk-val">1.74<span class="unit">×</span></div>
+        <div class="dk-sub">同等延迟 SLA 下实测提升</div>
+      </div>
+      <div>
+        <div class="dk-lbl">单百万 Token 推理成本</div>
+        <div class="dk-val">-41<span class="unit">%</span></div>
+        <div class="dk-sub">由 14.2 元降至 8.4 元</div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>模拟数据 · 平台系统架构部</span>
+    </footer>
+  </aside>
+  <section class="bleed-pane-light">
+    <div class="right-body">
+      <div>
+        <div class="exhibit-head">
+          <span class="exhibit-title">同构静态部署 vs. PD 分离异构架构核心指标对比</span>
+          <span class="exhibit-unit">70B 级模型 · 线上压测模拟口径</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>评估维度</th><th class="num-col">传统同构部署</th><th class="num-col">PD 分离异构</th><th class="num-col">效能变动</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>首字延迟 (TTFT P95)</td><td class="num-col">680 ms</td><td class="num-col">390 ms</td><td class="num-col"><strong>-42.6%</strong></td></tr>
+            <tr><td>生成速度 (TPOT)</td><td class="num-col">34 ms/tok</td><td class="num-col">22 ms/tok</td><td class="num-col"><strong>-35.3%</strong></td></tr>
+            <tr><td>GPU 算力利用率 (MFU)</td><td class="num-col">24.5%</td><td class="num-col">43.8%</td><td class="num-col"><strong>+19.3 pp</strong></td></tr>
+            <tr><td>显存 KV Cache 命中率</td><td class="num-col">31.0%</td><td class="num-col">78.5%</td><td class="num-col"><strong>+47.5 pp</strong></td></tr>
+            <tr class="total-row"><td>单百万 Token 综合成本</td><td class="num-col">14.2 元</td><td class="num-col">8.4 元</td><td class="num-col">-40.8%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="arch-grid">
+        <div class="arch-item">
+          <span class="num">01 / 预填充池 (Prefill)</span>
+          <h2>高算力卡专注长上下文吞吐</h2>
+          <p>采用高 FLOPS 旗舰卡集中处理万字级 Prompt 编码，通过全局前缀缓存复用高频系统提示词，削减重复计算。</p>
+        </div>
+        <div class="arch-item">
+          <span class="num">02 / 解码池 (Decode)</span>
+          <h2>高带宽高性价比卡承接并发</h2>
+          <p>通过高速 RDMA 网络毫秒级同步 KV Cache，由高显存带宽推理卡承接大批量流式输出，硬件采购成本压降 35%。</p>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>04 / 06</span>
+    </footer>
+  </section>
+</div>
+</body>
+</html>

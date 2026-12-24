@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>疏朗高管决策页</title>
+<style>
+:root {
+  --primary: #0B1F33;
+  --accent: #005EA2;
+  --accent-light: #38BDF8;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F8FAFC;
+  --table-header: #F1F5F9;
+  --text-main: #1E293B;
+  --text-light: #52637A;
+  --grid-line: #E2E8F0;
+  --data-muted: #94A3B8;
+  --data-neg: #9F1239;
+  --font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  font-family: var(--font-sans); background: var(--bg-base); color: var(--text-main);
+}
+.slide.split-bleed { padding: 0; gap: 0; display: grid; grid-template-columns: 1.55fr 1fr; }
+.bleed-pane-light {
+  background: var(--bg-base);
+  padding: 52px 56px 36px 64px;
+  display: flex; flex-direction: column; gap: 22px; min-width: 0; min-height: 0;
+}
+.bleed-pane-dark {
+  background: var(--primary); color: #FFFFFF;
+  padding: 52px 56px 36px 48px;
+  display: flex; flex-direction: column; gap: 22px; min-width: 0; min-height: 0;
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 16px; border-bottom: 1px solid var(--grid-line); position: relative; }
+.slide-header::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 44px; height: 2px; background: var(--accent); }
+h1 { font-family: var(--font-serif); font-size: 30px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 10px 0; color: var(--primary); line-height: 1.28; }
+/* 疏朗观点与决策页：主动放大导语与正文至 16px–17.5px */
+p.lead { font-size: 16px; line-height: 1.6; color: var(--text-light); margin: 0; }
+.light-main { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+.thesis-item { padding-top: 22px; border-top: 1px solid var(--grid-line); }
+.thesis-item:first-child { padding-top: 0; border-top: none; }
+.thesis-item h2 { font-family: var(--font-serif); font-size: 20px; font-weight: 700; color: var(--primary); margin: 0 0 8px 0; }
+.thesis-item p { font-size: 17px; line-height: 1.68; color: var(--text-main); margin: 0; }
+.dark-main { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+.dark-tag { font-size: 13px; font-weight: 600; color: var(--accent-light); letter-spacing: 0.08em; }
+.dark-stat { font-size: 56px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; line-height: 1.05; color: #FFFFFF; margin: 0; }
+.dark-stat span { font-size: 18px; font-weight: 400; color: rgba(255,255,255,0.68); margin-left: 4px; }
+.dark-copy { font-size: 17px; line-height: 1.72; color: rgba(255,255,255,0.84); margin: 0; }
+.dark-rule { width: 100%; height: 1px; background: rgba(255,255,255,0.16); }
+.dark-meta { font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.68); margin: 0; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+.bleed-pane-dark .slide-footer { border-top-color: rgba(255,255,255,0.14); color: rgba(255,255,255,0.56); }
+</style>
+</head>
+<body>
+<div class="slide split-bleed">
+  <section class="bleed-pane-light">
+    <header class="slide-header">
+      <h1>先重签欧洲前 40 家医院直营，再扩建区域产能</h1>
+      <p class="lead">疏朗决策页（L2 分栏半出血 · 正文主动放大至 17px，避免大留白下文字显得局促）</p>
+    </header>
+    <div class="light-main">
+      <div class="thesis-item">
+        <h2>01 / 资金优先投向渠道回收而非新增产线</h2>
+        <p>现有产线产能利用率仅 74%，盲目扩产只会加重折旧负担；把预算优先用于德法意直营团队搭建，12 个月即可收回增量投入。</p>
+      </div>
+      <div class="thesis-item">
+        <h2>02 / 以净价合规作为区域总裁核心考核红线</h2>
+        <p>自 FY26 Q2 起，欧洲区奖金池与“扣返利后净毛利率”强挂钩，彻底扭转过去单纯追求出货额的粗放惯性。</p>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>模拟数据 · 投委会核心决议摘要</span>
+      <span></span>
+    </footer>
+  </section>
+
+  <aside class="bleed-pane-dark">
+    <div class="dark-main">
+      <div class="dark-tag">董事会待批专项预算</div>
+      <div class="dark-stat">1.2<span>亿元</span></div>
+      <p class="dark-copy">用于欧洲直营团队组建与鹿特丹前置仓首年备货，预计释放年度增量毛利 2.3 亿元。</p>
+      <div class="dark-rule"></div>
+      <p class="dark-meta">预计投资回收期 10.5 个月，Q2 末以德法签约进度作为二期拨款门禁。</p>
+    </div>
+    <footer class="slide-footer">
+      <span>资源配置决议</span>
+      <span>04 / 04</span>
+    </footer>
+  </aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #051C2C;
+  --accent: #0077C8;
+  --accent-light: #00A3E0;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F8FAFC;
+  --table-header: #F1F5F9;
+  --text-main: #1E293B;
+  --text-light: #52637A;
+  --grid-line: #E2E8F0;
+  --font-serif: "Georgia", "Songti SC", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 48px 56px; gap: 20px;
+  background: var(--bg-base); color: var(--text-main); font-family: var(--font-sans);
+}
+.slide-header, .slide-footer { flex: 0 0 auto; }
+.slide-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; }
+h1 { font-family: var(--font-serif); font-size: 26px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.25; }
+h2 { font-family: var(--font-serif); font-size: 18px; font-weight: 700; margin: 0 0 10px 0; color: var(--primary); }
+p.lead { font-size: 13.5px; line-height: 1.5; color: var(--text-light); margin: 0; }
+p, li { font-size: 12.5px; line-height: 1.55; color: var(--text-light); margin: 0 0 10px 0; }
+strong { color: var(--text-main); }
+.num { font-family: var(--font-serif); font-size: 22px; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 8px; display: inline-block; }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+th { background: var(--table-header); text-align: left; padding: 10px 14px; font-size: 12.5px; font-weight: 700; color: var(--primary); border-bottom: 2px solid var(--primary); }
+td { border-bottom: 1px solid var(--grid-line); padding: 11px 14px; font-size: 12px; line-height: 1.5; color: var(--text-main); }
+tr:last-child td { border-bottom: 1px solid var(--primary); }
+ul { padding-left: 18px; margin: 10px 0; }
+li { margin-bottom: 10px; }
+.slide-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>路由降本叠加“席位+点数”混合计费，可释放 +13.8pp 毛利空间</h1>
+    <p class="lead">2026 Q3 至 2027 Q3 AI 产品线毛利率桥接推演。两项核心杠杆合计贡献 +15.0pp，完全对冲模型迭代投入。</p>
+  </header>
+  <main class="slide-main">
+    <section>
+      <span class="num">01</span>
+      <h2>AI 产品线 12 个月毛利率桥接</h2>
+      <table>
+        <thead>
+          <tr><th>毛利变动杠杆</th><th>变动幅度</th><th>累计毛利率</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2026 Q3 基准毛利率</td><td>—</td><td>54.2%</td></tr>
+          <tr><td>L1-L3 动态模型路由</td><td>+8.4 pp</td><td>62.6%</td></tr>
+          <tr><td>混合计费（超额点数收费）</td><td>+5.1 pp</td><td>67.7%</td></tr>
+          <tr><td>私有云镜像运维自动化</td><td>+1.5 pp</td><td>69.2%</td></tr>
+          <tr><td>评估集与安全护栏新增投入</td><td>-1.2 pp</td><td>68.0%</td></tr>
+          <tr><td><strong>2027 Q3 目标毛利率</strong></td><td><strong>+13.8 pp</strong></td><td><strong>68.0%</strong></td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:14px;">其中动态路由为纯内部工程动作，无客户流失风险，应作为第一优先级在 90 天内上线。</p>
+    </section>
+    <section>
+      <span class="num">02</span>
+      <h2>混合计费机制设计原则</h2>
+      <p>放弃一刀切按量付费，保留席位费保证收入可预测性，同时设置合理点数包锁定重度客户边际成本。</p>
+      <ul>
+        <li><strong>基础席位含标准额度</strong>：覆盖 85% 中低频客户日常使用，避免续约阻力与使用焦虑。</li>
+        <li><strong>阶梯算力点数包</strong>：面向前 15% 重度自动化团队，按万次 Agent 任务阶梯计价，锁定 65% 以上边际毛利。</li>
+        <li><strong>老客户平滑过渡</strong>：存量合同到期前 90 天启动用量回溯报告，提供首年 7 折点数包过渡方案。</li>
+      </ul>
+    </section>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 商业化定价小组与 FP&A 联合测算模型</span>
+    <span>04 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #0F172A;
+  --accent: #00A3A6;
+  --accent-light: #22D3EE;
+  --bg-dark: #0B0E14;
+  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif;
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 64px 72px 40px 72px; gap: 20px;
+  background: var(--bg-dark); color: #F8FAFC; font-family: var(--font-family);
+}
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+.horizon-tick { width: 44px; height: 2px; background: var(--accent-light); }
+h1 { margin: 0; max-width: 920px; font-size: 46px; line-height: 1.2; font-weight: 600; letter-spacing: -0.025em; color: #FFFFFF; }
+.lead { margin: 0; max-width: 680px; font-size: 16px; line-height: 1.62; color: #94A3B8; }
+.horizon-line { height: 1px; width: 100%; background: linear-gradient(90deg, var(--accent-light) 0%, rgba(34,211,238,0.28) 40%, rgba(255,255,255,0.06) 100%); margin-top: 12px; }
+.milestones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; padding-top: 8px; }
+.m-lbl { font-size: 12px; font-weight: 600; color: var(--accent-light); margin-bottom: 6px; }
+.m-title { font-size: 19px; font-weight: 600; color: #FFFFFF; margin-bottom: 6px; }
+.m-desc { font-size: 13.5px; color: #94A3B8; line-height: 1.55; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: rgba(255,255,255,0.45); }
+</style>
+</head>
+<body>
+<div class="slide cover">
+  <main class="slide-main">
+    <div class="horizon-tick"></div>
+    <h1>先把 94ms 主干锁进版本火车，<br>再以 10 天专项热补丁收口暴雨补盲</h1>
+    <p class="lead">下一页核对 Banyan 3.2 冻结包放行清单、剩余风险归属人与灰度推送节奏。</p>
+    <div class="horizon-line"></div>
+    <div class="milestones">
+      <div><div class="m-lbl">01 / 本周冻结</div><div class="m-title">主干模型与量化引擎</div><div class="m-desc">11 项核心性能与安全门禁已 100% 达标，进入整车集成测试。</div></div>
+      <div><div class="m-lbl">02 / 10 天冲刺</div><div class="m-title">暴雨点云补盲微调</div><div class="m-desc">定向补充 2,000 组强降雨样本，将静态障碍召回拉至 98.8%。</div></div>
+      <div><div class="m-lbl">03 / 下月推送</div><div class="m-title">分批灰度 OTA 放量</div><div class="m-desc">先向 5,000 名领航团用户推送 14 天，零 P0 缺陷后全量推送。</div></div>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 智能驾驶软件发布委员会 · 2026 Q4</span>
+    <span>05 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

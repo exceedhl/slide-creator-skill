@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>弃单观察</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #262626;
+      --ink-light: #635E56;
+      --primary: var(--ink);
+      --accent: #E5484D;
+      --accent-blue: #2563EB;
+      --accent-green: #16A34A;
+      --highlight: #FEF08A;
+      --sticky-yellow: #FFFBEB;
+      --sticky-blue: #F0F7FF;
+      --sticky-mint: #F0FDF4;
+      --bg-base: #FDFBF6;
+      --bg-surface: #FFFFFF;
+      --text-main: var(--ink);
+      --text-light: var(--ink-light);
+      --grid-line: #E4DFD5;
+      --font-display: "Kalam", "Marker Felt", "Kaiti SC", "STKaiti", "PingFang SC", cursive;
+      --font-family: "Patrick Hand", "Bradley Hand", "Noteworthy", "Kaiti SC", "PingFang SC", sans-serif;
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      font-family: var(--font-family); color: var(--ink);
+      background-color: var(--bg-base);
+      background-image: radial-gradient(#DED8CC 1.25px, transparent 1.25px);
+      background-size: 22px 22px;
+      padding: 44px 54px 34px; gap: 18px;
+    }
+    .slide-header, .slide-footer { flex: 0 0 auto; position: relative; z-index: 1; }
+    .slide-main { flex: 1; min-height: 0; position: relative; z-index: 1; }
+    h1 {
+      font-family: var(--font-display); font-size: 38px; font-weight: 700;
+      line-height: 1.18; margin: 0; color: var(--ink);
+    }
+    h2 { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin: 0; color: var(--ink); line-height: 1.25; }
+    p, li { font-size: 16.5px; line-height: 1.55; color: var(--ink); margin: 0; }
+    .lead { margin-top: 6px; font-size: 16.5px; color: var(--ink-light); line-height: 1.5; }
+    .mark {
+      background: linear-gradient(180deg, transparent 48%, var(--highlight) 48%, var(--highlight) 92%, transparent 92%);
+      padding: 0 4px;
+    }
+    .tag {
+      display: inline-block; width: fit-content; padding: 2px 10px;
+      border: 1.5px solid var(--accent); color: var(--accent);
+      border-radius: 999px; font-size: 13px; font-weight: 700;
+    }
+    .card {
+      position: relative; background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; min-height: 0;
+    }
+    .card.sticky-yellow { background: var(--sticky-yellow); }
+    .card.sticky-blue { background: var(--sticky-blue); }
+    .card.sticky-mint { background: var(--sticky-mint); }
+    .tilt-a { transform: rotate(-1.3deg); }
+    .tilt-b { transform: rotate(1.1deg); }
+    .tape {
+      position: absolute; top: -11px; left: 50%; transform: translateX(-50%) rotate(-3deg);
+      width: 82px; height: 20px; background: rgba(254, 240, 138, 0.82);
+      border-left: 1px dashed rgba(38,38,38,0.18); border-right: 1px dashed rgba(38,38,38,0.18);
+      pointer-events: none;
+    }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 10px; border-top: 1.5px dashed var(--grid-line);
+      font-size: 13px; color: var(--ink-light);
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <header class="slide-header">
+      <span class="tag">Sprint 42 · 结账体验复盘</span>
+      <h1 style="margin-top:8px;">把配送时效提前展示，弃单率<span class="mark">明显回落</span></h1>
+      <p class="lead">基于结账会话录屏与两周对照实验草图。样本与比率为工作坊示意。</p>
+    </header>
+    <main class="slide-main" style="display:grid; grid-template-columns:1.15fr 0.85fr; gap:30px; align-items:stretch; padding:16px 8px 8px;">
+      <section class="card sticky-yellow tilt-a" style="justify-content:space-between;">
+        <span class="tape"></span>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <h2>01 / 用户怕的不是慢，是未知</h2>
+          <p>旧流程把预计送达藏在付款最后一步，新客填完地址后更容易直接离开。</p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:14px; color:var(--ink-light); margin-bottom:4px;">
+              <span>改版前弃单率</span><strong style="color:var(--ink);">32%</strong>
+            </div>
+            <svg viewBox="0 0 420 28" style="width:100%; height:28px;" aria-hidden="true">
+              <rect x="4" y="4" width="300" height="20" rx="3" fill="#FFFFFF" stroke="#262626" stroke-width="2"/>
+              <path d="M 10 14 Q 80 11 150 15 T 296 13" fill="none" stroke="#635E56" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px;">
+              <span style="font-size:15px; font-weight:700;">提前展示时效</span>
+              <strong style="font-family:var(--font-display); font-size:22px; color:var(--accent);">11% (−21pp)</strong>
+            </div>
+            <svg viewBox="0 0 420 28" style="width:100%; height:28px;" aria-hidden="true">
+              <rect x="4" y="4" width="108" height="20" rx="3" fill="#FEF08A" stroke="#262626" stroke-width="2"/>
+              <path d="M 10 14 Q 40 11 70 15 T 106 13" fill="none" stroke="#E5484D" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M 150 8 Q 168 18 188 14" fill="none" stroke="#E5484D" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <p style="font-size:14.5px; color:var(--ink-light);">备注：未增加物流补贴，只调整信息顺序。来源为冲刺草图，示意。</p>
+      </section>
+      <div style="display:flex; flex-direction:column; gap:22px; min-height:0;">
+        <section class="card sticky-blue tilt-b" style="flex:1; justify-content:center;">
+          <span class="tape" style="background:rgba(191,219,254,0.82); transform:translateX(-50%) rotate(3deg);"></span>
+          <h2>02 / 下一轮待验证假设</h2>
+          <p>若购物车加入「一键带入常购清单」，老客 30 天复购能否靠近 <strong style="color:var(--accent-blue);">2.1×</strong>？</p>
+        </section>
+        <section class="card sticky-mint" style="flex:1; justify-content:center;">
+          <h2>03 / 本周已确认动作</h2>
+          <ul style="padding-left:20px; display:flex; flex-direction:column; gap:6px;">
+            <li>购物车页展示预计送达窗口</li>
+            <li>保留付款页原时效作为对照</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <footer class="slide-footer">
+      <span>增长实验白板 · 2026 Q4 · 示意数据</span>
+      <span>02 / 05</span>
+    </footer>
+  </div>
+</body>
+</html>

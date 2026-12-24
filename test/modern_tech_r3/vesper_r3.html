@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vesper Cloud 2.0 Modern Tech R3</title>
+    
+    <style>
+        body {
+            background-color: #f0f0f0; /* Default background outside slides */
+            padding: 40px 0;           /* Top/bottom padding for the whole page */
+            display: flex;
+            flex-direction: column;
+            align-items: center;       /* Center slides horizontally */
+            gap: 40px;                 /* Gap between slides */
+            margin: 0;
+        }
+        .slide {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Optional: add a shadow to make slides pop */
+            margin: 0 !important;      /* Override individual slide margins */
+        }
+        @media print {
+            body { background: #fff !important; padding: 0 !important; gap: 0 !important; }
+            .slide { box-shadow: none !important; margin: 0 !important; page-break-after: always; }
+        }
+/* Global Boilerplate Injected */
+
+    :root {
+      --border-default: #E2E8F0;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      margin: 0;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      /* background stays on the page so each slide can set its own */
+    }
+
+/* Slide Specific CSS */
+
+/* from: page_01.html (scoped) */
+#slide-auto-1593695688{--primary: #F7F8F8;--accent: #7B85E8;--accent-light: #A5AEFF;--accent-soft: rgba(123, 133, 232, 0.14);--accent-border: rgba(123, 133, 232, 0.26);--accent-glow: rgba(123, 133, 232, 0.15);--bg-base: #08090A;--bg-surface: #111215;--bg-surface-2: #181A1F;--text-main: #D0D6E0;--text-light: #8A8F98;--border: rgba(255, 255, 255, 0.09);--specular: rgba(255, 255, 255, 0.10);--grid-line: rgba(255, 255, 255, 0.08);--card-shadow: inset 0 1px 0 var(--specular), 0 16px 36px -18px rgba(0, 0, 0, 0.7);--data-pos: #34D399;--data-neg: #F87171;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;--font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace}
+#slide-auto-1593695688.slide,#slide-auto-1593695688.slide *,#slide-auto-1593695688.slide *::before,#slide-auto-1593695688.slide *::after{box-sizing:border-box}
+#slide-auto-1593695688.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family)}
+#slide-auto-1593695688.slide.cover.dark-stage{padding:56px 72px 36px;gap:0;justify-content:space-between}
+#slide-auto-1593695688.slide.cover.dark-stage::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 70% 42%at 50% -8%,var(--accent-glow),transparent 70%)}
+#slide-auto-1593695688 .slide-header,#slide-auto-1593695688 .slide-footer,#slide-auto-1593695688 .slide-main,#slide-auto-1593695688 .cover-foot{position:relative;z-index:1}
+#slide-auto-1593695688 .slide-header{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center}
+#slide-auto-1593695688 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:24px}
+#slide-auto-1593695688 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+#slide-auto-1593695688 .pill{display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:4px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-border);font-size:12px;font-weight:500;letter-spacing:0.02em}
+#slide-auto-1593695688 .status-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;flex:0 0 auto}
+#slide-auto-1593695688 .hero-title{margin:0;font-size:62px;font-weight:600;letter-spacing:-0.035em;line-height:1.06;color:var(--primary);max-width:980px}
+#slide-auto-1593695688 .hero-title .muted{color:var(--text-light);font-weight:500}
+#slide-auto-1593695688 .hero-lead{margin:0;font-size:19px;line-height:1.55;color:var(--text-light);max-width:660px}
+#slide-auto-1593695688 .meta-kicker{font-family:var(--font-mono);font-size:12px;color:var(--text-light);letter-spacing:0.04em}
+#slide-auto-1593695688 .cover-foot{display:flex;flex-direction:column;gap:20px}
+#slide-auto-1593695688 .cover-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-top:20px;border-top:1px solid var(--grid-line)}
+#slide-auto-1593695688 .cover-specs .spec-k{font-family:var(--font-mono);font-size:12px;color:var(--text-light);margin-bottom:6px}
+#slide-auto-1593695688 .cover-specs .spec-v{font-size:15px;font-weight:500;color:var(--primary)}
+
+/* from: page_02.html (scoped) */
+#slide-auto-1622324839{--primary: #F7F8F8;--accent: #7B85E8;--accent-light: #A5AEFF;--accent-soft: rgba(123, 133, 232, 0.14);--accent-border: rgba(123, 133, 232, 0.26);--accent-glow: rgba(123, 133, 232, 0.15);--bg-base: #08090A;--bg-surface: #111215;--bg-surface-2: #181A1F;--text-main: #D0D6E0;--text-light: #8A8F98;--border: rgba(255, 255, 255, 0.09);--specular: rgba(255, 255, 255, 0.10);--grid-line: rgba(255, 255, 255, 0.08);--card-shadow: inset 0 1px 0 var(--specular), 0 16px 36px -18px rgba(0, 0, 0, 0.7);--data-pos: #34D399;--data-neg: #F87171;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;--font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace}
+#slide-auto-1622324839.slide,#slide-auto-1622324839.slide *,#slide-auto-1622324839.slide *::before,#slide-auto-1622324839.slide *::after{box-sizing:border-box}
+#slide-auto-1622324839.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family);padding:46px 56px 34px;gap:20px}
+#slide-auto-1622324839 .slide-header,#slide-auto-1622324839 .slide-footer{flex:0 0 auto;position:relative;z-index:1}
+#slide-auto-1622324839 .slide-main{flex:1;min-height:0;position:relative;z-index:1}
+#slide-auto-1622324839 h1{margin:0;font-size:32px;font-weight:600;letter-spacing:-0.025em;line-height:1.18;color:var(--primary)}
+#slide-auto-1622324839 h1 .muted{color:var(--text-light);font-weight:500}
+#slide-auto-1622324839 h2{margin:0;font-size:19px;font-weight:600;letter-spacing:-0.015em;color:var(--primary);line-height:1.3}
+#slide-auto-1622324839 .lead{margin:8px 0 0;font-size:15.5px;line-height:1.55;color:var(--text-light);max-width:860px}
+#slide-auto-1622324839 .kpi-num{font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-0.035em;line-height:1.02;color:var(--primary)}
+#slide-auto-1622324839 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+#slide-auto-1622324839 .pill{display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:4px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-border);font-size:12px;font-weight:500;letter-spacing:0.02em}
+#slide-auto-1622324839 .bento-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--card-shadow);padding:22px 24px;display:flex;flex-direction:column;gap:12px;min-height:0}
+#slide-auto-1622324839 .bento-card.accent-tint{background:linear-gradient(160deg,var(--accent-soft) 0%,var(--bg-surface) 62%)}
+#slide-auto-1622324839 .status-badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500}
+#slide-auto-1622324839 .status-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;flex:0 0 auto}
+#slide-auto-1622324839 .status-dot.pos{background:var(--data-pos)}
+#slide-auto-1622324839 .hero-copy{margin:0;font-size:15px;line-height:1.55;color:var(--text-light)}
+#slide-auto-1622324839 .latency-panel{background:var(--bg-surface-2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+#slide-auto-1622324839 .latency-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--text-light)}
+#slide-auto-1622324839 .latency-head strong{font-family:var(--font-mono);color:var(--accent-light);font-weight:600}
+#slide-auto-1622324839 .bar-meta{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+#slide-auto-1622324839 .bar-track{height:6px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden}
+#slide-auto-1622324839 .bar-fill{height:100%;border-radius:999px}
+#slide-auto-1622324839 .aux-kicker{font-size:13px;font-weight:600;color:var(--text-light)}
+#slide-auto-1622324839 .aux-note{margin:0;font-size:14.5px;line-height:1.5;color:var(--text-light)}
+
+/* from: page_03.html (scoped) */
+#slide-auto-1650953990{--primary: #F7F8F8;--accent: #7B85E8;--accent-light: #A5AEFF;--accent-soft: rgba(123, 133, 232, 0.14);--accent-border: rgba(123, 133, 232, 0.26);--accent-glow: rgba(123, 133, 232, 0.15);--bg-base: #08090A;--bg-surface: #111215;--bg-surface-2: #181A1F;--text-main: #D0D6E0;--text-light: #8A8F98;--border: rgba(255, 255, 255, 0.09);--specular: rgba(255, 255, 255, 0.10);--grid-line: rgba(255, 255, 255, 0.08);--card-shadow: inset 0 1px 0 var(--specular), 0 16px 36px -18px rgba(0, 0, 0, 0.7);--data-pos: #34D399;--data-neg: #F87171;--data-muted: #8A8F98;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;--font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace}
+#slide-auto-1650953990.slide,#slide-auto-1650953990.slide *,#slide-auto-1650953990.slide *::before,#slide-auto-1650953990.slide *::after{box-sizing:border-box}
+#slide-auto-1650953990.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family);padding:46px 56px 34px;gap:18px}
+#slide-auto-1650953990 .slide-header,#slide-auto-1650953990 .slide-footer{flex:0 0 auto;position:relative;z-index:1}
+#slide-auto-1650953990 .slide-main{flex:1;min-height:0;position:relative;z-index:1}
+#slide-auto-1650953990 h1{margin:0;font-size:30px;font-weight:600;letter-spacing:-0.025em;line-height:1.18;color:var(--primary)}
+#slide-auto-1650953990 h1 .muted{color:var(--text-light);font-weight:500}
+#slide-auto-1650953990 .lead{margin:8px 0 0;font-size:15.5px;line-height:1.55;color:var(--text-light);max-width:920px}
+#slide-auto-1650953990 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+#slide-auto-1650953990 .split-62{display:grid;grid-template-columns:1.63fr 1fr;gap:36px;height:100%;min-height:0}
+#slide-auto-1650953990 .chart-pane{display:flex;flex-direction:column;min-width:0;min-height:0}
+#slide-auto-1650953990 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:8px}
+#slide-auto-1650953990 .exhibit-title{font-size:14px;font-weight:600;color:var(--primary)}
+#slide-auto-1650953990 .legend{display:flex;gap:16px;font-size:12px;color:var(--text-light)}
+#slide-auto-1650953990 .legend span{display:inline-flex;align-items:center;gap:6px}
+#slide-auto-1650953990 .swatch{width:16px;height:2px;display:inline-block}
+#slide-auto-1650953990 .swatch.now{background:var(--accent);height:2.5px}
+#slide-auto-1650953990 .swatch.prev{background:repeating-linear-gradient(90deg,rgba(138,143,152,0.6)0 4px,transparent 4px 7px)}
+#slide-auto-1650953990 .chart-geometry{width:100%;height:392px;display:block}
+#slide-auto-1650953990 .chart-labels{position:relative;list-style:none;margin:4px 0 0;padding:0;height:20px;font-size:12px;color:var(--text-light)}
+#slide-auto-1650953990 .chart-labels li{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+#slide-auto-1650953990 .insight-pane{display:flex;flex-direction:column;justify-content:center;min-width:0}
+#slide-auto-1650953990 .insight{padding:18px 0;border-bottom:1px solid var(--grid-line)}
+#slide-auto-1650953990 .insight:first-child{padding-top:0}
+#slide-auto-1650953990 .insight:last-child{border-bottom:0}
+#slide-auto-1650953990 .insight h2{margin:0 0 8px;font-size:18px;font-weight:600;letter-spacing:-0.015em;color:var(--primary)}
+#slide-auto-1650953990 .insight p{margin:0;font-size:15.5px;line-height:1.58;color:var(--text-main)}
+#slide-auto-1650953990 .insight strong{color:var(--accent-light);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* from: page_04.html (scoped) */
+#slide-auto-1679583141{--primary: #1D1D1F;--accent: #5E6AD2;--accent-light: #7B85E8;--accent-soft: rgba(94, 106, 210, 0.08);--accent-border: rgba(94, 106, 210, 0.24);--accent-glow: rgba(94, 106, 210, 0.08);--bg-base: #F5F5F7;--bg-surface: #FFFFFF;--bg-surface-2: #ECEEF2;--text-main: #3A3A3C;--text-light: #6E6E73;--border: rgba(0, 0, 0, 0.08);--specular: rgba(255, 255, 255, 0.9);--grid-line: rgba(0, 0, 0, 0.07);--card-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 12px 28px -12px rgba(0, 0, 0, 0.07);--data-pos: #059669;--data-neg: #DC2626;--obsidian: #08090A;--obsidian-primary: #F7F8F8;--obsidian-text: #D0D6E0;--obsidian-muted: #8A8F98;--obsidian-accent: #A5AEFF;--obsidian-line: rgba(255, 255, 255, 0.10);--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;--font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace}
+#slide-auto-1679583141.slide,#slide-auto-1679583141.slide *,#slide-auto-1679583141.slide *::before,#slide-auto-1679583141.slide *::after{box-sizing:border-box}
+#slide-auto-1679583141.slide{width:1280px;height:720px;overflow:hidden;position:relative;background:var(--bg-surface);color:var(--text-main);font-family:var(--font-family)}
+#slide-auto-1679583141.slide.split-bleed{padding:0;gap:0;display:grid}
+#slide-auto-1679583141.slide.split-bleed.bleed-right{grid-template-columns:1.85fr 1fr}
+#slide-auto-1679583141 .bleed-pane-light{background:var(--bg-surface);padding:46px 40px 36px 56px;display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0}
+#slide-auto-1679583141 .bleed-pane-dark{background:var(--obsidian);color:var(--obsidian-primary);padding:46px 44px 36px 40px;display:flex;flex-direction:column;gap:16px;min-width:0;min-height:0}
+#slide-auto-1679583141 .bleed-pane-light h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-0.025em;line-height:1.22;color:var(--primary)}
+#slide-auto-1679583141 .bleed-pane-light h1 .muted{color:var(--text-light);font-weight:500}
+#slide-auto-1679583141 .pane-lead{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:var(--text-light)}
+#slide-auto-1679583141 .arch{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:8px}
+#slide-auto-1679583141 .arch-layer{display:grid;grid-template-columns:88px 1fr;gap:12px;align-items:center}
+#slide-auto-1679583141 .layer-name{font-size:12px;font-weight:600;color:var(--text-light)}
+#slide-auto-1679583141 .layer-mods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#slide-auto-1679583141 .mod{background:var(--bg-base);border:1px solid var(--border);border-radius:12px;padding:11px 12px 10px}
+#slide-auto-1679583141 .mod b{display:block;font-size:14.5px;font-weight:600;color:var(--primary)}
+#slide-auto-1679583141 .mod span{display:block;margin-top:3px;font-size:12px;line-height:1.4;color:var(--text-light)}
+#slide-auto-1679583141 .focus-box{background:var(--accent-soft);border:1px dashed var(--accent-border);border-radius:14px;padding:14px 16px}
+#slide-auto-1679583141 .focus-box .mod{background:var(--bg-surface)}
+#slide-auto-1679583141 .focus-tag{margin:0 0 10px;font-size:12px;font-weight:600;color:var(--accent)}
+#slide-auto-1679583141 .arch-links{display:grid;grid-template-columns:88px 1fr;gap:12px;height:20px}
+#slide-auto-1679583141 .arch-links .arrows{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#slide-auto-1679583141 .arch-links svg{width:100%;height:20px;display:block}
+#slide-auto-1679583141 .slide-footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+#slide-auto-1679583141 .bleed-pane-dark .slide-footer{color:var(--obsidian-muted)}
+#slide-auto-1679583141 .dark-kicker{font-size:12px;font-weight:600;letter-spacing:0.04em;color:var(--obsidian-accent)}
+#slide-auto-1679583141 .bleed-pane-dark h2{margin:10px 0 0;font-size:28px;font-weight:600;letter-spacing:-0.03em;line-height:1.18;color:var(--obsidian-primary)}
+#slide-auto-1679583141 .dark-num{font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-0.035em;line-height:1.02;color:#FFFFFF;font-size:56px}
+#slide-auto-1679583141 .dark-num span{font-size:18px;font-weight:500;color:var(--obsidian-muted);margin-left:4px}
+#slide-auto-1679583141 .dark-copy{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--obsidian-muted)}
+#slide-auto-1679583141 .dark-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+#slide-auto-1679583141 .dark-list li{font-size:15.5px;line-height:1.5;color:var(--obsidian-text)}
+#slide-auto-1679583141 .dark-list strong{color:var(--obsidian-primary);font-weight:600}
+#slide-auto-1679583141 .dark-specs{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;padding-top:16px;border-top:1px solid var(--obsidian-line)}
+#slide-auto-1679583141 .dark-specs .spec-k{font-family:var(--font-mono);font-size:12px;color:var(--obsidian-muted);margin-bottom:4px}
+#slide-auto-1679583141 .dark-specs .spec-v{font-size:14px;font-weight:500;color:var(--obsidian-primary)}
+
+/* from: page_05.html (scoped) */
+#slide-auto-1708212292{--primary: #1D1D1F;--accent: #5E6AD2;--accent-light: #7B85E8;--accent-soft: rgba(94, 106, 210, 0.08);--accent-border: rgba(94, 106, 210, 0.24);--accent-glow: rgba(94, 106, 210, 0.08);--bg-base: #F5F5F7;--bg-surface: #FFFFFF;--bg-surface-2: #ECEEF2;--text-main: #3A3A3C;--text-light: #6E6E73;--border: rgba(0, 0, 0, 0.08);--specular: rgba(255, 255, 255, 0.9);--grid-line: rgba(0, 0, 0, 0.07);--card-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 12px 28px -12px rgba(0, 0, 0, 0.07);--data-pos: #059669;--data-neg: #DC2626;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;--font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace}
+#slide-auto-1708212292.slide,#slide-auto-1708212292.slide *,#slide-auto-1708212292.slide *::before,#slide-auto-1708212292.slide *::after{box-sizing:border-box}
+#slide-auto-1708212292.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family);padding:46px 56px 34px;gap:18px}
+#slide-auto-1708212292 .slide-header,#slide-auto-1708212292 .slide-footer{flex:0 0 auto;position:relative;z-index:1}
+#slide-auto-1708212292 .slide-main{flex:1;min-height:0;position:relative;z-index:1;display:flex;flex-direction:column;gap:18px}
+#slide-auto-1708212292 h1{margin:0;font-size:30px;font-weight:600;letter-spacing:-0.025em;line-height:1.18;color:var(--primary)}
+#slide-auto-1708212292 h1 .muted{color:var(--text-light);font-weight:500}
+#slide-auto-1708212292 .lead{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--text-light)}
+#slide-auto-1708212292 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+#slide-auto-1708212292 .kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-bottom:16px;border-bottom:1px solid var(--grid-line)}
+#slide-auto-1708212292 .kpi-strip>div:not(:first-child){border-left:1px solid var(--grid-line);padding-left:22px}
+#slide-auto-1708212292 .kpi-label{font-size:12.5px;font-weight:600;color:var(--text-light)}
+#slide-auto-1708212292 .kpi-num{margin-top:8px;font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-0.035em;line-height:1.02;color:var(--primary);font-size:36px}
+#slide-auto-1708212292 .kpi-num.focus{color:var(--accent)}
+#slide-auto-1708212292 .kpi-num span{font-size:15px;font-weight:500;color:var(--text-light);margin-left:3px}
+#slide-auto-1708212292 .kpi-note{margin-top:6px;font-size:12.5px;color:var(--text-light)}
+#slide-auto-1708212292 .surface-panel{flex:0 0 auto;background:var(--bg-surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--card-shadow);padding:18px 24px}
+#slide-auto-1708212292 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#slide-auto-1708212292 th{text-align:left;padding:11px 14px;font-size:12.5px;font-weight:600;color:var(--text-light);border-bottom:1px solid var(--border)}
+#slide-auto-1708212292 td{padding:14px 16px;font-size:13.5px;line-height:1.45;color:var(--text-main);border-bottom:1px solid var(--grid-line)}
+#slide-auto-1708212292 tr:last-child td{border-bottom:none}
+#slide-auto-1708212292 th.num,#slide-auto-1708212292 td.num{text-align:right;font-family:var(--font-mono)}
+#slide-auto-1708212292 th.status-col,#slide-auto-1708212292 td.status-col{padding-left:24px}
+#slide-auto-1708212292 tr.highlight td{color:var(--primary);font-weight:600;background:var(--accent-soft)}
+#slide-auto-1708212292 tr.highlight td .status-pos{color:var(--data-pos)}
+#slide-auto-1708212292 .status-badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500}
+#slide-auto-1708212292 .status-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;flex:0 0 auto}
+#slide-auto-1708212292 .status-dot.pos{background:var(--data-pos)}
+#slide-auto-1708212292 .status-pos{color:var(--data-pos)}
+#slide-auto-1708212292 .takeaway{margin:14px 0 0;font-size:14.5px;line-height:1.5;color:var(--text-main)}
+
+/* from: page_06.html (scoped) */
+#slide-auto-1736841443{--primary: #F7F8F8;--accent: #7B85E8;--accent-light: #A5AEFF;--accent-soft: rgba(123, 133, 232, 0.14);--accent-border: rgba(123, 133, 232, 0.26);--accent-glow: rgba(123, 133, 232, 0.15);--bg-base: #08090A;--bg-surface: #111215;--bg-surface-2: #181A1F;--text-main: #D0D6E0;--text-light: #8A8F98;--border: rgba(255, 255, 255, 0.09);--specular: rgba(255, 255, 255, 0.10);--grid-line: rgba(255, 255, 255, 0.08);--card-shadow: inset 0 1px 0 var(--specular), 0 16px 36px -18px rgba(0, 0, 0, 0.7);--data-pos: #34D399;--data-neg: #F87171;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;--font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace}
+#slide-auto-1736841443.slide,#slide-auto-1736841443.slide *,#slide-auto-1736841443.slide *::before,#slide-auto-1736841443.slide *::after{box-sizing:border-box}
+#slide-auto-1736841443.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family);padding:46px 56px 34px;gap:18px}
+#slide-auto-1736841443.slide.dark-stage::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 70% 42%at 50% -8%,var(--accent-glow),transparent 70%)}
+#slide-auto-1736841443 .slide-header,#slide-auto-1736841443 .slide-footer,#slide-auto-1736841443 .slide-main{position:relative;z-index:1}
+#slide-auto-1736841443 .slide-header,#slide-auto-1736841443 .slide-footer{flex:0 0 auto}
+#slide-auto-1736841443 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:18px}
+#slide-auto-1736841443 h1{margin:0;font-size:30px;font-weight:600;letter-spacing:-0.025em;line-height:1.18;color:var(--primary)}
+#slide-auto-1736841443 h1 .muted{color:var(--text-light);font-weight:500}
+#slide-auto-1736841443 .lead{margin:8px 0 0;font-size:15.5px;line-height:1.55;color:var(--text-light);max-width:860px}
+#slide-auto-1736841443 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+#slide-auto-1736841443 .timeline-axis-row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;position:relative;height:24px}
+#slide-auto-1736841443 .timeline-axis-row::before{content:"";position:absolute;left:5px;right:0;top:11px;height:1.5px;background:rgba(255,255,255,0.16)}
+#slide-auto-1736841443 .tick i{display:block;width:10px;height:10px;border-radius:50%;background:var(--bg-base);border:1.5px solid var(--accent-light);position:relative;z-index:1;margin-top:7px}
+#slide-auto-1736841443 .tick.now i{background:var(--accent);border-color:var(--accent)}
+#slide-auto-1736841443 .timeline-events{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+#slide-auto-1736841443 .timeline-events li{min-width:0;text-align:left}
+#slide-auto-1736841443 .timeline-events time{display:block;font-family:var(--font-mono);font-size:12px;color:var(--accent-light);letter-spacing:0.02em}
+#slide-auto-1736841443 .timeline-events strong{display:block;margin-top:8px;font-size:16px;font-weight:600;color:var(--primary);letter-spacing:-0.015em}
+#slide-auto-1736841443 .timeline-events p{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--text-light);text-align:left}
+#slide-auto-1736841443 .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#slide-auto-1736841443 .bento-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--card-shadow);padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;min-height:148px}
+#slide-auto-1736841443 .pillar-k{font-family:var(--font-mono);font-size:12px;color:var(--accent-light);letter-spacing:0.04em}
+#slide-auto-1736841443 .bento-card h2{margin:0;font-size:17px;font-weight:600;color:var(--primary)}
+#slide-auto-1736841443 .bento-card p{margin:0;font-size:14.5px;line-height:1.5;color:var(--text-light);text-align:left}
+#slide-auto-1736841443 .close-line{margin-top:auto;padding-top:18px;border-top:1px solid var(--grid-line)}
+#slide-auto-1736841443 .close-line p{margin:0;font-size:26px;line-height:1.3;font-weight:600;letter-spacing:-0.03em;color:var(--primary)}
+#slide-auto-1736841443 .close-line .muted{color:var(--text-light);font-weight:500}
+
+    </style>
+</head>
+<body>
+
+<!-- from: page_01.html -->
+<div id="slide-auto-1593695688" class="slide cover dark-stage">
+    <header class="slide-header">
+      <span class="pill"><span class="status-dot"></span>Vesper Cloud 2.0 · 2026 Winter</span>
+      <span class="meta-kicker">VESPER LABS · ENGINEERING BRIEF</span>
+    </header>
+    <main class="slide-main">
+      <h1 class="hero-title">
+        零冷启动全球边缘。<br>
+        <span class="muted">请求抵达，计算已在场。</span>
+      </h1>
+      <p class="hero-lead">
+        隔离运行时、快照恢复与全球调度走同一条边缘路径。冷启动从可感知等待，收成一次本地命中。
+      </p>
+    </main>
+    <div class="cover-foot">
+      <section class="cover-specs">
+        <div>
+          <div class="spec-k">01 / COLD START</div>
+          <div class="spec-v">14ms P99 隔离实例唤醒</div>
+        </div>
+        <div>
+          <div class="spec-k">02 / EDGE FABRIC</div>
+          <div class="spec-v">320+ PoP 就近调度</div>
+        </div>
+        <div>
+          <div class="spec-k">03 / ISOLATION</div>
+          <div class="spec-v">租户级快照 · 密钥不出区域</div>
+        </div>
+      </section>
+      <footer class="slide-footer">
+        <span>Vesper Labs · 产品与工程委员会 · 规格为示意口径</span>
+        <span style="font-family:var(--font-mono);">01 / 06</span>
+      </footer>
+    </div>
+  </div>
+
+<!-- from: page_02.html -->
+<div id="slide-auto-1622324839" class="slide">
+    <header class="slide-header">
+      <h1>冷启动被压进毫秒，<span class="muted">边缘第一次像本地进程</span></h1>
+      <p class="lead">快照恢复、就近调度与租户隔离同发。高峰并发下，新实例不再把首包拖进可感知等待。</p>
+    </header>
+    <main class="slide-main" style="display:grid; grid-template-columns:1.65fr 1fr 1fr; grid-template-rows:1fr 1fr; gap:16px;">
+      <section class="bento-card accent-tint" style="grid-row:1 / 3; justify-content:space-between;">
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <span class="pill">核心引擎</span>
+          <h2 style="font-size:22px;">快照式零冷启动运行时</h2>
+          <p class="hero-copy">实例状态预先固化为区域快照。请求到达后直接恢复执行上下文，不再现场拉起完整运行时。</p>
+        </div>
+        <div class="latency-panel">
+          <div class="latency-head">
+            <span>P99 冷启动延迟对比</span>
+            <strong>-93%</strong>
+          </div>
+          <div>
+            <div class="bar-meta">
+              <span style="color:var(--primary); font-weight:600;">Vesper 2.0</span>
+              <span style="font-family:var(--font-mono); color:var(--accent-light); font-weight:600;">14 ms</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:8%; background:var(--accent);"></div></div>
+          </div>
+          <div>
+            <div class="bar-meta">
+              <span style="color:var(--text-light);">Vesper 1.6 基线</span>
+              <span style="font-family:var(--font-mono); color:var(--text-light);">186 ms</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%; background:rgba(138, 143, 152, 0.45);"></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="kpi-num" style="font-size:56px; color:var(--accent);">14<span style="font-size:18px; font-weight:500; color:var(--text-light); margin-left:4px;">ms</span></div>
+          <div style="font-size:13px; color:var(--text-light); margin-top:4px;">P99 冷启动延迟 · 全球 12 区域压测（示意）</div>
+        </div>
+      </section>
+      <section class="bento-card" style="justify-content:center;">
+        <div class="aux-kicker">边缘节点</div>
+        <div class="kpi-num" style="font-size:44px;">320<span style="font-size:16px; color:var(--text-light); margin-left:3px;">+</span></div>
+        <p class="aux-note">PoP 覆盖主要城市群与海岸枢纽</p>
+      </section>
+      <section class="bento-card" style="justify-content:center;">
+        <div class="aux-kicker">调度命中</div>
+        <div class="kpi-num" style="font-size:44px;">97<span style="font-size:16px; color:var(--text-light); margin-left:2px;">%</span></div>
+        <p class="aux-note">请求落入 50 ms 内可达的边缘节点</p>
+      </section>
+      <section class="bento-card" style="grid-column:2 / 4; justify-content:center;">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px;">
+          <h2>租户级隔离与区域密钥</h2>
+          <span class="status-badge" style="color:var(--data-pos);"><span class="status-dot pos"></span>密钥不出区域</span>
+        </div>
+        <p class="aux-note" style="font-size:15px; max-width:620px;">
+          每个租户独立快照与密钥域。跨区域只同步策略与计量，不搬运明文运行时状态。
+        </p>
+      </section>
+    </main>
+    <footer class="slide-footer">
+      <span>示意数据 · 12 区域 / 1000 并发冷启动样本 · 非正式 SLA</span>
+      <span style="font-family:var(--font-mono);">02 / 06</span>
+    </footer>
+  </div>
+
+<!-- from: page_03.html -->
+<div id="slide-auto-1650953990" class="slide">
+    <header class="slide-header">
+      <h1>并发升高时，<span class="muted">冷启动曲线不再抬头</span></h1>
+      <p class="lead">P99 冷启动延迟随并发变化。2.0 在千级并发仍贴近热路径，1.6 基线随排队近似线性抬升。</p>
+    </header>
+    <main class="slide-main">
+      <div class="split-62">
+        <section class="chart-pane">
+          <div class="exhibit-head">
+            <div class="exhibit-title">P99 冷启动延迟 · 单位 ms</div>
+            <div class="legend">
+              <span><i class="swatch now"></i>Vesper 2.0</span>
+              <span><i class="swatch prev"></i>Vesper 1.6</span>
+            </div>
+          </div>
+          <svg class="chart-geometry" viewBox="0 0 720 400" aria-hidden="true">
+            <defs>
+              <linearGradient id="p03VesperArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.15"></stop>
+                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"></stop>
+              </linearGradient>
+            </defs>
+            <line x1="52" y1="36" x2="52" y2="340" stroke="rgba(255,255,255,0.06)" stroke-width="1"></line>
+            <line x1="52" y1="340" x2="688" y2="340" stroke="rgba(255,255,255,0.10)" stroke-width="1.2"></line>
+            <line x1="52" y1="264" x2="688" y2="264" stroke="rgba(255,255,255,0.06)" stroke-width="1"></line>
+            <line x1="52" y1="188" x2="688" y2="188" stroke="rgba(255,255,255,0.06)" stroke-width="1"></line>
+            <line x1="52" y1="112" x2="688" y2="112" stroke="rgba(255,255,255,0.06)" stroke-width="1"></line>
+            <line x1="52" y1="36" x2="688" y2="36" stroke="rgba(255,255,255,0.06)" stroke-width="1"></line>
+            <text x="44" y="344" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="SF Mono, Menlo, monospace">0</text>
+            <text x="44" y="268" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="SF Mono, Menlo, monospace">125</text>
+            <text x="44" y="192" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="SF Mono, Menlo, monospace">250</text>
+            <text x="44" y="116" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="SF Mono, Menlo, monospace">375</text>
+            <text x="44" y="40" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="SF Mono, Menlo, monospace">500</text>
+            <path d="M92,331 L230,330 L368,329 L506,325 L644,321 L644,340 L92,340 Z" fill="url(#p03VesperArea)"></path>
+            <polyline fill="none" stroke="rgba(138,143,152,0.6)" stroke-width="1.5" stroke-dasharray="6 5" points="92,227 230,210 368,177 506,126 644,48"></polyline>
+            <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="92,331 230,330 368,329 506,325 644,321"></polyline>
+            <circle cx="92" cy="227" r="3.2" fill="var(--data-muted)"></circle>
+            <circle cx="230" cy="210" r="3.2" fill="var(--data-muted)"></circle>
+            <circle cx="368" cy="177" r="3.2" fill="var(--data-muted)"></circle>
+            <circle cx="506" cy="126" r="3.2" fill="var(--data-muted)"></circle>
+            <circle cx="644" cy="48" r="3.2" fill="var(--data-muted)"></circle>
+            <circle cx="92" cy="331" r="4" fill="var(--accent)"></circle>
+            <circle cx="230" cy="330" r="4" fill="var(--accent)"></circle>
+            <circle cx="368" cy="329" r="4" fill="var(--accent)"></circle>
+            <circle cx="506" cy="325" r="4" fill="var(--accent)"></circle>
+            <circle cx="644" cy="321" r="4" fill="var(--accent)"></circle>
+            <line x1="644" y1="36" x2="644" y2="340" stroke="var(--accent-border)" stroke-width="1" stroke-dasharray="3 4"></line>
+            <rect x="548" y="168" width="86" height="28" rx="8" fill="var(--bg-surface)" stroke="var(--accent-border)"></rect>
+            <text x="591" y="187" text-anchor="middle" fill="var(--accent-light)" font-size="13" font-weight="600" font-family="SF Mono, Menlo, monospace">-93%</text>
+            <text x="656" y="44" fill="var(--text-light)" font-size="13" font-family="SF Mono, Menlo, monospace">480</text>
+            <text x="656" y="316" fill="var(--accent-light)" font-size="13" font-family="SF Mono, Menlo, monospace">32</text>
+          </svg>
+          <ul class="chart-labels">
+            <li style="left:12.78%;">10</li>
+            <li style="left:31.94%;">50</li>
+            <li style="left:51.11%;">100</li>
+            <li style="left:70.28%;">500</li>
+            <li style="left:89.44%;">1000</li>
+          </ul>
+        </section>
+        <aside class="insight-pane">
+          <article class="insight">
+            <h2>千级并发仍贴近热路径</h2>
+            <p>1000 并发下，P99 冷启动从 <strong>480 ms</strong> 降至 <strong>32 ms</strong>，差值 <strong>-93%</strong>。高峰扩容不再把首包推进可感知等待。</p>
+          </article>
+          <article class="insight">
+            <h2>快照恢复替代现场拉起</h2>
+            <p>运行时上下文按区域预固化。新请求直接恢复，不再排队等待完整镜像加载。</p>
+          </article>
+          <article class="insight">
+            <h2>调度命中决定尾延迟</h2>
+            <p>97% 请求落入 50 ms 内可达节点。冷启动优化与就近调度必须同时成立。</p>
+          </article>
+        </aside>
+      </div>
+    </main>
+    <footer class="slide-footer">
+      <span>示意数据 · 内部压测口径 · 横轴为并发请求数，纵轴为 P99 冷启动延迟（ms）· 非正式对外 SLA</span>
+      <span style="font-family:var(--font-mono);">03 / 06</span>
+    </footer>
+  </div>
+
+<!-- from: page_04.html -->
+<div id="slide-auto-1679583141" class="slide split-bleed bleed-right">
+    <section class="bleed-pane-light">
+      <header>
+        <h1>一次边缘请求，<span class="muted">在快照层完成唤醒</span></h1>
+        <p class="pane-lead">接入层分流，边缘运行时恢复快照，控制面授权，区域原点只承接必要回源。</p>
+      </header>
+      <div class="arch">
+        <div class="arch-layer">
+          <div class="layer-name">接入层</div>
+          <div class="layer-mods">
+            <div class="mod"><b>Anycast</b><span>全球入口分流</span></div>
+            <div class="mod"><b>TLS Edge</b><span>就近终止加密</span></div>
+            <div class="mod"><b>Route Map</b><span>租户与地域路由</span></div>
+          </div>
+        </div>
+        <div class="arch-links">
+          <div></div>
+          <div class="arrows">
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--accent)" stroke-width="1.2"></path><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--accent)" stroke-width="1.2"></path></svg>
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--accent)" stroke-width="1.2"></path><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--accent)" stroke-width="1.2"></path></svg>
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--accent)" stroke-width="1.2"></path><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--accent)" stroke-width="1.2"></path></svg>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="layer-name">边缘运行时</div>
+          <div class="focus-box">
+            <div class="focus-tag">零冷启动边界 · Snapshot Boundary</div>
+            <div class="layer-mods">
+              <div class="mod"><b>Isolate</b><span>租户级隔离实例</span></div>
+              <div class="mod"><b>Snapshot</b><span>区域快照恢复</span></div>
+              <div class="mod"><b>Warm Hint</b><span>热点路径预置</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="arch-links">
+          <div></div>
+          <div class="arrows">
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--accent)" stroke-width="1.2"></path><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--accent)" stroke-width="1.2"></path></svg>
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--accent)" stroke-width="1.2"></path><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--accent)" stroke-width="1.2"></path></svg>
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--accent)" stroke-width="1.2"></path><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--accent)" stroke-width="1.2"></path></svg>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="layer-name">控制面</div>
+          <div class="layer-mods">
+            <div class="mod"><b>Scheduler</b><span>容量与亲和调度</span></div>
+            <div class="mod"><b>Policy</b><span>租户策略与审计</span></div>
+            <div class="mod"><b>Telemetry</b><span>匿名性能回执</span></div>
+          </div>
+        </div>
+        <div class="arch-links">
+          <div></div>
+          <div class="arrows">
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--text-light)" stroke-width="1.2"></path><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--text-light)" stroke-width="1.2"></path></svg>
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--text-light)" stroke-width="1.2"></path><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--text-light)" stroke-width="1.2"></path></svg>
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--text-light)" stroke-width="1.2"></path><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--text-light)" stroke-width="1.2"></path></svg>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="layer-name">区域原点</div>
+          <div class="layer-mods">
+            <div class="mod"><b>Origin API</b><span>必要回源接口</span></div>
+            <div class="mod"><b>Object Store</b><span>区域对象存储</span></div>
+            <div class="mod"><b>Key Domain</b><span>区域密钥域</span></div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>架构示意 · 虚线框仅包裹零冷启动节点组</span>
+        <span></span>
+      </footer>
+    </section>
+    <aside class="bleed-pane-dark">
+      <div>
+        <div class="dark-kicker">核心结论</div>
+        <h2>唤醒走快照层。<br>不再进入排队。</h2>
+      </div>
+      <div>
+        <div class="dark-num">14<span>ms</span></div>
+        <p class="dark-copy">示意：P99 隔离实例唤醒延迟</p>
+      </div>
+      <ul class="dark-list">
+        <li><strong>快照先于调度。</strong> 请求到达时执行上下文已经固化。</li>
+        <li><strong>密钥不出区域。</strong> 跨域只同步策略与计量。</li>
+        <li><strong>回源成为例外。</strong> 热点路径默认在边缘闭环。</li>
+      </ul>
+      <div class="dark-specs">
+        <div><div class="spec-k">COLD START</div><div class="spec-v">14 ms P99 唤醒</div></div>
+        <div><div class="spec-k">FABRIC</div><div class="spec-v">320+ PoP 就近接入</div></div>
+        <div><div class="spec-k">HIT RATE</div><div class="spec-v">97% 边缘调度命中</div></div>
+        <div><div class="spec-k">TRUST</div><div class="spec-v">租户隔离 · 区域密钥</div></div>
+      </div>
+      <footer class="slide-footer">
+        <span>Vesper Cloud 2.0</span>
+        <span style="font-family:var(--font-mono);">04 / 06</span>
+      </footer>
+    </aside>
+  </div>
+
+<!-- from: page_05.html -->
+<div id="slide-auto-1708212292" class="slide">
+    <header class="slide-header">
+      <h1>边缘 SLA 全面达标，<span class="muted">发布门禁可以关闭</span></h1>
+      <p class="lead">面向全球边缘租户的冷启动、可用性、调度命中与恢复口径。下表为发布前冻结样本。</p>
+    </header>
+    <main class="slide-main">
+      <div class="kpi-strip">
+        <div>
+          <div class="kpi-label">边缘节点</div>
+          <div class="kpi-num">320<span>+</span></div>
+          <div class="kpi-note">全球 PoP · 示意</div>
+        </div>
+        <div>
+          <div class="kpi-label">P99 冷启动</div>
+          <div class="kpi-num focus">14<span>ms</span></div>
+          <div class="kpi-note">目标 ≤ 25 ms</div>
+        </div>
+        <div>
+          <div class="kpi-label">调度命中率</div>
+          <div class="kpi-num">97<span>%</span></div>
+          <div class="kpi-note">50 ms 内可达节点</div>
+        </div>
+        <div>
+          <div class="kpi-label">月度可用性</div>
+          <div class="kpi-num">99.99<span>%</span></div>
+          <div class="kpi-note">滚动 30 天</div>
+        </div>
+      </div>
+      <section class="surface-panel">
+        <table>
+          <thead>
+            <tr>
+              <th>服务项</th>
+              <th>口径</th>
+              <th class="num">目标</th>
+              <th class="num">实测</th>
+              <th class="status-col">状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight">
+              <td>冷启动 P99</td>
+              <td>隔离实例唤醒</td>
+              <td class="num">≤ 25 ms</td>
+              <td class="num">14 ms</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>达标</span></td>
+            </tr>
+            <tr>
+              <td>调度命中</td>
+              <td>50 ms 内可达节点</td>
+              <td class="num">≥ 95%</td>
+              <td class="num">97%</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>达标</span></td>
+            </tr>
+            <tr>
+              <td>月度可用性</td>
+              <td>接入层与边缘运行时</td>
+              <td class="num">99.95%</td>
+              <td class="num">99.99%</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>达标</span></td>
+            </tr>
+            <tr>
+              <td>恢复时间 RTO</td>
+              <td>单 PoP 故障切换</td>
+              <td class="num">≤ 30 s</td>
+              <td class="num">11 s</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>达标</span></td>
+            </tr>
+            <tr>
+              <td>回源比例</td>
+              <td>热点路径回源占比</td>
+              <td class="num">≤ 8%</td>
+              <td class="num">3.4%</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>达标</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="takeaway">五项门禁全部落在目标内侧。对外承诺仍以合同 SLA 为准，本页数字仅用于发布评审。</p>
+      </section>
+    </main>
+    <footer class="slide-footer">
+      <span>示意数据 · 样本：18 个边缘租户 / 2026-11 至 2026-12 冻结窗口 · 单位见表内</span>
+      <span style="font-family:var(--font-mono);">05 / 06</span>
+    </footer>
+  </div>
+
+<!-- from: page_06.html -->
+<div id="slide-auto-1736841443" class="slide dark-stage">
+    <header class="slide-header">
+      <h1>下一程，让计算出现在请求抵达之前。<span class="muted"> 路线图覆盖 2026 Q4 至 2027 Q4。</span></h1>
+      <p class="lead">2.0 今日发布。后续四个季度只做一件事：把零冷启动从通用边缘，推进到行业工作负载。</p>
+    </header>
+    <main class="slide-main">
+      <div class="timeline">
+        <div class="timeline-axis-row" aria-hidden="true">
+          <div class="tick now"><i></i></div>
+          <div class="tick"><i></i></div>
+          <div class="tick"><i></i></div>
+          <div class="tick"><i></i></div>
+          <div class="tick"><i></i></div>
+        </div>
+        <ol class="timeline-events">
+          <li>
+            <time>2026 Q4 · Now</time>
+            <strong>2.0 GA</strong>
+            <p>零冷启动运行时正式发布，全球边缘同步可用。</p>
+          </li>
+          <li>
+            <time>2027 Q1</time>
+            <strong>状态化边缘函数</strong>
+            <p>会话与轻量状态进入同一快照域。</p>
+          </li>
+          <li>
+            <time>2027 Q2</time>
+            <strong>专属区域集群</strong>
+            <p>受监管行业可锁定单一法域运行。</p>
+          </li>
+          <li>
+            <time>2027 Q3</time>
+            <strong>边缘推理网关</strong>
+            <p>模型热路径在 PoP 内完成首 token。</p>
+          </li>
+          <li>
+            <time>2027 Q4</time>
+            <strong>自治容量面</strong>
+            <p>快照预热与容量漂移由控制面收敛。</p>
+          </li>
+        </ol>
+      </div>
+      <div class="pillars">
+        <article class="bento-card">
+          <div class="pillar-k">01</div>
+          <h2>默认快照唤醒</h2>
+          <p>新实例优先恢复区域快照，现场拉起只作回退。热点租户可预置 Warm Hint。</p>
+        </article>
+        <article class="bento-card">
+          <div class="pillar-k">02</div>
+          <h2>合同 SLA 可审计</h2>
+          <p>冷启动、可用性与切换时间进入发布门禁。对外口径与合同一致，评审样本单独冻结。</p>
+        </article>
+        <article class="bento-card">
+          <div class="pillar-k">03</div>
+          <h2>法域路径明确</h2>
+          <p>2027 Q2 提供专属区域集群，满足数据驻留与审计要求。跨域只同步策略与计量。</p>
+        </article>
+      </div>
+      <div class="close-line">
+        <p>Vesper Cloud 2.0 已经就绪。<span class="muted"> 把下一次请求，交给已经在场的计算。</span></p>
+      </div>
+    </main>
+    <footer class="slide-footer">
+      <span>Vesper Labs · 产品发布与高管汇报</span>
+      <span style="font-family:var(--font-mono);">06 / 06</span>
+    </footer>
+  </div>
+
+
+</body>
+</html>

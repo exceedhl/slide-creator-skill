@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社区雨水花园渗滤试验</title>
+    <style>
+        body {
+            background-color: #f0f0f0; /* Default background outside slides */
+            padding: 40px 0;           /* Top/bottom padding for the whole page */
+            display: flex;
+            flex-direction: column;
+            align-items: center;       /* Center slides horizontally */
+            gap: 40px;                 /* Gap between slides */
+            margin: 0;
+        }
+        .slide {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Optional: add a shadow to make slides pop */
+            margin: 0 !important;      /* Override individual slide margins */
+        }
+        @media print {
+            body { background: #fff !important; padding: 0 !important; gap: 0 !important; }
+            .slide { box-shadow: none !important; margin: 0 !important; page-break-after: always; }
+        }
+/* Global Boilerplate Injected */
+
+    :root {
+      --border-default: #E2E8F0;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      margin: 0;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      /* background stays on the page so each slide can set its own */
+    }
+
+/* Slide Specific CSS */
+
+/* from: page_01_line.html (scoped) */
+#slide-01{--bg-base: #FFFFFF;--bg-surface: #EFF3F0;--text-main: #172F27;--text-light: #556357;--primary: #164B39;--green: #297254;--teal: #42827F;--accent: #B24520;--rust: #8E361E;--grid-line: #CAD8D2;--peach: #F4D9BF;--amber: #EFB080;--copper: #DE8758;--font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;--serif: "KingHwaOldSong", "KingHwa_OldSong", "京華老宋体", "京華老宋體", "Noto Serif SC", "Songti SC", SimSun, "Noto Serif CJK SC", serif;--mono: Menlo, Consolas, "Liberation Mono", monospace}
+@page{size:1280px 720px;margin:0}
+#slide-01{}
+#slide-01.slide,#slide-01.slide *{box-sizing:border-box}
+#slide-01.slide{width:1280px;height:720px;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:40px 56px 28px;gap:24px;font-family:var(--font-family);color:var(--text-main);background:var(--bg-base);box-shadow:none;print-color-adjust:exact}
+#slide-01 .slide-header{flex:none;height:88px;text-align:left}
+#slide-01 h1{margin:0;font:400 42px/1.22 var(--serif)}
+#slide-01 .slide-header p{margin:8px 0 0;color:var(--text-light);font-size:21px;line-height:1.35}
+#slide-01 .slide-main{flex:1;min-height:0;position:relative}
+#slide-01 .slide-main svg{display:block;width:100%;height:100%}
+#slide-01 .label{position:absolute;white-space:nowrap;line-height:1.2}
+#slide-01 .panel-title{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-weight:700}
+#slide-01 .knockout{background:var(--bg-base)}
+#slide-01 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+#slide-01 .slide-footer{flex:none;height:36px;display:flex;justify-content:space-between;border-top:1px dotted var(--teal);padding-top:12px;color:var(--text-light);font-size:16px;line-height:22px}
+
+/* from: page_02_bar.html (scoped) */
+#slide-02{--bg-base: #FFFFFF;--bg-surface: #EFF3F0;--text-main: #172F27;--text-light: #556357;--primary: #164B39;--green: #297254;--teal: #42827F;--accent: #B24520;--rust: #8E361E;--grid-line: #CAD8D2;--peach: #F4D9BF;--amber: #EFB080;--copper: #DE8758;--font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;--serif: "KingHwaOldSong", "KingHwa_OldSong", "京華老宋体", "京華老宋體", "Noto Serif SC", "Songti SC", SimSun, "Noto Serif CJK SC", serif;--mono: Menlo, Consolas, "Liberation Mono", monospace}
+@page{size:1280px 720px;margin:0}
+#slide-02{}
+#slide-02.slide,#slide-02.slide *{box-sizing:border-box}
+#slide-02.slide{width:1280px;height:720px;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:40px 56px 28px;gap:24px;font-family:var(--font-family);color:var(--text-main);background:var(--bg-base);box-shadow:none;print-color-adjust:exact}
+#slide-02 .slide-header{flex:none;height:88px;text-align:left}
+#slide-02 h1{margin:0;font:400 42px/1.22 var(--serif)}
+#slide-02 .slide-header p{margin:8px 0 0;color:var(--text-light);font-size:21px;line-height:1.35}
+#slide-02 .slide-main{flex:1;min-height:0;position:relative}
+#slide-02 .slide-main svg{display:block;width:100%;height:100%}
+#slide-02 .label{position:absolute;white-space:nowrap;line-height:1.2}
+#slide-02 .panel-title{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-weight:700}
+#slide-02 .knockout{background:var(--bg-base)}
+#slide-02 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+#slide-02 .slide-footer{flex:none;height:36px;display:flex;justify-content:space-between;border-top:1px dotted var(--teal);padding-top:12px;color:var(--text-light);font-size:16px;line-height:22px}
+
+/* from: page_03_dumbbell.html (scoped) */
+#slide-03{--bg-base: #FFFFFF;--bg-surface: #EFF3F0;--text-main: #172F27;--text-light: #556357;--primary: #164B39;--green: #297254;--teal: #42827F;--accent: #B24520;--rust: #8E361E;--grid-line: #CAD8D2;--peach: #F4D9BF;--amber: #EFB080;--copper: #DE8758;--font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;--serif: "KingHwaOldSong", "KingHwa_OldSong", "京華老宋体", "京華老宋體", "Noto Serif SC", "Songti SC", SimSun, "Noto Serif CJK SC", serif;--mono: Menlo, Consolas, "Liberation Mono", monospace}
+@page{size:1280px 720px;margin:0}
+#slide-03{}
+#slide-03.slide,#slide-03.slide *{box-sizing:border-box}
+#slide-03.slide{width:1280px;height:720px;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:40px 56px 28px;gap:24px;font-family:var(--font-family);color:var(--text-main);background:var(--bg-base);box-shadow:none;print-color-adjust:exact}
+#slide-03 .slide-header{flex:none;height:88px;text-align:left}
+#slide-03 h1{margin:0;font:400 42px/1.22 var(--serif)}
+#slide-03 .slide-header p{margin:8px 0 0;color:var(--text-light);font-size:21px;line-height:1.35}
+#slide-03 .slide-main{flex:1;min-height:0;position:relative}
+#slide-03 .slide-main svg{display:block;width:100%;height:100%}
+#slide-03 .label{position:absolute;white-space:nowrap;line-height:1.2}
+#slide-03 .panel-title{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-weight:700}
+#slide-03 .knockout{background:var(--bg-base)}
+#slide-03 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+#slide-03 .slide-footer{flex:none;height:36px;display:flex;justify-content:space-between;border-top:1px dotted var(--teal);padding-top:12px;color:var(--text-light);font-size:16px;line-height:22px}
+
+/* from: page_04_heatmap.html (scoped) */
+#slide-04{--bg-base: #FFFFFF;--bg-surface: #EFF3F0;--text-main: #172F27;--text-light: #556357;--primary: #164B39;--green: #297254;--teal: #42827F;--accent: #B24520;--rust: #8E361E;--grid-line: #CAD8D2;--peach: #F4D9BF;--amber: #EFB080;--copper: #DE8758;--font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;--serif: "KingHwaOldSong", "KingHwa_OldSong", "京華老宋体", "京華老宋體", "Noto Serif SC", "Songti SC", SimSun, "Noto Serif CJK SC", serif;--mono: Menlo, Consolas, "Liberation Mono", monospace}
+@page{size:1280px 720px;margin:0}
+#slide-04{}
+#slide-04.slide,#slide-04.slide *{box-sizing:border-box}
+#slide-04.slide{width:1280px;height:720px;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:40px 56px 28px;gap:24px;font-family:var(--font-family);color:var(--text-main);background:var(--bg-base);box-shadow:none;print-color-adjust:exact}
+#slide-04 .slide-header{flex:none;height:88px;text-align:left}
+#slide-04 h1{margin:0;font:400 42px/1.22 var(--serif)}
+#slide-04 .slide-header p{margin:8px 0 0;color:var(--text-light);font-size:21px;line-height:1.35}
+#slide-04 .slide-main{flex:1;min-height:0;position:relative}
+#slide-04 .slide-main svg{display:block;width:100%;height:100%}
+#slide-04 .label{position:absolute;white-space:nowrap;line-height:1.2}
+#slide-04 .panel-title{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-weight:700}
+#slide-04 .knockout{background:var(--bg-base)}
+#slide-04 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+#slide-04 .slide-footer{flex:none;height:36px;display:flex;justify-content:space-between;border-top:1px dotted var(--teal);padding-top:12px;color:var(--text-light);font-size:16px;line-height:22px}
+
+    </style>
+</head>
+<body>
+
+<!-- from: page_01_line.html -->
+<div class="slide" id="slide-01">
+    <header class="slide-header">
+      <h1>周三渗滤速率升至峰值</h1>
+      <p>按自然日记录一座社区雨水花园的表层渗滤速率，单位毫米/小时。</p>
+    </header>
+    <main class="slide-main">
+      <svg viewBox="0 0 1168 480" aria-hidden="true">
+        <defs>
+          <pattern id="rain-01-area" width="4" height="4" patternUnits="userSpaceOnUse">
+            <path fill="var(--teal)" shape-rendering="crispEdges" d="M0 0h1v1H0z"></path>
+          </pattern>
+        </defs>
+        <path d="M80 78H1120M80 166H1120M80 254H1120M80 342H1120" stroke="var(--grid-line)" stroke-dasharray="1 5"></path>
+        <path d="M80 430H1120" stroke="var(--text-light)" stroke-dasharray="4 4"></path>
+        <path d="M80 298 L253.333 265 L426.667 122 L600 188 L773.333 232 L946.667 276 L1120 309 L1120 430 L80 430 Z" fill="url(#rain-01-area)"></path>
+        <path d="M80 298V430" stroke="var(--primary)" stroke-dasharray="1 5"></path>
+        <path d="M253.333 265V430" stroke="var(--primary)" stroke-dasharray="1 5"></path>
+        <path d="M426.667 122V430" stroke="var(--accent)" stroke-dasharray="1 5"></path>
+        <path d="M600 188V430" stroke="var(--primary)" stroke-dasharray="1 5"></path>
+        <path d="M773.333 232V430" stroke="var(--primary)" stroke-dasharray="1 5"></path>
+        <path d="M946.667 276V430" stroke="var(--primary)" stroke-dasharray="1 5"></path>
+        <path d="M1120 309V430" stroke="var(--primary)" stroke-dasharray="1 5"></path>
+        <path d="M80 298 L253.333 265 L426.667 122 L600 188 L773.333 232 L946.667 276 L1120 309" fill="none" stroke="var(--primary)" stroke-width="2"></path>
+        <circle cx="80" cy="298" r="5" fill="var(--primary)"></circle>
+        <circle cx="253.333" cy="265" r="5" fill="var(--primary)"></circle>
+        <circle cx="426.667" cy="122" r="6" fill="var(--accent)"></circle>
+        <circle cx="600" cy="188" r="5" fill="var(--primary)"></circle>
+        <circle cx="773.333" cy="232" r="5" fill="var(--primary)"></circle>
+        <circle cx="946.667" cy="276" r="5" fill="var(--primary)"></circle>
+        <circle cx="1120" cy="309" r="5" fill="var(--primary)"></circle>
+      </svg>
+      <span class="label panel-title" style="left:0;top:18px;transform:translate(0,-50%);font-size:22px;color:var(--primary)">渗滤速率（毫米/小时）</span>
+      <span class="label num" style="left:8px;top:78px;transform:translate(0,-50%);font-size:15px;color:var(--text-light)">32</span>
+      <span class="label num" style="left:8px;top:166px;transform:translate(0,-50%);font-size:15px;color:var(--text-light)">24</span>
+      <span class="label num" style="left:8px;top:254px;transform:translate(0,-50%);font-size:15px;color:var(--text-light)">16</span>
+      <span class="label num" style="left:16px;top:342px;transform:translate(0,-50%);font-size:15px;color:var(--text-light)">8</span>
+      <span class="label num" style="left:16px;top:430px;transform:translate(0,-50%);font-size:15px;color:var(--text-light)">0</span>
+      <span class="label" style="left:80px;top:452px;transform:translate(-50%,0);font-size:18px">周一</span>
+      <span class="label" style="left:253px;top:452px;transform:translate(-50%,0);font-size:18px">周二</span>
+      <span class="label" style="left:427px;top:452px;transform:translate(-50%,0);font-size:18px">周三</span>
+      <span class="label" style="left:600px;top:452px;transform:translate(-50%,0);font-size:18px">周四</span>
+      <span class="label" style="left:773px;top:452px;transform:translate(-50%,0);font-size:18px">周五</span>
+      <span class="label" style="left:947px;top:452px;transform:translate(-50%,0);font-size:18px">周六</span>
+      <span class="label" style="left:1120px;top:452px;transform:translate(-50%,0);font-size:18px">周日</span>
+      <span class="label num knockout" style="left:80px;top:276px;transform:translate(-50%,-50%);font-size:18px;color:var(--primary)">12</span>
+      <span class="label num knockout" style="left:253px;top:243px;transform:translate(-50%,-50%);font-size:18px;color:var(--primary)">15</span>
+      <span class="label num knockout" style="left:427px;top:98px;transform:translate(-50%,-50%);font-size:20px;color:var(--accent)">28</span>
+      <span class="label num knockout" style="left:600px;top:210px;transform:translate(-50%,-50%);font-size:18px;color:var(--primary)">22</span>
+      <span class="label num knockout" style="left:773px;top:210px;transform:translate(-50%,-50%);font-size:18px;color:var(--primary)">18</span>
+      <span class="label num knockout" style="left:947px;top:254px;transform:translate(-50%,-50%);font-size:18px;color:var(--primary)">14</span>
+      <span class="label num knockout" style="left:1120px;top:287px;transform:translate(-50%,-50%);font-size:18px;color:var(--primary)">11</span>
+    </main>
+    <footer class="slide-footer">
+      <span>模拟数据 · 一座社区雨水花园连续七日表层渗滤记录，不含溢流口旁路。</span>
+      <span class="num">01 / 04</span>
+    </footer>
+  </div>
+
+<!-- from: page_02_bar.html -->
+<div class="slide" id="slide-02">
+    <header class="slide-header">
+      <h1>东侧种植带截留量最大</h1>
+      <p>同一场模拟降雨后，按场地原有分区统计截留水量，单位升。</p>
+    </header>
+    <main class="slide-main">
+      <svg viewBox="0 0 1168 480" aria-hidden="true">
+        <defs>
+          <pattern id="rain-02-ink" width="4" height="4" patternUnits="userSpaceOnUse">
+            <path fill="var(--primary)" shape-rendering="crispEdges" d="M0 0h1v1H0zM2 0h1v1H2zM0 2h1v1H0zM2 2h1v1H2z"></path>
+          </pattern>
+          <pattern id="rain-02-focus" width="4" height="4" patternUnits="userSpaceOnUse">
+            <path fill="var(--accent)" shape-rendering="crispEdges" d="M0 0h1v1H0zM2 0h1v1H2zM1 1h1v1H1zM0 2h1v1H0zM2 2h1v1H2zM1 3h1v1H1z"></path>
+          </pattern>
+        </defs>
+        <path d="M210 64V430" stroke="var(--text-light)" stroke-dasharray="4 4"></path>
+        <path d="M425 64V430M640 64V430M855 64V430M1070 64V430" stroke="var(--grid-line)" stroke-dasharray="1 5"></path>
+        <rect x="210" y="84.25" width="322.5" height="51" fill="url(#rain-02-ink)"></rect>
+        <rect x="210" y="175.75" width="430" height="51" fill="url(#rain-02-ink)"></rect>
+        <rect x="210" y="267.25" width="734.6" height="51" fill="url(#rain-02-focus)"></rect>
+        <rect x="944.6" y="267.25" width="2" height="51" fill="var(--accent)"></rect>
+        <rect x="210" y="358.75" width="268.75" height="51" fill="url(#rain-02-ink)"></rect>
+      </svg>
+      <span class="label panel-title" style="left:0;top:18px;transform:translate(0,-50%);font-size:22px;color:var(--primary)">截留水量（升）</span>
+      <span class="label" style="left:0;top:110px;transform:translate(0,-50%);font-size:20px">北侧草坪</span>
+      <span class="label" style="left:0;top:201px;transform:translate(0,-50%);font-size:20px">西侧步道</span>
+      <span class="label" style="left:0;top:293px;transform:translate(0,-50%);font-size:20px">东侧种植带</span>
+      <span class="label" style="left:0;top:384px;transform:translate(0,-50%);font-size:20px">南侧溢流口</span>
+      <span class="label num knockout" style="left:546px;top:110px;transform:translate(0,-50%);font-size:20px;color:var(--primary)">18</span>
+      <span class="label num knockout" style="left:654px;top:201px;transform:translate(0,-50%);font-size:20px;color:var(--primary)">24</span>
+      <span class="label num knockout" style="left:960px;top:293px;transform:translate(0,-50%);font-size:20px;color:var(--accent)">41</span>
+      <span class="label num knockout" style="left:493px;top:384px;transform:translate(0,-50%);font-size:20px;color:var(--primary)">15</span>
+      <span class="label num" style="left:210px;top:448px;transform:translate(-50%,0);font-size:15px;color:var(--text-light)">0</span>
+      <span class="label num" style="left:425px;top:448px;transform:translate(-50%,0);font-size:15px;color:var(--text-light)">12</span>
+      <span class="label num" style="left:640px;top:448px;transform:translate(-50%,0);font-size:15px;color:var(--text-light)">24</span>
+      <span class="label num" style="left:855px;top:448px;transform:translate(-50%,0);font-size:15px;color:var(--text-light)">36</span>
+      <span class="label num" style="left:1070px;top:448px;transform:translate(-50%,0);font-size:15px;color:var(--text-light)">48</span>
+    </main>
+    <footer class="slide-footer">
+      <span>模拟数据 · 同一场降雨后四个分区的截留水量，分区顺序保持现场编号。</span>
+      <span class="num">02 / 04</span>
+    </footer>
+  </div>
+
+<!-- from: page_03_dumbbell.html -->
+<div class="slide" id="slide-03">
+    <header class="slide-header">
+      <h1>四个采样点雨后浊度都下降</h1>
+      <p>同一场降雨前后各取一次样，浊度单位 NTU，四点共用同一套化验口径。</p>
+    </header>
+    <main class="slide-main">
+      <svg viewBox="0 0 1168 480" aria-hidden="true">
+        <defs>
+          <pattern id="rain-03-link" width="4" height="4" patternUnits="userSpaceOnUse">
+            <path fill="var(--primary)" shape-rendering="crispEdges" d="M0 0h1v1H0zM2 0h1v1H2zM0 2h1v1H0zM2 2h1v1H2z"></path>
+          </pattern>
+        </defs>
+        <path d="M200 64V430" stroke="var(--text-light)" stroke-dasharray="4 4"></path>
+        <path d="M365 64V430M530 64V430M695 64V430M860 64V430" stroke="var(--grid-line)" stroke-dasharray="1 5"></path>
+        <rect x="477.2" y="103.75" width="290.4" height="12" fill="url(#rain-03-link)"></rect>
+        <rect x="384.8" y="195.25" width="171.6" height="12" fill="url(#rain-03-link)"></rect>
+        <rect x="305.6" y="286.75" width="145.2" height="12" fill="url(#rain-03-link)"></rect>
+        <rect x="259.4" y="378.25" width="85.8" height="12" fill="url(#rain-03-link)"></rect>
+        <circle cx="767.6" cy="109.75" r="8" fill="var(--bg-base)" stroke="var(--primary)" stroke-width="2"></circle>
+        <circle cx="477.2" cy="109.75" r="8" fill="var(--accent)"></circle>
+        <circle cx="556.4" cy="201.25" r="8" fill="var(--bg-base)" stroke="var(--primary)" stroke-width="2"></circle>
+        <circle cx="384.8" cy="201.25" r="8" fill="var(--primary)"></circle>
+        <circle cx="450.8" cy="292.75" r="8" fill="var(--bg-base)" stroke="var(--primary)" stroke-width="2"></circle>
+        <circle cx="305.6" cy="292.75" r="8" fill="var(--primary)"></circle>
+        <circle cx="345.2" cy="384.25" r="8" fill="var(--bg-base)" stroke="var(--primary)" stroke-width="2"></circle>
+        <circle cx="259.4" cy="384.25" r="8" fill="var(--primary)"></circle>
+      </svg>
+      <span class="label panel-title" style="left:0;top:18px;transform:translate(0,-50%);font-size:22px;color:var(--primary)">浊度（NTU）</span>
+      <span class="label" style="left:0;top:110px;transform:translate(0,-50%);font-size:20px">入口</span>
+      <span class="label" style="left:0;top:201px;transform:translate(0,-50%);font-size:20px">沉淀池</span>
+      <span class="label" style="left:0;top:293px;transform:translate(0,-50%);font-size:20px">种植带</span>
+      <span class="label" style="left:0;top:384px;transform:translate(0,-50%);font-size:20px">出水口</span>
+      <span class="label panel-title" style="left:980px;top:48px;transform:translate(-100%,-50%);font-size:18px;color:var(--primary)">雨前</span>
+      <span class="label panel-title" style="left:1108px;top:48px;transform:translate(-100%,-50%);font-size:18px;color:var(--primary)">雨后</span>
+      <span class="label num" style="left:980px;top:110px;transform:translate(-100%,-50%);font-size:20px;color:var(--primary)">86</span>
+      <span class="label num" style="left:1108px;top:110px;transform:translate(-100%,-50%);font-size:20px;color:var(--accent)">42</span>
+      <span class="label num" style="left:980px;top:201px;transform:translate(-100%,-50%);font-size:20px;color:var(--primary)">54</span>
+      <span class="label num" style="left:1108px;top:201px;transform:translate(-100%,-50%);font-size:20px;color:var(--primary)">28</span>
+      <span class="label num" style="left:980px;top:293px;transform:translate(-100%,-50%);font-size:20px;color:var(--primary)">38</span>
+      <span class="label num" style="left:1108px;top:293px;transform:translate(-100%,-50%);font-size:20px;color:var(--primary)">16</span>
+      <span class="label num" style="left:980px;top:384px;transform:translate(-100%,-50%);font-size:20px;color:var(--primary)">22</span>
+      <span class="label num" style="left:1108px;top:384px;transform:translate(-100%,-50%);font-size:20px;color:var(--primary)">9</span>
+      <span class="label num" style="left:200px;top:448px;transform:translate(-50%,0);font-size:15px;color:var(--text-light)">0</span>
+      <span class="label num" style="left:365px;top:448px;transform:translate(-50%,0);font-size:15px;color:var(--text-light)">25</span>
+      <span class="label num" style="left:530px;top:448px;transform:translate(-50%,0);font-size:15px;color:var(--text-light)">50</span>
+      <span class="label num" style="left:695px;top:448px;transform:translate(-50%,0);font-size:15px;color:var(--text-light)">75</span>
+      <span class="label num" style="left:860px;top:448px;transform:translate(-50%,0);font-size:15px;color:var(--text-light)">100</span>
+    </main>
+    <footer class="slide-footer">
+      <span>模拟数据 · 四个采样点雨前、雨后各一次浊度读数。空心为雨前，实心为雨后。</span>
+      <span class="num">03 / 04</span>
+    </footer>
+  </div>
+
+<!-- from: page_04_heatmap.html -->
+<div class="slide" id="slide-04">
+    <header class="slide-header">
+      <h1>西侧表层午后含水率最高</h1>
+      <p>午后同一时刻按土层和方位取样，含水率为体积百分比。五档按全图最大值等分。</p>
+    </header>
+    <main class="slide-main">
+      <svg viewBox="0 0 1168 480" aria-hidden="true">
+        <defs>
+          <pattern id="rain-04-hot" width="4" height="4" patternUnits="userSpaceOnUse">
+            <path fill="var(--accent)" shape-rendering="crispEdges" d="M0 0h1v1H0zM2 0h1v1H2zM0 2h1v1H0zM2 2h1v1H2z"></path>
+          </pattern>
+        </defs>
+        <rect x="90" y="70" width="218.75" height="106.67" fill="var(--peach)"></rect>
+        <rect x="313.75" y="70" width="218.75" height="106.67" fill="var(--amber)"></rect>
+        <rect x="537.5" y="70" width="218.75" height="106.67" fill="var(--peach)"></rect>
+        <rect x="761.25" y="70" width="218.75" height="106.67" fill="var(--rust)"></rect>
+        <rect x="761.25" y="70" width="218.75" height="106.67" fill="url(#rain-04-hot)"></rect>
+        <rect x="90" y="181.67" width="218.75" height="106.67" fill="var(--peach)"></rect>
+        <rect x="313.75" y="181.67" width="218.75" height="106.67" fill="var(--peach)"></rect>
+        <rect x="537.5" y="181.67" width="218.75" height="106.67" fill="var(--peach)"></rect>
+        <rect x="761.25" y="181.67" width="218.75" height="106.67" fill="var(--copper)"></rect>
+        <rect x="90" y="293.34" width="218.75" height="106.67" fill="var(--bg-surface)"></rect>
+        <rect x="313.75" y="293.34" width="218.75" height="106.67" fill="var(--bg-surface)"></rect>
+        <rect x="537.5" y="293.34" width="218.75" height="106.67" fill="var(--bg-surface)"></rect>
+        <rect x="761.25" y="293.34" width="218.75" height="106.67" fill="var(--peach)"></rect>
+        <rect x="90" y="430" width="28" height="18" fill="var(--bg-surface)"></rect>
+        <rect x="122" y="430" width="28" height="18" fill="var(--peach)"></rect>
+        <rect x="154" y="430" width="28" height="18" fill="var(--amber)"></rect>
+        <rect x="186" y="430" width="28" height="18" fill="var(--copper)"></rect>
+        <rect x="218" y="430" width="28" height="18" fill="var(--rust)"></rect>
+        <rect x="218" y="430" width="28" height="18" fill="url(#rain-04-hot)"></rect>
+      </svg>
+      <span class="label panel-title" style="left:0;top:18px;transform:translate(0,-50%);font-size:22px;color:var(--primary)">含水率（%）</span>
+      <span class="label" style="left:199px;top:52px;transform:translate(-50%,-50%);font-size:18px">北</span>
+      <span class="label" style="left:423px;top:52px;transform:translate(-50%,-50%);font-size:18px">东</span>
+      <span class="label" style="left:647px;top:52px;transform:translate(-50%,-50%);font-size:18px">南</span>
+      <span class="label" style="left:871px;top:52px;transform:translate(-50%,-50%);font-size:18px">西</span>
+      <span class="label" style="left:0;top:123px;transform:translate(0,-50%);font-size:20px">表层</span>
+      <span class="label" style="left:0;top:235px;transform:translate(0,-50%);font-size:20px">中层</span>
+      <span class="label" style="left:0;top:347px;transform:translate(0,-50%);font-size:20px">底层</span>
+      <span class="label num" style="left:199px;top:123px;transform:translate(-50%,-50%);font-size:20px">12</span>
+      <span class="label num" style="left:423px;top:123px;transform:translate(-50%,-50%);font-size:20px">18</span>
+      <span class="label num" style="left:647px;top:123px;transform:translate(-50%,-50%);font-size:20px">14</span>
+      <span class="label num" style="left:871px;top:123px;transform:translate(-50%,-50%);font-size:20px;color:var(--bg-base)">36</span>
+      <span class="label num" style="left:199px;top:235px;transform:translate(-50%,-50%);font-size:20px">8</span>
+      <span class="label num" style="left:423px;top:235px;transform:translate(-50%,-50%);font-size:20px">11</span>
+      <span class="label num" style="left:647px;top:235px;transform:translate(-50%,-50%);font-size:20px">9</span>
+      <span class="label num" style="left:871px;top:235px;transform:translate(-50%,-50%);font-size:20px">22</span>
+      <span class="label num" style="left:199px;top:347px;transform:translate(-50%,-50%);font-size:20px">4</span>
+      <span class="label num" style="left:423px;top:347px;transform:translate(-50%,-50%);font-size:20px">6</span>
+      <span class="label num" style="left:647px;top:347px;transform:translate(-50%,-50%);font-size:20px">5</span>
+      <span class="label num" style="left:871px;top:347px;transform:translate(-50%,-50%);font-size:20px">10</span>
+      <span class="label panel-title" style="left:1020px;top:52px;transform:translate(-50%,-50%);font-size:18px;color:var(--primary)">行合计</span>
+      <span class="label num" style="left:1020px;top:123px;transform:translate(-50%,-50%);font-size:20px">80</span>
+      <span class="label num" style="left:1020px;top:235px;transform:translate(-50%,-50%);font-size:20px">50</span>
+      <span class="label num" style="left:1020px;top:347px;transform:translate(-50%,-50%);font-size:20px">25</span>
+      <span class="label" style="left:90px;top:456px;font-size:16px;color:var(--text-light)">低</span>
+      <span class="label" style="left:254px;top:456px;font-size:16px;color:var(--text-light)">高</span>
+      <span class="label" style="left:300px;top:438px;font-size:16px;color:var(--text-light)">五档按全图最大值 36 等分</span>
+    </main>
+    <footer class="slide-footer">
+      <span>模拟数据 · 午后一次取样，三层四向共十二个测点。行合计只用于核对。</span>
+      <span class="num">04 / 04</span>
+    </footer>
+  </div>
+
+
+</body>
+</html>

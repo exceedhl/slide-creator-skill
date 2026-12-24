@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+:root {
+  --bg-base: #FFFFFF; --bg-surface: #EFF3F0; --text-main: #172F27; --text-light: #556357;
+  --primary: #164B39; --green: #297254; --teal: #42827F; --accent: #B24520; --rust: #8E361E;
+  --grid-line: #CAD8D2; --peach: #F4D9BF; --amber: #EFB080; --copper: #DE8758;
+  --font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --serif: "KingHwaOldSong", "KingHwa_OldSong", "京華老宋体", "京華老宋體", "Noto Serif SC", "Songti SC", SimSun, serif;
+  --mono: Menlo, Consolas, "Liberation Mono", monospace;
+}
+.slide, .slide * { box-sizing: border-box; }
+.slide { width: 1280px; height: 720px; position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 40px 56px 28px; gap: 20px; font-family: var(--font-family); color: var(--text-main); background: var(--bg-base); }
+.slide-header { flex: none; height: 84px; text-align: left; }
+h1 { margin: 0; font: 400 40px/1.2 var(--serif); }
+.slide-header p { margin: 8px 0 0; color: var(--text-light); font-size: 19px; line-height: 1.35; }
+.slide-main { flex: 1; min-height: 0; position: relative; }
+.slide-main svg { display: block; width: 100%; height: 100%; }
+.label { position: absolute; white-space: nowrap; line-height: 1.25; }
+.panel-title { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 700; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.slide-footer { flex: none; height: 34px; display: flex; justify-content: space-between; border-top: 1px dotted var(--teal); padding-top: 10px; color: var(--text-light); font-size: 15px; line-height: 20px; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>西侧表层午后含水率达 36%，底层排水通畅</h1>
+    <p>雨后 6 小时三土层 × 四方位体积含水率矩阵（模拟数据）。五档按全图最大值 36% 等分，最高档叠加锈橙网点。</p>
+  </header>
+  <main class="slide-main">
+    <svg viewBox="0 0 1168 488" aria-hidden="true">
+      <defs>
+        <pattern id="rg5-hot" width="4" height="4" patternUnits="userSpaceOnUse"><path fill="var(--accent)" shape-rendering="crispEdges" d="M0 0h1v1H0zM2 0h1v1H2zM0 2h1v1H0zM2 2h1v1H2z"/></pattern>
+      </defs>
+      <!-- 3 rows x 4 cols, cell 148x96, gap 6, start x=136, y=72 -->
+      <!-- Row 1 表层 (0-15cm): 12, 18, 14, 36 -->
+      <rect x="136" y="72" width="148" height="96" fill="var(--peach)"/>
+      <rect x="290" y="72" width="148" height="96" fill="var(--amber)"/>
+      <rect x="444" y="72" width="148" height="96" fill="var(--peach)"/>
+      <rect x="598" y="72" width="148" height="96" fill="var(--rust)"/><rect x="598" y="72" width="148" height="96" fill="url(#rg5-hot)"/>
+
+      <!-- Row 2 中层 (15-45cm): 8, 11, 9, 22 -->
+      <rect x="136" y="174" width="148" height="96" fill="var(--peach)"/>
+      <rect x="290" y="174" width="148" height="96" fill="var(--peach)"/>
+      <rect x="444" y="174" width="148" height="96" fill="var(--peach)"/>
+      <rect x="598" y="174" width="148" height="96" fill="var(--copper)"/>
+
+      <!-- Row 3 底层 (45-80cm): 4, 6, 5, 10 -->
+      <rect x="136" y="276" width="148" height="96" fill="var(--bg-surface)"/>
+      <rect x="290" y="276" width="148" height="96" fill="var(--bg-surface)"/>
+      <rect x="444" y="276" width="148" height="96" fill="var(--bg-surface)"/>
+      <rect x="598" y="276" width="148" height="96" fill="var(--peach)"/>
+
+      <!-- Color Scale -->
+      <rect x="136" y="408" width="32" height="16" fill="var(--bg-surface)"/>
+      <rect x="174" y="408" width="32" height="16" fill="var(--peach)"/>
+      <rect x="212" y="408" width="32" height="16" fill="var(--amber)"/>
+      <rect x="250" y="408" width="32" height="16" fill="var(--copper)"/>
+      <rect x="288" y="408" width="32" height="16" fill="var(--rust)"/><rect x="288" y="408" width="32" height="16" fill="url(#rg5-hot)"/>
+
+      <!-- Right Diagnosis Panel -->
+      <rect x="866" y="72" width="296" height="300" fill="var(--bg-surface)"/>
+      <line x1="890" y1="162" x2="1138" y2="162" stroke="var(--grid-line)" stroke-dasharray="1 4"/>
+      <line x1="890" y1="266" x2="1138" y2="266" stroke="var(--grid-line)" stroke-dasharray="1 4"/>
+    </svg>
+
+    <span class="label panel-title" style="left:0;top:6px;font-size:21px;color:var(--primary);">体积含水率 (%)</span>
+    <span class="label" style="left:200px;top:40px;font-size:16px;font-weight:600;">北</span>
+    <span class="label" style="left:354px;top:40px;font-size:16px;font-weight:600;">东</span>
+    <span class="label" style="left:508px;top:40px;font-size:16px;font-weight:600;">南</span>
+    <span class="label" style="left:662px;top:40px;font-size:16px;font-weight:700;color:var(--accent);">西</span>
+    <span class="label" style="left:774px;top:40px;font-size:15px;font-weight:700;color:var(--primary);">行合计</span>
+
+    <!-- Row 1 -->
+    <span class="label" style="left:16px;top:106px;font-size:17px;font-weight:600;">表层</span>
+    <span class="label num" style="left:16px;top:130px;font-size:13px;color:var(--text-light);">0–15cm</span>
+    <span class="label num" style="left:198px;top:110px;font-size:20px;">12</span>
+    <span class="label num" style="left:352px;top:110px;font-size:20px;">18</span>
+    <span class="label num" style="left:506px;top:110px;font-size:20px;">14</span>
+    <span class="label num" style="left:660px;top:110px;font-size:22px;font-weight:700;color:#FFFFFF;">36</span>
+    <span class="label num" style="left:786px;top:110px;font-size:19px;font-weight:700;color:var(--accent);">80</span>
+
+    <!-- Row 2 -->
+    <span class="label" style="left:16px;top:208px;font-size:17px;">中层</span>
+    <span class="label num" style="left:16px;top:232px;font-size:13px;color:var(--text-light);">15–45cm</span>
+    <span class="label num" style="left:204px;top:212px;font-size:20px;">8</span>
+    <span class="label num" style="left:352px;top:212px;font-size:20px;">11</span>
+    <span class="label num" style="left:512px;top:212px;font-size:20px;">9</span>
+    <span class="label num" style="left:660px;top:212px;font-size:20px;font-weight:700;">22</span>
+    <span class="label num" style="left:786px;top:212px;font-size:19px;">50</span>
+
+    <!-- Row 3 -->
+    <span class="label" style="left:16px;top:310px;font-size:17px;color:var(--primary);">底层</span>
+    <span class="label num" style="left:16px;top:334px;font-size:13px;color:var(--text-light);">45–80cm</span>
+    <span class="label num" style="left:204px;top:314px;font-size:20px;color:var(--primary);">4</span>
+    <span class="label num" style="left:358px;top:314px;font-size:20px;color:var(--primary);">6</span>
+    <span class="label num" style="left:512px;top:314px;font-size:20px;color:var(--primary);">5</span>
+    <span class="label num" style="left:660px;top:314px;font-size:20px;">10</span>
+    <span class="label num" style="left:786px;top:314px;font-size:19px;color:var(--primary);">25</span>
+
+    <span class="label" style="left:136px;top:432px;font-size:13.5px;color:var(--text-light);">低 (0%)</span>
+    <span class="label" style="left:284px;top:432px;font-size:13.5px;color:var(--accent);font-weight:600;">高 (36%)</span>
+    <span class="label" style="left:392px;top:410px;font-size:14px;color:var(--text-light);">五档按全图最大值 36% 等分 · 最高档叠网点</span>
+
+    <!-- Right Panel -->
+    <span class="label panel-title" style="left:890px;top:92px;font-size:18px;color:var(--primary);">土层排水诊断</span>
+    <span class="label" style="left:890px;top:120px;font-size:14px;color:var(--text-light);">表层保水、底层无积涝</span>
+
+    <span class="label" style="left:890px;top:180px;font-size:15px;font-weight:700;color:var(--accent);">西侧表层偏湿 (36%)</span>
+    <span class="label" style="left:890px;top:206px;font-size:14px;color:var(--text-main);">西侧紧邻建筑阴影区蒸发最慢，</span>
+    <span class="label" style="left:890px;top:230px;font-size:14px;color:var(--text-main);">适宜改植耐阴湿生蕨类植物。</span>
+
+    <span class="label" style="left:890px;top:284px;font-size:15px;font-weight:700;color:var(--primary);">底层盲管排水健康</span>
+    <span class="label" style="left:890px;top:310px;font-size:14px;color:var(--text-main);">底层四向含水率均 ≤ 10%，</span>
+    <span class="label" style="left:890px;top:334px;font-size:14px;color:var(--text-main);">表明碎石层无淤堵风险。</span>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 雨后 6 小时三层四向十二测点 TDR 含水率取样。行合计仅用于横向核对。</span>
+    <span class="num">05 / 05</span>
+  </footer>
+</div>
+</body>
+</html>

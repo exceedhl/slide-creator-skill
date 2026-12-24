@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+:root {
+  --bg-base: #FFFFFF; --bg-surface: #EFF3F0; --text-main: #172F27; --text-light: #556357;
+  --primary: #164B39; --green: #297254; --teal: #42827F; --accent: #B24520; --rust: #8E361E;
+  --grid-line: #CAD8D2; --peach: #F4D9BF; --amber: #EFB080; --copper: #DE8758;
+  --font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --serif: "KingHwaOldSong", "KingHwa_OldSong", "京華老宋体", "京華老宋體", "Noto Serif SC", "Songti SC", SimSun, serif;
+  --mono: Menlo, Consolas, "Liberation Mono", monospace;
+}
+.slide, .slide * { box-sizing: border-box; }
+.slide { width: 1280px; height: 720px; position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 40px 56px 28px; gap: 20px; font-family: var(--font-family); color: var(--text-main); background: var(--bg-base); }
+.slide-header { flex: none; height: 84px; text-align: left; }
+h1 { margin: 0; font: 400 40px/1.2 var(--serif); }
+.slide-header p { margin: 8px 0 0; color: var(--text-light); font-size: 19px; line-height: 1.35; }
+.slide-main { flex: 1; min-height: 0; position: relative; }
+.slide-main svg { display: block; width: 100%; height: 100%; }
+.label { position: absolute; white-space: nowrap; line-height: 1.25; }
+.panel-title { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 700; }
+.knockout { background: var(--bg-base); padding: 1px 4px; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.slide-footer { flex: none; height: 34px; display: flex; justify-content: space-between; border-top: 1px dotted var(--teal); padding-top: 10px; color: var(--text-light); font-size: 15px; line-height: 20px; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>入夜后，港区与公园的温差还在持续扩大</h1>
+    <p>18:00 到 23:00 逐时读数（模拟数据）。日落后公园以 1.36°C/h 降温，港区几乎停在 32°C 以上。</p>
+  </header>
+  <main class="slide-main">
+    <svg viewBox="0 0 1168 488" aria-hidden="true">
+      <defs>
+        <pattern id="uh5-light" width="4" height="4" patternUnits="userSpaceOnUse"><path fill="var(--teal)" shape-rendering="crispEdges" d="M0 0h1v1H0z"/></pattern>
+      </defs>
+      <!-- Y scale: 20°C at y=424, 38°C at y=64 -> 1°C = 20px -->
+      <!-- X points: 110, 290, 470, 650, 830, 1010 -->
+      <path d="M90 344H1050M90 264H1050M90 184H1050M90 104H1050" stroke="var(--grid-line)" stroke-dasharray="1 5"/>
+      <line x1="90" y1="424" x2="1050" y2="424" stroke="var(--text-light)" stroke-dasharray="4 4"/>
+      <!-- Sunset vertical marker at 19:20 (x=350) -->
+      <line x1="350" y1="54" x2="350" y2="424" stroke="var(--teal)" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+      <!-- Port: 34.5(134), 34.0(144), 33.4(156), 32.9(166), 32.4(176), 32.1(182) -->
+      <!-- Park: 29.4(236), 27.7(270), 25.9(306), 24.1(342), 23.2(360), 22.6(372) -->
+      <polygon points="110,134 290,144 470,156 650,166 830,176 1010,182 1010,372 830,360 650,342 470,306 290,270 110,236" fill="url(#uh5-light)"/>
+
+      <polyline points="110,134 290,144 470,156 650,166 830,176 1010,182" fill="none" stroke="var(--accent)" stroke-width="2.6"/>
+      <polyline points="110,236 290,270 470,306 650,342 830,360 1010,372" fill="none" stroke="var(--primary)" stroke-width="2.4"/>
+
+      <g fill="var(--accent)"><circle cx="110" cy="134" r="4.5"/><circle cx="290" cy="144" r="4.5"/><circle cx="470" cy="156" r="4.5"/><circle cx="650" cy="166" r="5.5"/><circle cx="830" cy="176" r="4.5"/><circle cx="1010" cy="182" r="5.5"/></g>
+      <g fill="var(--primary)"><circle cx="110" cy="236" r="4.5"/><circle cx="290" cy="270" r="4.5"/><circle cx="470" cy="306" r="4.5"/><circle cx="650" cy="342" r="5"/><circle cx="830" cy="360" r="4.5"/><circle cx="1010" cy="372" r="5"/></g>
+
+      <!-- Vertical Delta Brackets at 18:00 (5.1), 21:00 (8.8), 23:00 (9.5) -->
+      <line x1="650" y1="176" x2="650" y2="332" stroke="var(--accent)" stroke-width="1.3"/>
+      <line x1="644" y1="176" x2="656" y2="176" stroke="var(--accent)" stroke-width="1.3"/>
+      <line x1="644" y1="332" x2="656" y2="332" stroke="var(--accent)" stroke-width="1.3"/>
+
+      <line x1="1010" y1="192" x2="1010" y2="362" stroke="var(--accent)" stroke-width="1.5"/>
+      <line x1="1004" y1="192" x2="1016" y2="192" stroke="var(--accent)" stroke-width="1.5"/>
+      <line x1="1004" y1="362" x2="1016" y2="362" stroke="var(--accent)" stroke-width="1.5"/>
+    </svg>
+
+    <span class="label panel-title" style="left:0;top:6px;font-size:21px;color:var(--primary);">夜间逐时地表温度 (°C)</span>
+    <span class="label" style="left:362px;top:52px;font-size:14px;color:var(--teal);font-weight:600;">19:20 日落时刻</span>
+
+    <span class="label num" style="left:46px;top:94px;font-size:15px;color:var(--text-light);">36</span>
+    <span class="label num" style="left:46px;top:174px;font-size:15px;color:var(--text-light);">32</span>
+    <span class="label num" style="left:46px;top:254px;font-size:15px;color:var(--text-light);">28</span>
+    <span class="label num" style="left:46px;top:334px;font-size:15px;color:var(--text-light);">24</span>
+
+    <!-- Values -->
+    <span class="label num knockout" style="left:88px;top:104px;font-size:16px;font-weight:700;color:var(--accent);">34.5</span>
+    <span class="label num knockout" style="left:628px;top:136px;font-size:17px;font-weight:700;color:var(--accent);">32.9</span>
+    <span class="label num knockout" style="left:988px;top:150px;font-size:17px;font-weight:700;color:var(--accent);">32.1</span>
+    <span class="label" style="left:1032px;top:164px;font-size:15px;font-weight:700;color:var(--accent);">仓储港区</span>
+    <span class="label num" style="left:1032px;top:186px;font-size:13.5px;color:var(--text-light);">-0.48°C/h</span>
+
+    <span class="label num knockout" style="left:88px;top:206px;font-size:16px;font-weight:700;color:var(--primary);">29.4</span>
+    <span class="label num knockout" style="left:628px;top:350px;font-size:17px;font-weight:700;color:var(--primary);">24.1</span>
+    <span class="label num knockout" style="left:970px;top:384px;font-size:17px;font-weight:700;color:var(--primary);">22.6</span>
+    <span class="label" style="left:1036px;top:358px;font-size:15px;font-weight:700;color:var(--primary);">河畔公园</span>
+    <span class="label num" style="left:1036px;top:380px;font-size:13.5px;color:var(--text-light);">-1.36°C/h</span>
+
+    <!-- Delta callouts -->
+    <span class="label knockout num" style="left:662px;top:240px;font-size:16px;font-weight:700;color:var(--accent);">21:00 温差 8.8°C</span>
+    <span class="label knockout num" style="left:1022px;top:266px;font-size:17px;font-weight:700;color:var(--accent);">+9.5°C</span>
+    <span class="label knockout" style="left:1022px;top:290px;font-size:13.5px;color:var(--text-light);">午夜前峰值</span>
+
+    <!-- X ticks -->
+    <span class="label num" style="left:86px;top:440px;font-size:15px;color:var(--text-light);">18:00</span>
+    <span class="label num" style="left:266px;top:440px;font-size:15px;color:var(--text-light);">19:00</span>
+    <span class="label num" style="left:446px;top:440px;font-size:15px;color:var(--text-light);">20:00</span>
+    <span class="label num" style="left:626px;top:440px;font-size:15px;font-weight:700;color:var(--accent);">21:00</span>
+    <span class="label num" style="left:806px;top:440px;font-size:15px;color:var(--text-light);">22:00</span>
+    <span class="label num" style="left:986px;top:440px;font-size:15px;font-weight:700;color:var(--primary);">23:00</span>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 河畔公园与仓储港区 18:00–23:00 逐时地表测温。日落后公园降温速率为港区的 2.8 倍。</span>
+    <span class="num">05 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

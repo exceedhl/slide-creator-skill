@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typography R3 Cross-Style</title>
+    
+    <style>
+        body {
+            background-color: #f0f0f0; /* Default background outside slides */
+            padding: 40px 0;           /* Top/bottom padding for the whole page */
+            display: flex;
+            flex-direction: column;
+            align-items: center;       /* Center slides horizontally */
+            gap: 40px;                 /* Gap between slides */
+            margin: 0;
+        }
+        .slide {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Optional: add a shadow to make slides pop */
+            margin: 0 !important;      /* Override individual slide margins */
+        }
+        @media print {
+            body { background: #fff !important; padding: 0 !important; gap: 0 !important; }
+            .slide { box-shadow: none !important; margin: 0 !important; page-break-after: always; }
+        }
+/* Global Boilerplate Injected */
+
+    :root {
+      --border-default: #E2E8F0;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      margin: 0;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      /* background stays on the page so each slide can set its own */
+    }
+
+/* Slide Specific CSS */
+
+/* from: page_01_soft_sparse.html (scoped) */
+#slide-auto-1719377650{--primary: #111827;--accent: #059669;--accent-light: #6EE7B7;--bg-base: #F9FAFB;--bg-surface: #FFFFFF;--text-main: #1F2937;--text-light: #6B7280;--grid-line: #E5E7EB;--font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif}
+#slide-auto-1719377650.slide,#slide-auto-1719377650.slide *,#slide-auto-1719377650.slide *::before,#slide-auto-1719377650.slide *::after{box-sizing:border-box}
+#slide-auto-1719377650.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:48px 60px 36px;gap:24px;font-family:var(--font-family);background:var(--bg-base);color:var(--text-main)}
+#slide-auto-1719377650 .slide-header{flex:0 0 auto}
+#slide-auto-1719377650 .pill{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(5,150,105,0.1);color:var(--accent);font-size:12px;font-weight:600;margin-bottom:10px}
+#slide-auto-1719377650 h1{font-size:40px;font-weight:700;letter-spacing:-0.02em;margin:0 0 8px 0;color:var(--primary);line-height:1.2}
+#slide-auto-1719377650 p.lead{font-size:16px;line-height:1.55;color:var(--text-light);margin:0}
+#slide-auto-1719377650 .slide-main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+#slide-auto-1719377650 .card{background:var(--bg-surface);border-radius:12px;border:none;box-shadow:0 8px 30px -10px rgba(0,0,0,0.06);padding:34px 36px;display:flex;flex-direction:column;justify-content:space-between}
+#slide-auto-1719377650 .card-num{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-0.03em;color:var(--accent);line-height:1.05;margin-bottom:12px}
+#slide-auto-1719377650 .card h2{font-size:22px;font-weight:600;margin:0 0 14px 0;color:var(--primary)}
+#slide-auto-1719377650 .card p{font-size:17.5px;line-height:1.72;color:var(--text-light);margin:0}
+#slide-auto-1719377650 .card-foot{padding-top:16px;border-top:1px solid var(--grid-line);font-size:14px;color:var(--primary);font-weight:500}
+#slide-auto-1719377650 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+
+/* from: page_02_exec_sparse.html (scoped) */
+#slide-auto-1161356024{--primary: #FFFFFF;--accent: #3B82F6;--accent-light: #93C5FD;--bg-base: #09090B;--bg-surface: #18181B;--text-main: #FAFAFA;--text-light: #A1A1AA;--grid-line: #27272A;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Segoe UI", sans-serif}
+#slide-auto-1161356024.slide,#slide-auto-1161356024.slide *,#slide-auto-1161356024.slide *::before,#slide-auto-1161356024.slide *::after{box-sizing:border-box}
+#slide-auto-1161356024.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:48px 60px 36px;gap:24px;font-family:var(--font-family);background:var(--bg-base);color:var(--text-main)}
+#slide-auto-1161356024 .slide-header{flex:0 0 auto}
+#slide-auto-1161356024 .eyebrow{text-transform:uppercase;font-size:12px;font-weight:600;letter-spacing:0.16em;color:var(--accent);margin:0 0 8px 0}
+#slide-auto-1161356024 h1{font-size:40px;font-weight:600;letter-spacing:-0.02em;margin:0 0 8px 0;color:var(--primary);line-height:1.2}
+#slide-auto-1161356024 p.lead{font-size:16px;line-height:1.55;color:var(--text-light);margin:0}
+#slide-auto-1161356024 .slide-main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+#slide-auto-1161356024 .card{background:var(--bg-surface);border-radius:8px;border:1px solid rgba(255,255,255,0.1);padding:36px;display:flex;flex-direction:column;justify-content:space-between}
+#slide-auto-1161356024 .stat{font-size:60px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--primary);letter-spacing:-0.03em;margin:0;line-height:1}
+#slide-auto-1161356024 .stat-label{display:block;margin-top:12px;font-size:15px;color:var(--accent-light);font-weight:500;letter-spacing:0.04em}
+#slide-auto-1161356024 .card p.desc{font-size:17px;line-height:1.72;color:var(--text-light);margin:22px 0 0 0}
+#slide-auto-1161356024 .card-foot{padding-top:16px;border-top:1px solid var(--grid-line);font-size:13.5px;color:rgba(250,250,250,0.72)}
+#slide-auto-1161356024 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+
+/* from: page_03_research_dense.html (scoped) */
+#slide-auto-968109490{--primary: #1E3A8A;--accent: #D97706;--chart-up: #DC2626;--chart-down: #059669;--bg-base: #FFFFFF;--bg-surface: #F8FAFC;--text-main: #0F172A;--text-light: #475569;--grid-line: #CBD5E1;--font-family: "Georgia", "Songti SC", "Noto Serif SC", serif;--font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif}
+#slide-auto-968109490.slide,#slide-auto-968109490.slide *,#slide-auto-968109490.slide *::before,#slide-auto-968109490.slide *::after{box-sizing:border-box}
+#slide-auto-968109490.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:44px 56px 34px;gap:18px;font-family:var(--font-family);background:var(--bg-base);color:var(--text-main)}
+#slide-auto-968109490 .slide-header{flex:0 0 auto}
+#slide-auto-968109490 .kicker{font-size:12px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin:0 0 6px 0;font-family:var(--font-sans)}
+#slide-auto-968109490 h1{font-size:30px;font-weight:700;margin:0 0 6px 0;color:var(--primary);letter-spacing:-0.01em;line-height:1.25}
+#slide-auto-968109490 p.lead{font-family:var(--font-sans);font-size:14px;line-height:1.5;color:var(--text-light);margin:0}
+#slide-auto-968109490 h2{font-size:17px;font-weight:700;margin:0 0 10px 0;color:var(--text-main)}
+#slide-auto-968109490 p,#slide-auto-968109490 li{font-family:var(--font-sans);font-size:14px;line-height:1.58;color:var(--text-light);margin:0 0 8px 0}
+#slide-auto-968109490 .slide-main{flex:1;min-height:0;display:grid;grid-template-columns:1.35fr 0.85fr;gap:18px;align-items:stretch}
+#slide-auto-968109490 .card{border:1px solid var(--grid-line);background:var(--bg-base);border-radius:0;padding:20px 22px;display:flex;flex-direction:column}
+#slide-auto-968109490 table{width:100%;border-collapse:collapse;font-family:var(--font-sans);font-variant-numeric:tabular-nums;margin-top:6px}
+#slide-auto-968109490 th{background:var(--bg-surface);text-align:left;padding:9px 10px;font-size:13px;font-weight:600;color:var(--primary);border-top:1.5px solid var(--primary);border-bottom:1px solid var(--primary)}
+#slide-auto-968109490 td{border-bottom:1px solid var(--grid-line);padding:10px 10px;font-size:13px;line-height:1.45;color:var(--text-main)}
+#slide-auto-968109490 th.num,#slide-auto-968109490 td.num{text-align:right}
+#slide-auto-968109490 .up{color:var(--chart-up);font-weight:600}
+#slide-auto-968109490 .down{color:var(--chart-down);font-weight:600}
+#slide-auto-968109490 .rule{border-top:1px solid var(--grid-line);margin:14px 0}
+#slide-auto-968109490 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;font-family:var(--font-sans);font-size:12px;color:var(--text-light)}
+
+/* from: page_04_editorial_sparse.html (scoped) */
+#slide-auto-1164149750{--primary: #1A1A1A;--accent: #8B6914;--accent-light: #C9A84C;--bg-base: #FDFBF7;--bg-surface: #F7F4EE;--text-main: #2D2D2D;--text-light: #6B6B6B;--grid-line: #D4D0C8;--font-serif: "Songti SC", "Noto Serif SC", Georgia, serif;--font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif}
+#slide-auto-1164149750.slide,#slide-auto-1164149750.slide *,#slide-auto-1164149750.slide *::before,#slide-auto-1164149750.slide *::after{box-sizing:border-box}
+#slide-auto-1164149750.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:52px 68px 36px;gap:24px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-sans)}
+#slide-auto-1164149750 .slide-header{flex:0 0 auto}
+#slide-auto-1164149750 .eyebrow{font-size:12px;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);margin:0 0 12px 0}
+#slide-auto-1164149750 .eyebrow::before{content:"";display:inline-block;width:18px;height:1px;background:var(--accent);margin-right:12px;vertical-align:middle}
+#slide-auto-1164149750 h1{font-family:var(--font-serif);font-size:46px;font-weight:600;letter-spacing:-0.02em;line-height:1.15;margin:0;color:var(--primary)}
+#slide-auto-1164149750 .slide-main{flex:1;min-height:0;display:grid;grid-template-columns:1.25fr 0.85fr;gap:52px;align-items:center}
+#slide-auto-1164149750 .quote{font-family:var(--font-serif);font-size:23px;line-height:1.65;color:var(--primary);margin:0 0 22px 0;padding-left:0}
+#slide-auto-1164149750 p.body-copy{font-size:17.5px;line-height:1.82;color:var(--text-main);margin:0 0 18px 0}
+#slide-auto-1164149750 p.caption{font-size:14px;line-height:1.6;color:var(--text-light);margin:0}
+#slide-auto-1164149750 .frame{position:relative;height:380px;background:var(--bg-surface);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:40px 44px}
+#slide-auto-1164149750 .frame::before,#slide-auto-1164149750 .frame::after{content:"";position:absolute;width:24px;height:24px;border:1px solid var(--accent-light)}
+#slide-auto-1164149750 .frame::before{top:12px;left:12px;border-right:0;border-bottom:0}
+#slide-auto-1164149750 .frame::after{right:12px;bottom:12px;border-left:0;border-top:0}
+#slide-auto-1164149750 .frame-num{font-family:var(--font-serif);font-size:64px;font-weight:600;color:var(--accent);line-height:1;margin-bottom:14px}
+#slide-auto-1164149750 .frame-title{font-family:var(--font-serif);font-size:22px;color:var(--primary);margin:0 0 12px 0}
+#slide-auto-1164149750 .frame p{font-size:16px;line-height:1.75;color:var(--text-light);margin:0}
+#slide-auto-1164149750 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--grid-line);font-size:12px;color:var(--text-light)}
+
+    </style>
+</head>
+<body>
+
+<!-- from: page_01_soft_sparse.html -->
+<div id="slide-auto-1719377650" class="slide">
+  <header class="slide-header">
+    <span class="pill">SOFT STRUCTURE · 疏朗双卡</span>
+    <h1>将复杂数据管道收敛为两条极简实时链路</h1>
+    <p class="lead">低密度观点页：正文从 15px 自主放大至 17.5px，卡片呼吸感与大屏可读性同步提升。</p>
+  </header>
+  <main class="slide-main">
+    <section class="card">
+      <div>
+        <div class="card-num">12 亿+</div>
+        <h2>无状态边缘实时摄入</h2>
+        <p>所有客户端埋点与物联网遥测统一经边缘 Worker 清洗后直写列存，彻底消除传统批处理带来的小时级延迟。</p>
+      </div>
+      <div class="card-foot">端到端写入 P99 延迟稳定控制在 120ms 以内</div>
+    </section>
+    <section class="card">
+      <div>
+        <div class="card-num" style="color:var(--primary);">78 ms</div>
+        <h2>原子化交互首屏响应</h2>
+        <p>仪表盘查询按组件粒度自动下推预聚合视图，业务方筛选任意维度均可在单帧渲染窗口内即时反馈。</p>
+      </div>
+      <div class="card-foot">核心运营看板首屏交互耗时（FID）下降 64%</div>
+    </section>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · Soft Structure 疏朗页字号验证</span>
+    <span>01 / 04</span>
+  </footer>
+</div>
+
+<!-- from: page_02_exec_sparse.html -->
+<div id="slide-auto-1161356024" class="slide">
+  <header class="slide-header">
+    <p class="eyebrow">EXECUTIVE DARK · BOARD BRIEFING</p>
+    <h1>多云容灾与平台工程已兑现年度治理目标</h1>
+    <p class="lead">深色疏朗页：正文提升至 17px 并放宽行高至 1.72，保证暗底投影清晰度。</p>
+  </header>
+  <main class="slide-main">
+    <section class="card">
+      <div>
+        <div class="stat">99.98%</div>
+        <span class="stat-label">核心交易系统年度可用性</span>
+        <p class="desc">全面完成两地三中心混合云演进，核心账务与支付链路实现自动化故障演练，全链路容灾切换 RTO 压缩至 30 秒以内。</p>
+      </div>
+      <div class="card-foot">全年零 P0 级生产事故 · 通过金融级连续性审计</div>
+    </section>
+    <section class="card">
+      <div>
+        <div class="stat">28.4%</div>
+        <span class="stat-label">研发交付与运维综合成本降幅</span>
+        <p class="desc">统一内部开发者平台与标准化基础设施模板落地，跨业务线组件复用率提升至 76%，单次发版人工介入减少七成。</p>
+      </div>
+      <div class="card-foot">释放 1.4 亿元年度算力与人力冗余预算</div>
+    </section>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · Executive Dark 疏朗页字号验证</span>
+    <span>02 / 04</span>
+  </footer>
+</div>
+
+<!-- from: page_03_research_dense.html -->
+<div id="slide-auto-968109490" class="slide">
+  <header class="slide-header">
+    <p class="kicker">RESEARCH REPORT · 高密数据对照</p>
+    <h1>高端制造供应链开工率分化，汽车电子与工业母机领跑复苏</h1>
+    <p class="lead">高密度行研页：正文 14px / 表格 13px，在保证多维数据完整的同时维持清晰可读。</p>
+  </header>
+  <main class="slide-main">
+    <section class="card">
+      <h2>2026Q3 细分板块产能利用率与库存周转追踪</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>细分制造板块</th>
+            <th class="num">开工率</th>
+            <th class="num">环比变化</th>
+            <th class="num">库存周转(天)</th>
+            <th class="num">订单能见度</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>汽车功率半导体</td>
+            <td class="num">88.4%</td>
+            <td class="num up">+3.2 pct</td>
+            <td class="num">34.2</td>
+            <td class="num">14 周</td>
+          </tr>
+          <tr>
+            <td>高端五轴数控母机</td>
+            <td class="num">84.1%</td>
+            <td class="num up">+2.6 pct</td>
+            <td class="num">46.5</td>
+            <td class="num">18 周</td>
+          </tr>
+          <tr>
+            <td>工业机器视觉模组</td>
+            <td class="num">79.6%</td>
+            <td class="num up">+1.4 pct</td>
+            <td class="num">38.0</td>
+            <td class="num">10 周</td>
+          </tr>
+          <tr>
+            <td>消费级通用贴片机</td>
+            <td class="num">66.8%</td>
+            <td class="num down">-1.9 pct</td>
+            <td class="num">58.4</td>
+            <td class="num">6 周</td>
+          </tr>
+          <tr>
+            <td>传统光伏组件辅材</td>
+            <td class="num">61.2%</td>
+            <td class="num down">-3.5 pct</td>
+            <td class="num">64.1</td>
+            <td class="num">5 周</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top:auto; padding-top:14px; border-top:1px solid var(--grid-line); color:var(--text-main);">
+        <strong>口径说明：</strong>样本覆盖华东、华南 186 家规模以上零部件供应商，周转天数按季度移动平均折算。
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>贴身核心论点</h2>
+      <p><strong style="color:var(--primary);">01. 车规级补库拉动上游满产：</strong>新能源出海车型 Q4 备货启动，带动碳化硅与 IGBT 封测产线排期延伸至明年 Q1。</p>
+      <div class="rule"></div>
+      <p><strong style="color:var(--primary);">02. 国产替代支撑母机高景气：</strong>航空航天与精密模具资本开支保持韧性，五轴联动设备在手订单维持 4 个月以上高位。</p>
+      <div class="rule"></div>
+      <p><strong style="color:var(--primary);">03. 消费电子与光伏仍在去库：</strong>通用设备库存周转高于 58 天，短期价格竞争仍将压制板块毛利修复节奏。</p>
+    </section>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 行业供应链高频追踪数据库（2026 年第 3 季度）</span>
+    <span>03 / 04</span>
+  </footer>
+</div>
+
+<!-- from: page_04_editorial_sparse.html -->
+<div id="slide-auto-1164149750" class="slide">
+  <header class="slide-header">
+    <p class="eyebrow">EDITORIAL LUXURY · 杂志 60/40 叙事</p>
+    <h1>慢速工艺是穿越周期的唯一护城河</h1>
+  </header>
+  <main class="slide-main">
+    <div>
+      <p class="quote">“真正决定品牌定价权的，从来不是季度上新频率，而是三十年后依然经得起凝视的材质与比例。”</p>
+      <p class="body-copy">在高度同质化的快时尚周期之外，工坊坚持以天然羊绒与手工精纺工艺构筑触觉记忆。每一批原料均需历经三十道低温水洗与自然静置工序，以时间换取织物本身的呼吸感。</p>
+      <p class="caption">疏朗杂志页正文放大至 17.5px（行高 1.82），与大号衬线标题形成从容的编辑节奏。</p>
+    </div>
+    <div class="frame">
+      <div class="frame-num">30</div>
+      <h2 class="frame-title">道低温水洗与静置工序</h2>
+      <p>不采用化学柔顺剂速成手感，保留天然纤维原初弹性，成衣穿着周期延长至普通产品的四倍以上。</p>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · Editorial Luxury 疏朗叙事页字号验证</span>
+    <span>04 / 04</span>
+  </footer>
+</div>
+
+
+</body>
+</html>

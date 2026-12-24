@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #1C1917;
+  --accent: #B44318;
+  --accent-light: #EA580C;
+  --bg-base: #FFFFFF;
+  --bg-surface: #FAFAF9;
+  --table-header: #F4F3F1;
+  --text-main: #292524;
+  --text-light: #57534E;
+  --grid-line: #E7E5E2;
+  --data-muted: #A8A29E;
+  --data-neg: #57534E;
+  --font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide { width: 1280px; height: 720px; overflow: hidden; position: relative; font-family: var(--font-sans); color: var(--text-main); }
+.slide.split-bleed { padding: 0; gap: 0; display: grid; }
+.slide.split-bleed.bleed-left { grid-template-columns: 1fr 1.85fr; }
+.bleed-pane-dark { background: var(--primary); color: #FFFFFF; padding: 46px 44px 36px 56px; display: flex; flex-direction: column; gap: 20px; min-width: 0; min-height: 0; }
+.bleed-pane-light { background: var(--bg-base); padding: 46px 64px 36px 48px; display: flex; flex-direction: column; gap: 18px; min-width: 0; min-height: 0; }
+.accent-tick { width: 40px; height: 2.5px; background: var(--accent-light); margin-bottom: 18px; }
+.bleed-pane-dark h1 { font-family: var(--font-serif); font-size: 27px; font-weight: 700; line-height: 1.32; color: #FFFFFF; margin: 0 0 14px 0; letter-spacing: -0.015em; }
+.bleed-pane-dark .dark-lead { font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,0.74); margin: 0; }
+.dark-kpis { margin-top: auto; display: flex; flex-direction: column; gap: 18px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.16); }
+.dk-lbl { font-size: 12px; color: #FB923C; font-weight: 600; margin-bottom: 4px; }
+.dk-val { font-size: 34px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: #FFFFFF; line-height: 1.08; }
+.dk-val .unit { font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.72); margin-left: 3px; }
+.dk-sub { font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 3px; }
+
+.right-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 20px; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-unit { font-size: 12px; color: var(--text-light); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { background: var(--table-header); text-align: left; padding: 10px 12px; font-size: 12.5px; font-weight: 600; color: var(--primary); border-top: 1.5px solid var(--primary); border-bottom: 1px solid var(--primary); }
+td { border-bottom: 1px solid var(--grid-line); padding: 10px 12px; font-size: 12.5px; line-height: 1.45; color: var(--text-main); }
+th.num-col, td.num-col { text-align: right; }
+tr.total-row td { background: var(--bg-surface); font-weight: 700; color: var(--primary); border-top: 1px solid var(--primary); border-bottom: 1.5px solid var(--primary); }
+
+.arch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding-top: 14px; border-top: 1px solid var(--grid-line); }
+.arch-item .num { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; margin-bottom: 5px; display: block; }
+.arch-item h2 { font-family: var(--font-serif); font-size: 16.5px; font-weight: 700; color: var(--primary); margin: 0 0 6px 0; }
+.arch-item p { font-size: 13.5px; line-height: 1.58; color: var(--text-main); margin: 0; }
+
+.takeaway-bar { margin-top: auto; background: var(--bg-surface); border-top: 1px solid var(--grid-line); border-bottom: 1px solid var(--grid-line); padding: 11px 16px; display: flex; align-items: baseline; gap: 14px; font-size: 13px; line-height: 1.48; color: var(--text-main); }
+.takeaway-bar .tag { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; padding-right: 12px; border-right: 1px solid var(--grid-line); }
+
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+.bleed-pane-dark .slide-footer { border-top-color: rgba(255,255,255,0.14); color: rgba(255,255,255,0.56); }
+.bleed-pane-light .slide-footer { justify-content: flex-end; }
+</style>
+</head>
+<body>
+<div class="slide split-bleed bleed-left">
+  <aside class="bleed-pane-dark">
+    <div>
+      <div class="accent-tick"></div>
+      <h1>45 平快取标杆店替代百平重装店，单店回本缩短 4.2 个月</h1>
+      <p class="dark-lead">告别高租金重装大店模式，2027 年新开门店全面切换至模块化轻快取店型，资本开支压降 41%。</p>
+    </div>
+    <div class="dark-kpis">
+      <div>
+        <div class="dk-lbl">单店建店资本开支</div>
+        <div class="dk-val">48<span class="unit">万元</span></div>
+        <div class="dk-sub">较旧大店模型节省 34 万元</div>
+      </div>
+      <div>
+        <div class="dk-lbl">单店月均经营净利</div>
+        <div class="dk-val">4.6<span class="unit">万元</span></div>
+        <div class="dk-sub">经营利润率跃升至 21.5%</div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>模拟数据 · 门店拓展与工程部</span>
+    </footer>
+  </aside>
+  <section class="bleed-pane-light">
+    <div class="right-body">
+      <div>
+        <div class="exhibit-head">
+          <span class="exhibit-title">旧 100㎡ 重装大店 vs. 新 45㎡ 模块化快取店单店月度 P&amp;L</span>
+          <span class="exhibit-unit">单位：万元/月 · 成熟店模拟</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>单店损益项</th><th class="num-col">旧 100㎡ 大店</th><th class="num-col">新 45㎡ 快取店</th><th class="num-col">利润率变动</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>月均门店营收</td><td class="num-col">24.8</td><td class="num-col">21.4</td><td class="num-col">—</td></tr>
+            <tr><td>食材与包材成本</td><td class="num-col">-8.9 (35.9%)</td><td class="num-col">-6.8 (31.8%)</td><td class="num-col"><strong>+4.1 pp</strong></td></tr>
+            <tr><td>门店固定租金与物业</td><td class="num-col">-5.7 (23.0%)</td><td class="num-col">-3.8 (17.8%)</td><td class="num-col"><strong>+5.2 pp</strong></td></tr>
+            <tr><td>门店人工与水电折旧</td><td class="num-col">-6.5 (26.2%)</td><td class="num-col">-6.2 (28.9%)</td><td class="num-col">-2.7 pp</td></tr>
+            <tr class="total-row"><td>单店月度经营利润</td><td class="num-col">3.7 (15.1%)</td><td class="num-col">4.6 (21.5%)</td><td class="num-col">+6.4 pp</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="arch-grid">
+        <div class="arch-item">
+          <span class="num">01 / 预制模块化装配</span>
+          <h2>14 天快速开业降低空置期</h2>
+          <p>吧台与零售货架工厂预制装配，现场施工周期由 45 天压缩至 14 天，节省免租期损耗约 8 万元。</p>
+        </div>
+        <div class="arch-item">
+          <span class="num">02 / 双班精益排班</span>
+          <h2>早高峰 3 人 + 午后 2 人灵活用工</h2>
+          <p>导入全自动双豆仓意式机与智能预测排班，单店人效由 4.2 万元/人·月提升至 5.8 万元/人·月。</p>
+        </div>
+      </div>
+      <div class="takeaway-bar">
+        <span class="tag">扩张纪律</span>
+        <span>2027 年计划净增 120 家门店须 100% 采用 45㎡ 快取标准模型，仅在核心城市地标保留 5 家品牌形象旗舰店。</span>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>03 / 04</span>
+    </footer>
+  </section>
+</div>
+</body>
+</html>

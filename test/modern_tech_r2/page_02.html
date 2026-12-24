@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kestrel Workspace 3.0 · 核心能力</title>
+  <style>
+    :root {
+      --primary: #1D1D1F;
+      --accent: #0071E3;
+      --accent-light: #2997FF;
+      --accent-soft: rgba(0, 113, 227, 0.08);
+      --bg-base: #F5F5F7;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #ECEEF2;
+      --text-main: #3A3A3C;
+      --text-light: #6E6E73;
+      --border: rgba(0, 0, 0, 0.08);
+      --specular: rgba(255, 255, 255, 0.9);
+      --grid-line: rgba(0, 0, 0, 0.07);
+      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 12px 28px -12px rgba(0, 0, 0, 0.07);
+      --data-pos: #059669;
+      --data-neg: #DC2626;
+      --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      background: var(--bg-base); color: var(--text-main);
+      font-family: var(--font-family);
+      padding: 46px 56px 34px; gap: 20px;
+    }
+    .slide-header, .slide-footer { flex: 0 0 auto; position: relative; z-index: 1; }
+    .slide-main { flex: 1; min-height: 0; position: relative; z-index: 1; }
+    h1 {
+      margin: 0; font-size: 32px; font-weight: 600;
+      letter-spacing: -0.025em; line-height: 1.18; color: var(--primary);
+    }
+    h1 .muted { color: var(--text-light); font-weight: 500; }
+    h2 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.015em; color: var(--primary); line-height: 1.3; }
+    .lead { margin: 8px 0 0; font-size: 15.5px; line-height: 1.55; color: var(--text-light); max-width: 860px; }
+    .kpi-num { font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; color: var(--primary); }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--text-light);
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+      padding: 4px 11px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid rgba(0, 113, 227, 0.16);
+      font-size: 12px; font-weight: 500; letter-spacing: 0.02em;
+    }
+    .bento-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      padding: 22px 24px;
+      display: flex; flex-direction: column; gap: 12px; min-height: 0;
+    }
+    .bento-card.accent-tint {
+      background: linear-gradient(160deg, var(--accent-soft) 0%, var(--bg-surface) 62%);
+    }
+    .status-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; flex: 0 0 auto; }
+    .status-dot.pos { background: var(--data-pos); }
+    .hero-copy { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text-light); }
+    .latency-panel {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .latency-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 12px; color: var(--text-light);
+    }
+    .latency-head strong { font-family: var(--font-mono); color: var(--accent); font-weight: 600; }
+    .bar-meta {
+      display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;
+    }
+    .bar-track { height: 6px; background: var(--bg-surface-2); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .aux-kicker { font-size: 13px; font-weight: 600; color: var(--text-light); }
+    .aux-note { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--text-light); }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <header class="slide-header">
+      <h1>端云融合一次到位，<span class="muted">工作台重新像本地应用</span></h1>
+      <p class="lead">本地优先同步、端侧推理与零信任链路同发。弱网和百万级文档下，交互仍保持原生流畅。</p>
+    </header>
+    <main class="slide-main" style="display:grid; grid-template-columns:1.65fr 1fr 1fr; grid-template-rows:1fr 1fr; gap:16px;">
+      <section class="bento-card accent-tint" style="grid-row:1 / 3; justify-content:space-between;">
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <span class="pill">核心引擎</span>
+          <h2 style="font-size:22px;">本地优先同步内核</h2>
+          <p class="hero-copy">状态变更先落盘，再异步增量合并。界面不再等待云端往返，离线编辑与在线协作共用同一套冲突模型。</p>
+        </div>
+        <div class="latency-panel">
+          <div class="latency-head">
+            <span>端侧响应延迟对比（P99）</span>
+            <strong>-72%</strong>
+          </div>
+          <div>
+            <div class="bar-meta">
+              <span style="color:var(--primary); font-weight:600;">Kestrel 3.0</span>
+              <span style="font-family:var(--font-mono); color:var(--accent); font-weight:600;">18 ms</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:28%; background:var(--accent);"></div></div>
+          </div>
+          <div>
+            <div class="bar-meta">
+              <span style="color:var(--text-light);">Kestrel 2.4 基线</span>
+              <span style="font-family:var(--font-mono); color:var(--text-light);">64 ms</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%; background:rgba(110,110,115,0.35);"></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="kpi-num" style="font-size:56px; color:var(--accent);">18<span style="font-size:18px; font-weight:500; color:var(--text-light); margin-left:4px;">ms</span></div>
+          <div style="font-size:13px; color:var(--text-light); margin-top:4px;">P99 交互响应延迟 · 百万级记录压测（示意）</div>
+        </div>
+      </section>
+      <section class="bento-card" style="justify-content:center;">
+        <div class="aux-kicker">并发吞吐</div>
+        <div class="kpi-num" style="font-size:44px;">4.2<span style="font-size:16px; color:var(--text-light); margin-left:3px;">×</span></div>
+        <p class="aux-note">单节点百万级文档索引构建提速</p>
+      </section>
+      <section class="bento-card" style="justify-content:center;">
+        <div class="aux-kicker">内存占用</div>
+        <div class="kpi-num" style="font-size:44px;">-38<span style="font-size:16px; color:var(--text-light); margin-left:2px;">%</span></div>
+        <p class="aux-note">零拷贝序列化释放终端驻留内存</p>
+      </section>
+      <section class="bento-card" style="grid-column:2 / 4; justify-content:center;">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px;">
+          <h2>端到端零信任加密链路</h2>
+          <span class="status-badge" style="color:var(--data-pos);"><span class="status-dot pos"></span>密钥不出设备</span>
+        </div>
+        <p class="aux-note" style="font-size:15px; max-width:620px;">
+          客户端密钥留在本机，服务端只同步密文差异块。合规审计不牺牲离线检索，弱网下仍可完成草拟与批注。
+        </p>
+      </section>
+    </main>
+    <footer class="slide-footer">
+      <span>示意数据 · Apple M4 / 100 万条记录压测样本 · 非正式 SLA</span>
+      <span style="font-family:var(--font-mono);">02 / 06</span>
+    </footer>
+  </div>
+</body>
+</html>

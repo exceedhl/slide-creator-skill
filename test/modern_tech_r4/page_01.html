@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FORMA 01</title>
+  <style>
+    :root {
+      --primary: #F5F3EF;
+      --accent: #FB923C;
+      --accent-light: #FDBA74;
+      --accent-soft: rgba(251, 146, 60, 0.13);
+      --accent-border: rgba(251, 146, 60, 0.26);
+      --accent-glow: rgba(251, 146, 60, 0.06);
+      --bg-base: #141312;
+      --bg-surface: #1E1D1B;
+      --bg-surface-2: #272522;
+      --text-main: #D6D3CD;
+      --text-light: #9A958C;
+      --border: rgba(245, 243, 239, 0.09);
+      --specular: rgba(245, 243, 239, 0.08);
+      --grid-line: rgba(245, 243, 239, 0.08);
+      --card-shadow: inset 0 1px 0 var(--specular), 0 14px 32px -16px rgba(0, 0, 0, 0.6);
+      --data-pos: #4ADE80;
+      --data-neg: #FB7185;
+      --font-family: "Helvetica Neue", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", "JetBrains Mono NL", Menlo, monospace;
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      background: var(--bg-base); color: var(--text-main);
+      font-family: var(--font-family);
+      -webkit-font-smoothing: antialiased;
+    }
+    .slide.cover { padding: 56px 72px 36px; gap: 0; justify-content: space-between; }
+    .slide-header { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .slide-main {
+      flex: 1; min-height: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 24px;
+    }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--text-light); letter-spacing: 0.04em;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+      padding: 4px 11px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-size: 12px; font-weight: 500; letter-spacing: 0.04em;
+    }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; flex: 0 0 auto; }
+    .hero-title {
+      margin: 0; font-size: 68px; font-weight: 600;
+      letter-spacing: -0.038em; line-height: 1.04; color: var(--primary); max-width: 940px;
+    }
+    .hero-title .muted { color: var(--text-light); font-weight: 500; }
+    .hero-lead { margin: 0; font-size: 19px; line-height: 1.5; letter-spacing: -0.008em; color: var(--text-light); max-width: 640px; }
+    .meta-kicker { font-family: var(--font-mono); font-size: 12px; color: var(--text-light); letter-spacing: 0.04em; }
+    .cover-foot { display: flex; flex-direction: column; gap: 20px; }
+    .cover-specs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+      padding-top: 20px; border-top: 1px solid var(--grid-line);
+    }
+    .cover-specs .spec-k { font-family: var(--font-mono); font-size: 12px; color: var(--text-light); margin-bottom: 6px; letter-spacing: 0.04em; }
+    .cover-specs .spec-v { font-size: 15px; font-weight: 500; color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="slide cover">
+    <header class="slide-header">
+      <span class="pill"><span class="status-dot"></span>FORMA 01 · ACOUSTIC SYSTEM</span>
+      <span class="meta-kicker">INDUSTRIAL DESIGN REVIEW</span>
+    </header>
+    <main class="slide-main">
+      <h1 class="hero-title">
+        Less, but quieter.<br>
+        <span class="muted">A modular system for rooms that listen.</span>
+      </h1>
+      <p class="hero-lead">
+        Bead-blasted aluminum, wool absorbers, and a serviceable chassis. Every surface is tuned for decades of quiet clarity.
+      </p>
+    </main>
+    <div class="cover-foot">
+      <section class="cover-specs">
+        <div>
+          <div class="spec-k">01 / ENCLOSURE</div>
+          <div class="spec-v">4.2 mm Bead-Blasted Aluminum</div>
+        </div>
+        <div>
+          <div class="spec-k">02 / DISTORTION</div>
+          <div class="spec-v">0.004% THD at Reference Output</div>
+        </div>
+        <div>
+          <div class="spec-k">03 / SERVICEABILITY</div>
+          <div class="spec-v">100% Modular · Zero Adhesive</div>
+        </div>
+      </section>
+      <footer class="slide-footer">
+        <span>FORMA Lab · Munich &amp; Copenhagen · Illustrative specs</span>
+        <span style="font-family:var(--font-mono);">01 / 06</span>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

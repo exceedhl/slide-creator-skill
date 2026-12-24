@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vesper Cloud 2.0 · 路线图</title>
+  <style>
+    :root {
+      --primary: #F7F8F8;
+      --accent: #7B85E8;
+      --accent-light: #A5AEFF;
+      --accent-soft: rgba(123, 133, 232, 0.14);
+      --accent-border: rgba(123, 133, 232, 0.26);
+      --accent-glow: rgba(123, 133, 232, 0.15);
+      --bg-base: #08090A;
+      --bg-surface: #111215;
+      --bg-surface-2: #181A1F;
+      --text-main: #D0D6E0;
+      --text-light: #8A8F98;
+      --border: rgba(255, 255, 255, 0.09);
+      --specular: rgba(255, 255, 255, 0.10);
+      --grid-line: rgba(255, 255, 255, 0.08);
+      --card-shadow: inset 0 1px 0 var(--specular), 0 16px 36px -18px rgba(0, 0, 0, 0.7);
+      --data-pos: #34D399;
+      --data-neg: #F87171;
+      --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      background: var(--bg-base); color: var(--text-main);
+      font-family: var(--font-family);
+      padding: 46px 56px 34px; gap: 18px;
+    }
+    .slide.dark-stage::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background: radial-gradient(ellipse 70% 42% at 50% -8%, var(--accent-glow), transparent 70%);
+    }
+    .slide-header, .slide-footer, .slide-main { position: relative; z-index: 1; }
+    .slide-header, .slide-footer { flex: 0 0 auto; }
+    .slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 18px; }
+    h1 {
+      margin: 0; font-size: 30px; font-weight: 600;
+      letter-spacing: -0.025em; line-height: 1.18; color: var(--primary);
+    }
+    h1 .muted { color: var(--text-light); font-weight: 500; }
+    .lead { margin: 8px 0 0; font-size: 15.5px; line-height: 1.55; color: var(--text-light); max-width: 860px; }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--text-light);
+    }
+    .timeline-axis-row {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+      position: relative; height: 24px;
+    }
+    .timeline-axis-row::before {
+      content: ""; position: absolute; left: 5px; right: 0; top: 11px;
+      height: 1.5px; background: rgba(255, 255, 255, 0.16);
+    }
+    .tick i {
+      display: block; width: 10px; height: 10px; border-radius: 50%;
+      background: var(--bg-base); border: 1.5px solid var(--accent-light);
+      position: relative; z-index: 1; margin-top: 7px;
+    }
+    .tick.now i { background: var(--accent); border-color: var(--accent); }
+    .timeline-events {
+      list-style: none; margin: 10px 0 0; padding: 0;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px;
+    }
+    .timeline-events li { min-width: 0; text-align: left; }
+    .timeline-events time {
+      display: block; font-family: var(--font-mono); font-size: 12px;
+      color: var(--accent-light); letter-spacing: 0.02em;
+    }
+    .timeline-events strong {
+      display: block; margin-top: 8px; font-size: 16px; font-weight: 600;
+      color: var(--primary); letter-spacing: -0.015em;
+    }
+    .timeline-events p {
+      margin: 6px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--text-light); text-align: left;
+    }
+    .pillars {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    }
+    .bento-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      padding: 22px 22px 20px;
+      display: flex; flex-direction: column; gap: 10px; min-height: 148px;
+    }
+    .pillar-k {
+      font-family: var(--font-mono); font-size: 12px; color: var(--accent-light); letter-spacing: 0.04em;
+    }
+    .bento-card h2 { margin: 0; font-size: 17px; font-weight: 600; color: var(--primary); }
+    .bento-card p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--text-light); text-align: left; }
+    .close-line {
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--grid-line);
+    }
+    .close-line p {
+      margin: 0; font-size: 26px; line-height: 1.3; font-weight: 600;
+      letter-spacing: -0.03em; color: var(--primary);
+    }
+    .close-line .muted { color: var(--text-light); font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="slide dark-stage">
+    <header class="slide-header">
+      <h1>下一程，让计算出现在请求抵达之前。<span class="muted"> 路线图覆盖 2026 Q4 至 2027 Q4。</span></h1>
+      <p class="lead">2.0 今日发布。后续四个季度只做一件事：把零冷启动从通用边缘，推进到行业工作负载。</p>
+    </header>
+    <main class="slide-main">
+      <div class="timeline">
+        <div class="timeline-axis-row" aria-hidden="true">
+          <div class="tick now"><i></i></div>
+          <div class="tick"><i></i></div>
+          <div class="tick"><i></i></div>
+          <div class="tick"><i></i></div>
+          <div class="tick"><i></i></div>
+        </div>
+        <ol class="timeline-events">
+          <li>
+            <time>2026 Q4 · Now</time>
+            <strong>2.0 GA</strong>
+            <p>零冷启动运行时正式发布，全球边缘同步可用。</p>
+          </li>
+          <li>
+            <time>2027 Q1</time>
+            <strong>状态化边缘函数</strong>
+            <p>会话与轻量状态进入同一快照域。</p>
+          </li>
+          <li>
+            <time>2027 Q2</time>
+            <strong>专属区域集群</strong>
+            <p>受监管行业可锁定单一法域运行。</p>
+          </li>
+          <li>
+            <time>2027 Q3</time>
+            <strong>边缘推理网关</strong>
+            <p>模型热路径在 PoP 内完成首 token。</p>
+          </li>
+          <li>
+            <time>2027 Q4</time>
+            <strong>自治容量面</strong>
+            <p>快照预热与容量漂移由控制面收敛。</p>
+          </li>
+        </ol>
+      </div>
+      <div class="pillars">
+        <article class="bento-card">
+          <div class="pillar-k">01</div>
+          <h2>默认快照唤醒</h2>
+          <p>新实例优先恢复区域快照，现场拉起只作回退。热点租户可预置 Warm Hint。</p>
+        </article>
+        <article class="bento-card">
+          <div class="pillar-k">02</div>
+          <h2>合同 SLA 可审计</h2>
+          <p>冷启动、可用性与切换时间进入发布门禁。对外口径与合同一致，评审样本单独冻结。</p>
+        </article>
+        <article class="bento-card">
+          <div class="pillar-k">03</div>
+          <h2>法域路径明确</h2>
+          <p>2027 Q2 提供专属区域集群，满足数据驻留与审计要求。跨域只同步策略与计量。</p>
+        </article>
+      </div>
+      <div class="close-line">
+        <p>Vesper Cloud 2.0 已经就绪。<span class="muted"> 把下一次请求，交给已经在场的计算。</span></p>
+      </div>
+    </main>
+    <footer class="slide-footer">
+      <span>Vesper Labs · 产品发布与高管汇报</span>
+      <span style="font-family:var(--font-mono);">06 / 06</span>
+    </footer>
+  </div>
+</body>
+</html>

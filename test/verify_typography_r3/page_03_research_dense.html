@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Research Report 高密行研页</title>
+<style>
+:root {
+  --primary: #1E3A8A;
+  --accent: #D97706;
+  --chart-up: #DC2626;
+  --chart-down: #059669;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F8FAFC;
+  --text-main: #0F172A;
+  --text-light: #475569;
+  --grid-line: #CBD5E1;
+  --font-family: "Georgia", "Songti SC", "Noto Serif SC", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 44px 56px 34px; gap: 18px;
+  font-family: var(--font-family); background: var(--bg-base); color: var(--text-main);
+}
+.slide-header { flex: 0 0 auto; }
+.kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px 0; font-family: var(--font-sans); }
+h1 { font-size: 30px; font-weight: 700; margin: 0 0 6px 0; color: var(--primary); letter-spacing: -0.01em; line-height: 1.25; }
+p.lead { font-family: var(--font-sans); font-size: 14px; line-height: 1.5; color: var(--text-light); margin: 0; }
+h2 { font-size: 17px; font-weight: 700; margin: 0 0 10px 0; color: var(--text-main); }
+/* 行研常规/高密页：正文 14px，表格 13px，修复此前 14px vs 13.5px 矛盾 */
+p, li { font-family: var(--font-sans); font-size: 14px; line-height: 1.58; color: var(--text-light); margin: 0 0 8px 0; }
+.slide-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 18px; align-items: stretch; }
+.card { border: 1px solid var(--grid-line); background: var(--bg-base); border-radius: 0; padding: 20px 22px; display: flex; flex-direction: column; }
+table { width: 100%; border-collapse: collapse; font-family: var(--font-sans); font-variant-numeric: tabular-nums; margin-top: 6px; }
+th { background: var(--bg-surface); text-align: left; padding: 9px 10px; font-size: 13px; font-weight: 600; color: var(--primary); border-top: 1.5px solid var(--primary); border-bottom: 1px solid var(--primary); }
+td { border-bottom: 1px solid var(--grid-line); padding: 10px 10px; font-size: 13px; line-height: 1.45; color: var(--text-main); }
+th.num, td.num { text-align: right; }
+.up { color: var(--chart-up); font-weight: 600; }
+.down { color: var(--chart-down); font-weight: 600; }
+.rule { border-top: 1px solid var(--grid-line); margin: 14px 0; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-sans); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <p class="kicker">RESEARCH REPORT · 高密数据对照</p>
+    <h1>高端制造供应链开工率分化，汽车电子与工业母机领跑复苏</h1>
+    <p class="lead">高密度行研页：正文 14px / 表格 13px，在保证多维数据完整的同时维持清晰可读。</p>
+  </header>
+  <main class="slide-main">
+    <section class="card">
+      <h2>2026Q3 细分板块产能利用率与库存周转追踪</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>细分制造板块</th>
+            <th class="num">开工率</th>
+            <th class="num">环比变化</th>
+            <th class="num">库存周转(天)</th>
+            <th class="num">订单能见度</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>汽车功率半导体</td>
+            <td class="num">88.4%</td>
+            <td class="num up">+3.2 pct</td>
+            <td class="num">34.2</td>
+            <td class="num">14 周</td>
+          </tr>
+          <tr>
+            <td>高端五轴数控母机</td>
+            <td class="num">84.1%</td>
+            <td class="num up">+2.6 pct</td>
+            <td class="num">46.5</td>
+            <td class="num">18 周</td>
+          </tr>
+          <tr>
+            <td>工业机器视觉模组</td>
+            <td class="num">79.6%</td>
+            <td class="num up">+1.4 pct</td>
+            <td class="num">38.0</td>
+            <td class="num">10 周</td>
+          </tr>
+          <tr>
+            <td>消费级通用贴片机</td>
+            <td class="num">66.8%</td>
+            <td class="num down">-1.9 pct</td>
+            <td class="num">58.4</td>
+            <td class="num">6 周</td>
+          </tr>
+          <tr>
+            <td>传统光伏组件辅材</td>
+            <td class="num">61.2%</td>
+            <td class="num down">-3.5 pct</td>
+            <td class="num">64.1</td>
+            <td class="num">5 周</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top:auto; padding-top:14px; border-top:1px solid var(--grid-line); color:var(--text-main);">
+        <strong>口径说明：</strong>样本覆盖华东、华南 186 家规模以上零部件供应商，周转天数按季度移动平均折算。
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>贴身核心论点</h2>
+      <p><strong style="color:var(--primary);">01. 车规级补库拉动上游满产：</strong>新能源出海车型 Q4 备货启动，带动碳化硅与 IGBT 封测产线排期延伸至明年 Q1。</p>
+      <div class="rule"></div>
+      <p><strong style="color:var(--primary);">02. 国产替代支撑母机高景气：</strong>航空航天与精密模具资本开支保持韧性，五轴联动设备在手订单维持 4 个月以上高位。</p>
+      <div class="rule"></div>
+      <p><strong style="color:var(--primary);">03. 消费电子与光伏仍在去库：</strong>通用设备库存周转高于 58 天，短期价格竞争仍将压制板块毛利修复节奏。</p>
+    </section>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 行业供应链高频追踪数据库（2026 年第 3 季度）</span>
+    <span>03 / 04</span>
+  </footer>
+</div>
+</body>
+</html>

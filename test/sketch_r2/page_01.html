@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Sprint 42 白板</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #262626;
+      --ink-light: #635E56;
+      --primary: var(--ink);
+      --accent: #E5484D;
+      --accent-blue: #2563EB;
+      --accent-green: #16A34A;
+      --highlight: #FEF08A;
+      --sticky-yellow: #FFFBEB;
+      --sticky-blue: #F0F7FF;
+      --sticky-mint: #F0FDF4;
+      --bg-base: #FDFBF6;
+      --bg-surface: #FFFFFF;
+      --text-main: var(--ink);
+      --text-light: var(--ink-light);
+      --grid-line: #E4DFD5;
+      --font-display: "Kalam", "Marker Felt", "Kaiti SC", "STKaiti", "PingFang SC", cursive;
+      --font-family: "Patrick Hand", "Bradley Hand", "Noteworthy", "Kaiti SC", "PingFang SC", sans-serif;
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      font-family: var(--font-family); color: var(--ink);
+      background-color: var(--bg-base);
+      background-image: radial-gradient(#DED8CC 1.25px, transparent 1.25px);
+      background-size: 22px 22px;
+      padding: 44px 54px 34px; gap: 20px;
+    }
+    .slide-header, .slide-footer { flex: 0 0 auto; position: relative; z-index: 1; }
+    .slide-main { flex: 1; min-height: 0; position: relative; z-index: 1; }
+    h1 {
+      font-family: var(--font-display); font-size: 56px; font-weight: 700;
+      line-height: 1.14; margin: 0; color: var(--ink);
+    }
+    h2 { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin: 0; color: var(--ink); line-height: 1.25; }
+    .mark {
+      background: linear-gradient(180deg, transparent 48%, var(--highlight) 48%, var(--highlight) 92%, transparent 92%);
+      padding: 0 4px;
+    }
+    .tag {
+      display: inline-block; width: fit-content; padding: 2px 10px;
+      border: 1.5px solid var(--accent); color: var(--accent);
+      border-radius: 999px; font-size: 13px; font-weight: 700;
+    }
+    .card {
+      position: relative; background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; min-height: 0;
+    }
+    .card.sticky-yellow { background: var(--sticky-yellow); }
+    .tape {
+      position: absolute; top: -11px; left: 50%; transform: translateX(-50%) rotate(-3deg);
+      width: 82px; height: 20px; background: rgba(254, 240, 138, 0.82);
+      border-left: 1px dashed rgba(38,38,38,0.18); border-right: 1px dashed rgba(38,38,38,0.18);
+      pointer-events: none;
+    }
+    .kpi-num { font-family: var(--font-display); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.02; color: var(--ink); }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 10px; border-top: 1.5px dashed var(--grid-line);
+      font-size: 13px; color: var(--ink-light);
+    }
+  </style>
+</head>
+<body>
+  <div class="slide cover">
+    <header class="slide-header">
+      <span class="tag">Sprint 42 · 产品冲刺复盘</span>
+    </header>
+    <main class="slide-main" style="display:grid; grid-template-columns:1.28fr 0.72fr; gap:32px; align-items:center; padding-top:4px;">
+      <div>
+        <h1>结账体验与<br><span class="mark">复购增长</span>白板</h1>
+        <p style="margin:16px 0 0; font-size:19px; line-height:1.55; color:var(--ink-light); max-width:620px;">
+          两周冲刺把配送时效提前到购物车，并用常购清单验证老客复购。右侧数字来自工作坊草图，均为示意。
+        </p>
+      </div>
+      <section class="card sticky-yellow" style="margin-top:10px; width:100%;">
+        <span class="tape"></span>
+        <h2 style="margin-top:6px;">冲刺关键数字</h2>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div>
+            <div class="kpi-num" style="font-size:40px; color:var(--accent);">11%</div>
+            <div style="font-size:15px; color:var(--ink-light);">改版后弃单率 · 示意</div>
+          </div>
+          <div>
+            <div class="kpi-num" style="font-size:40px; color:var(--accent-blue);">2.1×</div>
+            <div style="font-size:15px; color:var(--ink-light);">老客 30 天复购目标 · 示意</div>
+          </div>
+          <div>
+            <div class="kpi-num" style="font-size:40px;">3,200</div>
+            <div style="font-size:15px; color:var(--ink-light);">结账会话录屏样本 · 示意</div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="slide-footer">
+      <span>增长实验白板 · 2026 Q4 · 示意数据</span>
+      <span>01 / 05</span>
+    </footer>
+  </div>
+</body>
+</html>

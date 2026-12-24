@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #09090B;
+  --accent: #334155;
+  --accent-light: #94A3B8;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F8FAFC;
+  --table-header: #F1F5F9;
+  --text-main: #1E293B;
+  --text-light: #52637A;
+  --grid-line: #E2E8F0;
+  --data-muted: #94A3B8;
+  --data-neg: #991B1B;
+  --font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide { width: 1280px; height: 720px; overflow: hidden; position: relative; display: flex; flex-direction: column; padding: 46px 64px 36px 64px; gap: 18px; background: var(--bg-base); color: var(--text-main); font-family: var(--font-sans); }
+.slide-header { flex: 0 0 auto; padding-bottom: 14px; border-bottom: 1px solid var(--grid-line); position: relative; }
+.slide-header::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 44px; height: 2px; background: var(--accent); }
+h1 { font-family: var(--font-serif); font-size: 25.5px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.26; }
+p.lead { font-size: 13.5px; line-height: 1.5; color: var(--text-light); margin: 0; }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 18px; }
+.kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--grid-line); }
+.kpi-strip > div:not(:first-child) { border-left: 1px solid var(--grid-line); padding-left: 22px; }
+.k-lbl { font-size: 12px; font-weight: 500; color: var(--text-light); margin-bottom: 5px; }
+.kpi-num { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: var(--primary); line-height: 1.08; }
+.kpi-num.focal { color: var(--accent); }
+.kpi-num .unit { font-size: 13px; font-weight: 400; color: var(--text-light); margin-left: 3px; }
+.k-sub { font-size: 12px; color: var(--text-light); margin-top: 5px; }
+.split-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.32fr 0.78fr; gap: 44px; align-items: start; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--grid-line); }
+.exhibit-head.no-rule { border-bottom: none; padding-bottom: 0; margin-bottom: 8px; }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-unit { font-size: 12px; color: var(--text-light); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { background: var(--table-header); text-align: left; padding: 9px 12px; font-size: 12.5px; font-weight: 600; color: var(--primary); border-top: 1.5px solid var(--primary); border-bottom: 1px solid var(--primary); }
+td { border-bottom: 1px solid var(--grid-line); padding: 10px 12px; font-size: 12.5px; line-height: 1.45; color: var(--text-main); }
+th.num-col, td.num-col { text-align: right; }
+tr.total-row td { background: var(--bg-surface); font-weight: 700; color: var(--primary); border-top: 1px solid var(--primary); border-bottom: 1.5px solid var(--primary); }
+p { font-size: 13.5px; line-height: 1.6; color: var(--text-main); margin: 0 0 11px 0; }
+strong { color: var(--primary); font-weight: 600; }
+.takeaway-bar { margin-top: auto; background: var(--bg-surface); border-top: 1px solid var(--grid-line); border-bottom: 1px solid var(--grid-line); padding: 11px 18px; display: flex; align-items: baseline; gap: 14px; font-size: 13px; line-height: 1.5; color: var(--text-main); }
+.takeaway-bar .tag { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; padding-right: 12px; border-right: 1px solid var(--grid-line); }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>财务与采购自动化审计全面收口，高危缺陷项实现年度清零</h1>
+    <p class="lead">2026 年度集团内部审计缺陷整改总览。采购招投标与海外子公司印章管理成为整改成效最显著的两大领域。</p>
+  </header>
+  <main class="slide-main">
+    <section class="kpi-strip">
+      <div><div class="k-lbl">年度审计发现总数</div><div class="kpi-num">42<span class="unit">项</span></div><div class="k-sub">同比减少 -31 项</div></div>
+      <div><div class="k-lbl">高危缺陷遗留数</div><div class="kpi-num focal">0<span class="unit">项</span></div><div class="k-sub">14 项高危全部闭环验收</div></div>
+      <div><div class="k-lbl">自动对账覆盖率</div><div class="kpi-num">91.4<span class="unit">%</span></div><div class="k-sub">ERP 银企直连自动核销</div></div>
+      <div><div class="k-lbl">合规培训达标率</div><div class="kpi-num">99.2<span class="unit">%</span></div><div class="k-sub">覆盖 12 个海外分支机构</div></div>
+    </section>
+    <section class="split-body">
+      <div>
+        <div class="exhibit-head no-rule">
+          <span class="exhibit-title">2026 年度分领域内控缺陷整改台账</span>
+          <span class="exhibit-unit">模拟口径 · 单位：项</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>审计领域</th><th class="num-col">年初遗留</th><th class="num-col">本年新增</th><th class="num-col">已闭环</th><th class="num-col">年末在途</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>资金与外汇管理</strong></td><td class="num-col">6</td><td class="num-col">5</td><td class="num-col">11</td><td class="num-col"><strong>0</strong></td></tr>
+            <tr><td>采购与供应商准入</td><td class="num-col">8</td><td class="num-col">12</td><td class="num-col">18</td><td class="num-col">2</td></tr>
+            <tr><td>海外子公司税务合规</td><td class="num-col">5</td><td class="num-col">9</td><td class="num-col">12</td><td class="num-col">2</td></tr>
+            <tr><td>信息安全与权限审计</td><td class="num-col">4</td><td class="num-col">16</td><td class="num-col">17</td><td class="num-col">3</td></tr>
+            <tr class="total-row"><td>集团内控缺陷合计</td><td class="num-col">23</td><td class="num-col">42</td><td class="num-col">58</td><td class="num-col">7</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="exhibit-head">
+          <span class="exhibit-title">董事会关键治理结论</span>
+          <span class="exhibit-unit">内控评估</span>
+        </div>
+        <p><strong>资金风险已彻底受控</strong>：全球统一现金池上线后，单笔超 50 万元付款全部纳入总部双签与异常风控拦截。</p>
+        <p><strong>剩余 7 项均为中低风险</strong>：主要集中在二级供应商年度资质复审与旧系统权限清理，已锁定 2027 Q1 闭环。</p>
+        <p><strong>审计重心转向事前预警</strong>：2027 年将建立 AI 异常发票与关联交易实时扫描引擎，取代事后抽样检查。</p>
+      </div>
+    </section>
+    <div class="takeaway-bar">
+      <span class="tag">决议事项</span>
+      <span>提请董事会批准 2027 年度内控数字化预算 1,200 万元，专项用于海外税务合规与权限最小化自动巡检系统。</span>
+    </div>
+  </main>
+  <footer class="slide-footer"><span>模拟数据 · 集团内部审计部 2026 年度治理报告</span><span>02 / 04</span></footer>
+</div>
+</body>
+</html>

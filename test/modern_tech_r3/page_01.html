@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vesper Cloud 2.0</title>
+  <style>
+    :root {
+      --primary: #F7F8F8;
+      --accent: #7B85E8;
+      --accent-light: #A5AEFF;
+      --accent-soft: rgba(123, 133, 232, 0.14);
+      --accent-border: rgba(123, 133, 232, 0.26);
+      --accent-glow: rgba(123, 133, 232, 0.15);
+      --bg-base: #08090A;
+      --bg-surface: #111215;
+      --bg-surface-2: #181A1F;
+      --text-main: #D0D6E0;
+      --text-light: #8A8F98;
+      --border: rgba(255, 255, 255, 0.09);
+      --specular: rgba(255, 255, 255, 0.10);
+      --grid-line: rgba(255, 255, 255, 0.08);
+      --card-shadow: inset 0 1px 0 var(--specular), 0 16px 36px -18px rgba(0, 0, 0, 0.7);
+      --data-pos: #34D399;
+      --data-neg: #F87171;
+      --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      background: var(--bg-base); color: var(--text-main);
+      font-family: var(--font-family);
+    }
+    .slide.cover.dark-stage { padding: 56px 72px 36px; gap: 0; justify-content: space-between; }
+    .slide.cover.dark-stage::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background: radial-gradient(ellipse 70% 42% at 50% -8%, var(--accent-glow), transparent 70%);
+    }
+    .slide-header, .slide-footer, .slide-main, .cover-foot { position: relative; z-index: 1; }
+    .slide-header { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .slide-main {
+      flex: 1; min-height: 0;
+      display: flex; flex-direction: column; justify-content: center; gap: 24px;
+    }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--text-light);
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+      padding: 4px 11px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-size: 12px; font-weight: 500; letter-spacing: 0.02em;
+    }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; flex: 0 0 auto; }
+    .hero-title {
+      margin: 0; font-size: 62px; font-weight: 600;
+      letter-spacing: -0.035em; line-height: 1.06; color: var(--primary); max-width: 980px;
+    }
+    .hero-title .muted { color: var(--text-light); font-weight: 500; }
+    .hero-lead { margin: 0; font-size: 19px; line-height: 1.55; color: var(--text-light); max-width: 660px; }
+    .meta-kicker { font-family: var(--font-mono); font-size: 12px; color: var(--text-light); letter-spacing: 0.04em; }
+    .cover-foot { display: flex; flex-direction: column; gap: 20px; }
+    .cover-specs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+      padding-top: 20px; border-top: 1px solid var(--grid-line);
+    }
+    .cover-specs .spec-k { font-family: var(--font-mono); font-size: 12px; color: var(--text-light); margin-bottom: 6px; }
+    .cover-specs .spec-v { font-size: 15px; font-weight: 500; color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="slide cover dark-stage">
+    <header class="slide-header">
+      <span class="pill"><span class="status-dot"></span>Vesper Cloud 2.0 · 2026 Winter</span>
+      <span class="meta-kicker">VESPER LABS · ENGINEERING BRIEF</span>
+    </header>
+    <main class="slide-main">
+      <h1 class="hero-title">
+        零冷启动全球边缘。<br>
+        <span class="muted">请求抵达，计算已在场。</span>
+      </h1>
+      <p class="hero-lead">
+        隔离运行时、快照恢复与全球调度走同一条边缘路径。冷启动从可感知等待，收成一次本地命中。
+      </p>
+    </main>
+    <div class="cover-foot">
+      <section class="cover-specs">
+        <div>
+          <div class="spec-k">01 / COLD START</div>
+          <div class="spec-v">14ms P99 隔离实例唤醒</div>
+        </div>
+        <div>
+          <div class="spec-k">02 / EDGE FABRIC</div>
+          <div class="spec-v">320+ PoP 就近调度</div>
+        </div>
+        <div>
+          <div class="spec-k">03 / ISOLATION</div>
+          <div class="spec-v">租户级快照 · 密钥不出区域</div>
+        </div>
+      </section>
+      <footer class="slide-footer">
+        <span>Vesper Labs · 产品与工程委员会 · 规格为示意口径</span>
+        <span style="font-family:var(--font-mono);">01 / 06</span>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

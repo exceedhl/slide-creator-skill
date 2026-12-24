@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #0F291E;
+  --accent: #059669;
+  --accent-light: #10B981;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F6F9F7;
+  --table-header: #ECF3EF;
+  --text-main: #1C2B24;
+  --text-light: #52665C;
+  --grid-line: #DCE6E0;
+  --data-muted: #94A89E;
+  --data-neg: #B91C1C;
+  --font-serif: "Georgia", "Songti SC", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 44px 56px 34px 56px; gap: 16px;
+  background: var(--bg-base); color: var(--text-main); font-family: var(--font-sans);
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 12px; border-bottom: 1px solid var(--grid-line); }
+h1 { font-family: var(--font-serif); font-size: 25px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.25; }
+p.lead { font-size: 13.5px; line-height: 1.48; color: var(--text-light); margin: 0; }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; }
+.bridge-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.45fr 0.75fr; gap: 38px; align-items: stretch; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 7px; margin-bottom: 12px; border-bottom: 1.5px solid var(--primary); }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-unit { font-size: 12px; color: var(--text-light); }
+.chart-wrap { display: flex; flex-direction: column; flex: 1; }
+.x-labels { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; text-align: center; }
+.x-labels div { font-size: 12px; line-height: 1.35; color: var(--text-main); font-weight: 500; }
+.lever-list { display: flex; flex-direction: column; gap: 16px; }
+.lever-item { padding-top: 10px; border-top: 1px solid var(--grid-line); }
+.lever-item:first-child { border-top: none; padding-top: 0; }
+.lever-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+.lever-name { font-size: 14px; font-weight: 700; color: var(--primary); }
+.lever-delta { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); }
+.lever-delta.neg { color: var(--data-neg); }
+.lever-desc { font-size: 13px; line-height: 1.52; color: var(--text-main); margin: 0; }
+.takeaway-bar {
+  margin-top: auto; background: var(--bg-surface); border-top: 2px solid var(--primary);
+  padding: 11px 16px; display: flex; align-items: baseline; gap: 14px;
+  font-size: 13px; line-height: 1.48; color: var(--text-main);
+}
+.takeaway-bar .tag { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>三项确定性杠杆合力抬升 IRR +5.6pp，彻底跨过 10% 投委会门槛</h1>
+    <p class="lead">200MW/400MWh 标杆电站资本金 IRR 桥接拆解。EPC 集采降本与 AI 现货竞价贡献近九成增量，完全对冲质保与运维追加投入。</p>
+  </header>
+  <main class="slide-main">
+    <div class="bridge-grid">
+      <section class="chart-wrap">
+        <div class="exhibit-head">
+          <span class="exhibit-title">资本金内部收益率 (Equity IRR) 跃升桥接</span>
+          <span class="exhibit-unit">单位：% / 百分点 (pp) · 20 年生命周期模拟</span>
+        </div>
+        <!-- Waterfall SVG: 0% to 14% scale, plot height 260px (y=40 to y=300), 1% = 18.57px -->
+        <svg viewBox="0 0 720 318" style="width:100%; height:auto; display:block;">
+          <!-- Horizontal faint grid lines -->
+          <line x1="20" y1="300" x2="700" y2="300" stroke="#0F291E" stroke-width="1.5"/>
+          <line x1="20" y1="225.7" x2="700" y2="225.7" stroke="#DCE6E0" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="20" y1="151.4" x2="700" y2="151.4" stroke="#DCE6E0" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="20" y1="77.1" x2="700" y2="77.1" stroke="#DCE6E0" stroke-width="1" stroke-dasharray="3,3"/>
+          <!-- Hurdle Rate 10% reference line: 300 - 10*18.57 = 114.3 -->
+          <line x1="20" y1="114.3" x2="700" y2="114.3" stroke="#059669" stroke-width="1.2" stroke-dasharray="5,4"/>
+          <text x="698" y="108" text-anchor="end" font-size="11.5" font-weight="700" fill="#059669">投委会门槛 10.0%</text>
+
+          <!-- Bar 1: 2025 Baseline 5.8% -> h=107.7, y=192.3 -->
+          <rect x="40" y="192.3" width="76" height="107.7" fill="#0F291E"/>
+          <text x="78" y="182" text-anchor="middle" font-size="14" font-weight="800" fill="#0F291E">5.8%</text>
+
+          <!-- Connector 1->2 -->
+          <line x1="116" y1="192.3" x2="156" y2="192.3" stroke="#94A89E" stroke-width="1" stroke-dasharray="3,2"/>
+
+          <!-- Bar 2: EPC CapEx -22% (+2.4pp -> 8.2%) -> y=147.7, h=44.6 -->
+          <rect x="156" y="147.7" width="76" height="44.6" fill="#059669"/>
+          <text x="194" y="138" text-anchor="middle" font-size="13.5" font-weight="800" fill="#059669">+2.4pp</text>
+
+          <!-- Connector 2->3 -->
+          <line x1="232" y1="147.7" x2="272" y2="147.7" stroke="#94A89E" stroke-width="1" stroke-dasharray="3,2"/>
+
+          <!-- Bar 3: AI Spot Trading (+2.7pp -> 10.9%) -> y=97.6, h=50.1 -->
+          <rect x="272" y="97.6" width="76" height="50.1" fill="#059669"/>
+          <text x="310" y="88" text-anchor="middle" font-size="13.5" font-weight="800" fill="#059669">+2.7pp</text>
+
+          <!-- Connector 3->4 -->
+          <line x1="348" y1="97.6" x2="388" y2="97.6" stroke="#94A89E" stroke-width="1" stroke-dasharray="3,2"/>
+
+          <!-- Bar 4: Grid-Forming & Aux (+1.2pp -> 12.1%) -> y=75.3, h=22.3 -->
+          <rect x="388" y="75.3" width="76" height="22.3" fill="#10B981"/>
+          <text x="426" y="65" text-anchor="middle" font-size="13.5" font-weight="800" fill="#059669">+1.2pp</text>
+
+          <!-- Connector 4->5 -->
+          <line x1="464" y1="75.3" x2="504" y2="75.3" stroke="#94A89E" stroke-width="1" stroke-dasharray="3,2"/>
+
+          <!-- Bar 5: O&M & Degradation (-0.7pp -> 11.4%) -> y=75.3, h=13.0 -->
+          <rect x="504" y="75.3" width="76" height="13.0" fill="#B91C1C"/>
+          <text x="542" y="65" text-anchor="middle" font-size="13.5" font-weight="800" fill="#B91C1C">-0.7pp</text>
+
+          <!-- Connector 5->6 -->
+          <line x1="580" y1="88.3" x2="620" y2="88.3" stroke="#94A89E" stroke-width="1" stroke-dasharray="3,2"/>
+
+          <!-- Bar 6: Target IRR 11.4% -> y=88.3, h=211.7 -->
+          <rect x="620" y="88.3" width="76" height="211.7" fill="#0F291E"/>
+          <text x="658" y="78" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0F291E">11.4%</text>
+        </svg>
+        <div class="x-labels">
+          <div>2025 基准<br>电站 IRR</div>
+          <div>构网集采<br>EPC 降本</div>
+          <div>AI 现货<br>竞价策略</div>
+          <div>一次调频<br>辅助服务</div>
+          <div>高循环运维<br>衰减拨备</div>
+          <div><strong>2027 目标<br>电站 IRR</strong></div>
+        </div>
+      </section>
+      <section>
+        <div class="exhibit-head">
+          <span class="exhibit-title">核心价值杠杆拆解</span>
+          <span class="exhibit-unit">按贡献度排序</span>
+        </div>
+        <div class="lever-list">
+          <div class="lever-item">
+            <div class="lever-head"><span class="lever-name">1. AI 现货竞价引擎</span><span class="lever-delta">+2.7 pp</span></div>
+            <p class="lever-desc">基于气象与节点负荷的日前/日内双层报价模型，将日均有效两充两放价差提升 0.14 元/kWh。</p>
+          </div>
+          <div class="lever-item">
+            <div class="lever-head"><span class="lever-name">2. 5MWh 标准舱集采</span><span class="lever-delta">+2.4 pp</span></div>
+            <p class="lever-desc">统一 314Ah 电芯与液冷预制舱规格，取消非标土建定制，单位 EPC 造价由 0.87 压降至 0.68 元/Wh。</p>
+          </div>
+          <div class="lever-item">
+            <div class="lever-head"><span class="lever-name">3. 构网型辅助服务溢价</span><span class="lever-delta">+1.2 pp</span></div>
+            <p class="lever-desc">配置构网型 PCS 提供虚拟惯量支撑，在西北与华东高比例风光节点获取调频补偿加成。</p>
+          </div>
+          <div class="lever-item">
+            <div class="lever-head"><span class="lever-name">4. 高频循环衰减拨备</span><span class="lever-delta neg">-0.7 pp</span></div>
+            <p class="lever-desc">日均循环由 1.2 次升至 1.8 次，提前预留第 10 年电芯补容资本金，确保长期现金流真实稳健。</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="takeaway-bar">
+      <span class="tag">核心结论</span>
+      <span>即便剔除辅助服务溢价，仅靠“集采降本 + AI 现货交易”两项可控抓手，项目 IRR 即可达到 10.2%，具备强抗周期安全垫。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 投融资模型测算（资本金比例 20%，贷款利率 3.45%，15 年期）</span>
+    <span>03 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #0B1F33;
+  --accent: #005EA2;
+  --accent-light: #38BDF8;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F8FAFC;
+  --table-header: #F1F5F9;
+  --text-main: #1E293B;
+  --text-light: #52637A;
+  --grid-line: #E2E8F0;
+  --data-muted: #94A3B8;
+  --data-neg: #9F1239;
+  --font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 46px 64px 36px 64px; gap: 18px;
+  background: var(--bg-base); color: var(--text-main); font-family: var(--font-sans);
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 14px; border-bottom: 1px solid var(--grid-line); position: relative; }
+.slide-header::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 44px; height: 2px; background: var(--accent); }
+h1 { font-family: var(--font-serif); font-size: 25.5px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.26; }
+p.lead { font-size: 13.5px; line-height: 1.5; color: var(--text-light); margin: 0; }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 18px; }
+.kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--grid-line); }
+.kpi-cell:not(:first-child) { border-left: 1px solid var(--grid-line); padding-left: 22px; }
+.kpi-cell .k-lbl { font-size: 12px; font-weight: 500; color: var(--text-light); margin-bottom: 5px; }
+.kpi-cell .kpi-num { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: var(--primary); line-height: 1.08; }
+.kpi-cell .kpi-num.focal { color: var(--accent); }
+.kpi-cell .kpi-num .unit { font-size: 13px; font-weight: 400; color: var(--text-light); margin-left: 3px; }
+.kpi-cell .k-sub { font-size: 12px; color: var(--text-light); margin-top: 5px; }
+.split-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.32fr 0.78fr; gap: 44px; align-items: start; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--grid-line); }
+.exhibit-head.no-rule { border-bottom: none; padding-bottom: 0; margin-bottom: 8px; }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-unit { font-size: 12px; color: var(--text-light); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { background: var(--table-header); text-align: left; padding: 9px 12px; font-size: 12.5px; font-weight: 600; color: var(--primary); border-top: 1.5px solid var(--primary); border-bottom: 1px solid var(--primary); }
+td { border-bottom: 1px solid var(--grid-line); padding: 10px 12px; font-size: 12.5px; line-height: 1.45; color: var(--text-main); }
+th.num-col, td.num-col { text-align: right; }
+tr.total-row td { background: var(--bg-surface); font-weight: 700; color: var(--primary); border-top: 1px solid var(--primary); border-bottom: 1.5px solid var(--primary); }
+p { font-size: 13.5px; line-height: 1.6; color: var(--text-main); margin: 0 0 11px 0; }
+strong { color: var(--primary); font-weight: 600; }
+.takeaway-bar { margin-top: auto; background: var(--bg-surface); border-top: 1px solid var(--grid-line); border-bottom: 1px solid var(--grid-line); padding: 11px 18px; display: flex; align-items: baseline; gap: 14px; font-size: 13px; line-height: 1.5; color: var(--text-main); }
+.takeaway-bar .tag { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; padding-right: 12px; border-right: 1px solid var(--grid-line); }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>裸金属算力租赁毛利持续承压，按 Token 推理服务成为唯一盈利引擎</h1>
+    <p class="lead">2026 年前三季度四大算力产品线经营复盘。纯卡时出租深陷价格内卷，而托管推理与弹性池毛利率高出 21 个百分点。</p>
+  </header>
+  <main class="slide-main">
+    <section class="kpi-strip">
+      <div class="kpi-cell">
+        <div class="k-lbl">裸金属月租均价跌幅</div>
+        <div class="kpi-num">-28<span class="unit">%</span></div>
+        <div class="k-sub">同比竞争加剧导致溢价归零</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="k-lbl">托管推理服务毛利率</div>
+        <div class="kpi-num focal">44.6<span class="unit">%</span></div>
+        <div class="kpi-sub">显著高于裸金属 21.4pp</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="k-lbl">当前全集群平均利用率</div>
+        <div class="kpi-num">48.2<span class="unit">%</span></div>
+        <div class="kpi-sub">夜间闲置算力损耗严重</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="k-lbl">电费占运营成本比重</div>
+        <div class="kpi-num">31.5<span class="unit">%</span></div>
+        <div class="kpi-sub">风冷老旧机房 PUE 高达 1.48</div>
+      </div>
+    </section>
+    <section class="split-body">
+      <div>
+        <div class="exhibit-head no-rule">
+          <span class="exhibit-title">2026 Q1–Q3 分产品线收入与毛利结构</span>
+          <span class="exhibit-unit">模拟口径 · 单位：亿元</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>算力产品线</th><th class="num-col">营收</th><th class="num-col">同比增速</th><th class="num-col">利用率</th><th class="num-col">毛利率</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>弹性 Token 推理平台</strong></td><td class="num-col"><strong>6.80</strong></td><td class="num-col"><strong>+142%</strong></td><td class="num-col">68%</td><td class="num-col"><strong>44.6%</strong></td></tr>
+            <tr><td>专属训练集群托管</td><td class="num-col">7.40</td><td class="num-col">+28%</td><td class="num-col">59%</td><td class="num-col">32.5%</td></tr>
+            <tr><td>标准裸金属 GPU 租赁</td><td class="num-col">8.90</td><td class="num-col">-9%</td><td class="num-col">41%</td><td class="num-col">23.2%</td></tr>
+            <tr><td>数据存储与网络增值</td><td class="num-col">2.10</td><td class="num-col">+36%</td><td class="num-col">—</td><td class="num-col">58.0%</td></tr>
+            <tr class="total-row"><td>智算业务合计</td><td class="num-col">25.20</td><td class="num-col">+34%</td><td class="num-col">48.2%</td><td class="num-col">31.2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="exhibit-head">
+          <span class="exhibit-title">经营拐点核心洞察</span>
+          <span class="exhibit-unit">商业模式升级</span>
+        </div>
+        <p><strong>算力商品化倒逼软件溢价</strong>：单纯买卡出租已退化为低毛利金融租赁生意，必须通过推理引擎与调度层回收超额利润。</p>
+        <p><strong>削峰填谷蕴含巨大利润</strong>：白天在线推理峰值与夜间离线批处理任务混部，可在零新增 CapEx 下释放 26pp 利用率。</p>
+        <p><strong>能源效率决定长期底线</strong>：新一代千瓦级 GPU 必须全面转向浸没/冷板液冷，否则电费将吞噬三成以上毛利。</p>
+      </div>
+    </section>
+    <div class="takeaway-bar">
+      <span class="tag">战略重心</span>
+      <span>2027 年停止新增纯裸金属转租合同，所有新上线算力 100% 接入统一弹性推理与训推混部调度池。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 智算云财务中心 2026 Q1–Q3 管理会计口径</span>
+    <span>02 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #0F172A;
+  --accent: #00A3A6;
+  --accent-dark: #0E7490;
+  --accent-light: #22D3EE;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F6F8FA;
+  --bg-surface-tint: #F2F8F9;
+  --bg-dark: #0B0E14;
+  --text-main: #1E293B;
+  --text-light: #64748B;
+  --grid-line: #E2E8F0;
+  --data-muted: #94A3B8;
+  --data-neg: #DC2626;
+  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif;
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide { width: 1280px; height: 720px; overflow: hidden; position: relative; display: flex; flex-direction: column; padding: 60px 72px 40px 72px; gap: 20px; background: var(--bg-dark); color: #F8FAFC; font-family: var(--font-family); }
+.bg-horizon-svg { position: absolute; inset: 0; width: 1280px; height: 720px; pointer-events: none; z-index: 0; }
+.slide-main, .slide-footer { position: relative; z-index: 1; }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.cover-hero { padding-top: 44px; max-width: 900px; }
+.horizon-tick { width: 44px; height: 2px; background: var(--accent-light); margin-bottom: 26px; }
+h1 { font-size: 44px; font-weight: 600; line-height: 1.22; letter-spacing: -0.025em; color: #FFFFFF; margin: 0 0 20px 0; }
+.subtitle { font-size: 15.5px; line-height: 1.65; color: #94A3B8; margin: 0; max-width: 720px; }
+.horizon-line { height: 1px; width: 100%; background: linear-gradient(90deg, var(--accent-light) 0%, rgba(34,211,238,0.28) 38%, rgba(255,255,255,0.06) 100%); margin-bottom: 24px; }
+.cover-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.cover-kpis > div:not(:first-child) { border-left: 1px solid rgba(255,255,255,0.12); padding-left: 24px; }
+.kpi-label { font-size: 12px; color: #94A3B8; font-weight: 500; margin-bottom: 8px; }
+.kpi-label.focal { color: var(--accent-light); font-weight: 600; }
+.kpi-num { font-size: 36px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: #FFFFFF; line-height: 1.08; margin-bottom: 6px; }
+.kpi-num .unit { font-size: 14px; font-weight: 400; color: #94A3B8; margin-left: 3px; }
+.kpi-note { font-size: 12px; color: rgba(255,255,255,0.52); }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: rgba(255,255,255,0.45); }
+</style>
+</head>
+<body>
+<div class="slide cover">
+  <svg class="bg-horizon-svg" viewBox="0 0 1280 720" fill="none">
+    <defs>
+      <radialGradient id="nio-swap-glow" cx="76%" cy="26%" r="42%">
+        <stop offset="0%" stop-color="#00A3A6" stop-opacity="0.14"/>
+        <stop offset="100%" stop-color="#0B0E14" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="1280" height="720" fill="url(#nio-swap-glow)"/>
+    <g stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1">
+      <line x1="880" y1="0" x2="880" y2="720"/><line x1="1080" y1="0" x2="1080" y2="720"/><line x1="720" y1="220" x2="1280" y2="220"/>
+    </g>
+  </svg>
+  <main class="slide-main">
+    <div class="cover-hero">
+      <div class="horizon-tick"></div>
+      <h1>换电时长压至 144 秒叠加电网调峰，<br>四代换电站单站年化 EBITDA 突破 52 万元</h1>
+      <p class="subtitle">蔚来能源 2027 年第四代换电站单站盈利模型与虚拟电厂 (VPP) 协同评审。多品牌共享仓位叠加削峰填谷收益，单站盈亏平衡点降至日均 52 单。</p>
+    </div>
+    <div>
+      <div class="horizon-line"></div>
+      <div class="cover-kpis">
+        <div><div class="kpi-label focal">单次全流程换电时长</div><div class="kpi-num">144<span class="unit">秒</span></div><div class="kpi-note">较三代站提速 +22%</div></div>
+        <div><div class="kpi-label">单站日均服务能力</div><div class="kpi-num">480<span class="unit">单</span></div><div class="kpi-note">23 块电池仓位兼容多品牌</div></div>
+        <div><div class="kpi-label">单站盈亏平衡日单量</div><div class="kpi-num">52<span class="unit">单/天</span></div><div class="kpi-note">较三代站 65 单下降 -20%</div></div>
+        <div><div class="kpi-label">电网调峰年化增量</div><div class="kpi-num">14.8<span class="unit">万元</span></div><div class="kpi-note">占单站 EBITDA 比重 28%</div></div>
+      </div>
+    </div>
+  </main>
+  <footer class="slide-footer"><span>模拟数据 · 蔚来能源网络运营与工程中心 · 2026 Q4</span><span>01 / 04</span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>展陈网格</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #171717;
+      --accent: #D92B04;
+      --accent-light: #F97316;
+      --accent-soft: rgba(217, 43, 4, 0.07);
+      --bg-base: #FAF8F4;
+      --bg-surface: #F2EFE9;
+      --bg-dark: #161615;
+      --text-main: #2A2927;
+      --text-light: #6B6863;
+      --grid-line: #DDD8CE;
+      --font-serif: "Playfair Display", "Baskerville", "Georgia", "Source Han Serif CN", "Songti SC", serif;
+      --font-sans: "Inter", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-family: var(--font-sans);
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      background: var(--bg-base); color: var(--text-main);
+      font-family: var(--font-family);
+      padding: 50px 64px 36px; gap: 20px;
+      border-radius: 0; box-shadow: none;
+    }
+    .slide-header, .slide-footer { flex: 0 0 auto; position: relative; z-index: 1; }
+    .slide-main { flex: 1; min-height: 0; position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 12px; margin: 0 0 12px;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent);
+    }
+    .eyebrow::before { content: ""; width: 20px; height: 1px; background: var(--accent); flex: 0 0 auto; }
+    h1 {
+      font-family: var(--font-serif); font-size: 36px; font-weight: 600;
+      letter-spacing: -0.02em; line-height: 1.18; margin: 0; color: var(--primary);
+    }
+    h1 em { font-style: italic; font-weight: 500; color: var(--accent); }
+    .editorial-quote {
+      padding-top: 16px; border-top: 1px solid var(--primary);
+      font-family: var(--font-serif); font-size: 21px; line-height: 1.55; color: var(--primary);
+      margin: 0;
+    }
+    .kpi-num {
+      font-family: var(--font-serif); font-variant-numeric: tabular-nums;
+      font-weight: 500; letter-spacing: -0.03em; line-height: 1.02; color: var(--primary);
+    }
+    .proof-frame {
+      position: relative; background: var(--bg-surface); overflow: hidden;
+      border: 1px solid var(--grid-line);
+    }
+    .proof-frame::before, .proof-frame::after {
+      content: ""; position: absolute; width: 18px; height: 18px; pointer-events: none; z-index: 2;
+      border: 1px solid var(--accent-light);
+    }
+    .proof-frame::before { top: 10px; left: 10px; border-right: 0; border-bottom: 0; }
+    .proof-frame::after { right: 10px; bottom: 10px; border-left: 0; border-top: 0; }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 12px; border-top: 1px solid var(--grid-line);
+      font-size: 12px; color: var(--text-light); letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <header class="slide-header">
+      <p class="eyebrow">02 / Exhibition Grid</p>
+      <h1>让作品沿同一条<em>悬挂基准线</em>被阅读</h1>
+    </header>
+    <main class="slide-main" style="display:grid; grid-template-columns:1.5fr 1fr; gap:44px; align-items:stretch;">
+      <div style="display:flex; flex-direction:column; justify-content:space-between; min-height:0;">
+        <div>
+          <blockquote class="editorial-quote">
+            “公共画廊的秩序不来自展签的密度，而来自每一件作品是否落在同一条可被城市记住的视平线上。”
+          </blockquote>
+          <p style="margin:16px 0 0; font-size:16.5px; line-height:1.74;">
+            主展厅以 1.2 m 悬挂模数铺开墙面。作品中心统一落在 1.55 m 视平线，通道保持 2.4 m 净宽，让观看距离先于装饰被确定。
+          </p>
+          <p style="margin:10px 0 0; font-size:15.5px; line-height:1.64; color:var(--text-light);">
+            Works share one hanging datum. The civic room is measured first by viewing distance, then by the wall.
+          </p>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:28px; padding-top:16px; border-top:1px solid var(--grid-line);">
+          <div>
+            <div class="kpi-num" style="font-size:50px; color:var(--accent);">1.55<span style="font-size:18px; color:var(--text-light); margin-left:4px;">m</span></div>
+            <div style="font-size:13px; color:var(--text-light); margin-top:6px;">作品中心视平线 · 示意</div>
+          </div>
+          <div>
+            <div class="kpi-num" style="font-size:50px;">1.2<span style="font-size:18px; color:var(--text-light); margin-left:4px;">m</span></div>
+            <div style="font-size:13px; color:var(--text-light); margin-top:6px;">墙面悬挂模数 · 示意</div>
+          </div>
+        </div>
+      </div>
+      <figure class="proof-frame" style="margin:0; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px 22px 18px;">
+        <svg viewBox="0 0 320 340" style="width:100%; height:100%; max-height:320px;" aria-hidden="true">
+          <rect x="28" y="22" width="264" height="268" fill="none" stroke="var(--grid-line)" stroke-width="1"/>
+          <rect x="52" y="46" width="216" height="196" fill="none" stroke="var(--primary)" stroke-width="1"/>
+          <line x1="52" y1="144" x2="268" y2="144" stroke="var(--accent)" stroke-width="1"/>
+          <line x1="124" y1="46" x2="124" y2="242" stroke="var(--grid-line)" stroke-width="1"/>
+          <line x1="196" y1="46" x2="196" y2="242" stroke="var(--grid-line)" stroke-width="1"/>
+          <rect x="68" y="78" width="40" height="52" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+          <rect x="140" y="70" width="40" height="68" fill="none" stroke="var(--accent)" stroke-width="1"/>
+          <rect x="212" y="86" width="40" height="44" fill="var(--accent-soft)" stroke="var(--primary)" stroke-width="1"/>
+          <rect x="68" y="162" width="40" height="48" fill="none" stroke="var(--primary)" stroke-width="1"/>
+          <rect x="140" y="158" width="40" height="56" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+          <rect x="212" y="166" width="40" height="40" fill="none" stroke="var(--accent)" stroke-width="1"/>
+          <line x1="52" y1="258" x2="268" y2="258" stroke="var(--accent-light)" stroke-width="1"/>
+          <line x1="52" y1="252" x2="52" y2="264" stroke="var(--accent)" stroke-width="1"/>
+          <line x1="182" y1="252" x2="182" y2="264" stroke="var(--accent)" stroke-width="1"/>
+          <line x1="268" y1="252" x2="268" y2="264" stroke="var(--accent)" stroke-width="1"/>
+          <circle cx="160" cy="144" r="3.5" fill="var(--accent)"/>
+          <line x1="28" y1="306" x2="292" y2="306" stroke="var(--primary)" stroke-width="1"/>
+        </svg>
+        <p style="margin:8px 0 0; font-size:12px; letter-spacing:0.16em; text-transform:uppercase; color:var(--text-light);">Hanging Datum · 60 / 40</p>
+      </figure>
+    </main>
+    <footer class="slide-footer">
+      <span>KUNSTHALLE 2026 · 展陈网格专题 · 数字为提案示意</span>
+      <span>02 / 06</span>
+    </footer>
+  </div>
+</body>
+</html>

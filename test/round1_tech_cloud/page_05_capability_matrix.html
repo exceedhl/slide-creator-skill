@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #051C2C;
+  --accent: #0077C8;
+  --accent-light: #00A3E0;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F8FAFC;
+  --table-header: #F1F5F9;
+  --text-main: #1E293B;
+  --text-light: #52637A;
+  --grid-line: #E2E8F0;
+  --font-serif: "Georgia", "Songti SC", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 48px 56px; gap: 20px;
+  background: var(--bg-base); color: var(--text-main); font-family: var(--font-sans);
+}
+.slide-header, .slide-footer { flex: 0 0 auto; }
+.slide-main { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; padding-top: 12px; }
+h1 { font-family: var(--font-serif); font-size: 26px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.25; }
+h2 { font-family: var(--font-serif); font-size: 18px; font-weight: 700; margin: 0 0 12px 0; color: var(--primary); }
+p.lead { font-size: 13.5px; line-height: 1.5; color: var(--text-light); margin: 0; }
+p, li { font-size: 12.5px; line-height: 1.6; color: var(--text-light); margin: 0 0 12px 0; }
+strong { color: var(--text-main); }
+.num { font-family: var(--font-serif); font-size: 22px; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 10px; display: inline-block; }
+.pillar { border-top: 2px solid var(--primary); padding-top: 16px; display: flex; flex-direction: column; }
+.metric-big { font-family: var(--font-serif); font-size: 30px; font-weight: 700; color: var(--accent); margin: 16px 0 4px 0; }
+.metric-sub { font-size: 12px; color: var(--text-light); margin-bottom: 16px; }
+.slide-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>按客户规模实施三层交付与定价策略，聚焦高价值 KA 账户</h1>
+    <p class="lead">停止对中小企业提供定制化私有部署，将有限的解决方案架构师资源集中至年费 50 万以上客户。</p>
+  </header>
+  <main class="slide-main">
+    <section class="pillar">
+      <span class="num">01</span>
+      <h2>战略大客户 (KA)</h2>
+      <div class="metric-big">50万+ / 年</div>
+      <div class="metric-sub">贡献 58% ARR · 重点扩增点数包</div>
+      <p><strong>交付模式</strong>：专属 VPC 托管 + 标准化行业 Agent 模板，禁止无边界二次开发。</p>
+      <p><strong>定价策略</strong>：席位费 + 年度承诺算力点数池（Commit），超额按阶梯折扣自动结算。</p>
+      <p><strong>目标毛利</strong>：从当前 49% 提升至 66%，续约周期锁定 2–3 年。</p>
+    </section>
+    <section class="pillar">
+      <span class="num">02</span>
+      <h2>中型成长企业 (Mid-Market)</h2>
+      <div class="metric-big">10–50万 / 年</div>
+      <div class="metric-sub">贡献 31% ARR · 自动化 PLG 转化</div>
+      <p><strong>交付模式</strong>：纯多租户公有云 SaaS，14 天标准化引导上线，实施工时压缩 60%。</p>
+      <p><strong>定价策略</strong>：Pro / Enterprise 两档套餐，内置月度 AI 点数，支持自助在线加购。</p>
+      <p><strong>目标毛利</strong>：稳定保持在 74% 以上，成为核心现金牛客群。</p>
+    </section>
+    <section class="pillar">
+      <span class="num">03</span>
+      <h2>中小长尾客户 (SMB)</h2>
+      <div class="metric-big">&lt;10万 / 年</div>
+      <div class="metric-sub">贡献 11% ARR · 严控获客与算力成本</div>
+      <p><strong>交付模式</strong>：100% 自助注册与线上知识库支持，彻底取消人工售前与定制实施。</p>
+      <p><strong>定价策略</strong>：全额路由至 L1/L2 轻量模型，严格执行月度调用上限，不提供免费不限量试用。</p>
+      <p><strong>目标毛利</strong>：通过算力封顶守住 70% 毛利底线。</p>
+    </section>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 客户成功部与销售运营中心 2026 Q3 客群分层口径</span>
+    <span>05 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

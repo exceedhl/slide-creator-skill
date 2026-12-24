@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>NIO 封面</title>
+<style>
+:root {
+  --primary: #0F172A;
+  --accent: #00A3A6;
+  --accent-dark: #0E7490;
+  --accent-light: #22D3EE;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F6F8FA;
+  --bg-surface-tint: #F2F8F9;
+  --bg-dark: #0B0E14;
+  --text-main: #1E293B;
+  --text-light: #64748B;
+  --grid-line: #E2E8F0;
+  --data-muted: #94A3B8;
+  --data-neg: #DC2626;
+  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif;
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; border-radius: 0;
+  font-family: var(--font-family);
+}
+.slide.cover {
+  padding: 64px 72px 40px; gap: 0; background: var(--bg-dark); color: #F8FAFC;
+}
+.slide.cover::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 82% 18%, rgba(34,211,238,0.12), transparent 50%);
+}
+.slide-main { flex: 1; min-height: 0; position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+.horizon-anchor { width: 48px; height: 2px; background: var(--accent-light); }
+h1 { margin: 0; max-width: 900px; font-size: 46px; line-height: 1.18; font-weight: 600; letter-spacing: -0.025em; color: #FFFFFF; }
+p.sub { margin: 0; max-width: 720px; font-size: 17px; line-height: 1.65; color: #94A3B8; }
+.horizon-line { height: 1px; width: 100%; margin-top: 16px; background: linear-gradient(90deg, var(--accent-light) 0%, rgba(34,211,238,0.22) 38%, rgba(255,255,255,0.06) 100%); }
+.meta-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; max-width: 780px; margin-top: 8px; }
+.meta-row > div:not(:first-child) { border-left: 1px solid rgba(255,255,255,0.12); padding-left: 24px; }
+.meta-label { font-size: 12px; color: rgba(255,255,255,0.52); margin-bottom: 6px; }
+.meta-val { font-size: 32px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: #FFFFFF; line-height: 1.1; }
+.meta-val span { font-size: 13.5px; font-weight: 400; color: #94A3B8; margin-left: 3px; }
+.slide-footer { flex: 0 0 auto; position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: rgba(255,255,255,0.48); }
+</style>
+</head>
+<body>
+<div class="slide cover">
+  <main class="slide-main">
+    <div class="horizon-anchor"></div>
+    <h1>NT3.2 整车热管理与域控软件<br>量产冻结门禁评审</h1>
+    <p class="sub">面向 2026 夏季高温标定收口：按高密门禁表、常规架构拆解、疏朗决议分栏三档密度验证正文字号自适应表现。</p>
+    <div class="horizon-line"></div>
+    <div class="meta-row">
+      <div>
+        <div class="meta-label">座舱预冷达标时间</div>
+        <div class="meta-val">4.5<span>分钟</span></div>
+      </div>
+      <div>
+        <div class="meta-label">巡航压缩机平均功耗</div>
+        <div class="meta-val">1.8<span>kW</span></div>
+      </div>
+      <div>
+        <div class="meta-label">台架回归通过率</div>
+        <div class="meta-val">96.4<span>%</span></div>
+      </div>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 整车软件与热管理工程评审委员会</span>
+    <span>01 / 04</span>
+  </footer>
+</div>
+</body>
+</html>

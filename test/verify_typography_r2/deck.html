@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typography R2 NIO</title>
+    
+    <style>
+        body {
+            background-color: #f0f0f0; /* Default background outside slides */
+            padding: 40px 0;           /* Top/bottom padding for the whole page */
+            display: flex;
+            flex-direction: column;
+            align-items: center;       /* Center slides horizontally */
+            gap: 40px;                 /* Gap between slides */
+            margin: 0;
+        }
+        .slide {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Optional: add a shadow to make slides pop */
+            margin: 0 !important;      /* Override individual slide margins */
+        }
+        @media print {
+            body { background: #fff !important; padding: 0 !important; gap: 0 !important; }
+            .slide { box-shadow: none !important; margin: 0 !important; page-break-after: always; }
+        }
+/* Global Boilerplate Injected */
+
+    :root {
+      --border-default: #E2E8F0;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      margin: 0;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      /* background stays on the page so each slide can set its own */
+    }
+
+/* Slide Specific CSS */
+
+/* from: page_01_cover.html (scoped) */
+#slide-auto-1361308368{--primary: #0F172A;--accent: #00A3A6;--accent-dark: #0E7490;--accent-light: #22D3EE;--bg-base: #FFFFFF;--bg-surface: #F6F8FA;--bg-surface-tint: #F2F8F9;--bg-dark: #0B0E14;--text-main: #1E293B;--text-light: #64748B;--grid-line: #E2E8F0;--data-muted: #94A3B8;--data-neg: #DC2626;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif}
+#slide-auto-1361308368.slide,#slide-auto-1361308368.slide *,#slide-auto-1361308368.slide *::before,#slide-auto-1361308368.slide *::after{box-sizing:border-box}
+#slide-auto-1361308368.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;border-radius:0;font-family:var(--font-family)}
+#slide-auto-1361308368.slide.cover{padding:64px 72px 40px;gap:0;background:var(--bg-dark);color:#F8FAFC}
+#slide-auto-1361308368.slide.cover::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 82% 18%,rgba(34,211,238,0.12),transparent 50%)}
+#slide-auto-1361308368 .slide-main{flex:1;min-height:0;position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:22px}
+#slide-auto-1361308368 .horizon-anchor{width:48px;height:2px;background:var(--accent-light)}
+#slide-auto-1361308368 h1{margin:0;max-width:900px;font-size:46px;line-height:1.18;font-weight:600;letter-spacing:-0.025em;color:#FFFFFF}
+#slide-auto-1361308368 p.sub{margin:0;max-width:720px;font-size:17px;line-height:1.65;color:#94A3B8}
+#slide-auto-1361308368 .horizon-line{height:1px;width:100%;margin-top:16px;background:linear-gradient(90deg,var(--accent-light) 0%,rgba(34,211,238,0.22) 38%,rgba(255,255,255,0.06) 100%)}
+#slide-auto-1361308368 .meta-row{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:780px;margin-top:8px}
+#slide-auto-1361308368 .meta-row>div:not(:first-child){border-left:1px solid rgba(255,255,255,0.12);padding-left:24px}
+#slide-auto-1361308368 .meta-label{font-size:12px;color:rgba(255,255,255,0.52);margin-bottom:6px}
+#slide-auto-1361308368 .meta-val{font-size:32px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.03em;color:#FFFFFF;line-height:1.1}
+#slide-auto-1361308368 .meta-val span{font-size:13.5px;font-weight:400;color:#94A3B8;margin-left:3px}
+#slide-auto-1361308368 .slide-footer{flex:0 0 auto;position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:rgba(255,255,255,0.48)}
+
+/* from: page_02_dense.html (scoped) */
+#slide-auto-298942919{--primary: #0F172A;--accent: #00A3A6;--accent-dark: #0E7490;--accent-light: #22D3EE;--bg-base: #FFFFFF;--bg-surface: #F6F8FA;--bg-surface-tint: #F2F8F9;--bg-dark: #0B0E14;--text-main: #1E293B;--text-light: #64748B;--grid-line: #E2E8F0;--data-muted: #94A3B8;--data-neg: #DC2626;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif}
+#slide-auto-298942919.slide,#slide-auto-298942919.slide *,#slide-auto-298942919.slide *::before,#slide-auto-298942919.slide *::after{box-sizing:border-box}
+#slide-auto-298942919.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:46px 64px 36px 64px;gap:18px;border-radius:0;font-family:var(--font-family);background:var(--bg-base);color:var(--text-main)}
+#slide-auto-298942919 .slide-header{flex:0 0 auto;padding-bottom:10px;position:relative}
+#slide-auto-298942919 .horizon-tick{width:32px;height:2px;background:var(--accent);margin-bottom:10px}
+#slide-auto-298942919 h1{margin:0 0 6px 0;font-size:26px;font-weight:700;color:var(--primary);letter-spacing:-0.02em;line-height:1.25}
+#slide-auto-298942919 p.lead{margin:0;font-size:14px;line-height:1.5;color:var(--text-light)}
+#slide-auto-298942919 p,#slide-auto-298942919 li{font-size:13.5px;line-height:1.58;color:var(--text-main);margin:0 0 8px 0}
+#slide-auto-298942919 strong{color:var(--primary);font-weight:600}
+#slide-auto-298942919 .kpi-num{font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-0.03em;line-height:1.08}
+#slide-auto-298942919 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:18px}
+#slide-auto-298942919 .kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-bottom:14px;border-bottom:1px solid var(--grid-line)}
+#slide-auto-298942919 .kpi-strip>div:not(:first-child){border-left:1px solid var(--grid-line);padding-left:22px}
+#slide-auto-298942919 .split-body{flex:1;min-height:0;display:grid;grid-template-columns:1.38fr 0.72fr;gap:40px;align-items:start}
+#slide-auto-298942919 .sec-title{font-size:14.5px;font-weight:700;color:var(--primary);margin:0 0 10px 0;display:flex;justify-content:space-between;align-items:baseline}
+#slide-auto-298942919 .sec-unit{font-size:12px;font-weight:400;color:var(--text-light)}
+#slide-auto-298942919 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#slide-auto-298942919 th{background:var(--bg-surface);text-align:left;padding:9px 12px;font-size:12.5px;font-weight:600;color:var(--primary);border-bottom:1.5px solid var(--primary)}
+#slide-auto-298942919 td{border-bottom:1px solid var(--grid-line);padding:9px 12px;font-size:12.5px;line-height:1.45;color:var(--text-main)}
+#slide-auto-298942919 th.num-col,#slide-auto-298942919 td.num-col{text-align:right}
+#slide-auto-298942919 th.status-col,#slide-auto-298942919 td.status-col{padding-left:22px}
+#slide-auto-298942919 tr.focus-row td{background:var(--bg-surface-tint);font-weight:600;color:var(--primary)}
+#slide-auto-298942919 .status{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:500}
+#slide-auto-298942919 .dot{width:7px;height:7px;display:inline-block;flex:0 0 auto}
+#slide-auto-298942919 .dot.pass{background:var(--accent)}
+#slide-auto-298942919 .dot.fail{background:var(--data-neg)}
+#slide-auto-298942919 .dot.pending{background:var(--data-muted)}
+#slide-auto-298942919 .notes{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px}
+#slide-auto-298942919 .notes li{padding-top:10px;border-top:1px solid var(--grid-line);margin:0}
+#slide-auto-298942919 .notes li:first-child{padding-top:0;border-top:none}
+#slide-auto-298942919 .note-h{font-size:13.5px;font-weight:600;color:var(--primary);margin-bottom:4px}
+#slide-auto-298942919 .nio-summary{background:var(--bg-surface-tint);padding:12px 18px;display:flex;align-items:baseline;gap:14px;font-size:13.5px;line-height:1.5;color:var(--text-main);margin-top:auto}
+#slide-auto-298942919 .nio-summary .tag{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:0.04em}
+#slide-auto-298942919 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+
+/* from: page_03_medium.html (scoped) */
+#slide-auto-807552504{--primary: #0F172A;--accent: #00A3A6;--accent-dark: #0E7490;--accent-light: #22D3EE;--bg-base: #FFFFFF;--bg-surface: #F6F8FA;--bg-surface-tint: #F2F8F9;--bg-dark: #0B0E14;--text-main: #1E293B;--text-light: #64748B;--grid-line: #E2E8F0;--data-muted: #94A3B8;--data-neg: #DC2626;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif}
+#slide-auto-807552504.slide,#slide-auto-807552504.slide *,#slide-auto-807552504.slide *::before,#slide-auto-807552504.slide *::after{box-sizing:border-box}
+#slide-auto-807552504.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:46px 64px 36px 64px;gap:20px;border-radius:0;font-family:var(--font-family);background:var(--bg-base);color:var(--text-main)}
+#slide-auto-807552504 .slide-header{flex:0 0 auto;padding-bottom:10px;position:relative}
+#slide-auto-807552504 .horizon-tick{width:32px;height:2px;background:var(--accent);margin-bottom:10px}
+#slide-auto-807552504 h1{margin:0 0 6px 0;font-size:26px;font-weight:700;color:var(--primary);letter-spacing:-0.02em;line-height:1.25}
+#slide-auto-807552504 p.lead{margin:0;font-size:14.5px;line-height:1.55;color:var(--text-light)}
+#slide-auto-807552504 p,#slide-auto-807552504 li{font-size:15px;line-height:1.62;color:var(--text-main);margin:0}
+#slide-auto-807552504 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:20px}
+#slide-auto-807552504 .pillars{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;align-items:stretch}
+#slide-auto-807552504 .col{display:flex;flex-direction:column;border-top:2px solid var(--primary);padding-top:18px}
+#slide-auto-807552504 .col.focus{border-top-color:var(--accent)}
+#slide-auto-807552504 .col-idx{font-size:12.5px;font-weight:600;color:var(--text-light);margin-bottom:8px}
+#slide-auto-807552504 .col.focus .col-idx{color:var(--accent)}
+#slide-auto-807552504 .col h2{font-size:19px;font-weight:700;color:var(--primary);margin:0 0 12px 0;line-height:1.3}
+#slide-auto-807552504 .col-kpi{font-size:34px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.03em;color:var(--primary);line-height:1.08;margin-bottom:4px}
+#slide-auto-807552504 .col.focus .col-kpi{color:var(--accent)}
+#slide-auto-807552504 .col-kpi-sub{font-size:13px;color:var(--text-light);padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--grid-line)}
+#slide-auto-807552504 .col ul{padding-left:18px;margin:0;display:flex;flex-direction:column;gap:12px}
+#slide-auto-807552504 .col-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--grid-line);font-size:13px;color:var(--text-light)}
+#slide-auto-807552504 .col-foot strong{color:var(--primary);font-weight:600}
+#slide-auto-807552504 .nio-summary{background:var(--bg-surface-tint);padding:13px 18px;display:flex;align-items:baseline;gap:14px;font-size:14px;line-height:1.5;color:var(--text-main)}
+#slide-auto-807552504 .nio-summary .tag{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:0.04em}
+#slide-auto-807552504 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+
+/* from: page_04_sparse.html (scoped) */
+#slide-auto--1915525970{--primary: #0F172A;--accent: #00A3A6;--accent-dark: #0E7490;--accent-light: #22D3EE;--bg-base: #FFFFFF;--bg-surface: #F6F8FA;--bg-surface-tint: #F2F8F9;--bg-dark: #0B0E14;--text-main: #1E293B;--text-light: #64748B;--grid-line: #E2E8F0;--data-muted: #94A3B8;--data-neg: #DC2626;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif}
+#slide-auto--1915525970.slide,#slide-auto--1915525970.slide *,#slide-auto--1915525970.slide *::before,#slide-auto--1915525970.slide *::after{box-sizing:border-box}
+#slide-auto--1915525970.slide{width:1280px;height:720px;overflow:hidden;position:relative;border-radius:0;font-family:var(--font-family);background:var(--bg-base);color:var(--text-main)}
+#slide-auto--1915525970.slide.split-bleed{padding:0;gap:0;display:grid;grid-template-columns:1.58fr 1fr}
+#slide-auto--1915525970 .bleed-pane-light{background:var(--bg-base);padding:52px 56px 36px 64px;display:flex;flex-direction:column;gap:22px;min-width:0;min-height:0}
+#slide-auto--1915525970 .bleed-pane-dark{background:var(--bg-dark);color:#F8FAFC;padding:52px 56px 36px 48px;display:flex;flex-direction:column;gap:22px;min-width:0;min-height:0}
+#slide-auto--1915525970 .slide-header{flex:0 0 auto;padding-bottom:12px}
+#slide-auto--1915525970 .horizon-tick{width:32px;height:2px;background:var(--accent);margin-bottom:12px}
+#slide-auto--1915525970 h1{margin:0 0 10px 0;font-size:27px;font-weight:700;color:var(--primary);letter-spacing:-0.02em;line-height:1.28}
+#slide-auto--1915525970 p.lead{margin:0;font-size:16px;line-height:1.6;color:var(--text-light)}
+#slide-auto--1915525970 .light-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:28px}
+#slide-auto--1915525970 .point{padding-top:22px;border-top:1px solid var(--grid-line)}
+#slide-auto--1915525970 .point:first-child{padding-top:0;border-top:none}
+#slide-auto--1915525970 .point h2{margin:0 0 8px 0;font-size:20px;font-weight:700;color:var(--primary)}
+#slide-auto--1915525970 .point p{margin:0;font-size:17px;line-height:1.68;color:var(--text-main)}
+#slide-auto--1915525970 .dark-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:22px}
+#slide-auto--1915525970 .dark-tag{font-size:13px;font-weight:600;color:var(--accent-light);letter-spacing:0.06em}
+#slide-auto--1915525970 .dark-kpi{font-size:54px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.03em;color:#FFFFFF;line-height:1.05}
+#slide-auto--1915525970 .dark-kpi span{font-size:18px;font-weight:400;color:#94A3B8;margin-left:4px}
+#slide-auto--1915525970 .dark-copy{margin:0;font-size:17px;line-height:1.72;color:rgba(248,250,252,0.84)}
+#slide-auto--1915525970 .horizon-line{height:1px;width:100%;background:linear-gradient(90deg,var(--accent-light) 0%,rgba(34,211,238,0.22) 45%,rgba(255,255,255,0.06) 100%)}
+#slide-auto--1915525970 .dark-note{margin:0;font-size:15.5px;line-height:1.65;color:#94A3B8}
+#slide-auto--1915525970 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+#slide-auto--1915525970 .bleed-pane-dark .slide-footer{color:rgba(255,255,255,0.48)}
+
+    </style>
+</head>
+<body>
+
+<!-- from: page_01_cover.html -->
+<div id="slide-auto-1361308368" class="slide cover">
+  <main class="slide-main">
+    <div class="horizon-anchor"></div>
+    <h1>NT3.2 整车热管理与域控软件<br>量产冻结门禁评审</h1>
+    <p class="sub">面向 2026 夏季高温标定收口：按高密门禁表、常规架构拆解、疏朗决议分栏三档密度验证正文字号自适应表现。</p>
+    <div class="horizon-line"></div>
+    <div class="meta-row">
+      <div>
+        <div class="meta-label">座舱预冷达标时间</div>
+        <div class="meta-val">4.5<span>分钟</span></div>
+      </div>
+      <div>
+        <div class="meta-label">巡航压缩机平均功耗</div>
+        <div class="meta-val">1.8<span>kW</span></div>
+      </div>
+      <div>
+        <div class="meta-label">台架回归通过率</div>
+        <div class="meta-val">96.4<span>%</span></div>
+      </div>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 整车软件与热管理工程评审委员会</span>
+    <span>01 / 04</span>
+  </footer>
+</div>
+
+<!-- from: page_02_dense.html -->
+<div id="slide-auto-298942919" class="slide">
+  <header class="slide-header">
+    <div class="horizon-tick"></div>
+    <h1>六项核心门禁中五项已达标，仅电池均温策略延后至下一班车</h1>
+    <p class="lead">高密度工程门禁页（正文 13.5px / 表格 12.5px · 35°C 高温台架与吐鲁番路试复核）</p>
+  </header>
+  <main class="slide-main">
+    <section class="kpi-strip">
+      <div>
+        <div style="font-size:12px; color:var(--text-light); margin-bottom:4px;">01 / 座舱预冷时间</div>
+        <div class="kpi-num" style="font-size:32px; color:var(--accent);">4.5<span style="font-size:13px; font-weight:400; color:var(--text-light); margin-left:3px;">分钟</span></div>
+      </div>
+      <div>
+        <div style="font-size:12px; color:var(--text-light); margin-bottom:4px;">02 / 电池模组温差</div>
+        <div class="kpi-num" style="font-size:32px; color:var(--data-neg);">3.2<span style="font-size:13px; font-weight:400; color:var(--text-light); margin-left:3px;">°C</span></div>
+      </div>
+      <div>
+        <div style="font-size:12px; color:var(--text-light); margin-bottom:4px;">03 / 巡航压缩机功耗</div>
+        <div class="kpi-num" style="font-size:32px; color:var(--primary);">1.8<span style="font-size:13px; font-weight:400; color:var(--text-light); margin-left:3px;">kW</span></div>
+      </div>
+      <div>
+        <div style="font-size:12px; color:var(--text-light); margin-bottom:4px;">04 / 故障诊断覆盖</div>
+        <div class="kpi-num" style="font-size:32px; color:var(--primary);">12<span style="font-size:13px; font-weight:400; color:var(--text-light); margin-left:3px;">项</span></div>
+      </div>
+    </section>
+
+    <div class="split-body">
+      <section>
+        <div class="sec-title"><span>NT3.2 冻结门禁核查清单</span><span class="sec-unit">台架 + 路试双口径</span></div>
+        <table>
+          <thead>
+            <tr>
+              <th>门禁指标</th>
+              <th class="num-col">目标上限</th>
+              <th class="num-col">实测均值</th>
+              <th class="status-col">核查状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="focus-row">
+              <td>35°C 座舱暴晒预冷至 24°C</td>
+              <td class="num-col">4.8 min</td>
+              <td class="num-col">4.5 min</td>
+              <td class="status-col"><span class="status"><span class="dot pass"></span>通过</span></td>
+            </tr>
+            <tr>
+              <td>120 km/h 巡航压缩机均值功耗</td>
+              <td class="num-col">2.0 kW</td>
+              <td class="num-col">1.8 kW</td>
+              <td class="status-col"><span class="status"><span class="dot pass"></span>通过</span></td>
+            </tr>
+            <tr>
+              <td>快充末端电池模组最大温差</td>
+              <td class="num-col">2.8 °C</td>
+              <td class="num-col" style="color:var(--data-neg); font-weight:600;">3.2 °C</td>
+              <td class="status-col"><span class="status"><span class="dot fail"></span>延至 NT3.3</span></td>
+            </tr>
+            <tr>
+              <td>电子膨胀阀阶跃响应超调量</td>
+              <td class="num-col">5.0 %</td>
+              <td class="num-col">3.4 %</td>
+              <td class="status-col"><span class="status"><span class="dot pass"></span>通过</span></td>
+            </tr>
+            <tr>
+              <td>热泵四通阀冷媒切换噪声</td>
+              <td class="num-col">42.0 dB</td>
+              <td class="num-col">39.6 dB</td>
+              <td class="status-col"><span class="status"><span class="dot pass"></span>通过</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <div class="sec-title"><span>关键偏差解释</span><span class="sec-unit">工程归因</span></div>
+        <ul class="notes">
+          <li>
+            <div class="note-h">预冷算法提前收敛</div>
+            <p>新增前馈太阳辐射补偿后，压缩机无需满载振荡，预冷耗时缩短 0.3 分钟且未增加额外噪声。</p>
+          </li>
+          <li>
+            <div class="note-h">快充均温受限于水泵标定</div>
+            <p>末端冷板流量分配在 4C 峰值下仍有 0.4°C 偏高，需要配合新版阀体曲线在 NT3.3 一并验证。</p>
+          </li>
+          <li>
+            <div class="note-h">不影响现行量产安全边界</div>
+            <p>实测 3.2°C 远低于热失控预警阈值，保持 NT3.1 成熟保护策略即可平稳交付。</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="nio-summary">
+      <span class="tag">门禁决议</span>
+      <span>批准 NT3.2 按既定窗口冻结预冷、功耗与噪声标定包；电池均温优化转入 NT3.3 候车验证。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 整车热管理台架与软件门禁记录</span>
+    <span>02 / 04</span>
+  </footer>
+</div>
+
+<!-- from: page_03_medium.html -->
+<div id="slide-auto-807552504" class="slide">
+  <header class="slide-header">
+    <div class="horizon-tick"></div>
+    <h1>感知前馈、执行解耦与云端闭环共同撑起热管理能效上限</h1>
+    <p class="lead">常规架构论述页（正文 15px / 行高 1.62 · 三层控制链路全高拉伸，消除底部空洞）</p>
+  </header>
+  <main class="slide-main">
+    <div class="pillars">
+      <section class="col focus">
+        <div class="col-idx">01 / 感知前馈层</div>
+        <h2>多源热负荷实时估计</h2>
+        <div class="col-kpi">50<span style="font-size:14px; font-weight:400; color:var(--text-light); margin-left:3px;">ms</span></div>
+        <div class="col-kpi-sub">控制环路采样周期</div>
+        <ul>
+          <li>融合导航坡度、日照辐射与乘员舱红外温场，提前 180 秒预测热负荷拐点。</li>
+          <li>取消传统滞后式 PID 盲目超调，降低压缩机高频启停冲击。</li>
+          <li>为高温快充工况提前预留冷媒过冷度裕量。</li>
+        </ul>
+        <div class="col-foot"><strong>关键交付：</strong>前馈热负荷模型 v2.4 已合入主干</div>
+      </section>
+
+      <section class="col">
+        <div class="col-idx">02 / 执行解耦层</div>
+        <h2>冷媒与冷却液协同分配</h2>
+        <div class="col-kpi">3.4<span style="font-size:14px; font-weight:400; color:var(--text-light); margin-left:3px;">%</span></div>
+        <div class="col-kpi-sub">电子膨胀阀阶跃超调量</div>
+        <ul>
+          <li>将座舱冷媒回路与电池冷却液回路解耦，独立响应各自温度优先级。</li>
+          <li>水泵转速与膨胀阀开度联合寻优，避免单侧过冷导致的能耗浪费。</li>
+          <li>四通阀切换引入柔和压差平衡窗，显著压低车内体感异响。</li>
+        </ul>
+        <div class="col-foot"><strong>关键交付：</strong>域控解耦调度表通过台架回归</div>
+      </section>
+
+      <section class="col">
+        <div class="col-idx">03 / 云端诊断层</div>
+        <h2>车队级标定偏差自愈</h2>
+        <div class="col-kpi">12<span style="font-size:14px; font-weight:400; color:var(--text-light); margin-left:3px;">类</span></div>
+        <div class="col-kpi-sub">在线识别异常热工况</div>
+        <ul>
+          <li>按区域气候自动聚类车队实测压缩机功耗与温升曲线。</li>
+          <li>对冷凝器积灰或阀体漂移车辆提前下发诊断工单与补偿系数。</li>
+          <li>缩短极端气候标定迭代周期，实现月度 OTA 小步快跑。</li>
+        </ul>
+        <div class="col-foot"><strong>关键交付：</strong>云端异常指纹库覆盖全系车型</div>
+      </section>
+    </div>
+
+    <div class="nio-summary">
+      <span class="tag">架构收口</span>
+      <span>三层控制链在 NT3.2 已实现软件接口冻结，后续电池均温优化仅需迭代执行层标定参数，无需改动整车硬件拓扑。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 整车热管理软件架构白皮书</span>
+    <span>03 / 04</span>
+  </footer>
+</div>
+
+<!-- from: page_04_sparse.html -->
+<div id="slide-auto--1915525970" class="slide split-bleed">
+  <section class="bleed-pane-light">
+    <header class="slide-header">
+      <div class="horizon-tick"></div>
+      <h1>立即冻结 NT3.2 标定包，保留单一风险项下班车闭环</h1>
+      <p class="lead">疏朗工程决议页（L2 分栏半出血 · 正文 17px / 导语 16px）</p>
+    </header>
+    <div class="light-main">
+      <div class="point">
+        <h2>01 / 不因局部 0.4°C 偏差拖延整车夏季交付窗口</h2>
+        <p>座舱预冷与高速功耗两项用户强感知指标均已大幅优于门禁线，按期冻结可确保夏季全量用户第一时间享受到续航与舒适性双提升。</p>
+      </div>
+      <div class="point">
+        <h2>02 / 成立均温专项双周冲刺，锁定 NT3.3 唯一入口</h2>
+        <p>由热泵控制与电池热仿真联合闭环冷板流量分配，两周内完成台架复测并直接合入 NT3.3 候车分支，杜绝跨版本遗留。</p>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>模拟数据 · 整车软件门禁最终决议</span>
+      <span></span>
+    </footer>
+  </section>
+
+  <aside class="bleed-pane-dark">
+    <div class="dark-main">
+      <div class="dark-tag">下一里程碑倒计时</div>
+      <div class="dark-kpi">14<span>天</span></div>
+      <p class="dark-copy">完成 NT3.2 整车 OTA 灰度包签名发布，并同步冻结 NT3.3 电池均温标定候选版本。</p>
+      <div class="horizon-line"></div>
+      <p class="dark-note">责任人：热管理软件架构组 &amp; 电池热仿真组，每周五向工程委员会同步回归曲线。</p>
+    </div>
+    <footer class="slide-footer">
+      <span>发版节奏确认</span>
+      <span>04 / 04</span>
+    </footer>
+  </aside>
+</div>
+
+
+</body>
+</html>

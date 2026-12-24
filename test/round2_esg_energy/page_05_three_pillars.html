@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #0F291E;
+  --accent: #059669;
+  --accent-light: #10B981;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F6F9F7;
+  --table-header: #ECF3EF;
+  --text-main: #1C2B24;
+  --text-light: #52665C;
+  --grid-line: #DCE6E0;
+  --data-muted: #94A89E;
+  --data-neg: #B91C1C;
+  --font-serif: "Georgia", "Songti SC", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 44px 56px 34px 56px; gap: 16px;
+  background: var(--bg-base); color: var(--text-main); font-family: var(--font-sans);
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 12px; border-bottom: 1px solid var(--grid-line); }
+h1 { font-family: var(--font-serif); font-size: 25px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.25; }
+p.lead { font-size: 13.5px; line-height: 1.48; color: var(--text-light); margin: 0; }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 18px; }
+.pillars { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; align-items: start; padding-top: 6px; }
+.pillar { border-top: 2px solid var(--primary); padding-top: 14px; }
+.num { font-size: 13px; font-weight: 800; color: var(--accent); letter-spacing: 0.05em; display: block; margin-bottom: 6px; }
+.pillar h2 { font-family: var(--font-serif); font-size: 18px; font-weight: 700; color: var(--primary); margin: 0 0 12px 0; }
+.anchor-box { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--grid-line); }
+.kpi-num { font-size: 32px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; color: var(--accent); line-height: 1.1; }
+.kpi-num .unit { font-size: 14px; font-weight: 600; margin-left: 2px; }
+.anchor-sub { font-size: 12.5px; color: var(--text-light); margin-top: 4px; }
+.pillar p { font-size: 13.5px; line-height: 1.58; color: var(--text-main); margin: 0 0 11px 0; }
+strong { color: var(--primary); font-weight: 700; }
+.takeaway-bar {
+  margin-top: auto; background: var(--bg-surface); border-top: 2px solid var(--primary);
+  padding: 11px 16px; display: flex; align-items: baseline; gap: 14px;
+  font-size: 13px; line-height: 1.48; color: var(--text-main);
+}
+.takeaway-bar .tag { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>构建“标准硬件、智能交易、绿电融资”三大能力支柱锁定长期护城河</h1>
+    <p class="lead">将单站工程红利沉淀为可复制的集团级平台能力，确保 4.8 GWh 规模化扩张不出现运维失控与利差收窄。</p>
+  </header>
+  <main class="slide-main">
+    <div class="pillars">
+      <section class="pillar">
+        <span class="num">PILLAR 01</span>
+        <h2>标准化构网型硬件平台</h2>
+        <div class="anchor-box">
+          <div class="kpi-num">-22<span class="unit">%</span></div>
+          <div class="anchor-sub">单位 EPC 造价压降至 0.68 元/Wh</div>
+        </div>
+        <p><strong>单舱规格冻结</strong>：全集团统一 5MWh 液冷标准舱与 314Ah 长寿命电芯，缩短并网交付周期至 120 天。</p>
+        <p><strong>构网型 PCS 标配</strong>：主动支撑电网频率与电压，直接解锁高比例新能源省份的辅助服务入场券。</p>
+        <p><strong>框架长协锁价</strong>：与头部两家供应商签订 3 GWh 年度保供协议，平抑碳酸锂价格周期波动。</p>
+      </section>
+      <section class="pillar">
+        <span class="num">PILLAR 02</span>
+        <h2>AI 电力现货交易中台</h2>
+        <div class="anchor-box">
+          <div class="kpi-num">78.5<span class="unit">%</span></div>
+          <div class="anchor-sub">峰谷价差捕捉率目标（+19pp）</div>
+        </div>
+        <p><strong>多源气象电价预测</strong>：融合数值天气预报与节点阻塞历史，实现未来 72 小时分时电价高精度预测。</p>
+        <p><strong>寿命—收益联合优化</strong>：动态权衡单次循环收益与电芯衰减成本，自动规避低价差无效充放电。</p>
+        <p><strong>集团级集中交易席位</strong>：改变各省分散人工报价模式，由总部交易台统一复盘并下发策略参数。</p>
+      </section>
+      <section class="pillar">
+        <span class="num">PILLAR 03</span>
+        <h2>绿色金融与轻资产循环</h2>
+        <div class="anchor-box">
+          <div class="kpi-num">3.45<span class="unit">%</span></div>
+          <div class="anchor-sub">目标长期绿色银团综合融资利率</div>
+        </div>
+        <p><strong>碳减排挂钩贷款</strong>：接入省级电网碳排因子核证体系，获取绿色金融贴息 35–50 bps。</p>
+        <p><strong>Pre-REITs 滚动退出</strong>：成熟稳定运营满 24 个月的电站装入基础设施基金，回笼资本金滚动开发。</p>
+        <p><strong>代运维服务变现</strong>：面向高风险低价差省份外部业主，输出交易软件与托管服务，赚取轻资产分成。</p>
+      </section>
+    </div>
+    <div class="takeaway-bar">
+      <span class="tag">组织协同</span>
+      <span>三大支柱须同步推进：硬件集采降本是地基，AI 交易中台决定收益上限，绿色金融循环决定集团装机扩张速度。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 集团战略发展部与工程建设中心联合规划口径</span>
+    <span>05 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

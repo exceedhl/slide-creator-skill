@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #0F172A;
+  --accent: #00A3A6;
+  --accent-dark: #0E7490;
+  --accent-light: #22D3EE;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F6F8FA;
+  --bg-surface-tint: #F2F8F9;
+  --bg-dark: #0B0E14;
+  --text-main: #1E293B;
+  --text-light: #64748B;
+  --grid-line: #E2E8F0;
+  --data-muted: #94A3B8;
+  --data-neg: #DC2626;
+  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif;
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide { width: 1280px; height: 720px; overflow: hidden; position: relative; font-family: var(--font-family); color: var(--text-main); }
+.slide.split-bleed { padding: 0; gap: 0; display: grid; grid-template-columns: 1fr 1.85fr; }
+.bleed-pane-dark { background: var(--bg-dark); color: #F8FAFC; padding: 46px 44px 36px 56px; display: flex; flex-direction: column; gap: 20px; min-width: 0; min-height: 0; }
+.bleed-pane-light { background: var(--bg-base); padding: 46px 64px 36px 48px; display: flex; flex-direction: column; gap: 18px; min-width: 0; min-height: 0; }
+.accent-tick { width: 36px; height: 2px; background: var(--accent-light); margin-bottom: 18px; }
+.bleed-pane-dark h1 { font-size: 26px; font-weight: 600; line-height: 1.32; color: #FFFFFF; margin: 0 0 14px 0; letter-spacing: -0.02em; }
+.dark-lead { font-size: 13.5px; line-height: 1.6; color: #94A3B8; margin: 0; }
+.dark-kpis { margin-top: auto; margin-bottom: 12px; display: flex; flex-direction: column; gap: 18px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.12); }
+.dk-lbl { font-size: 12px; color: var(--accent-light); font-weight: 600; margin-bottom: 4px; }
+.dk-val { font-size: 34px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: #FFFFFF; line-height: 1.08; }
+.dk-val .unit { font-size: 14px; font-weight: 400; color: #94A3B8; margin-left: 3px; }
+.dk-sub { font-size: 12px; color: rgba(255,255,255,0.52); margin-top: 3px; }
+.right-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 20px; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-unit { font-size: 12px; color: var(--text-light); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { background: var(--bg-surface); text-align: left; padding: 10px 12px; font-size: 12.5px; font-weight: 600; color: var(--primary); border-bottom: 1.5px solid var(--primary); }
+td { border-bottom: 1px solid var(--grid-line); padding: 10px 12px; font-size: 12.5px; line-height: 1.45; color: var(--text-main); }
+th.num-col, td.num-col { text-align: right; }
+tr.focus-row td { background: var(--bg-surface-tint); font-weight: 600; color: var(--primary); }
+.vpp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.vpp-box { background: var(--bg-surface); padding: 16px 20px; }
+.vpp-box .idx { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 5px; display: block; }
+.vpp-box h2 { font-size: 15.5px; font-weight: 700; color: var(--primary); margin: 0 0 6px 0; }
+.vpp-box p { font-size: 13px; line-height: 1.58; color: var(--text-main); margin: 0; }
+.nio-summary { margin-top: auto; background: var(--bg-surface-tint); padding: 12px 18px; display: flex; align-items: baseline; gap: 14px; font-size: 13px; line-height: 1.5; color: var(--text-main); }
+.nio-summary .tag { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-light); }
+.bleed-pane-dark .slide-footer { color: rgba(255,255,255,0.45); }
+.bleed-pane-light .slide-footer { justify-content: flex-end; }
+</style>
+</head>
+<body>
+<div class="slide split-bleed">
+  <aside class="bleed-pane-dark">
+    <div>
+      <div class="accent-tick"></div>
+      <h1>接入虚拟电厂聚合调峰，单站多出一条零边际成本利润曲线</h1>
+      <p class="dark-lead">每座四代站内置 2.1 MWh 双向储能容量，在不影响车主换电体验前提下参与省级电网削峰填谷与需求响应。</p>
+    </div>
+    <div class="dark-kpis">
+      <div><div class="dk-lbl">单站年化 EBITDA (日均 80 单)</div><div class="dk-val">52.4<span class="unit">万元</span></div><div class="dk-sub">静态投资回收期缩短至 3.4 年</div></div>
+      <div><div class="dk-lbl">电网互动调峰贡献</div><div class="dk-val">14.8<span class="unit">万元/年</span></div><div class="dk-sub">涵盖峰谷价差与辅助服务补贴</div></div>
+    </div>
+    <footer class="slide-footer"><span>模拟数据 · 蔚来能源电力交易部</span></footer>
+  </aside>
+  <section class="bleed-pane-light">
+    <div class="right-body">
+      <div>
+        <div class="exhibit-head">
+          <span class="exhibit-title">四代换电站单站年度损益模型（长三角标杆站，日均 80 单）</span>
+          <span class="exhibit-unit">单位：万元/年 · 模拟口径</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>损益项目</th><th class="num-col">纯换电模式</th><th class="num-col">换电 + VPP 调峰</th><th class="num-col">年度增量</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>换电服务费净收入</td><td class="num-col">88.6</td><td class="num-col">88.6</td><td class="num-col">—</td></tr>
+            <tr><td>峰谷电价差与调峰补贴</td><td class="num-col">3.2</td><td class="num-col">18.0</td><td class="num-col"><strong>+14.8</strong></td></tr>
+            <tr><td>场地租金与网络运维</td><td class="num-col">-36.4</td><td class="num-col">-36.4</td><td class="num-col">—</td></tr>
+            <tr><td>电损与电池调度折耗</td><td class="num-col">-17.8</td><td class="num-col">-17.8</td><td class="num-col">—</td></tr>
+            <tr class="focus-row"><td>单站年度 EBITDA</td><td class="num-col">37.6</td><td class="num-col">52.4</td><td class="num-col">+14.8 (+39%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="vpp-grid">
+        <div class="vpp-box"><span class="idx">01 / 毫秒级功率响应</span><h2>参与江苏、广东现货调频</h2><p>利用站内空闲满电仓位响应电网 15 分钟级指令，零影响用户换电排队。</p></div>
+        <div class="vpp-box"><span class="idx">02 / 谷电蓄能策略</span><h2>午间光伏深谷自动满充</h2><p>在 11:00–14:00 零/低电价窗集中充满 23 块电池，度电采购成本压降 32%。</p></div>
+      </div>
+      <div class="nio-summary">
+        <span class="tag">落地计划</span>
+        <span>2027 Q2 前完成江浙沪粤 1,200 座换电站 VPP 聚合接入，释放超 2.5 GWh 可调分布式储能资源池。</span>
+      </div>
+    </div>
+    <footer class="slide-footer"><span>04 / 04</span></footer>
+  </section>
+</div>
+</body>
+</html>

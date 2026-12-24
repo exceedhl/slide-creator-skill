@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Soft Structure 疏朗双卡页</title>
+<style>
+:root {
+  --primary: #111827;
+  --accent: #059669;
+  --accent-light: #6EE7B7;
+  --bg-base: #F9FAFB;
+  --bg-surface: #FFFFFF;
+  --text-main: #1F2937;
+  --text-light: #6B7280;
+  --grid-line: #E5E7EB;
+  --font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 48px 60px 36px; gap: 24px;
+  font-family: var(--font-family); background: var(--bg-base); color: var(--text-main);
+}
+.slide-header { flex: 0 0 auto; }
+.pill { display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(5,150,105,0.1); color: var(--accent); font-size: 12px; font-weight: 600; margin-bottom: 10px; }
+h1 { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 8px 0; color: var(--primary); line-height: 1.2; }
+p.lead { font-size: 16px; line-height: 1.55; color: var(--text-light); margin: 0; }
+.slide-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; }
+.card {
+  background: var(--bg-surface); border-radius: 12px; border: none;
+  box-shadow: 0 8px 30px -10px rgba(0,0,0,0.06); padding: 34px 36px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.card-num { font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: var(--accent); line-height: 1.05; margin-bottom: 12px; }
+.card h2 { font-size: 22px; font-weight: 600; margin: 0 0 14px 0; color: var(--primary); }
+/* 疏朗双卡页：正文放大至 17.5px */
+.card p { font-size: 17.5px; line-height: 1.72; color: var(--text-light); margin: 0; }
+.card-foot { padding-top: 16px; border-top: 1px solid var(--grid-line); font-size: 14px; color: var(--primary); font-weight: 500; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <span class="pill">SOFT STRUCTURE · 疏朗双卡</span>
+    <h1>将复杂数据管道收敛为两条极简实时链路</h1>
+    <p class="lead">低密度观点页：正文从 15px 自主放大至 17.5px，卡片呼吸感与大屏可读性同步提升。</p>
+  </header>
+  <main class="slide-main">
+    <section class="card">
+      <div>
+        <div class="card-num">12 亿+</div>
+        <h2>无状态边缘实时摄入</h2>
+        <p>所有客户端埋点与物联网遥测统一经边缘 Worker 清洗后直写列存，彻底消除传统批处理带来的小时级延迟。</p>
+      </div>
+      <div class="card-foot">端到端写入 P99 延迟稳定控制在 120ms 以内</div>
+    </section>
+    <section class="card">
+      <div>
+        <div class="card-num" style="color:var(--primary);">78 ms</div>
+        <h2>原子化交互首屏响应</h2>
+        <p>仪表盘查询按组件粒度自动下推预聚合视图，业务方筛选任意维度均可在单帧渲染窗口内即时反馈。</p>
+      </div>
+      <div class="card-foot">核心运营看板首屏交互耗时（FID）下降 64%</div>
+    </section>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · Soft Structure 疏朗页字号验证</span>
+    <span>01 / 04</span>
+  </footer>
+</div>
+</body>
+</html>

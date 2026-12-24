@@ -1,0 +1,15 @@
+# Layout Inspection Report
+**Target**: `round7_bleed_consumer.html`
+**Viewport**: 1280×720
+**Date**: 12/24/2026, 12:06:44 AM
+
+## Summary
+
+| Slide | Screenshot | Status | Findings |
+| :--- | :--- | :--- | :--- |
+| **slide-01** | `qa_slide_01.png` | PASS | — |
+| **slide-02** | `qa_slide_02.png` | PASS | — |
+| **slide-03** | `qa_slide_03.png` | PASS | — |
+| **slide-04** | `qa_slide_04.png` | PASS | — |
+
+## Details

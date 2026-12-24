@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kestrel Workspace 3.0 · Roadmap</title>
+  <style>
+    :root {
+      --primary: #F7F8F8;
+      --accent: #2997FF;
+      --accent-light: #7CC4FF;
+      --accent-soft: rgba(41, 151, 255, 0.14);
+      --bg-base: #08090A;
+      --bg-surface: #111215;
+      --bg-surface-2: #181A1F;
+      --text-main: #D0D6E0;
+      --text-light: #8A8F98;
+      --border: rgba(255, 255, 255, 0.09);
+      --specular: rgba(255, 255, 255, 0.10);
+      --grid-line: rgba(255, 255, 255, 0.08);
+      --card-shadow: inset 0 1px 0 var(--specular), 0 16px 36px -18px rgba(0, 0, 0, 0.7);
+      --data-pos: #34D399;
+      --data-neg: #F87171;
+      --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      background: var(--bg-base); color: var(--text-main);
+      font-family: var(--font-family);
+      padding: 52px 64px 36px; gap: 22px;
+    }
+    .slide.dark-stage::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background: radial-gradient(ellipse 70% 42% at 50% -8%, rgba(41, 151, 255, 0.10), transparent 70%);
+    }
+    .slide-header, .slide-footer, .slide-main { position: relative; z-index: 1; }
+    .slide-header, .slide-footer { flex: 0 0 auto; }
+    .slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 28px; justify-content: flex-start; }
+    .hero-title {
+      margin: 0; font-size: 40px; font-weight: 600;
+      letter-spacing: -0.035em; line-height: 1.12; color: var(--primary); max-width: 980px;
+    }
+    .hero-title .muted { color: var(--text-light); font-weight: 500; }
+    .lead { margin: 10px 0 0; font-size: 17px; line-height: 1.55; color: var(--text-light); max-width: 760px; }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--text-light);
+    }
+    .timeline { position: relative; padding-top: 8px; }
+    .timeline-axis { width: 100%; height: 28px; display: block; }
+    .timeline-events {
+      list-style: none; margin: 12px 0 0; padding: 0;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 0;
+    }
+    .timeline-events li { min-width: 0; text-align: center; padding: 0 10px; }
+    .timeline-events time {
+      display: block; font-family: var(--font-mono); font-size: 12px;
+      color: var(--accent-light); letter-spacing: 0.02em;
+    }
+    .timeline-events strong {
+      display: block; margin-top: 8px; font-size: 17px; font-weight: 600;
+      color: var(--primary); letter-spacing: -0.015em;
+    }
+    .timeline-events p {
+      margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-light);
+    }
+    .guardrails {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+    }
+    .guardrail {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      padding: 18px 20px;
+    }
+    .guardrail strong {
+      display: block; font-size: 16px; font-weight: 600; color: var(--primary); letter-spacing: -0.015em;
+    }
+    .guardrail p {
+      margin: 8px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--text-light);
+    }
+    .close-bar {
+      margin-top: 0;
+      padding: 22px 24px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--bg-surface);
+      box-shadow: var(--card-shadow);
+    }
+    .close-bar p {
+      margin: 0; font-size: 22px; line-height: 1.45; font-weight: 500;
+      letter-spacing: -0.02em; color: var(--primary);
+    }
+    .close-bar span { color: var(--text-light); font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="slide dark-stage">
+    <header class="slide-header">
+      <h1 class="hero-title">
+        下一程，让智能留在工作发生的地方。<br>
+        <span class="muted">Roadmap 2026 Q4 — 2027 Q4</span>
+      </h1>
+      <p class="lead">3.0 今日发布。后续四个季度只做一件事：把端云协同从工作台，推进到行业工作流。</p>
+    </header>
+    <main class="slide-main">
+      <div class="timeline">
+        <svg class="timeline-axis" viewBox="0 0 1000 28" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <line x1="20" y1="14" x2="980" y2="14" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+          <circle cx="100" cy="14" r="6" fill="#2997FF"/>
+          <circle cx="300" cy="14" r="5" fill="#111215" stroke="#7CC4FF" stroke-width="1.5"/>
+          <circle cx="500" cy="14" r="5" fill="#111215" stroke="#7CC4FF" stroke-width="1.5"/>
+          <circle cx="700" cy="14" r="5" fill="#111215" stroke="#7CC4FF" stroke-width="1.5"/>
+          <circle cx="900" cy="14" r="5" fill="#111215" stroke="#7CC4FF" stroke-width="1.5"/>
+        </svg>
+        <ol class="timeline-events">
+          <li>
+            <time>2026 Q4 · Now</time>
+            <strong>3.0 GA</strong>
+            <p>端云协同引擎正式发布，桌面与移动同步可用。</p>
+          </li>
+          <li>
+            <time>2027 Q1</time>
+            <strong>多模态工作流</strong>
+            <p>会议纪要、白板与文档在同一增量日志中闭环。</p>
+          </li>
+          <li>
+            <time>2027 Q2</time>
+            <strong>私有化推理集群</strong>
+            <p>受监管行业可在客户机房部署模型网关。</p>
+          </li>
+          <li>
+            <time>2027 Q3</time>
+            <strong>行业智能体市场</strong>
+            <p>财务、法务、研发三类智能体进入受控分发。</p>
+          </li>
+          <li>
+            <time>2027 Q4</time>
+            <strong>自治运维</strong>
+            <p>同步健康、容量与策略漂移由控制面自动收敛。</p>
+          </li>
+        </ol>
+      </div>
+      <div class="guardrails">
+        <article class="guardrail">
+          <strong>默认端侧闭环</strong>
+          <p>检索、草拟与冲突合并优先在设备完成，云端只同步增量。</p>
+        </article>
+        <article class="guardrail">
+          <strong>合同 SLA 可审计</strong>
+          <p>延迟、可用性与恢复时间进入发布门禁，对外口径与合同一致。</p>
+        </article>
+        <article class="guardrail">
+          <strong>私有化路径明确</strong>
+          <p>2027 Q2 提供客户机房模型网关，满足受监管行业部署。</p>
+        </article>
+      </div>
+      <div class="close-bar">
+        <p>Kestrel Workspace 3.0 已经就绪。<span> 把下一次协作，交给端侧完成。</span></p>
+      </div>
+    </main>
+    <footer class="slide-footer">
+      <span>Kestrel Labs · 产品发布与高管汇报</span>
+      <span style="font-family:var(--font-mono);">06 / 06</span>
+    </footer>
+  </div>
+</body>
+</html>

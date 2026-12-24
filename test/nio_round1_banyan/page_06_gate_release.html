@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #0F172A;
+  --accent: #00A3A6;
+  --accent-dark: #0E7490;
+  --accent-light: #22D3EE;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F6F8FA;
+  --bg-surface-tint: #F2F8F9;
+  --bg-dark: #0B0E14;
+  --text-main: #1E293B;
+  --text-light: #64748B;
+  --grid-line: #E2E8F0;
+  --data-muted: #94A3B8;
+  --data-neg: #DC2626;
+  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif;
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide { width: 1280px; height: 720px; overflow: hidden; position: relative; display: flex; flex-direction: column; padding: 46px 64px 36px 64px; gap: 18px; background: var(--bg-base); color: var(--text-main); font-family: var(--font-family); }
+.slide-header { flex: 0 0 auto; padding-bottom: 10px; }
+.horizon-tick { width: 32px; height: 2px; background: var(--accent); margin-bottom: 10px; }
+h1 { margin: 0 0 6px 0; font-size: 26px; font-weight: 700; color: var(--primary); letter-spacing: -0.02em; line-height: 1.25; }
+p.lead { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--text-light); }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 22px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { background: var(--bg-surface); text-align: left; padding: 10px 12px; font-size: 12.5px; font-weight: 600; color: var(--primary); border-bottom: 1.5px solid var(--primary); }
+td { border-bottom: 1px solid var(--grid-line); padding: 11px 12px; font-size: 12.5px; line-height: 1.48; color: var(--text-main); vertical-align: middle; }
+.status { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 500; }
+.dot { width: 7px; height: 7px; display: inline-block; flex: 0 0 auto; }
+.dot.pass { background: var(--accent); }
+.dot.fail { background: var(--data-neg); }
+.dot.pending { background: var(--data-muted); }
+.decision-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; align-content: start; }
+.d-box { padding: 20px 24px; }
+.d-box.go { background: var(--bg-surface-tint); }
+.d-box.defer { background: var(--bg-surface); }
+.d-tag { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 6px; display: block; }
+.d-box.go .d-tag { color: var(--accent); }
+.d-box.defer .d-tag { color: var(--text-light); }
+.d-box h2 { font-size: 16.5px; font-weight: 700; color: var(--primary); margin: 0 0 8px 0; }
+.d-box p { font-size: 13.5px; line-height: 1.6; color: var(--text-main); margin: 0; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <div class="horizon-tick"></div>
+    <h1>Banyan 3.2 冻结放行门禁清晰，未达标单点不拖累主线节奏</h1>
+    <p class="lead">按“主线准时发车、未过门禁项剥离候车”原则执行，确保软件交付质量与节奏双可控。</p>
+  </header>
+  <main class="slide-main">
+    <table>
+      <thead>
+        <tr><th style="width:24%;">门禁检查项</th><th style="width:16%;">责任团队</th><th style="width:14%;">当前状态</th><th style="width:28%;">关闭条件</th><th style="width:18%;">计划节点</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>主干端到端 94ms 推理引擎</strong></td><td>推理编译器组</td><td><span class="status"><span class="dot pass"></span>已通过</span></td><td>连续 10,000 帧 P99 ≤ 100ms</td><td>本周合入 3.2 冻结包</td></tr>
+        <tr><td><strong>城区 120 城 MPI 回归</strong></td><td>智驾路测组</td><td><span class="status"><span class="dot pass"></span>已通过</span></td><td>MPI ≥ 450 km，重刹 ≤ 0.2 次</td><td>本周合入 3.2 冻结包</td></tr>
+        <tr><td><strong>暴雨夜间静态障碍补盲</strong></td><td>感知算法组</td><td><span class="status"><span class="dot fail"></span>未通过</span></td><td>强降雨检出召回率 ≥ 98.5%</td><td>T+10 天独立热补丁</td></tr>
+        <tr><td><strong>无保护左转博弈加速</strong></td><td>端到端规控组</td><td><span class="status"><span class="dot pending"></span>候车中</span></td><td>仿真通过率提升至 99.0%</td><td>留至 Banyan 3.3</td></tr>
+      </tbody>
+    </table>
+    <section class="decision-grid">
+      <div class="d-box go">
+        <span class="d-tag">01 / 本班可以带走 (GO)</span>
+        <h2>94ms 主干网络 + INT8 混合量化 + 零拷贝管线</h2>
+        <p>所有性能、显存与常规安全门禁已 100% 闭环验证，本周锁定代码基线并启动 5,000 台领航团灰度测试。</p>
+      </div>
+      <div class="d-box defer">
+        <span class="d-tag">02 / 必须剥离或候车 (DEFER)</span>
+        <h2>暴雨补盲热补丁独立验收，激进博弈策略延至 3.3</h2>
+        <p>严禁将召回率未达 98.5% 的感知权重带入冻结主线；补盲模型独立复测通过后以增量包合入，未成熟规控策略留待下一班火车。</p>
+      </div>
+    </section>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 智能驾驶软件发布委员会 · 2026 Q4 门禁决议</span>
+    <span>06 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

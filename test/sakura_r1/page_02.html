@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>直驱机芯</title>
+  <style>
+    :root {
+      --ink: #332014;
+      --ink-light: #6E5644;
+      --paper: #F2E8CF;
+      --paper-bright: #FAF4E4;
+      --red: #DF3626;
+      --pink: #E04384;
+      --orange: #EB8A2B;
+      --yellow: #EAB628;
+      --green: #389643;
+      --blue: #3680B8;
+      --primary: var(--ink);
+      --accent: var(--red);
+      --bg-base: var(--paper);
+      --bg-surface: var(--paper-bright);
+      --text-main: var(--ink);
+      --text-light: var(--ink-light);
+      --grid-line: rgba(51, 32, 20, 0.22);
+      --font-display: "Big Shoulders Display", "DIN Condensed", "Avenir Next Condensed", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-family: "Albert Sans", "Helvetica Neue", -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-mono: "JetBrains Mono", "JetBrains Mono NL", "SF Mono", ui-monospace, Menlo, monospace;
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      background: var(--paper); color: var(--ink);
+      font-family: var(--font-family);
+      padding: 0 52px 32px; gap: 16px;
+      border-radius: 0;
+    }
+    .slide::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.30; z-index: 0;
+      background-image: radial-gradient(circle at 1px 1px, rgba(51,32,20,0.22) 0.9px, transparent 1.5px);
+      background-size: 5px 5px;
+    }
+    .slide-header, .slide-footer, .slide-main, .stripe { position: relative; z-index: 1; }
+    .slide-header, .slide-footer { flex: 0 0 auto; }
+    .slide-main { flex: 1; min-height: 0; }
+    .stripe {
+      height: 12px; width: calc(100% + 104px); margin: 0 -52px; flex: 0 0 auto;
+      background: linear-gradient(90deg,
+        var(--red) 0 16.66%, var(--pink) 16.66% 33.33%, var(--orange) 33.33% 50%,
+        var(--yellow) 50% 66.66%, var(--green) 66.66% 83.33%, var(--blue) 83.33% 100%);
+    }
+    h1 {
+      font-family: var(--font-family); font-weight: 800; color: var(--ink);
+      font-size: 40px; line-height: 1.12; letter-spacing: -0.02em; margin: 0;
+    }
+    h2 { font-family: var(--font-family); font-size: 19px; font-weight: 700; color: var(--ink); margin: 0; line-height: 1.28; }
+    p { font-size: 15px; line-height: 1.58; color: var(--ink); margin: 0; }
+    .mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; }
+    .kpi-num { font-family: var(--font-display); font-variant-numeric: tabular-nums; font-weight: 900; line-height: 0.96; color: var(--ink); }
+    .card {
+      background: var(--paper-bright); border: 1.5px solid var(--ink);
+      border-radius: 0; box-shadow: none; padding: 18px 20px;
+      display: flex; flex-direction: column; gap: 10px; min-height: 0;
+    }
+    .card.hero-card { box-shadow: 4px 4px 0 var(--ink); }
+    .color-tag {
+      display: inline-block; width: fit-content; padding: 3px 9px;
+      background: var(--red); color: var(--paper-bright);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+    }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 10px; border-top: 1.5px solid var(--ink);
+      font-family: var(--font-mono); font-size: 12px; color: var(--ink-light);
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <div class="stripe"></div>
+    <header class="slide-header" style="margin-top:14px;">
+      <p class="mono" style="margin:0 0 6px; color:var(--red); font-weight:700;">SERIES 84 // DIRECT DRIVE</p>
+      <h1>石英直驱与模拟声学架构</h1>
+    </header>
+    <main class="slide-main" style="display:grid; grid-template-columns:1.22fr 0.78fr; gap:20px; padding-right:4px; padding-bottom:4px;">
+      <section class="card hero-card" style="justify-content:space-between;">
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <span class="color-tag" style="background:var(--blue);">01 // DIRECT DRIVE</span>
+          <h2>双马达石英锁相环直驱机芯</h2>
+          <p>取消橡胶皮带传动磨损，以无刷直驱飞轮把抖晃率锁在母带级容差内。冷启动后迅速进入恒定走带速度。</p>
+          <p style="color:var(--ink-light);">Brushless quartz lock replaces belt wear. Cold start settles to constant tape speed.</p>
+        </div>
+        <div style="border:1.5px solid var(--ink); background:var(--paper); padding:12px 14px;">
+          <div class="mono" style="display:flex; justify-content:space-between; margin-bottom:8px;"><span>ANALOG VU PEAK RESPONSE</span><span style="color:var(--red); font-weight:700;">+8 dB</span></div>
+          <div style="display:grid; grid-template-columns:repeat(12,1fr); gap:4px; height:14px;">
+            <div style="background:var(--green);"></div><div style="background:var(--green);"></div><div style="background:var(--green);"></div><div style="background:var(--green);"></div>
+            <div style="background:var(--green);"></div><div style="background:var(--green);"></div><div style="background:var(--yellow);"></div><div style="background:var(--yellow);"></div>
+            <div style="background:var(--orange);"></div><div style="background:var(--red);"></div><div style="background:var(--red);"></div><div style="border:1px solid var(--ink);"></div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:baseline; gap:10px;">
+          <span class="kpi-num" style="font-size:56px; color:var(--red);">0.035</span>
+          <span class="mono" style="color:var(--ink-light);">% WRMS · 抖晃率上限 · 示意</span>
+        </div>
+      </section>
+      <div style="display:flex; flex-direction:column; gap:16px; min-height:0;">
+        <section class="card" style="flex:1; justify-content:center;">
+          <span class="color-tag" style="background:var(--green);">02 // HEADROOM</span>
+          <div class="kpi-num" style="font-size:48px;">+8.0<span class="mono" style="font-size:14px; margin-left:4px;">dB</span></div>
+          <h2>双级甲类前置余量</h2>
+          <p>磁带饱和前保留充沛动态余量，适合现场母带监听。</p>
+        </section>
+        <section class="card" style="flex:1; justify-content:center;">
+          <span class="color-tag" style="background:var(--orange);">03 // CHASSIS</span>
+          <div class="kpi-num" style="font-size:48px;">240<span class="mono" style="font-size:14px; margin-left:4px;">g</span></div>
+          <h2>压铸镁合金轻量机身</h2>
+          <p>单手握持，机身共振被压在可忽略范围。</p>
+        </section>
+      </div>
+    </main>
+    <footer class="slide-footer">
+      <span>KODAMA WM-84 · 目录内页 · 数字为示意</span>
+      <span>02 / 05</span>
+    </footer>
+  </div>
+</body>
+</html>

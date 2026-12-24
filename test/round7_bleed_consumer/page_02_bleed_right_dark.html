@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #1C1917;
+  --accent: #B44318;
+  --accent-light: #EA580C;
+  --bg-base: #FFFFFF;
+  --bg-surface: #FAFAF9;
+  --table-header: #F4F3F1;
+  --text-main: #292524;
+  --text-light: #57534E;
+  --grid-line: #E7E5E2;
+  --data-muted: #A8A29E;
+  --data-neg: #57534E;
+  --font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide { width: 1280px; height: 720px; overflow: hidden; position: relative; font-family: var(--font-sans); color: var(--text-main); }
+.slide.split-bleed { padding: 0; gap: 0; display: grid; }
+.slide.split-bleed.bleed-right { grid-template-columns: 1.85fr 1fr; }
+.bleed-pane-light { background: var(--bg-base); padding: 46px 48px 36px 64px; display: flex; flex-direction: column; gap: 18px; min-width: 0; min-height: 0; }
+.bleed-pane-dark { background: var(--primary); color: #FFFFFF; padding: 46px 52px 36px 44px; display: flex; flex-direction: column; gap: 18px; min-width: 0; min-height: 0; }
+.slide-header { flex: 0 0 auto; padding-bottom: 14px; border-bottom: 1px solid var(--grid-line); position: relative; }
+.slide-header::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 44px; height: 2px; background: var(--accent); }
+h1 { font-family: var(--font-serif); font-size: 24px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.26; }
+p.lead { font-size: 13.5px; line-height: 1.5; color: var(--text-light); margin: 0; }
+.pane-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; margin-bottom: 14px; border-bottom: 1px solid var(--grid-line); }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-unit { font-size: 12px; color: var(--text-light); }
+.dark-tag { font-size: 12px; font-weight: 700; color: #FB923C; letter-spacing: 0.05em; margin-bottom: 8px; display: block; }
+.dark-hero { padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.16); }
+.dark-kpi { font-size: 44px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: #FFFFFF; line-height: 1.05; margin-bottom: 6px; }
+.dark-kpi .unit { font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.75); margin-left: 3px; }
+.dark-sub { font-size: 13px; color: rgba(255,255,255,0.72); line-height: 1.5; }
+.dark-list { flex: 1; display: flex; flex-direction: column; gap: 18px; padding-top: 6px; }
+.dark-item .delta { font-size: 12px; font-weight: 700; color: #FB923C; margin-bottom: 4px; display: block; }
+.dark-item h2 { font-family: var(--font-serif); font-size: 16.5px; font-weight: 700; color: #FFFFFF; margin: 0 0 5px 0; }
+.dark-item p { font-size: 13px; line-height: 1.58; color: rgba(255,255,255,0.78); margin: 0; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+.bleed-pane-dark .slide-footer { border-top-color: rgba(255,255,255,0.14); color: rgba(255,255,255,0.56); justify-content: flex-end; }
+</style>
+</head>
+<body>
+<div class="slide split-bleed bleed-right">
+  <section class="bleed-pane-light">
+    <header class="slide-header">
+      <h1>挂耳零售与精品手冲毛利居首，外送补贴拖累净利</h1>
+      <p class="lead">六大品类单杯/单件贡献毛利率对比。20% 健康线清晰划分主推货盘与止血品类。</p>
+    </header>
+    <div class="pane-body">
+      <div class="exhibit-head">
+        <span class="exhibit-title">各品类扣除履约与促销后的净贡献毛利率</span>
+        <span class="exhibit-unit">单位：% · 2026 Q3 模拟统计</span>
+      </div>
+      <!-- Scale: 0% to 80%, x=150..610 (1% = 5.75px); 50% healthy line at x=437.5 -->
+      <svg viewBox="0 0 700 370" style="width:100%; height:auto; display:block;">
+        <line x1="150" y1="34" x2="150" y2="332" stroke="#1C1917" stroke-width="1.3"/>
+        <line x1="265" y1="34" x2="265" y2="332" stroke="#E7E5E2" stroke-width="1"/>
+        <line x1="380" y1="34" x2="380" y2="332" stroke="#E7E5E2" stroke-width="1"/>
+        <line x1="495" y1="34" x2="495" y2="332" stroke="#E7E5E2" stroke-width="1"/>
+        <line x1="610" y1="34" x2="610" y2="332" stroke="#E7E5E2" stroke-width="1"/>
+        <!-- 50% healthy line at x=437.5, label cleanly at top -->
+        <line x1="437.5" y1="30" x2="437.5" y2="332" stroke="#B44318" stroke-width="1.2" stroke-dasharray="5,4"/>
+        <text x="437.5" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#B44318">目标毛利健康线 50%</text>
+
+        <!-- Slim 20px bars with 50px vertical pitch -->
+        <!-- 1. 挂耳与冻干礼盒 74% -> w=425.5 -->
+        <rect x="150" y="54" width="425.5" height="20" fill="#B44318"/>
+        <text x="138" y="69" text-anchor="end" font-size="13" font-weight="700" fill="#1C1917">挂耳与咖啡豆</text>
+        <text x="585" y="69" font-size="13" font-weight="700" fill="#B44318">74%</text>
+
+        <!-- 2. 精品手冲与冷萃 68% -> w=391 -->
+        <rect x="150" y="104" width="391" height="20" fill="#B44318"/>
+        <text x="138" y="119" text-anchor="end" font-size="13" font-weight="700" fill="#1C1917">精品手冲与冷萃</text>
+        <text x="550" y="119" font-size="13" font-weight="700" fill="#B44318">68%</text>
+
+        <!-- 3. 经典意式自提 61% -> w=350.7 -->
+        <rect x="150" y="154" width="350.7" height="20" fill="#1C1917"/>
+        <text x="138" y="169" text-anchor="end" font-size="13" fill="#292524">经典意式自提</text>
+        <text x="510" y="169" font-size="13" font-weight="600" fill="#1C1917">61%</text>
+
+        <!-- 4. 现烤烘焙轻食 46% -> w=264.5 (near 50% line, add white halo) -->
+        <rect x="150" y="204" width="264.5" height="20" fill="#A8A29E"/>
+        <text x="138" y="219" text-anchor="end" font-size="13" fill="#57534E">现烤烘焙轻食</text>
+        <rect x="420" y="205" width="38" height="18" fill="#FFFFFF"/>
+        <text x="424" y="219" font-size="13" font-weight="600" fill="#57534E">46%</text>
+
+        <!-- 5. 联名特调饮品 39% -> w=224.2 -->
+        <rect x="150" y="254" width="224.2" height="20" fill="#A8A29E"/>
+        <text x="138" y="269" text-anchor="end" font-size="13" fill="#57534E">季节联名特调</text>
+        <text x="383" y="269" font-size="13" font-weight="600" fill="#57534E">39%</text>
+
+        <!-- 6. 平台满减外送 19% -> w=109.2 -->
+        <rect x="150" y="304" width="109.2" height="20" fill="#57534E"/>
+        <text x="138" y="319" text-anchor="end" font-size="13" fill="#57534E">平台满减外送</text>
+        <text x="268" y="319" font-size="13" font-weight="700" fill="#57534E">19%</text>
+
+        <!-- X ticks -->
+        <text x="150" y="356" text-anchor="middle" font-size="11.5" fill="#57534E">0%</text>
+        <text x="265" y="356" text-anchor="middle" font-size="11.5" fill="#57534E">20%</text>
+        <text x="380" y="356" text-anchor="middle" font-size="11.5" fill="#57534E">40%</text>
+        <text x="495" y="356" text-anchor="middle" font-size="11.5" fill="#57534E">60%</text>
+        <text x="610" y="356" text-anchor="middle" font-size="11.5" fill="#57534E">80%</text>
+      </svg>
+    </div>
+    <footer class="slide-footer">
+      <span>模拟数据 · 商品企划中心 2026 Q3 门店 POS 核算口径</span>
+    </footer>
+  </section>
+  <aside class="bleed-pane-dark">
+    <div class="dark-hero">
+      <span class="dark-tag">货盘重构结论</span>
+      <div class="dark-kpi">55<span class="unit">pp</span></div>
+      <div class="dark-sub">挂耳零售与低价外送的净毛利率落差，品类结构切换是利润修复第一杠杆。</div>
+    </div>
+    <div class="dark-list">
+      <div class="dark-item">
+        <span class="delta">01 / 做大 74% 高毛利零售</span>
+        <h2>门店收银台升级为零售陈列墙</h2>
+        <p>利用高频自提客流转化挂耳与冻干礼盒复购，零售占比每升 5pp 拉动单店净利 1.8pp。</p>
+      </div>
+      <div class="dark-item">
+        <span class="delta">02 / 退出无底线外送补贴</span>
+        <h2>平台满减补贴预算削减 60%</h2>
+        <p>将外送起送价提至 35 元，把低毛利单杯订单引导至小程序自提与储值卡消费。</p>
+      </div>
+      <div class="dark-item">
+        <span class="delta">03 / 精简非标联名 SKU</span>
+        <h2>季节特调由 12 款压至 4 款</h2>
+        <p>显著降低门店效期原料损耗与吧台出杯时长，早高峰产能释放 22%。</p>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>02 / 04</span>
+    </footer>
+  </aside>
+</div>
+</body>
+</html>

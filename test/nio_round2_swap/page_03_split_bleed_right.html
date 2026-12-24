@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #0F172A;
+  --accent: #00A3A6;
+  --accent-dark: #0E7490;
+  --accent-light: #22D3EE;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F6F8FA;
+  --bg-surface-tint: #F2F8F9;
+  --bg-dark: #0B0E14;
+  --text-main: #1E293B;
+  --text-light: #64748B;
+  --grid-line: #E2E8F0;
+  --data-muted: #94A3B8;
+  --data-neg: #DC2626;
+  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif;
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide { width: 1280px; height: 720px; overflow: hidden; position: relative; font-family: var(--font-family); color: var(--text-main); }
+.slide.split-bleed { padding: 0; gap: 0; display: grid; grid-template-columns: 1.85fr 1fr; }
+.bleed-pane-light { background: var(--bg-base); padding: 46px 48px 36px 64px; display: flex; flex-direction: column; gap: 18px; min-width: 0; min-height: 0; }
+.bleed-pane-dark { background: var(--bg-dark); color: #F8FAFC; padding: 46px 52px 36px 44px; display: flex; flex-direction: column; gap: 18px; min-width: 0; min-height: 0; }
+.horizon-tick { width: 32px; height: 2px; background: var(--accent); margin-bottom: 10px; }
+h1 { margin: 0 0 6px 0; font-size: 24px; font-weight: 700; color: var(--primary); letter-spacing: -0.02em; line-height: 1.26; }
+p.lead { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--text-light); }
+.pane-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; margin-bottom: 14px; border-bottom: 1px solid var(--grid-line); }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-unit { font-size: 12px; color: var(--text-light); }
+.dark-tag { font-size: 12px; font-weight: 600; color: var(--accent-light); letter-spacing: 0.04em; display: block; margin-bottom: 8px; }
+.dark-hero { padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+.dark-kpi { font-size: 46px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: #FFFFFF; line-height: 1.05; margin-bottom: 6px; }
+.dark-kpi .unit { font-size: 16px; font-weight: 400; color: #94A3B8; margin-left: 3px; }
+.dark-sub { font-size: 13px; color: #94A3B8; line-height: 1.55; }
+.dark-list { flex: 1; display: flex; flex-direction: column; gap: 18px; padding-top: 4px; }
+.dark-item .delta { font-size: 12px; font-weight: 600; color: var(--accent-light); display: block; margin-bottom: 4px; }
+.dark-item h2 { font-size: 16px; font-weight: 600; color: #FFFFFF; margin: 0 0 5px 0; }
+.dark-item p { font-size: 13px; line-height: 1.58; color: #94A3B8; margin: 0; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-light); }
+.bleed-pane-dark .slide-footer { color: rgba(255,255,255,0.45); justify-content: flex-end; }
+</style>
+</head>
+<body>
+<div class="slide split-bleed">
+  <section class="bleed-pane-light">
+    <header>
+      <div class="horizon-tick"></div>
+      <h1>长三角与大湾区日单量突破 80 单，全面跨过盈利线</h1>
+      <p class="lead">六大区域四代站日均换电单量对比（盈亏平衡线：52 单/天）。</p>
+    </header>
+    <div class="pane-body">
+      <div class="exhibit-head">
+        <span class="exhibit-title">各区域四代换电站日均服务单量</span>
+        <span class="exhibit-unit">单位：单/站·天 · 2026 Q3 模拟</span>
+      </div>
+      <!-- Scale: 0 to 100, x=140..620 (1 unit = 4.8px); 52 break-even at x=389.6 -->
+      <svg viewBox="0 0 700 368" style="width:100%; height:auto; display:block;">
+        <line x1="140" y1="34" x2="140" y2="330" stroke="#0F172A" stroke-width="1.3"/>
+        <line x1="236" y1="34" x2="236" y2="330" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="332" y1="34" x2="332" y2="330" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="428" y1="34" x2="428" y2="330" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="524" y1="34" x2="524" y2="330" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="620" y1="34" x2="620" y2="330" stroke="#E2E8F0" stroke-width="1"/>
+        <!-- 52/day break-even line at x=389.6 -->
+        <line x1="389.6" y1="30" x2="389.6" y2="330" stroke="#00A3A6" stroke-width="1.2" stroke-dasharray="5,4"/>
+        <text x="389.6" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#00A3A6">单站盈亏平衡线 52 单</text>
+
+        <!-- Slim 20px bars -->
+        <rect x="140" y="54" width="427.2" height="20" fill="#00A3A6"/>
+        <text x="128" y="69" text-anchor="end" font-size="13" font-weight="700" fill="#0F172A">长三角城市群</text>
+        <text x="577" y="69" font-size="13" font-weight="700" fill="#00A3A6">89</text>
+
+        <rect x="140" y="104" width="388.8" height="20" fill="#00A3A6"/>
+        <text x="128" y="119" text-anchor="end" font-size="13" font-weight="700" fill="#0F172A">粤港澳大湾区</text>
+        <text x="539" y="119" font-size="13" font-weight="700" fill="#00A3A6">81</text>
+
+        <rect x="140" y="154" width="331.2" height="20" fill="#0F172A"/>
+        <text x="128" y="169" text-anchor="end" font-size="13" fill="#1E293B">京津冀核心区</text>
+        <text x="481" y="169" font-size="13" font-weight="600" fill="#0F172A">69</text>
+
+        <rect x="140" y="204" width="292.8" height="20" fill="#0F172A"/>
+        <text x="128" y="219" text-anchor="end" font-size="13" fill="#1E293B">成渝双城圈</text>
+        <text x="443" y="219" font-size="13" font-weight="600" fill="#0F172A">61</text>
+
+        <rect x="140" y="254" width="225.6" height="20" fill="#94A3B8"/>
+        <text x="128" y="269" text-anchor="end" font-size="13" fill="#64748B">华中高速干线</text>
+        <rect x="372" y="255" width="28" height="18" fill="#FFFFFF"/>
+        <text x="375" y="269" font-size="13" font-weight="600" fill="#64748B">47</text>
+
+        <rect x="140" y="304" width="158.4" height="20" fill="#94A3B8"/>
+        <text x="128" y="319" text-anchor="end" font-size="13" fill="#64748B">西北旅游干线</text>
+        <text x="308" y="319" font-size="13" font-weight="600" fill="#64748B">33</text>
+
+        <text x="140" y="354" text-anchor="middle" font-size="11.5" fill="#64748B">0</text>
+        <text x="236" y="354" text-anchor="middle" font-size="11.5" fill="#64748B">20</text>
+        <text x="332" y="354" text-anchor="middle" font-size="11.5" fill="#64748B">40</text>
+        <text x="428" y="354" text-anchor="middle" font-size="11.5" fill="#64748B">60</text>
+        <text x="524" y="354" text-anchor="middle" font-size="11.5" fill="#64748B">80</text>
+        <text x="620" y="354" text-anchor="middle" font-size="11.5" fill="#64748B">100</text>
+      </svg>
+    </div>
+    <footer class="slide-footer"><span>模拟数据 · 蔚来能源云平台 320 座四代站季度统计</span></footer>
+  </section>
+  <aside class="bleed-pane-dark">
+    <div class="dark-hero">
+      <span class="dark-tag">网络盈利拐点</span>
+      <div class="dark-kpi">78<span class="unit">%</span></div>
+      <div class="dark-sub">已投运四代站跨越 52 单/天盈亏线，长三角核心站点进入高现金流回报期。</div>
+    </div>
+    <div class="dark-list">
+      <div class="dark-item"><span class="delta">01 / 多品牌共享放大</span><h2>乐道接入拉升单站 +19 单/天</h2><p>23 块电池仓位动态混排，夜间低谷周转率较三代站提升 34%。</p></div>
+      <div class="dark-item"><span class="delta">02 / 选址聚焦高密区</span><h2>2027 新增 70% 投向粤沪苏浙</h2><p>优先加密电区房覆盖率低于 65% 的高保有量商务与社区网格。</p></div>
+      <div class="dark-item"><span class="delta">03 / 干线轻资产共建</span><h2>高速站点引入地方交投合资</h2><p>西北与华中干线站采取“设备输出 + 场站合建”，降低重资产资本占用。</p></div>
+    </div>
+    <footer class="slide-footer"><span>03 / 04</span></footer>
+  </aside>
+</div>
+</body>
+</html>

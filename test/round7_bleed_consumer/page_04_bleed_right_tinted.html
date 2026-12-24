@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #1C1917;
+  --accent: #B44318;
+  --accent-light: #EA580C;
+  --bg-base: #FFFFFF;
+  --bg-surface: #FAFAF9;
+  --table-header: #F4F3F1;
+  --text-main: #292524;
+  --text-light: #57534E;
+  --grid-line: #E7E5E2;
+  --data-muted: #A8A29E;
+  --data-neg: #57534E;
+  --font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide { width: 1280px; height: 720px; overflow: hidden; position: relative; font-family: var(--font-sans); color: var(--text-main); }
+.slide.split-bleed { padding: 0; gap: 0; display: grid; }
+.slide.split-bleed.bleed-right { grid-template-columns: 1.85fr 1fr; }
+.bleed-pane-light { background: var(--bg-base); padding: 46px 48px 36px 64px; display: flex; flex-direction: column; gap: 18px; min-width: 0; min-height: 0; }
+.bleed-pane-tinted { background: var(--table-header); color: var(--text-main); border-left: 1px solid var(--grid-line); padding: 46px 52px 36px 44px; display: flex; flex-direction: column; gap: 18px; min-width: 0; min-height: 0; }
+.slide-header { flex: 0 0 auto; padding-bottom: 14px; border-bottom: 1px solid var(--grid-line); position: relative; }
+.slide-header::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 44px; height: 2px; background: var(--accent); }
+h1 { font-family: var(--font-serif); font-size: 24px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.26; }
+p.lead { font-size: 13.5px; line-height: 1.5; color: var(--text-light); margin: 0; }
+.pane-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid var(--grid-line); }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-unit { font-size: 12px; color: var(--text-light); }
+.tint-head { padding-bottom: 16px; border-bottom: 1px solid var(--grid-line); }
+.tint-tag { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.05em; display: block; margin-bottom: 6px; }
+.tint-kpi { font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: var(--primary); line-height: 1.05; margin-bottom: 6px; }
+.tint-kpi .unit { font-size: 15px; font-weight: 400; color: var(--text-light); margin-left: 3px; }
+.tint-sub { font-size: 13px; color: var(--text-light); line-height: 1.5; }
+.tint-list { flex: 1; display: flex; flex-direction: column; gap: 18px; padding-top: 4px; }
+.tint-item .num { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; margin-bottom: 4px; display: block; }
+.tint-item h2 { font-family: var(--font-serif); font-size: 16.5px; font-weight: 700; color: var(--primary); margin: 0 0 5px 0; }
+.tint-item p { font-size: 13px; line-height: 1.58; color: var(--text-main); margin: 0; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+.bleed-pane-tinted .slide-footer { justify-content: flex-end; }
+</style>
+</head>
+<body>
+<div class="slide split-bleed bleed-right">
+  <section class="bleed-pane-light">
+    <header class="slide-header">
+      <h1>加密长三角与大湾区高密网格，暂停下沉低效试水</h1>
+      <p class="lead">六大区域城市群“咖啡消费密度 vs. 单店回本周期”战略矩阵。</p>
+    </header>
+    <div class="pane-body">
+      <div class="exhibit-head">
+        <span class="exhibit-title">重点区域市场扩张优先级评估</span>
+        <span class="exhibit-unit">圆圈面积 = 2027 拟开店数 · 模拟评估</span>
+      </div>
+      <svg viewBox="0 0 680 398" style="width:100%; height:auto; display:block;">
+        <rect x="350" y="20" width="290" height="172" fill="#B44318" fill-opacity="0.04"/>
+        <line x1="56" y1="364" x2="640" y2="364" stroke="#1C1917" stroke-width="1.3"/>
+        <line x1="56" y1="20" x2="56" y2="364" stroke="#1C1917" stroke-width="1.3"/>
+        <line x1="350" y1="20" x2="350" y2="364" stroke="#E7E5E2" stroke-width="1.2" stroke-dasharray="4,4"/>
+        <line x1="56" y1="192" x2="640" y2="192" stroke="#E7E5E2" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+        <text x="628" y="40" text-anchor="end" font-size="12" font-weight="700" fill="#B44318">核心加密区（高密度 × 快回本）</text>
+        <text x="68" y="40" text-anchor="start" font-size="12" fill="#A8A29E">精选标杆区</text>
+        <text x="628" y="352" text-anchor="end" font-size="12" fill="#A8A29E">存量优化区</text>
+        <text x="68" y="352" text-anchor="start" font-size="12" fill="#A8A29E">暂缓进入区</text>
+
+        <!-- 1. 长三角核心 (52家) -->
+        <circle cx="480" cy="94" r="28" fill="#B44318" fill-opacity="0.9"/>
+        <text x="480" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF">52 家</text>
+        <text x="518" y="90" text-anchor="start" font-size="12.5" font-weight="700" fill="#1C1917">长三角核心</text>
+        <text x="518" y="106" text-anchor="start" font-size="11.5" fill="#57534E">回本 10.2 个月</text>
+
+        <!-- 2. 粤港澳大湾区 (38家) -->
+        <circle cx="430" cy="154" r="24" fill="#EA580C" fill-opacity="0.82"/>
+        <text x="430" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">38 家</text>
+        <text x="462" y="150" text-anchor="start" font-size="12.5" font-weight="700" fill="#1C1917">大湾区核心</text>
+        <text x="462" y="166" text-anchor="start" font-size="11.5" fill="#57534E">回本 11.4 个月</text>
+
+        <!-- 3. 京津写字楼 (20家) -->
+        <circle cx="204" cy="112" r="19" fill="#1C1917" fill-opacity="0.85"/>
+        <text x="204" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">20 家</text>
+        <text x="232" y="108" text-anchor="start" font-size="12.5" font-weight="600" fill="#1C1917">北京 CBD 精选</text>
+        <text x="232" y="124" text-anchor="start" font-size="11.5" fill="#57534E">高客单但租金高</text>
+
+        <!-- 4. 成渝核心 (10家) -->
+        <circle cx="456" cy="256" r="15" fill="#57534E"/>
+        <text x="478" y="253" text-anchor="start" font-size="12.5" font-weight="600" fill="#292524">成渝核心商圈 (10 家)</text>
+        <text x="478" y="268" text-anchor="start" font-size="11.5" fill="#57534E">稳步加密</text>
+
+        <!-- 5. 下沉三四线 (0家) -->
+        <circle cx="170" cy="292" r="11" fill="#D6D3D1"/>
+        <text x="190" y="296" text-anchor="start" font-size="12" fill="#A8A29E">三四线非核心区（暂停拓展）</text>
+
+        <text x="350" y="388" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1C1917">单店投资回报效率（回本越快越靠右） →</text>
+        <text x="20" y="192" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1C1917" transform="rotate(-90 20 192)">咖啡消费与办公密度 →</text>
+      </svg>
+    </div>
+    <footer class="slide-footer">
+      <span>模拟数据 · 山野烘焙区域拓展部 2027 开店预算口径</span>
+    </footer>
+  </section>
+  <aside class="bleed-pane-tinted">
+    <div class="tint-head">
+      <span class="tint-tag">2027 拓店纪律</span>
+      <div class="tint-kpi">75<span class="unit">%</span></div>
+      <div class="tint-sub">全年 120 家新店中，90 家高度锁定在长三角与大湾区 300 米高密办公网格。</div>
+    </div>
+    <div class="tint-list">
+      <div class="tint-item">
+        <span class="num">01 / 区域密度红利</span>
+        <h2>共享烘焙厂与冷链日配</h2>
+        <p>在已建中央烘焙厂 150 公里半径内加密开店，单店冷链物流履约成本可压降至营收 2.1%。</p>
+      </div>
+      <div class="tint-item">
+        <span class="num">02 / 品牌势能复利</span>
+        <h2>500 米步行圈会员高频触达</h2>
+        <p>核心商务区双店联动承接早高峰溢出订单，会员月均消费频次由 4.8 次跃升至 7.6 次。</p>
+      </div>
+      <div class="tint-item">
+        <span class="num">03 / 严控跨区战线</span>
+        <h2>暂停空白省份单点试水</h2>
+        <p>避免单城低于 15 家店导致督导与冷链亏损，新城市须满足一次性签约 ≥ 10 点位方启动。</p>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>04 / 04</span>
+    </footer>
+  </aside>
+</div>
+</body>
+</html>

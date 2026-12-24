@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>下周行动</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #262626;
+      --ink-light: #635E56;
+      --primary: var(--ink);
+      --accent: #E5484D;
+      --accent-blue: #2563EB;
+      --accent-green: #16A34A;
+      --highlight: #FEF08A;
+      --sticky-yellow: #FFFBEB;
+      --sticky-blue: #F0F7FF;
+      --sticky-mint: #F0FDF4;
+      --bg-base: #FDFBF6;
+      --bg-surface: #FFFFFF;
+      --text-main: var(--ink);
+      --text-light: var(--ink-light);
+      --grid-line: #E4DFD5;
+      --font-display: "Kalam", "Marker Felt", "Kaiti SC", "STKaiti", "PingFang SC", cursive;
+      --font-family: "Patrick Hand", "Bradley Hand", "Noteworthy", "Kaiti SC", "PingFang SC", sans-serif;
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      font-family: var(--font-family); color: var(--ink);
+      background-color: var(--bg-base);
+      background-image: radial-gradient(#DED8CC 1.25px, transparent 1.25px);
+      background-size: 22px 22px;
+      padding: 44px 54px 34px; gap: 18px;
+    }
+    .slide-header, .slide-footer { flex: 0 0 auto; position: relative; z-index: 1; }
+    .slide-main { flex: 1; min-height: 0; position: relative; z-index: 1; }
+    h1 {
+      font-family: var(--font-display); font-size: 40px; font-weight: 700;
+      line-height: 1.16; margin: 0; color: var(--ink);
+    }
+    h2 { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin: 0; color: var(--ink); line-height: 1.25; }
+    p, li { font-size: 17px; line-height: 1.55; color: var(--ink); margin: 0; }
+    .mark {
+      background: linear-gradient(180deg, transparent 48%, var(--highlight) 48%, var(--highlight) 92%, transparent 92%);
+      padding: 0 4px;
+    }
+    .tag {
+      display: inline-block; width: fit-content; padding: 2px 10px;
+      border: 1.5px solid var(--accent); color: var(--accent);
+      border-radius: 999px; font-size: 13px; font-weight: 700;
+    }
+    .card {
+      position: relative; background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; min-height: 0;
+    }
+    .card.sticky-yellow { background: var(--sticky-yellow); }
+    .card.sticky-mint { background: var(--sticky-mint); }
+    .tilt-a { transform: rotate(-1.3deg); }
+    .tilt-b { transform: rotate(1.1deg); }
+    .tape {
+      position: absolute; top: -11px; left: 50%; transform: translateX(-50%) rotate(-3deg);
+      width: 82px; height: 20px; background: rgba(254, 240, 138, 0.82);
+      border-left: 1px dashed rgba(38,38,38,0.18); border-right: 1px dashed rgba(38,38,38,0.18);
+      pointer-events: none;
+    }
+    .closeout {
+      margin-top: 4px; padding-top: 10px; border-top: 1.5px dashed var(--grid-line);
+      font-size: 14px; line-height: 1.45; color: var(--ink-light);
+    }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 10px; border-top: 1.5px dashed var(--grid-line);
+      font-size: 13px; color: var(--ink-light);
+    }
+  </style>
+</head>
+<body>
+  <div class="slide cover">
+    <header class="slide-header">
+      <span class="tag">Sprint 42 · 收束</span>
+      <h1 style="margin-top:8px;">下周只承诺<span class="mark">两件能核对的事</span></h1>
+    </header>
+    <main class="slide-main">
+      <div style="height:100%; display:grid; grid-template-columns:1.1fr 0.9fr; gap:28px; align-items:center; padding:14px 8px 8px;">
+        <section class="card sticky-yellow tilt-a">
+          <span class="tape"></span>
+          <h2>下周行动清单</h2>
+          <ul style="padding-left:20px; display:flex; flex-direction:column; gap:10px;">
+            <li>周二前上线购物车送达窗口，灰度 10% 流量</li>
+            <li>周四接入常购清单原型，仅对内测账号开放</li>
+            <li>周五复核弃单率、客单价与投诉是否异常</li>
+          </ul>
+          <div class="closeout">负责人：结账体验小组 · 验收点：周五对照灰度与对照组弃单率</div>
+        </section>
+        <section class="card sticky-mint tilt-b">
+          <span class="tape" style="background:rgba(187,247,208,0.82); transform:translateX(-50%) rotate(3deg);"></span>
+          <h2>实验承诺</h2>
+          <p>若灰度组弃单率未低于对照组，下周撤回展示改动，不追加补贴。</p>
+          <p>若常购清单让老客复购靠近 <strong style="color:var(--accent-blue);">2.1×</strong>，再扩到全量。目标为示意。</p>
+          <div class="closeout">负责人：增长分析 · 验收点：复购未达标则不扩量</div>
+        </section>
+      </div>
+    </main>
+    <footer class="slide-footer">
+      <span>增长实验白板 · 2026 Q4 · 行动承诺</span>
+      <span>05 / 05</span>
+    </footer>
+  </div>
+</body>
+</html>

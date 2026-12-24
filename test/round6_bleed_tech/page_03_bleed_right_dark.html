@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #0B1F33;
+  --accent: #005EA2;
+  --accent-light: #38BDF8;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F8FAFC;
+  --table-header: #F1F5F9;
+  --text-main: #1E293B;
+  --text-light: #52637A;
+  --grid-line: #E2E8F0;
+  --data-muted: #94A3B8;
+  --data-neg: #9F1239;
+  --font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  font-family: var(--font-sans); color: var(--text-main);
+}
+.slide.split-bleed { padding: 0; gap: 0; display: grid; }
+.slide.split-bleed.bleed-right { grid-template-columns: 1.85fr 1fr; }
+.bleed-pane-light {
+  background: var(--bg-base); padding: 46px 48px 36px 64px;
+  display: flex; flex-direction: column; gap: 18px; min-width: 0; min-height: 0;
+}
+.bleed-pane-dark {
+  background: var(--primary); color: #FFFFFF; padding: 46px 52px 36px 44px;
+  display: flex; flex-direction: column; gap: 18px; min-width: 0; min-height: 0;
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 14px; border-bottom: 1px solid var(--grid-line); position: relative; }
+.slide-header::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 44px; height: 2px; background: var(--accent); }
+h1 { font-family: var(--font-serif); font-size: 24px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.26; }
+p.lead { font-size: 13.5px; line-height: 1.5; color: var(--text-light); margin: 0; }
+.pane-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; margin-bottom: 14px; border-bottom: 1px solid var(--grid-line); }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-legend { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--text-light); }
+.ref-chip { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 600; }
+.x-labels { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 10px; text-align: center; }
+.x-labels div { font-size: 12px; line-height: 1.38; color: var(--text-main); }
+
+/* Right Dark Bleed Verdict Styling */
+.dark-tag { font-size: 12px; font-weight: 700; color: var(--accent-light); letter-spacing: 0.05em; margin-bottom: 8px; display: block; }
+.dark-hero { padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.16); }
+.dark-kpi { font-size: 44px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: #FFFFFF; line-height: 1.05; margin-bottom: 6px; }
+.dark-kpi .unit { font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.75); margin-left: 3px; }
+.dark-sub { font-size: 13px; color: rgba(255,255,255,0.72); line-height: 1.5; }
+.dark-list { flex: 1; display: flex; flex-direction: column; gap: 18px; padding-top: 6px; }
+.dark-item h2 { font-family: var(--font-serif); font-size: 16.5px; font-weight: 700; color: #FFFFFF; margin: 0 0 5px 0; }
+.dark-item p { font-size: 13px; line-height: 1.58; color: rgba(255,255,255,0.78); margin: 0; }
+.dark-item .delta { font-size: 12px; font-weight: 700; color: var(--accent-light); margin-bottom: 4px; display: block; }
+
+.slide-footer {
+  flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center;
+  padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light);
+}
+.bleed-pane-dark .slide-footer { border-top-color: rgba(255,255,255,0.14); color: rgba(255,255,255,0.56); justify-content: flex-end; }
+</style>
+</head>
+<body>
+<div class="slide split-bleed bleed-right">
+  <section class="bleed-pane-light">
+    <header class="slide-header">
+      <h1>PD 分离调度与液冷降耗，拉动毛利率 +15.6pp</h1>
+      <p class="lead">2026 至 2027 年集群毛利率桥接。软件调度与算力混部贡献超七成增量。</p>
+    </header>
+    <div class="pane-body">
+      <div class="exhibit-head">
+        <span class="exhibit-title">智算集群综合毛利率跃升路径</span>
+        <div class="exhibit-legend">
+          <span class="ref-chip"><svg width="16" height="4"><line x1="0" y1="2" x2="16" y2="2" stroke="#005EA2" stroke-width="1.5" stroke-dasharray="4,3"/></svg> 目标线 45.0%</span>
+          <span>单位：% / pp</span>
+        </div>
+      </div>
+      <!-- Scale: 0% to 55%, y=340 is 0%, 1% = 5.6px -->
+      <svg viewBox="0 0 700 356" style="width:100%; height:auto; display:block;">
+        <line x1="16" y1="340" x2="684" y2="340" stroke="#0B1F33" stroke-width="1.3"/>
+        <line x1="16" y1="228" x2="684" y2="228" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="16" y1="116" x2="684" y2="116" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"/>
+        <!-- 45% target line: 340 - 45*5.6 = 88 -->
+        <line x1="16" y1="88" x2="684" y2="88" stroke="#005EA2" stroke-width="1.2" stroke-dasharray="5,4"/>
+
+        <!-- Bar 1: 31.2% -> h=174.7, y=165.3 -->
+        <rect x="38" y="165.3" width="66" height="174.7" fill="#0B1F33"/>
+        <line x1="104" y1="165.3" x2="152" y2="165.3" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2"/>
+
+        <!-- Bar 2: PD Separation +6.8pp -> 38.0% -> y=127.2, h=38.1 -->
+        <rect x="152" y="127.2" width="66" height="38.1" fill="#005EA2"/>
+        <line x1="218" y1="127.2" x2="266" y2="127.2" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2"/>
+
+        <!-- Bar 3: Off-Peak Batch Mix +5.4pp -> 43.4% -> y=97.0, h=30.2 -->
+        <rect x="266" y="97.0" width="66" height="30.2" fill="#005EA2"/>
+        <line x1="332" y1="97.0" x2="380" y2="97.0" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2"/>
+
+        <!-- Bar 4: Liquid Cooling PUE +4.9pp -> 48.3% -> y=69.5, h=27.5 -->
+        <rect x="380" y="69.5" width="66" height="27.5" fill="#0086C9"/>
+        <line x1="446" y1="69.5" x2="494" y2="69.5" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2"/>
+
+        <!-- Bar 5: R&D & SLO Reserve -1.5pp -> 46.8% -> y=69.5, h=8.4 -->
+        <rect x="494" y="69.5" width="66" height="8.4" fill="#9F1239"/>
+        <line x1="560" y1="77.9" x2="608" y2="77.9" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2"/>
+
+        <!-- Bar 6: Target 46.8% -> y=77.9, h=262.1 -->
+        <rect x="608" y="77.9" width="66" height="262.1" fill="#0B1F33"/>
+
+        <!-- Labels -->
+        <text x="71" y="154" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0B1F33">31.2%</text>
+        <text x="185" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#005EA2">+6.8pp</text>
+        <text x="299" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="#005EA2">+5.4pp</text>
+        <text x="413" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#005EA2">+4.9pp</text>
+        <text x="527" y="58" text-anchor="middle" font-size="13" font-weight="600" fill="#9F1239">-1.5pp</text>
+        <text x="641" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="#0B1F33">46.8%</text>
+      </svg>
+      <div class="x-labels">
+        <div>2026 基准<br>综合毛利</div>
+        <div>PD 分离<br>异构调度</div>
+        <div>夜间离线<br>训推混部</div>
+        <div>液冷机房<br>PUE 降耗</div>
+        <div>调度研发<br>冗余拨备</div>
+        <div><strong>2027 目标<br>综合毛利</strong></div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>模拟数据 · 智算云架构组与财务规划部联合测算</span>
+    </footer>
+  </section>
+  <aside class="bleed-pane-dark">
+    <div class="dark-hero">
+      <span class="dark-tag">核心管理结论</span>
+      <div class="dark-kpi">+15.6<span class="unit">pp</span></div>
+      <div class="dark-sub">无需涨价即可释放的毛利净增量，其中 78% 来自纯软件与调度效能提升。</div>
+    </div>
+    <div class="dark-list">
+      <div class="dark-item">
+        <span class="delta">01 / +6.8 pp</span>
+        <h2>Prefill 与 Decode 异构解耦</h2>
+        <p>将算力密集的预填充与显存带宽密集的解码拆至不同型号卡型，单卡有效吞吐提升 1.7 倍。</p>
+      </div>
+      <div class="dark-item">
+        <span class="delta">02 / +5.4 pp</span>
+        <h2>谷电时段离线批处理填充</h2>
+        <p>将模型评估与数据合成任务自动调度至 23:00–07:00 低谷窗，把集群闲置率压缩一半。</p>
+      </div>
+      <div class="dark-item">
+        <span class="delta">03 / +4.9 pp</span>
+        <h2>新建枢纽全量导入冷板液冷</h2>
+        <p>PUE 由 1.48 降至 1.14，配合绿电直购长协，度电综合成本压降 21%。</p>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>03 / 06</span>
+    </footer>
+  </aside>
+</div>
+</body>
+</html>

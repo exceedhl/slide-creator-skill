@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+:root {
+  --bg-base: #FFFFFF; --bg-surface: #EFF3F0; --text-main: #172F27; --text-light: #556357;
+  --primary: #164B39; --green: #297254; --teal: #42827F; --accent: #B24520; --rust: #8E361E;
+  --grid-line: #CAD8D2; --peach: #F4D9BF; --amber: #EFB080; --copper: #DE8758;
+  --font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --serif: "KingHwaOldSong", "KingHwa_OldSong", "京華老宋体", "京華老宋體", "Noto Serif SC", "Songti SC", SimSun, serif;
+  --mono: Menlo, Consolas, "Liberation Mono", monospace;
+}
+.slide, .slide * { box-sizing: border-box; }
+.slide { width: 1280px; height: 720px; position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 40px 56px 28px; gap: 20px; font-family: var(--font-family); color: var(--text-main); background: var(--bg-base); }
+.slide-header { flex: none; height: 84px; text-align: left; }
+h1 { margin: 0; font: 400 40px/1.2 var(--serif); }
+.slide-header p { margin: 8px 0 0; color: var(--text-light); font-size: 19px; line-height: 1.35; }
+.slide-main { flex: 1; min-height: 0; position: relative; }
+.slide-main svg { display: block; width: 100%; height: 100%; }
+.label { position: absolute; white-space: nowrap; line-height: 1.25; }
+.panel-title { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 700; }
+.knockout { background: var(--bg-base); padding: 1px 4px; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.slide-footer { flex: none; height: 34px; display: flex; justify-content: space-between; border-top: 1px dotted var(--teal); padding-top: 10px; color: var(--text-light); font-size: 15px; line-height: 20px; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>夜里东西向温差从 4.4°C 拉开到 8.8°C</h1>
+    <p>同一条西河到港区的观测剖面。午后六点几乎贴在一起，入夜后西侧快速降温、东侧几乎掉不动。</p>
+  </header>
+  <main class="slide-main">
+    <svg viewBox="0 0 1168 488" aria-hidden="true">
+      <defs>
+        <pattern id="uh2-light" width="4" height="4" patternUnits="userSpaceOnUse"><path fill="var(--teal)" shape-rendering="crispEdges" d="M0 0h1v1H0z"/></pattern>
+        <pattern id="uh2-warm" width="4" height="4" patternUnits="userSpaceOnUse"><path fill="var(--accent)" shape-rendering="crispEdges" d="M0 0h1v1H0zM2 2h1v1H2z"/></pattern>
+      </defs>
+      <!-- Y scale: 20°C at y=424, 38°C at y=64 -> 1°C = 20px -->
+      <!-- X points: 110, 290, 470, 650, 830, 1010 -->
+      <path d="M90 344H1050M90 264H1050M90 184H1050M90 104H1050" stroke="var(--grid-line)" stroke-dasharray="1 5"/>
+      <!-- 30°C uncomfortable night threshold: 424 - 10*20 = 224 -->
+      <line x1="90" y1="224" x2="1050" y2="224" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <line x1="90" y1="424" x2="1050" y2="424" stroke="var(--text-light)" stroke-dasharray="4 4"/>
+
+      <!-- Drop lines -->
+      <path d="M110 200V424M290 186V424M470 170V424M650 144V424M830 124V424M1010 112V424" stroke="var(--grid-line)" stroke-dasharray="1 5"/>
+
+      <!-- 21:00 points: 24.1(342), 25.4(316), 26.8(288), 29.1(242), 31.6(192), 32.9(166) -->
+      <!-- 14:00 points: 31.2(200), 31.9(186), 32.7(170), 34.0(144), 35.0(124), 35.6(112) -->
+      <!-- Halftone fill under 21:00 curve -->
+      <polygon points="110,342 290,316 470,288 650,242 830,192 1010,166 1010,424 110,424" fill="url(#uh2-light)"/>
+      <!-- Highlight cooling gap on West side (14:00 -> 21:00) -->
+      <polygon points="110,200 290,186 470,170 470,288 290,316 110,342" fill="var(--bg-surface)" fill-opacity="0.72"/>
+
+      <!-- Series lines -->
+      <polyline points="110,200 290,186 470,170 650,144 830,124 1010,112" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-dasharray="6 4"/>
+      <polyline points="110,342 290,316 470,288 650,242 830,192 1010,166" fill="none" stroke="var(--primary)" stroke-width="2.6"/>
+
+      <!-- Points -->
+      <g fill="var(--teal)"><circle cx="110" cy="200" r="4"/><circle cx="290" cy="186" r="4"/><circle cx="470" cy="170" r="4"/><circle cx="650" cy="144" r="4"/><circle cx="830" cy="124" r="4"/><circle cx="1010" cy="112" r="4.5"/></g>
+      <g fill="var(--primary)"><circle cx="110" cy="342" r="4.5"/><circle cx="290" cy="316" r="4.5"/><circle cx="470" cy="288" r="4.5"/><circle cx="650" cy="242" r="4.5"/></g>
+      <circle cx="830" cy="192" r="5" fill="var(--accent)"/>
+      <circle cx="1010" cy="166" r="6" fill="var(--accent)"/>
+
+      <!-- Cooling drop brackets: West (-7.1°C) vs East (-2.7°C) -->
+      <path d="M128 202 H138 V340 H128" fill="none" stroke="var(--primary)" stroke-width="1.4"/>
+      <path d="M1028 114 H1038 V164 H1028" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+      <!-- Leader callout for east thermal retention -->
+      <polyline points="830,184 854,154 912,154" fill="none" stroke="var(--accent)" stroke-width="1.2"/>
+    </svg>
+
+    <span class="label panel-title" style="left:0;top:4px;font-size:21px;color:var(--primary);">东西剖面温度 (°C)</span>
+    <span class="label" style="left:212px;top:9px;font-size:15px;color:var(--teal);">--- 14:00 午后</span>
+    <span class="label" style="left:348px;top:9px;font-size:15px;font-weight:700;color:var(--primary);">─── 21:00 入夜</span>
+    <span class="label" style="left:888px;top:202px;font-size:14px;color:var(--accent);">夜间闷热阈值 30.0°C</span>
+
+    <!-- Y ticks -->
+    <span class="label num" style="left:46px;top:94px;font-size:15px;color:var(--text-light);">36</span>
+    <span class="label num" style="left:46px;top:174px;font-size:15px;color:var(--text-light);">32</span>
+    <span class="label num" style="left:46px;top:254px;font-size:15px;color:var(--text-light);">28</span>
+    <span class="label num" style="left:46px;top:334px;font-size:15px;color:var(--text-light);">24</span>
+
+    <!-- Data values -->
+    <span class="label num knockout" style="left:90px;top:172px;font-size:16px;color:var(--teal);">31.2</span>
+    <span class="label num knockout" style="left:988px;top:84px;font-size:16px;font-weight:700;color:var(--teal);">35.6</span>
+    <span class="label num knockout" style="left:90px;top:350px;font-size:17px;font-weight:700;color:var(--primary);">24.1</span>
+    <span class="label num knockout" style="left:270px;top:324px;font-size:16px;color:var(--primary);">25.4</span>
+    <span class="label num knockout" style="left:450px;top:296px;font-size:16px;color:var(--primary);">26.8</span>
+    <span class="label num knockout" style="left:630px;top:250px;font-size:16px;color:var(--primary);">29.1</span>
+    <span class="label num knockout" style="left:806px;top:198px;font-size:17px;font-weight:700;color:var(--accent);">31.6</span>
+    <span class="label num knockout" style="left:988px;top:172px;font-size:18px;font-weight:700;color:var(--accent);">32.9</span>
+
+    <!-- Engineering callouts -->
+    <span class="label knockout" style="left:148px;top:256px;font-size:15px;font-weight:700;color:var(--primary);">西侧入夜骤降 7.1°C</span>
+    <span class="label knockout" style="left:148px;top:278px;font-size:13.5px;color:var(--text-light);">绿地与河道快速辐射散热</span>
+    <span class="label knockout" style="left:1046px;top:124px;font-size:15px;font-weight:700;color:var(--accent);">仅降 2.7°C</span>
+    <span class="label knockout" style="left:1046px;top:146px;font-size:13.5px;color:var(--text-light);">混凝土缓释蓄热</span>
+    <span class="label knockout" style="left:750px;top:138px;font-size:13.5px;color:var(--accent);">旧城起越过 30°C 闷热线</span>
+
+    <!-- X labels -->
+    <span class="label" style="left:76px;top:440px;font-size:16px;">河畔公园</span>
+    <span class="label" style="left:256px;top:440px;font-size:16px;">林荫社区</span>
+    <span class="label" style="left:444px;top:440px;font-size:16px;">大学城</span>
+    <span class="label" style="left:616px;top:440px;font-size:16px;">地铁新城</span>
+    <span class="label" style="left:796px;top:440px;font-size:16px;color:var(--accent);font-weight:600;">旧城街巷</span>
+    <span class="label" style="left:976px;top:440px;font-size:16px;color:var(--accent);font-weight:700;">仓储港区</span>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 东西向六站 14:00 与 21:00 同步地表测温，单位 °C。白天极差 4.4°C，入夜极差 8.8°C。</span>
+    <span class="num">02 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

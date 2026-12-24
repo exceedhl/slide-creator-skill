@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>核心支付平台云原生演进 (Executive Dark)</title>
+    
+    <style>
+        body {
+            background-color: #f0f0f0; /* Default background outside slides */
+            padding: 40px 0;           /* Top/bottom padding for the whole page */
+            display: flex;
+            flex-direction: column;
+            align-items: center;       /* Center slides horizontally */
+            gap: 40px;                 /* Gap between slides */
+            margin: 0;
+        }
+        .slide {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Optional: add a shadow to make slides pop */
+            margin: 0 !important;      /* Override individual slide margins */
+        }
+        @media print {
+            body { background: #fff !important; padding: 0 !important; gap: 0 !important; }
+            .slide { box-shadow: none !important; margin: 0 !important; page-break-after: always; }
+        }
+/* Global Boilerplate Injected */
+
+    :root {
+      --border-default: #E2E8F0;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      margin: 0;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      /* background stays on the page so each slide can set its own */
+    }
+
+/* Slide Specific CSS */
+
+/* from: page_01_cover.html (scoped) */
+#slide-auto-1361308368{--primary: #FFFFFF;--accent: #3B82F6;--accent-light: #93C5FD;--bg-base: #09090B;--bg-surface: #18181B;--text-main: #FAFAFA;--text-light: #A1A1AA;--grid-line: #27272A;--data-muted: #52525B;--font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif}
+#slide-auto-1361308368.slide,#slide-auto-1361308368.slide *,#slide-auto-1361308368.slide *::before,#slide-auto-1361308368.slide *::after{box-sizing:border-box}
+#slide-auto-1361308368.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:60px 72px 44px 72px;gap:20px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family)}
+#slide-auto-1361308368 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between}
+#slide-auto-1361308368 .eyebrow{text-transform:uppercase;font-size:12px;font-weight:600;letter-spacing:0.16em;color:var(--accent);margin:0 0 18px 0}
+#slide-auto-1361308368 h1{font-size:50px;font-weight:600;letter-spacing:-0.025em;margin:0 0 20px 0;color:var(--primary);line-height:1.18;max-width:900px}
+#slide-auto-1361308368 .sub{font-size:16px;line-height:1.6;color:var(--text-light);margin:0;max-width:720px}
+#slide-auto-1361308368 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-top:28px;border-top:1px solid var(--grid-line)}
+#slide-auto-1361308368 .stats>div:not(:first-child){border-left:1px solid var(--grid-line);padding-left:26px}
+#slide-auto-1361308368 .stat{font-size:46px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--primary);letter-spacing:-0.03em;line-height:1;margin:0 0 8px 0}
+#slide-auto-1361308368 .stat.focal{color:var(--accent-light)}
+#slide-auto-1361308368 .stat-label{font-size:13px;color:var(--text-light)}
+#slide-auto-1361308368 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--grid-line);font-size:12px;color:var(--text-light)}
+
+/* from: page_02_split_bleed_trend.html (scoped) */
+#slide-auto--1990560973{--primary: #FFFFFF;--accent: #3B82F6;--accent-light: #93C5FD;--bg-base: #09090B;--bg-surface: #18181B;--text-main: #FAFAFA;--text-light: #A1A1AA;--grid-line: #27272A;--data-muted: #52525B;--font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif}
+#slide-auto--1990560973.slide,#slide-auto--1990560973.slide *,#slide-auto--1990560973.slide *::before,#slide-auto--1990560973.slide *::after{box-sizing:border-box}
+#slide-auto--1990560973.slide{width:1280px;height:720px;overflow:hidden;position:relative;font-family:var(--font-family);color:var(--text-main)}
+#slide-auto--1990560973.slide.split-bleed{padding:0;gap:0;display:grid;grid-template-columns:1.85fr 1fr}
+#slide-auto--1990560973 .pane-main{background:var(--bg-base);padding:48px 48px 36px 64px;display:flex;flex-direction:column;gap:20px;min-width:0;min-height:0}
+#slide-auto--1990560973 .pane-side{background:var(--bg-surface);border-left:1px solid rgba(255,255,255,0.08);padding:48px 48px 36px 44px;display:flex;flex-direction:column;gap:20px;min-width:0;min-height:0}
+#slide-auto--1990560973 .eyebrow{text-transform:uppercase;font-size:12px;font-weight:600;letter-spacing:0.14em;color:var(--accent);margin:0 0 8px 0}
+#slide-auto--1990560973 h1{font-size:28px;font-weight:600;letter-spacing:-0.02em;margin:0 0 6px 0;color:var(--primary);line-height:1.25}
+#slide-auto--1990560973 p.lead{font-size:14px;line-height:1.5;color:var(--text-light);margin:0}
+#slide-auto--1990560973 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:1px solid var(--grid-line);margin-bottom:14px}
+#slide-auto--1990560973 .exhibit-title{font-size:14px;font-weight:600;color:var(--primary)}
+#slide-auto--1990560973 .exhibit-unit{font-size:12px;color:var(--text-light)}
+#slide-auto--1990560973 .side-hero{padding-bottom:20px;border-bottom:1px solid var(--grid-line)}
+#slide-auto--1990560973 .stat{font-size:46px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--primary);letter-spacing:-0.03em;line-height:1.05;margin:6px 0}
+#slide-auto--1990560973 .side-sub{font-size:13.5px;color:var(--text-light);line-height:1.55}
+#slide-auto--1990560973 .side-list{flex:1;display:flex;flex-direction:column;gap:18px}
+#slide-auto--1990560973 .side-item h2{font-size:16px;font-weight:600;color:var(--primary);margin:0 0 5px 0}
+#slide-auto--1990560973 .side-item p{font-size:13.5px;line-height:1.58;color:var(--text-light);margin:0}
+#slide-auto--1990560973 .side-item .idx{font-size:12px;font-weight:600;color:var(--accent-light);display:block;margin-bottom:4px}
+#slide-auto--1990560973 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--grid-line);font-size:12px;color:var(--text-light)}
+#slide-auto--1990560973 .pane-side .slide-footer{justify-content:flex-end}
+
+/* from: page_03_three_pillars.html (scoped) */
+#slide-auto-1766540029{--primary: #FFFFFF;--accent: #3B82F6;--accent-light: #93C5FD;--bg-base: #09090B;--bg-surface: #18181B;--text-main: #FAFAFA;--text-light: #A1A1AA;--grid-line: #27272A;--font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif}
+#slide-auto-1766540029.slide,#slide-auto-1766540029.slide *,#slide-auto-1766540029.slide *::before,#slide-auto-1766540029.slide *::after{box-sizing:border-box}
+#slide-auto-1766540029.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:48px 64px 36px 64px;gap:22px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family)}
+#slide-auto-1766540029 .eyebrow{text-transform:uppercase;font-size:12px;font-weight:600;letter-spacing:0.14em;color:var(--accent);margin:0 0 8px 0}
+#slide-auto-1766540029 h1{font-size:32px;font-weight:600;letter-spacing:-0.02em;margin:0 0 6px 0;color:var(--primary);line-height:1.22}
+#slide-auto-1766540029 p.lead{font-size:14.5px;line-height:1.5;color:var(--text-light);margin:0}
+#slide-auto-1766540029 .slide-main{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-content:stretch}
+#slide-auto-1766540029 .card{background:var(--bg-surface);border-radius:8px;border:1px solid rgba(255,255,255,0.09);padding:28px;display:flex;flex-direction:column}
+#slide-auto-1766540029 .card .idx{font-size:12px;font-weight:600;color:var(--accent-light);letter-spacing:0.08em;margin-bottom:12px}
+#slide-auto-1766540029 .card h2{font-size:20px;font-weight:600;color:var(--primary);margin:0 0 14px 0}
+#slide-auto-1766540029 .card .stat{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--primary);letter-spacing:-0.03em;line-height:1.05;margin:0 0 6px 0}
+#slide-auto-1766540029 .card .stat.focal{color:var(--accent-light)}
+#slide-auto-1766540029 .stat-sub{font-size:12.5px;color:var(--text-light);padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--grid-line)}
+#slide-auto-1766540029 .card p:not(.stat){font-size:14px;line-height:1.62;color:var(--text-light);margin:0 0 12px 0}
+#slide-auto-1766540029 .card strong{color:var(--primary);font-weight:600}
+#slide-auto-1766540029 .card-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--grid-line);font-size:12.5px;color:var(--accent-light)}
+#slide-auto-1766540029 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--grid-line);font-size:12px;color:var(--text-light)}
+
+/* from: page_04_roadmap.html (scoped) */
+#slide-auto--1630668600{--primary: #FFFFFF;--accent: #3B82F6;--accent-light: #93C5FD;--bg-base: #09090B;--bg-surface: #18181B;--text-main: #FAFAFA;--text-light: #A1A1AA;--grid-line: #27272A;--font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif}
+#slide-auto--1630668600.slide,#slide-auto--1630668600.slide *,#slide-auto--1630668600.slide *::before,#slide-auto--1630668600.slide *::after{box-sizing:border-box}
+#slide-auto--1630668600.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:48px 64px 36px 64px;gap:22px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family)}
+#slide-auto--1630668600 .eyebrow{text-transform:uppercase;font-size:12px;font-weight:600;letter-spacing:0.14em;color:var(--accent);margin:0 0 8px 0}
+#slide-auto--1630668600 h1{font-size:32px;font-weight:600;letter-spacing:-0.02em;margin:0 0 6px 0;color:var(--primary);line-height:1.22}
+#slide-auto--1630668600 p.lead{font-size:14.5px;line-height:1.5;color:var(--text-light);margin:0}
+#slide-auto--1630668600 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:26px}
+#slide-auto--1630668600 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#slide-auto--1630668600 th{background:var(--bg-surface);text-align:left;padding:11px 14px;font-size:12.5px;font-weight:600;color:var(--accent-light);border-top:1px solid var(--grid-line);border-bottom:1px solid var(--grid-line)}
+#slide-auto--1630668600 td{border-bottom:1px solid var(--grid-line);padding:12px 14px;font-size:13px;line-height:1.48;color:var(--text-main)}
+#slide-auto--1630668600 .gov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#slide-auto--1630668600 .gov-card{background:var(--bg-surface);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:20px 22px}
+#slide-auto--1630668600 .gov-card .idx{font-size:12px;font-weight:600;color:var(--accent-light);margin-bottom:6px;display:block}
+#slide-auto--1630668600 .gov-card h2{font-size:16px;font-weight:600;color:var(--primary);margin:0 0 8px 0}
+#slide-auto--1630668600 .gov-card p{font-size:13.5px;line-height:1.58;color:var(--text-light);margin:0}
+#slide-auto--1630668600 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--grid-line);font-size:12px;color:var(--text-light)}
+
+    </style>
+</head>
+<body>
+
+<!-- from: page_01_cover.html -->
+<div id="slide-auto-1361308368" class="slide cover">
+  <main class="slide-main">
+    <div style="padding-top:32px;">
+      <p class="eyebrow">BOARD OF DIRECTORS BRIEFING · 2027</p>
+      <h1>全球核心支付平台云原生演进与<br>99.995% 高可用架构决议</h1>
+      <p class="sub">采用 Executive Dark 风格并复用跨风格 layouts.md 与 chart.md 规范，验证三层架构解耦效果。</p>
+    </div>
+    <div class="stats">
+      <div><p class="stat focal">99.995%</p><span class="stat-label">核心清算链路全年可用性目标</span></div>
+      <div><p class="stat">18 ms</p><span class="stat-label">跨境交易端到端 P99 响应时延</span></div>
+      <div><p class="stat">-34%</p><span class="stat-label">单位百万笔交易基础设施成本</span></div>
+    </div>
+  </main>
+  <footer class="slide-footer"><span>模拟数据 · 集团技术委员会年度架构评审</span><span>01 / 04</span></footer>
+</div>
+
+<!-- from: page_02_split_bleed_trend.html -->
+<div id="slide-auto--1990560973" class="slide split-bleed">
+  <section class="pane-main">
+    <header>
+      <p class="eyebrow">LATENCY &amp; RESILIENCE BENCHMARK</p>
+      <h1>单元化多活部署将跨境 P99 延迟压降至 18ms</h1>
+      <p class="lead">2023–2027 年核心支付网关 P99 响应时延演进（对比行业头部基准）。</p>
+    </header>
+    <div style="flex:1; min-height:0; display:flex; flex-direction:column;">
+      <div class="exhibit-head">
+        <span class="exhibit-title">核心清算网关 P99 端到端时延走势</span>
+        <span class="exhibit-unit">单位：ms（越低越好）· 模拟压测</span>
+      </div>
+      <!-- Inheriting chart.md direct-labeled trend line + clearance rules on dark stage -->
+      <svg viewBox="0 0 700 340" style="width:100%; height:auto; display:block;">
+        <line x1="44" y1="300" x2="555" y2="300" stroke="#52525B" stroke-width="1.2"></line>
+        <line x1="44" y1="225" x2="555" y2="225" stroke="#27272A" stroke-width="1"></line>
+        <line x1="44" y1="150" x2="555" y2="150" stroke="#27272A" stroke-width="1"></line>
+        <line x1="44" y1="75" x2="555" y2="75" stroke="#27272A" stroke-width="1"></line>
+
+        <text x="34" y="304" text-anchor="end" font-size="11.5" fill="#A1A1AA">0</text>
+        <text x="34" y="229" text-anchor="end" font-size="11.5" fill="#A1A1AA">25</text>
+        <text x="34" y="154" text-anchor="end" font-size="11.5" fill="#A1A1AA">50</text>
+        <text x="34" y="79" text-anchor="end" font-size="11.5" fill="#A1A1AA">75</text>
+
+        <!-- Scale: 1ms = 3px (y=300 is 0ms). Our platform: 68(96), 54(138), 38(186), 24(228), 18(246) -->
+        <!-- Industry peer: 64(108), 58(126), 51(147), 46(162), 42(174) -->
+        <polygon points="48,108 174,126 300,147 426,162 552,174 552,246 426,228 300,186 174,138 48,96" fill="#3B82F6" fill-opacity="0.1"></polygon>
+        <polyline points="48,108 174,126 300,147 426,162 552,174" fill="none" stroke="#71717A" stroke-width="1.6" stroke-dasharray="4,3"></polyline>
+        <polyline points="48,96 174,138 300,186 426,228 552,246" fill="none" stroke="#3B82F6" stroke-width="2.6"></polyline>
+
+        <circle cx="552" cy="174" r="3.5" fill="#71717A"></circle>
+        <circle cx="552" cy="246" r="4.5" fill="#3B82F6"></circle>
+
+        <!-- Gap callout at 2027 -->
+        <line x1="530" y1="180" x2="530" y2="240" stroke="#93C5FD" stroke-width="1.2"></line>
+        <rect x="454" y="200" width="70" height="20" fill="#09090B" fill-opacity="0.9"></rect>
+        <text x="522" y="214" text-anchor="end" font-size="12" font-weight="700" fill="#93C5FD">-24 ms 优势</text>
+
+        <!-- Direct end labels -->
+        <text x="564" y="172" font-size="12.5" font-weight="600" fill="#A1A1AA">行业均值 42 ms</text>
+        <text x="564" y="188" font-size="11.5" fill="#71717A">传统主备架构</text>
+
+        <text x="564" y="244" font-size="13" font-weight="700" fill="#93C5FD">自研单元 18 ms</text>
+        <text x="564" y="260" font-size="11.5" fill="#A1A1AA">多活就近路由</text>
+
+        <text x="48" y="326" text-anchor="middle" font-size="12" fill="#A1A1AA">2023</text>
+        <text x="174" y="326" text-anchor="middle" font-size="12" fill="#A1A1AA">2024</text>
+        <text x="300" y="326" text-anchor="middle" font-size="12" fill="#A1A1AA">2025</text>
+        <text x="426" y="326" text-anchor="middle" font-size="12" fill="#A1A1AA">2026</text>
+        <text x="552" y="326" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">2027E</text>
+      </svg>
+    </div>
+    <footer class="slide-footer"><span>模拟数据 · 支付基础设施性能工程组 2023–2027 基准</span></footer>
+  </section>
+  <aside class="pane-side">
+    <div class="side-hero">
+      <p class="eyebrow" style="margin-bottom:4px;">ARCHITECTURAL IMPACT</p>
+      <div class="stat">-73.5%</div>
+      <div class="side-sub">四年累计端到端 P99 延迟降幅，支撑大促峰值每秒 14 万笔清算零抖动。</div>
+    </div>
+    <div class="side-list">
+      <div class="side-item"><span class="idx">01 / 就近单元化清算</span><h2>消除跨洋同步阻塞</h2><p>按商户归属地划分独立账务单元，98% 交易在本地可用区内闭环落账。</p></div>
+      <div class="side-item"><span class="idx">02 / 零拷贝内核网络</span><h2>重构网关转发路径</h2><p>引入 eBPF 与 Rust 异步网关，单核连接吞吐提升 2.8 倍。</p></div>
+      <div class="side-item"><span class="idx">03 / 30 秒自动切流</span><h2>全链路无感容灾</h2><p>单区域故障时 DNS 与 BGP 自动秒级摘除，保障 99.995% 董事会 SLA 红线。</p></div>
+    </div>
+    <footer class="slide-footer"><span>02 / 04</span></footer>
+  </aside>
+</div>
+
+<!-- from: page_03_three_pillars.html -->
+<div id="slide-auto-1766540029" class="slide">
+  <header>
+    <p class="eyebrow">THREE-PILLAR ARCHITECTURE</p>
+    <h1>三大云原生技术支柱同步落地，单位清算成本压降 34%</h1>
+    <p class="lead">复用 layouts.md L5 三支柱骨架并匹配 Executive Dark 1px 微光卡片质感。</p>
+  </header>
+  <main class="slide-main">
+    <section class="card">
+      <span class="idx">01 / 弹性计算底座</span>
+      <h2>混部容器与 ARM 迁移</h2>
+      <p class="stat focal">-34%</p>
+      <div class="stat-sub">单位百万笔交易算力成本降幅</div>
+      <p><strong>异构算力切换</strong>：无状态清分微服务 80% 迁至高能效 ARM 节点，同等并发下电费与租费同步压降。</p>
+      <p><strong>预测式弹性扩缩</strong>：基于历史大促波形提前 15 分钟预热实例，削减 40% 冗余常备缓冲资源。</p>
+      <div class="card-foot">验收门禁：单集群 CPU 平均利用率 ≥ 62%</div>
+    </section>
+    <section class="card">
+      <span class="idx">02 / 分布式账务内核</span>
+      <h2>强一致多活数据库</h2>
+      <p class="stat">0 丢失</p>
+      <div class="stat-sub">同城双活 RPO=0，跨区切换 RTO &lt; 30s</div>
+      <p><strong>金融级分布式事务</strong>：淘汰昂贵商业集中式主机，采用自研 Paxos 协议多副本共识引擎。</p>
+      <p><strong>冷热分层归档</strong>：超过 90 天的历史流水自动沉降至对象存储，核心热库容量缩减 70%。</p>
+      <div class="card-foot">验收门禁：季度全链路混沌演练 100% 通过</div>
+    </section>
+    <section class="card">
+      <span class="idx">03 / 智能风控中枢</span>
+      <h2>毫秒级实时反欺诈</h2>
+      <p class="stat">12 ms</p>
+      <div class="stat-sub">图计算模型单笔风控推理耗时</div>
+      <p><strong>端到端特征流</strong>：Flink 实时聚合设备指纹与商户关系图谱，在支付授权前精准阻断团伙盗刷。</p>
+      <p><strong>零人工规则热更新</strong>：策略灰度发布周期从 7 天缩短至 10 分钟，误杀率压降至 0.02% 以下。</p>
+      <div class="card-foot">验收门禁：年化资损率控制在 0.4 bps 以内</div>
+    </section>
+  </main>
+  <footer class="slide-footer"><span>模拟数据 · 集团技术委员会架构演进方案 · 2027</span><span>03 / 04</span></footer>
+</div>
+
+<!-- from: page_04_roadmap.html -->
+<div id="slide-auto--1630668600" class="slide">
+  <header>
+    <p class="eyebrow">EXECUTION ROADMAP &amp; BOARD GATES</p>
+    <h1>分四季度平滑切流，每阶段设置硬性熔断回滚门禁</h1>
+    <p class="lead">复用 layouts.md L6 双层路线图骨架，确保亿级用户支付迁移全程零感知、零资损。</p>
+  </header>
+  <main class="slide-main">
+    <table>
+      <thead>
+        <tr><th style="width:14%;">执行阶段</th><th style="width:40%;">核心架构里程碑</th><th style="width:16%;">负责团队</th><th style="width:30%;">董事会放行门禁</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>2027 Q1</strong></td><td>完成亚太与欧洲双活单元基建部署；灰度切流 10% 非核心商户</td><td>基础架构部</td><td>连续 30 天零 P1 故障，P99 ≤ 22ms</td></tr>
+        <tr><td><strong>2027 Q2</strong></td><td>分布式账务内核承接 50% 日常清算流量；完成全量双写比对</td><td>核心账务组</td><td>账务核对差异率 0.000%</td></tr>
+        <tr><td><strong>2027 Q3</strong></td><td>100% 流量切换至多活单元；下线传统商业集中式主机集群</td><td>全局运维中心</td><td>单位基础设施成本下降 ≥ 30%</td></tr>
+        <tr><td><strong>2027 Q4</strong></td><td>通过全球黑五与双十一双峰值实战验证；年度安全合规审计收口</td><td>技术委员会</td><td>全年可用性 ≥ 99.995%</td></tr>
+      </tbody>
+    </table>
+    <section class="gov-grid">
+      <div class="gov-card"><span class="idx">01 / 资金安全底线</span><h2>实时双账务自动对账</h2><p>迁移期间保留新旧双账务并行校验，任何 1 分钱差异在 5 秒内自动触发切流暂停。</p></div>
+      <div class="gov-card"><span class="idx">02 / 预算与 ROI 管控</span><h2>按里程碑分批拨付预算</h2><p>总计 4,800 万元迁移专项资金按四个季度门禁达标情况分批解锁，严控超支。</p></div>
+      <div class="gov-card"><span class="idx">03 / 董事会双月复盘</span><h2>核心四指标红绿灯追踪</h2><p>双月汇报聚焦可用性、P99 延迟、单笔成本与资损率四项硬指标。</p></div>
+    </section>
+  </main>
+  <footer class="slide-footer"><span>模拟数据 · 集团技术委员会与 PMO 办公室 · 2027</span><span>04 / 04</span></footer>
+</div>
+
+
+</body>
+</html>

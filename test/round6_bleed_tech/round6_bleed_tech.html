@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智算云 2027 AI 推理集群效能升级战略 (Round 6 Split-Bleed)</title>
+    
+    <style>
+        body {
+            background-color: #f0f0f0; /* Default background outside slides */
+            padding: 40px 0;           /* Top/bottom padding for the whole page */
+            display: flex;
+            flex-direction: column;
+            align-items: center;       /* Center slides horizontally */
+            gap: 40px;                 /* Gap between slides */
+            margin: 0;
+        }
+        .slide {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Optional: add a shadow to make slides pop */
+            margin: 0 !important;      /* Override individual slide margins */
+        }
+        @media print {
+            body { background: #fff !important; padding: 0 !important; gap: 0 !important; }
+            .slide { box-shadow: none !important; margin: 0 !important; page-break-after: always; }
+        }
+/* Global Boilerplate Injected */
+
+    :root {
+      --border-default: #E2E8F0;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      margin: 0;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      /* background stays on the page so each slide can set its own */
+    }
+
+/* Slide Specific CSS */
+
+/* from: page_01_cover.html (scoped) */
+#slide-auto-1361308368{--primary: #0B1F33;--accent: #005EA2;--accent-light: #38BDF8;--bg-base: #FFFFFF;--bg-surface: #F8FAFC;--table-header: #F1F5F9;--text-main: #1E293B;--text-light: #52637A;--grid-line: #E2E8F0;--data-muted: #94A3B8;--data-neg: #9F1239;--font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;--font-family: var(--font-sans)}
+#slide-auto-1361308368.slide,#slide-auto-1361308368.slide *,#slide-auto-1361308368.slide *::before,#slide-auto-1361308368.slide *::after{box-sizing:border-box}
+#slide-auto-1361308368.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:56px 68px 40px 68px;gap:20px;background:var(--primary);color:#FFFFFF;font-family:var(--font-sans)}
+#slide-auto-1361308368 .cover-bg-svg{position:absolute;right:0;top:0;width:480px;height:720px;pointer-events:none;z-index:0}
+#slide-auto-1361308368 .slide-main,#slide-auto-1361308368 .slide-footer{position:relative;z-index:1}
+#slide-auto-1361308368 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between}
+#slide-auto-1361308368 .cover-hero{padding-top:48px;max-width:860px}
+#slide-auto-1361308368 .cover-accent-rule{width:48px;height:2.5px;background:var(--accent-light);margin-bottom:26px}
+#slide-auto-1361308368.slide.cover h1{font-family:var(--font-serif);font-size:40px;font-weight:700;line-height:1.26;color:#FFFFFF;margin:0 0 20px 0;letter-spacing:-0.015em}
+#slide-auto-1361308368.slide.cover .subtitle{font-size:15px;line-height:1.65;color:rgba(255,255,255,0.76);margin:0;max-width:720px}
+#slide-auto-1361308368 .cover-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding-top:26px;border-top:1px solid rgba(255,255,255,0.16)}
+#slide-auto-1361308368 .cover-kpis>div:not(:first-child){border-left:1px solid rgba(255,255,255,0.14);padding-left:24px}
+#slide-auto-1361308368 .kpi-label{font-size:12px;color:rgba(255,255,255,0.62);font-weight:500;margin-bottom:8px}
+#slide-auto-1361308368 .kpi-label.focal{color:var(--accent-light);font-weight:600}
+#slide-auto-1361308368 .kpi-num{font-size:34px;font-weight:600;font-variant-numeric:tabular-nums;color:#FFFFFF;line-height:1.08;letter-spacing:-0.03em;margin-bottom:6px}
+#slide-auto-1361308368 .kpi-num .unit{font-size:14px;font-weight:400;color:rgba(255,255,255,0.72);margin-left:3px}
+#slide-auto-1361308368 .kpi-note{font-size:12px;color:rgba(255,255,255,0.56)}
+#slide-auto-1361308368 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid rgba(255,255,255,0.12);font-size:12px;color:rgba(255,255,255,0.54)}
+
+/* from: page_02_kpi_white.html (scoped) */
+#slide-auto--1507477512{--primary: #0B1F33;--accent: #005EA2;--accent-light: #38BDF8;--bg-base: #FFFFFF;--bg-surface: #F8FAFC;--table-header: #F1F5F9;--text-main: #1E293B;--text-light: #52637A;--grid-line: #E2E8F0;--data-muted: #94A3B8;--data-neg: #9F1239;--font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;--font-family: var(--font-sans)}
+#slide-auto--1507477512.slide,#slide-auto--1507477512.slide *,#slide-auto--1507477512.slide *::before,#slide-auto--1507477512.slide *::after{box-sizing:border-box}
+#slide-auto--1507477512.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:46px 64px 36px 64px;gap:18px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-sans)}
+#slide-auto--1507477512 .slide-header{flex:0 0 auto;padding-bottom:14px;border-bottom:1px solid var(--grid-line);position:relative}
+#slide-auto--1507477512 .slide-header::after{content:"";position:absolute;left:0;bottom:-1px;width:44px;height:2px;background:var(--accent)}
+#slide-auto--1507477512 h1{font-family:var(--font-serif);font-size:25.5px;font-weight:700;letter-spacing:-0.015em;margin:0 0 6px 0;color:var(--primary);line-height:1.26}
+#slide-auto--1507477512 p.lead{font-size:13.5px;line-height:1.5;color:var(--text-light);margin:0}
+#slide-auto--1507477512 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:18px}
+#slide-auto--1507477512 .kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-bottom:16px;border-bottom:1px solid var(--grid-line)}
+#slide-auto--1507477512 .kpi-cell:not(:first-child){border-left:1px solid var(--grid-line);padding-left:22px}
+#slide-auto--1507477512 .kpi-cell .k-lbl{font-size:12px;font-weight:500;color:var(--text-light);margin-bottom:5px}
+#slide-auto--1507477512 .kpi-cell .kpi-num{font-size:32px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-0.03em;color:var(--primary);line-height:1.08}
+#slide-auto--1507477512 .kpi-cell .kpi-num.focal{color:var(--accent)}
+#slide-auto--1507477512 .kpi-cell .kpi-num .unit{font-size:13px;font-weight:400;color:var(--text-light);margin-left:3px}
+#slide-auto--1507477512 .kpi-cell .k-sub{font-size:12px;color:var(--text-light);margin-top:5px}
+#slide-auto--1507477512 .split-body{flex:1;min-height:0;display:grid;grid-template-columns:1.32fr 0.78fr;gap:44px;align-items:start}
+#slide-auto--1507477512 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px;margin-bottom:12px;border-bottom:1px solid var(--grid-line)}
+#slide-auto--1507477512 .exhibit-head.no-rule{border-bottom:none;padding-bottom:0;margin-bottom:8px}
+#slide-auto--1507477512 .exhibit-title{font-size:14px;font-weight:700;color:var(--primary)}
+#slide-auto--1507477512 .exhibit-unit{font-size:12px;color:var(--text-light)}
+#slide-auto--1507477512 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#slide-auto--1507477512 th{background:var(--table-header);text-align:left;padding:9px 12px;font-size:12.5px;font-weight:600;color:var(--primary);border-top:1.5px solid var(--primary);border-bottom:1px solid var(--primary)}
+#slide-auto--1507477512 td{border-bottom:1px solid var(--grid-line);padding:10px 12px;font-size:12.5px;line-height:1.45;color:var(--text-main)}
+#slide-auto--1507477512 th.num-col,#slide-auto--1507477512 td.num-col{text-align:right}
+#slide-auto--1507477512 tr.total-row td{background:var(--bg-surface);font-weight:700;color:var(--primary);border-top:1px solid var(--primary);border-bottom:1.5px solid var(--primary)}
+#slide-auto--1507477512 p{font-size:13.5px;line-height:1.6;color:var(--text-main);margin:0 0 11px 0}
+#slide-auto--1507477512 strong{color:var(--primary);font-weight:600}
+#slide-auto--1507477512 .takeaway-bar{margin-top:auto;background:var(--bg-surface);border-top:1px solid var(--grid-line);border-bottom:1px solid var(--grid-line);padding:11px 18px;display:flex;align-items:baseline;gap:14px;font-size:13px;line-height:1.5;color:var(--text-main)}
+#slide-auto--1507477512 .takeaway-bar .tag{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:0.04em;padding-right:12px;border-right:1px solid var(--grid-line)}
+#slide-auto--1507477512 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--grid-line);font-size:12px;color:var(--text-light)}
+
+/* from: page_03_bleed_right_dark.html (scoped) */
+#slide-auto--22476753{--primary: #0B1F33;--accent: #005EA2;--accent-light: #38BDF8;--bg-base: #FFFFFF;--bg-surface: #F8FAFC;--table-header: #F1F5F9;--text-main: #1E293B;--text-light: #52637A;--grid-line: #E2E8F0;--data-muted: #94A3B8;--data-neg: #9F1239;--font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;--font-family: var(--font-sans)}
+#slide-auto--22476753.slide,#slide-auto--22476753.slide *,#slide-auto--22476753.slide *::before,#slide-auto--22476753.slide *::after{box-sizing:border-box}
+#slide-auto--22476753.slide{width:1280px;height:720px;overflow:hidden;position:relative;font-family:var(--font-sans);color:var(--text-main)}
+#slide-auto--22476753.slide.split-bleed{padding:0;gap:0;display:grid}
+#slide-auto--22476753.slide.split-bleed.bleed-right{grid-template-columns:1.85fr 1fr}
+#slide-auto--22476753 .bleed-pane-light{background:var(--bg-base);padding:46px 48px 36px 64px;display:flex;flex-direction:column;gap:18px;min-width:0;min-height:0}
+#slide-auto--22476753 .bleed-pane-dark{background:var(--primary);color:#FFFFFF;padding:46px 52px 36px 44px;display:flex;flex-direction:column;gap:18px;min-width:0;min-height:0}
+#slide-auto--22476753 .slide-header{flex:0 0 auto;padding-bottom:14px;border-bottom:1px solid var(--grid-line);position:relative}
+#slide-auto--22476753 .slide-header::after{content:"";position:absolute;left:0;bottom:-1px;width:44px;height:2px;background:var(--accent)}
+#slide-auto--22476753 h1{font-family:var(--font-serif);font-size:24px;font-weight:700;letter-spacing:-0.015em;margin:0 0 6px 0;color:var(--primary);line-height:1.26}
+#slide-auto--22476753 p.lead{font-size:13.5px;line-height:1.5;color:var(--text-light);margin:0}
+#slide-auto--22476753 .pane-body{flex:1;min-height:0;display:flex;flex-direction:column}
+#slide-auto--22476753 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px;margin-bottom:14px;border-bottom:1px solid var(--grid-line)}
+#slide-auto--22476753 .exhibit-title{font-size:14px;font-weight:700;color:var(--primary)}
+#slide-auto--22476753 .exhibit-legend{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--text-light)}
+#slide-auto--22476753 .ref-chip{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:600}
+#slide-auto--22476753 .x-labels{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:10px;text-align:center}
+#slide-auto--22476753 .x-labels div{font-size:12px;line-height:1.38;color:var(--text-main)}
+#slide-auto--22476753 .dark-tag{font-size:12px;font-weight:700;color:var(--accent-light);letter-spacing:0.05em;margin-bottom:8px;display:block}
+#slide-auto--22476753 .dark-hero{padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.16)}
+#slide-auto--22476753 .dark-kpi{font-size:44px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.03em;color:#FFFFFF;line-height:1.05;margin-bottom:6px}
+#slide-auto--22476753 .dark-kpi .unit{font-size:16px;font-weight:400;color:rgba(255,255,255,0.75);margin-left:3px}
+#slide-auto--22476753 .dark-sub{font-size:13px;color:rgba(255,255,255,0.72);line-height:1.5}
+#slide-auto--22476753 .dark-list{flex:1;display:flex;flex-direction:column;gap:18px;padding-top:6px}
+#slide-auto--22476753 .dark-item h2{font-family:var(--font-serif);font-size:16.5px;font-weight:700;color:#FFFFFF;margin:0 0 5px 0}
+#slide-auto--22476753 .dark-item p{font-size:13px;line-height:1.58;color:rgba(255,255,255,0.78);margin:0}
+#slide-auto--22476753 .dark-item .delta{font-size:12px;font-weight:700;color:var(--accent-light);margin-bottom:4px;display:block}
+#slide-auto--22476753 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--grid-line);font-size:12px;color:var(--text-light)}
+#slide-auto--22476753 .bleed-pane-dark .slide-footer{border-top-color:rgba(255,255,255,0.14);color:rgba(255,255,255,0.56);justify-content:flex-end}
+
+/* from: page_04_bleed_left_dark.html (scoped) */
+#slide-auto--837392837{--primary: #0B1F33;--accent: #005EA2;--accent-light: #38BDF8;--bg-base: #FFFFFF;--bg-surface: #F8FAFC;--table-header: #F1F5F9;--text-main: #1E293B;--text-light: #52637A;--grid-line: #E2E8F0;--data-muted: #94A3B8;--data-neg: #9F1239;--font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;--font-family: var(--font-sans)}
+#slide-auto--837392837.slide,#slide-auto--837392837.slide *,#slide-auto--837392837.slide *::before,#slide-auto--837392837.slide *::after{box-sizing:border-box}
+#slide-auto--837392837.slide{width:1280px;height:720px;overflow:hidden;position:relative;font-family:var(--font-sans);color:var(--text-main)}
+#slide-auto--837392837.slide.split-bleed{padding:0;gap:0;display:grid}
+#slide-auto--837392837.slide.split-bleed.bleed-left{grid-template-columns:1fr 1.85fr}
+#slide-auto--837392837 .bleed-pane-dark{background:var(--primary);color:#FFFFFF;padding:46px 44px 36px 56px;display:flex;flex-direction:column;gap:20px;min-width:0;min-height:0}
+#slide-auto--837392837 .bleed-pane-light{background:var(--bg-base);padding:46px 64px 36px 48px;display:flex;flex-direction:column;gap:20px;min-width:0;min-height:0}
+#slide-auto--837392837 .accent-tick{width:40px;height:2.5px;background:var(--accent-light);margin-bottom:18px}
+#slide-auto--837392837 .bleed-pane-dark h1{font-family:var(--font-serif);font-size:27px;font-weight:700;line-height:1.32;color:#FFFFFF;margin:0 0 14px 0;letter-spacing:-0.015em}
+#slide-auto--837392837 .bleed-pane-dark .dark-lead{font-size:13.5px;line-height:1.6;color:rgba(255,255,255,0.74);margin:0}
+#slide-auto--837392837 .dark-kpis{margin-top:auto;display:flex;flex-direction:column;gap:18px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.16)}
+#slide-auto--837392837 .dk-lbl{font-size:12px;color:var(--accent-light);font-weight:600;margin-bottom:4px}
+#slide-auto--837392837 .dk-val{font-size:34px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-0.03em;color:#FFFFFF;line-height:1.08}
+#slide-auto--837392837 .dk-val .unit{font-size:14px;font-weight:400;color:rgba(255,255,255,0.72);margin-left:3px}
+#slide-auto--837392837 .dk-sub{font-size:12px;color:rgba(255,255,255,0.6);margin-top:3px}
+#slide-auto--837392837 .right-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:22px}
+#slide-auto--837392837 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+#slide-auto--837392837 .exhibit-title{font-size:14px;font-weight:700;color:var(--primary)}
+#slide-auto--837392837 .exhibit-unit{font-size:12px;color:var(--text-light)}
+#slide-auto--837392837 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#slide-auto--837392837 th{background:var(--table-header);text-align:left;padding:10px 12px;font-size:12.5px;font-weight:600;color:var(--primary);border-top:1.5px solid var(--primary);border-bottom:1px solid var(--primary)}
+#slide-auto--837392837 td{border-bottom:1px solid var(--grid-line);padding:11px 12px;font-size:12.5px;line-height:1.48;color:var(--text-main)}
+#slide-auto--837392837 th.num-col,#slide-auto--837392837 td.num-col{text-align:right}
+#slide-auto--837392837 tr.total-row td{background:var(--bg-surface);font-weight:700;color:var(--primary);border-top:1px solid var(--primary);border-bottom:1.5px solid var(--primary)}
+#slide-auto--837392837 .arch-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding-top:16px;border-top:1px solid var(--grid-line)}
+#slide-auto--837392837 .arch-item .num{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:0.04em;margin-bottom:5px;display:block}
+#slide-auto--837392837 .arch-item h2{font-family:var(--font-serif);font-size:16.5px;font-weight:700;color:var(--primary);margin:0 0 6px 0}
+#slide-auto--837392837 .arch-item p{font-size:13.5px;line-height:1.6;color:var(--text-main);margin:0}
+#slide-auto--837392837 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--grid-line);font-size:12px;color:var(--text-light)}
+#slide-auto--837392837 .bleed-pane-dark .slide-footer{border-top-color:rgba(255,255,255,0.14);color:rgba(255,255,255,0.56)}
+#slide-auto--837392837 .bleed-pane-light .slide-footer{justify-content:flex-end}
+
+/* from: page_05_bleed_right_tinted.html (scoped) */
+#slide-auto--1709264819{--primary: #0B1F33;--accent: #005EA2;--accent-light: #38BDF8;--bg-base: #FFFFFF;--bg-surface: #F8FAFC;--table-header: #F1F5F9;--text-main: #1E293B;--text-light: #52637A;--grid-line: #E2E8F0;--data-muted: #94A3B8;--data-neg: #9F1239;--font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;--font-family: var(--font-sans)}
+#slide-auto--1709264819.slide,#slide-auto--1709264819.slide *,#slide-auto--1709264819.slide *::before,#slide-auto--1709264819.slide *::after{box-sizing:border-box}
+#slide-auto--1709264819.slide{width:1280px;height:720px;overflow:hidden;position:relative;font-family:var(--font-sans);color:var(--text-main)}
+#slide-auto--1709264819.slide.split-bleed{padding:0;gap:0;display:grid}
+#slide-auto--1709264819.slide.split-bleed.bleed-right{grid-template-columns:1.85fr 1fr}
+#slide-auto--1709264819 .bleed-pane-light{background:var(--bg-base);padding:46px 48px 36px 64px;display:flex;flex-direction:column;gap:18px;min-width:0;min-height:0}
+#slide-auto--1709264819 .bleed-pane-tinted{background:var(--table-header);color:var(--text-main);border-left:1px solid var(--grid-line);padding:46px 52px 36px 44px;display:flex;flex-direction:column;gap:18px;min-width:0;min-height:0}
+#slide-auto--1709264819 .slide-header{flex:0 0 auto;padding-bottom:14px;border-bottom:1px solid var(--grid-line);position:relative}
+#slide-auto--1709264819 .slide-header::after{content:"";position:absolute;left:0;bottom:-1px;width:44px;height:2px;background:var(--accent)}
+#slide-auto--1709264819 h1{font-family:var(--font-serif);font-size:24px;font-weight:700;letter-spacing:-0.015em;margin:0 0 6px 0;color:var(--primary);line-height:1.26}
+#slide-auto--1709264819 p.lead{font-size:13.5px;line-height:1.5;color:var(--text-light);margin:0}
+#slide-auto--1709264819 .pane-body{flex:1;min-height:0;display:flex;flex-direction:column}
+#slide-auto--1709264819 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px;margin-bottom:14px;border-bottom:1px solid var(--grid-line)}
+#slide-auto--1709264819 .exhibit-title{font-size:14px;font-weight:700;color:var(--primary)}
+#slide-auto--1709264819 .exhibit-unit{font-size:12px;color:var(--text-light)}
+#slide-auto--1709264819 .tint-head{padding-bottom:16px;border-bottom:1px solid var(--grid-line)}
+#slide-auto--1709264819 .tint-tag{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:0.05em;display:block;margin-bottom:6px}
+#slide-auto--1709264819 .tint-kpi{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-0.03em;color:var(--primary);line-height:1.05;margin-bottom:6px}
+#slide-auto--1709264819 .tint-kpi .unit{font-size:15px;font-weight:400;color:var(--text-light);margin-left:3px}
+#slide-auto--1709264819 .tint-sub{font-size:13px;color:var(--text-light);line-height:1.5}
+#slide-auto--1709264819 .tint-list{flex:1;display:flex;flex-direction:column;gap:18px;padding-top:4px}
+#slide-auto--1709264819 .tint-item .num{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:0.04em;margin-bottom:4px;display:block}
+#slide-auto--1709264819 .tint-item h2{font-family:var(--font-serif);font-size:16.5px;font-weight:700;color:var(--primary);margin:0 0 5px 0}
+#slide-auto--1709264819 .tint-item p{font-size:13px;line-height:1.58;color:var(--text-main);margin:0}
+#slide-auto--1709264819 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--grid-line);font-size:12px;color:var(--text-light)}
+#slide-auto--1709264819 .bleed-pane-tinted .slide-footer{justify-content:flex-end}
+
+/* from: page_06_roadmap_white.html (scoped) */
+#slide-auto-1362391388{--primary: #0B1F33;--accent: #005EA2;--accent-light: #38BDF8;--bg-base: #FFFFFF;--bg-surface: #F8FAFC;--table-header: #F1F5F9;--text-main: #1E293B;--text-light: #52637A;--grid-line: #E2E8F0;--data-muted: #94A3B8;--data-neg: #9F1239;--font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;--font-family: var(--font-sans)}
+#slide-auto-1362391388.slide,#slide-auto-1362391388.slide *,#slide-auto-1362391388.slide *::before,#slide-auto-1362391388.slide *::after{box-sizing:border-box}
+#slide-auto-1362391388.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:46px 64px 36px 64px;gap:18px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-sans)}
+#slide-auto-1362391388 .slide-header{flex:0 0 auto;padding-bottom:14px;border-bottom:1px solid var(--grid-line);position:relative}
+#slide-auto-1362391388 .slide-header::after{content:"";position:absolute;left:0;bottom:-1px;width:44px;height:2px;background:var(--accent)}
+#slide-auto-1362391388 h1{font-family:var(--font-serif);font-size:25.5px;font-weight:700;letter-spacing:-0.015em;margin:0 0 6px 0;color:var(--primary);line-height:1.26}
+#slide-auto-1362391388 p.lead{font-size:13.5px;line-height:1.5;color:var(--text-light);margin:0}
+#slide-auto-1362391388 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:26px}
+#slide-auto-1362391388 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+#slide-auto-1362391388 .exhibit-title{font-size:14px;font-weight:700;color:var(--primary)}
+#slide-auto-1362391388 .hb-legend{display:flex;gap:18px;align-items:center;font-size:12px;color:var(--text-light)}
+#slide-auto-1362391388 .hb-legend span{display:inline-flex;align-items:center;gap:5px}
+#slide-auto-1362391388 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#slide-auto-1362391388 th{background:var(--table-header);text-align:left;padding:10px 12px;font-size:12.5px;font-weight:600;color:var(--primary);border-top:1.5px solid var(--primary);border-bottom:1px solid var(--primary)}
+#slide-auto-1362391388 td{border-bottom:1px solid var(--grid-line);padding:11px 12px;font-size:12.5px;line-height:1.48;color:var(--text-main);vertical-align:middle}
+#slide-auto-1362391388 tr:last-child td{border-bottom:1.5px solid var(--primary)}
+#slide-auto-1362391388 .hb-cell{display:flex;align-items:center;gap:8px}
+#slide-auto-1362391388 .gov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:38px;padding-top:18px;border-top:1px solid var(--grid-line)}
+#slide-auto-1362391388 .gov-item .num{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:0.05em;margin-bottom:6px;display:block}
+#slide-auto-1362391388 .gov-item h2{font-family:var(--font-serif);font-size:16.5px;font-weight:700;color:var(--primary);margin:0 0 8px 0}
+#slide-auto-1362391388 .gov-item p{font-size:13.5px;line-height:1.6;color:var(--text-main);margin:0}
+#slide-auto-1362391388 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--grid-line);font-size:12px;color:var(--text-light)}
+
+    </style>
+</head>
+<body>
+
+<!-- from: page_01_cover.html -->
+<div id="slide-auto-1361308368" class="slide cover">
+  <svg class="cover-bg-svg" viewBox="0 0 480 720" fill="none">
+    <g stroke="#FFFFFF" stroke-opacity="0.065" stroke-width="1">
+      <line x1="120" y1="0" x2="120" y2="720"></line>
+      <line x1="260" y1="0" x2="260" y2="720"></line>
+      <line x1="400" y1="0" x2="400" y2="720"></line>
+      <line x1="0" y1="180" x2="480" y2="180"></line>
+      <line x1="0" y1="360" x2="480" y2="360"></line>
+      <line x1="0" y1="540" x2="480" y2="540"></line>
+    </g>
+  </svg>
+  <main class="slide-main">
+    <div class="cover-hero">
+      <div class="cover-accent-rule"></div>
+      <h1>异构推理调度叠加液冷能效升级，<br>智算集群单卡毛利率跃升至 46.8%</h1>
+      <p class="subtitle">智算云 2027 年度 AI 基础设施盈利重构规划。通过 Prefill/Decode 分离部署与分时电力协同，打破算力租赁同质化价格战。</p>
+    </div>
+    <div class="cover-kpis">
+      <div>
+        <div class="kpi-label">在运智算集群规模</div>
+        <div class="kpi-num">32,000<span class="unit">卡</span></div>
+        <div class="kpi-note">覆盖华东与华北 4 座核心枢纽</div>
+      </div>
+      <div>
+        <div class="kpi-label focal">目标推理综合毛利率</div>
+        <div class="kpi-num">46.8<span class="unit">%</span></div>
+        <div class="kpi-note">较当前 31.2% 提升 +15.6pp</div>
+      </div>
+      <div>
+        <div class="kpi-label">平均算力有效利用率</div>
+        <div class="kpi-num">74<span class="unit">%</span></div>
+        <div class="kpi-note">较传统静态切分提升 +26pp</div>
+      </div>
+      <div>
+        <div class="kpi-label">液冷机房年均 PUE</div>
+        <div class="kpi-num">1.14</div>
+        <div class="kpi-note">单机柜年省电费 18.4 万元</div>
+      </div>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 智算云基础架构与财务规划部 · 2026 Q4</span>
+    <span>01 / 06</span>
+  </footer>
+</div>
+
+<!-- from: page_02_kpi_white.html -->
+<div id="slide-auto--1507477512" class="slide">
+  <header class="slide-header">
+    <h1>裸金属算力租赁毛利持续承压，按 Token 推理服务成为唯一盈利引擎</h1>
+    <p class="lead">2026 年前三季度四大算力产品线经营复盘。纯卡时出租深陷价格内卷，而托管推理与弹性池毛利率高出 21 个百分点。</p>
+  </header>
+  <main class="slide-main">
+    <section class="kpi-strip">
+      <div class="kpi-cell">
+        <div class="k-lbl">裸金属月租均价跌幅</div>
+        <div class="kpi-num">-28<span class="unit">%</span></div>
+        <div class="k-sub">同比竞争加剧导致溢价归零</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="k-lbl">托管推理服务毛利率</div>
+        <div class="kpi-num focal">44.6<span class="unit">%</span></div>
+        <div class="kpi-sub">显著高于裸金属 21.4pp</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="k-lbl">当前全集群平均利用率</div>
+        <div class="kpi-num">48.2<span class="unit">%</span></div>
+        <div class="kpi-sub">夜间闲置算力损耗严重</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="k-lbl">电费占运营成本比重</div>
+        <div class="kpi-num">31.5<span class="unit">%</span></div>
+        <div class="kpi-sub">风冷老旧机房 PUE 高达 1.48</div>
+      </div>
+    </section>
+    <section class="split-body">
+      <div>
+        <div class="exhibit-head no-rule">
+          <span class="exhibit-title">2026 Q1–Q3 分产品线收入与毛利结构</span>
+          <span class="exhibit-unit">模拟口径 · 单位：亿元</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>算力产品线</th><th class="num-col">营收</th><th class="num-col">同比增速</th><th class="num-col">利用率</th><th class="num-col">毛利率</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>弹性 Token 推理平台</strong></td><td class="num-col"><strong>6.80</strong></td><td class="num-col"><strong>+142%</strong></td><td class="num-col">68%</td><td class="num-col"><strong>44.6%</strong></td></tr>
+            <tr><td>专属训练集群托管</td><td class="num-col">7.40</td><td class="num-col">+28%</td><td class="num-col">59%</td><td class="num-col">32.5%</td></tr>
+            <tr><td>标准裸金属 GPU 租赁</td><td class="num-col">8.90</td><td class="num-col">-9%</td><td class="num-col">41%</td><td class="num-col">23.2%</td></tr>
+            <tr><td>数据存储与网络增值</td><td class="num-col">2.10</td><td class="num-col">+36%</td><td class="num-col">—</td><td class="num-col">58.0%</td></tr>
+            <tr class="total-row"><td>智算业务合计</td><td class="num-col">25.20</td><td class="num-col">+34%</td><td class="num-col">48.2%</td><td class="num-col">31.2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="exhibit-head">
+          <span class="exhibit-title">经营拐点核心洞察</span>
+          <span class="exhibit-unit">商业模式升级</span>
+        </div>
+        <p><strong>算力商品化倒逼软件溢价</strong>：单纯买卡出租已退化为低毛利金融租赁生意，必须通过推理引擎与调度层回收超额利润。</p>
+        <p><strong>削峰填谷蕴含巨大利润</strong>：白天在线推理峰值与夜间离线批处理任务混部，可在零新增 CapEx 下释放 26pp 利用率。</p>
+        <p><strong>能源效率决定长期底线</strong>：新一代千瓦级 GPU 必须全面转向浸没/冷板液冷，否则电费将吞噬三成以上毛利。</p>
+      </div>
+    </section>
+    <div class="takeaway-bar">
+      <span class="tag">战略重心</span>
+      <span>2027 年停止新增纯裸金属转租合同，所有新上线算力 100% 接入统一弹性推理与训推混部调度池。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 智算云财务中心 2026 Q1–Q3 管理会计口径</span>
+    <span>02 / 06</span>
+  </footer>
+</div>
+
+<!-- from: page_03_bleed_right_dark.html -->
+<div id="slide-auto--22476753" class="slide split-bleed bleed-right">
+  <section class="bleed-pane-light">
+    <header class="slide-header">
+      <h1>PD 分离调度与液冷降耗，拉动毛利率 +15.6pp</h1>
+      <p class="lead">2026 至 2027 年集群毛利率桥接。软件调度与算力混部贡献超七成增量。</p>
+    </header>
+    <div class="pane-body">
+      <div class="exhibit-head">
+        <span class="exhibit-title">智算集群综合毛利率跃升路径</span>
+        <div class="exhibit-legend">
+          <span class="ref-chip"><svg width="16" height="4"><line x1="0" y1="2" x2="16" y2="2" stroke="#005EA2" stroke-width="1.5" stroke-dasharray="4,3"></line></svg> 目标线 45.0%</span>
+          <span>单位：% / pp</span>
+        </div>
+      </div>
+      <!-- Scale: 0% to 55%, y=340 is 0%, 1% = 5.6px -->
+      <svg viewBox="0 0 700 356" style="width:100%; height:auto; display:block;">
+        <line x1="16" y1="340" x2="684" y2="340" stroke="#0B1F33" stroke-width="1.3"></line>
+        <line x1="16" y1="228" x2="684" y2="228" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"></line>
+        <line x1="16" y1="116" x2="684" y2="116" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"></line>
+        <!-- 45% target line: 340 - 45*5.6 = 88 -->
+        <line x1="16" y1="88" x2="684" y2="88" stroke="#005EA2" stroke-width="1.2" stroke-dasharray="5,4"></line>
+
+        <!-- Bar 1: 31.2% -> h=174.7, y=165.3 -->
+        <rect x="38" y="165.3" width="66" height="174.7" fill="#0B1F33"></rect>
+        <line x1="104" y1="165.3" x2="152" y2="165.3" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2"></line>
+
+        <!-- Bar 2: PD Separation +6.8pp -> 38.0% -> y=127.2, h=38.1 -->
+        <rect x="152" y="127.2" width="66" height="38.1" fill="#005EA2"></rect>
+        <line x1="218" y1="127.2" x2="266" y2="127.2" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2"></line>
+
+        <!-- Bar 3: Off-Peak Batch Mix +5.4pp -> 43.4% -> y=97.0, h=30.2 -->
+        <rect x="266" y="97.0" width="66" height="30.2" fill="#005EA2"></rect>
+        <line x1="332" y1="97.0" x2="380" y2="97.0" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2"></line>
+
+        <!-- Bar 4: Liquid Cooling PUE +4.9pp -> 48.3% -> y=69.5, h=27.5 -->
+        <rect x="380" y="69.5" width="66" height="27.5" fill="#0086C9"></rect>
+        <line x1="446" y1="69.5" x2="494" y2="69.5" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2"></line>
+
+        <!-- Bar 5: R&D & SLO Reserve -1.5pp -> 46.8% -> y=69.5, h=8.4 -->
+        <rect x="494" y="69.5" width="66" height="8.4" fill="#9F1239"></rect>
+        <line x1="560" y1="77.9" x2="608" y2="77.9" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,2"></line>
+
+        <!-- Bar 6: Target 46.8% -> y=77.9, h=262.1 -->
+        <rect x="608" y="77.9" width="66" height="262.1" fill="#0B1F33"></rect>
+
+        <!-- Labels -->
+        <text x="71" y="154" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0B1F33">31.2%</text>
+        <text x="185" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#005EA2">+6.8pp</text>
+        <text x="299" y="83" text-anchor="middle" font-size="13" font-weight="700" fill="#005EA2">+5.4pp</text>
+        <text x="413" y="58" text-anchor="middle" font-size="13" font-weight="700" fill="#005EA2">+4.9pp</text>
+        <text x="527" y="58" text-anchor="middle" font-size="13" font-weight="600" fill="#9F1239">-1.5pp</text>
+        <text x="641" y="66" text-anchor="middle" font-size="14" font-weight="700" fill="#0B1F33">46.8%</text>
+      </svg>
+      <div class="x-labels">
+        <div>2026 基准<br>综合毛利</div>
+        <div>PD 分离<br>异构调度</div>
+        <div>夜间离线<br>训推混部</div>
+        <div>液冷机房<br>PUE 降耗</div>
+        <div>调度研发<br>冗余拨备</div>
+        <div><strong>2027 目标<br>综合毛利</strong></div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>模拟数据 · 智算云架构组与财务规划部联合测算</span>
+    </footer>
+  </section>
+  <aside class="bleed-pane-dark">
+    <div class="dark-hero">
+      <span class="dark-tag">核心管理结论</span>
+      <div class="dark-kpi">+15.6<span class="unit">pp</span></div>
+      <div class="dark-sub">无需涨价即可释放的毛利净增量，其中 78% 来自纯软件与调度效能提升。</div>
+    </div>
+    <div class="dark-list">
+      <div class="dark-item">
+        <span class="delta">01 / +6.8 pp</span>
+        <h2>Prefill 与 Decode 异构解耦</h2>
+        <p>将算力密集的预填充与显存带宽密集的解码拆至不同型号卡型，单卡有效吞吐提升 1.7 倍。</p>
+      </div>
+      <div class="dark-item">
+        <span class="delta">02 / +5.4 pp</span>
+        <h2>谷电时段离线批处理填充</h2>
+        <p>将模型评估与数据合成任务自动调度至 23:00–07:00 低谷窗，把集群闲置率压缩一半。</p>
+      </div>
+      <div class="dark-item">
+        <span class="delta">03 / +4.9 pp</span>
+        <h2>新建枢纽全量导入冷板液冷</h2>
+        <p>PUE 由 1.48 降至 1.14，配合绿电直购长协，度电综合成本压降 21%。</p>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>03 / 06</span>
+    </footer>
+  </aside>
+</div>
+
+<!-- from: page_04_bleed_left_dark.html -->
+<div id="slide-auto--837392837" class="slide split-bleed bleed-left">
+  <aside class="bleed-pane-dark">
+    <div>
+      <div class="accent-tick"></div>
+      <h1>从单卡静态绑定转向异构解耦架构，单位算力产出翻倍</h1>
+      <p class="dark-lead">传统同构集群让昂贵的旗舰训练卡长时间空转于低算力解码阶段。PD 分离架构按计算密度精准匹配硬件资源。</p>
+    </div>
+    <div class="dark-kpis">
+      <div>
+        <div class="dk-lbl">单卡有效 Token 吞吐</div>
+        <div class="dk-val">1.74<span class="unit">×</span></div>
+        <div class="dk-sub">同等延迟 SLA 下实测提升</div>
+      </div>
+      <div>
+        <div class="dk-lbl">单百万 Token 推理成本</div>
+        <div class="dk-val">-41<span class="unit">%</span></div>
+        <div class="dk-sub">由 14.2 元降至 8.4 元</div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>模拟数据 · 平台系统架构部</span>
+    </footer>
+  </aside>
+  <section class="bleed-pane-light">
+    <div class="right-body">
+      <div>
+        <div class="exhibit-head">
+          <span class="exhibit-title">同构静态部署 vs. PD 分离异构架构核心指标对比</span>
+          <span class="exhibit-unit">70B 级模型 · 线上压测模拟口径</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>评估维度</th><th class="num-col">传统同构部署</th><th class="num-col">PD 分离异构</th><th class="num-col">效能变动</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>首字延迟 (TTFT P95)</td><td class="num-col">680 ms</td><td class="num-col">390 ms</td><td class="num-col"><strong>-42.6%</strong></td></tr>
+            <tr><td>生成速度 (TPOT)</td><td class="num-col">34 ms/tok</td><td class="num-col">22 ms/tok</td><td class="num-col"><strong>-35.3%</strong></td></tr>
+            <tr><td>GPU 算力利用率 (MFU)</td><td class="num-col">24.5%</td><td class="num-col">43.8%</td><td class="num-col"><strong>+19.3 pp</strong></td></tr>
+            <tr><td>显存 KV Cache 命中率</td><td class="num-col">31.0%</td><td class="num-col">78.5%</td><td class="num-col"><strong>+47.5 pp</strong></td></tr>
+            <tr class="total-row"><td>单百万 Token 综合成本</td><td class="num-col">14.2 元</td><td class="num-col">8.4 元</td><td class="num-col">-40.8%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="arch-grid">
+        <div class="arch-item">
+          <span class="num">01 / 预填充池 (Prefill)</span>
+          <h2>高算力卡专注长上下文吞吐</h2>
+          <p>采用高 FLOPS 旗舰卡集中处理万字级 Prompt 编码，通过全局前缀缓存复用高频系统提示词，削减重复计算。</p>
+        </div>
+        <div class="arch-item">
+          <span class="num">02 / 解码池 (Decode)</span>
+          <h2>高带宽高性价比卡承接并发</h2>
+          <p>通过高速 RDMA 网络毫秒级同步 KV Cache，由高显存带宽推理卡承接大批量流式输出，硬件采购成本压降 35%。</p>
+        </div>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>04 / 06</span>
+    </footer>
+  </section>
+</div>
+
+<!-- from: page_05_bleed_right_tinted.html -->
+<div id="slide-auto--1709264819" class="slide split-bleed bleed-right">
+  <section class="bleed-pane-light">
+    <header class="slide-header">
+      <h1>训推混部拉平 24 小时负载曲线，夜间利用率提至 72%</h1>
+      <p class="lead">工作日 24 小时集群 GPU 利用率实测对比。在线业务低谷期由离线批任务无缝接管。</p>
+    </header>
+    <div class="pane-body">
+      <div class="exhibit-head">
+        <span class="exhibit-title">24 小时集群 GPU 算力利用率走势（混部前后对比）</span>
+        <span class="exhibit-unit">单位：% · 工作日均值模拟</span>
+      </div>
+      <!-- Plot: x=46..566 (7 points: 00, 04, 08, 12, 16, 20, 24 -> step=86.6px); y=350 is 0%, y=30 is 100% -> 1% = 3.2px -->
+      <svg viewBox="0 0 700 388" style="width:100%; height:auto; display:block;">
+        <!-- Off-peak night tint bands (00-08 and 22-24) -->
+        <rect x="46" y="30" width="173" height="320" fill="#F8FAFC"></rect>
+        <rect x="522" y="30" width="44" height="320" fill="#F8FAFC"></rect>
+        <text x="132" y="48" text-anchor="middle" font-size="11.5" fill="#94A3B8">夜间谷电混部窗 (00–08 时)</text>
+
+        <!-- Horizontal grid -->
+        <line x1="46" y1="350" x2="570" y2="350" stroke="#0B1F33" stroke-width="1.2"></line>
+        <line x1="46" y1="270" x2="570" y2="270" stroke="#E2E8F0" stroke-width="1"></line>
+        <line x1="46" y1="190" x2="570" y2="190" stroke="#E2E8F0" stroke-width="1"></line>
+        <line x1="46" y1="110" x2="570" y2="110" stroke="#E2E8F0" stroke-width="1"></line>
+
+        <text x="36" y="354" text-anchor="end" font-size="11.5" fill="#52637A">0%</text>
+        <text x="36" y="274" text-anchor="end" font-size="11.5" fill="#52637A">25%</text>
+        <text x="36" y="194" text-anchor="end" font-size="11.5" fill="#52637A">50%</text>
+        <text x="36" y="114" text-anchor="end" font-size="11.5" fill="#52637A">75%</text>
+
+        <!-- After mix:  72(119.6), 70(126), 73(116.4), 78(100.4), 76(106.8), 75(110), 72(119.6) -->
+        <!-- Before mix: 21(282.8), 18(292.4), 46(202.8), 74(113.2), 71(122.8), 58(164.4), 24(273.2) -->
+        <polygon points="46,119.6 132.6,126 219.3,116.4 306,100.4 392.6,106.8 479.3,110 566,119.6 566,273.2 479.3,164.4 392.6,122.8 306,113.2 219.3,202.8 132.6,292.4 46,282.8" fill="#005EA2" fill-opacity="0.08"></polygon>
+
+        <polyline points="46,282.8 132.6,292.4 219.3,202.8 306,113.2 392.6,122.8 479.3,164.4 566,273.2" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4,3"></polyline>
+        <polyline points="46,119.6 132.6,126 219.3,116.4 306,100.4 392.6,106.8 479.3,110 566,119.6" fill="none" stroke="#005EA2" stroke-width="2.5"></polyline>
+
+        <circle cx="566" cy="119.6" r="4" fill="#005EA2"></circle>
+        <circle cx="566" cy="273.2" r="3.5" fill="#94A3B8"></circle>
+
+        <!-- Lift arrow at 04:00 (x=132.6) -->
+        <line x1="132.6" y1="134" x2="132.6" y2="284" stroke="#005EA2" stroke-width="1.2"></line>
+        <rect x="92" y="198" width="82" height="20" fill="#FFFFFF" fill-opacity="0.92"></rect>
+        <text x="133" y="212" text-anchor="middle" font-size="12" font-weight="700" fill="#005EA2">+52 pp 释放</text>
+
+        <!-- Direct end labels -->
+        <text x="578" y="117" font-size="13" font-weight="700" fill="#005EA2">混部后均值 74%</text>
+        <text x="578" y="133" font-size="11.5" fill="#52637A">全天候平稳高载</text>
+
+        <text x="578" y="270" font-size="12.5" font-weight="600" fill="#52637A">混部前均值 48%</text>
+        <text x="578" y="286" font-size="11.5" fill="#94A3B8">夜间潮汐闲置</text>
+
+        <!-- X ticks -->
+        <text x="46" y="374" text-anchor="middle" font-size="12" fill="#52637A">00:00</text>
+        <text x="132.6" y="374" text-anchor="middle" font-size="12" fill="#52637A">04:00</text>
+        <text x="219.3" y="374" text-anchor="middle" font-size="12" fill="#52637A">08:00</text>
+        <text x="306" y="374" text-anchor="middle" font-size="12" fill="#52637A">12:00</text>
+        <text x="392.6" y="374" text-anchor="middle" font-size="12" fill="#52637A">16:00</text>
+        <text x="479.3" y="374" text-anchor="middle" font-size="12" fill="#52637A">20:00</text>
+        <text x="566" y="374" text-anchor="middle" font-size="12" fill="#52637A">24:00</text>
+      </svg>
+    </div>
+    <footer class="slide-footer">
+      <span>模拟数据 · 智算云调度中心 30 日工作日采样均值</span>
+    </footer>
+  </section>
+  <aside class="bleed-pane-tinted">
+    <div class="tint-head">
+      <span class="tint-tag">调度效能锚点</span>
+      <div class="tint-kpi">74.0<span class="unit">%</span></div>
+      <div class="tint-sub">全天候平均利用率目标，等效零资本开支扩容 1.5 万张等效推理卡。</div>
+    </div>
+    <div class="tint-list">
+      <div class="tint-item">
+        <span class="num">01 / 秒级弹性抢占</span>
+        <h2>在线流量零损 SLA 保障</h2>
+        <p>当早高峰在线请求突增时，离线训练与批处理容器在 800 毫秒内完成检查点保存并释放显存。</p>
+      </div>
+      <div class="tint-item">
+        <span class="num">02 / 阶梯折扣定价</span>
+        <h2>谷电批处理 API 变现</h2>
+        <p>面向企业客户推出 24 小时异步 Batch API（5 折阶梯价），将夜间闲置算力转化为纯增量现金流。</p>
+      </div>
+      <div class="tint-item">
+        <span class="num">03 / 算电协同降本</span>
+        <h2>绑定省级谷段电价政策</h2>
+        <p>离线满载时段精准对齐 0.28 元/度低谷电价窗口，进一步放大单卡度电产出比。</p>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>05 / 06</span>
+    </footer>
+  </aside>
+</div>
+
+<!-- from: page_06_roadmap_white.html -->
+<div id="slide-auto-1362391388" class="slide">
+  <header class="slide-header">
+    <h1>12 个月分四阶段完成全集群切流，先拿软件调度红利再扩液冷机房</h1>
+    <p class="lead">围绕“不中断现有客户 SLA”底线推进改造，前两季度优先完成软件栈升级，下半年释放液冷枢纽产能。</p>
+  </header>
+  <main class="slide-main">
+    <section>
+      <div class="exhibit-head">
+        <span class="exhibit-title">2027 年度集群升级里程碑与就绪度</span>
+        <div class="hb-legend">
+          <span><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#005EA2" stroke="#0B1F33" stroke-width="1.2"></circle></svg> 已就绪</span>
+          <span><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#0B1F33" stroke-width="1.2"></circle><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="#005EA2"></path></svg> 推进中</span>
+          <span><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#0B1F33" stroke-width="1.2"></circle></svg> 待启动</span>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th style="width:13%;">时间窗口</th><th style="width:36%;">核心工程交付</th><th style="width:14%;">牵头团队</th><th style="width:12%;">就绪度</th><th style="width:25%;">放行验收门禁</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>2027 Q1</strong></td>
+            <td>华东 1 号万卡池上线 PD 分离调度引擎 V3；发布 5 折夜间 Batch API</td>
+            <td>调度架构组</td>
+            <td><div class="hb-cell"><svg width="15" height="15" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#005EA2" stroke="#0B1F33" stroke-width="1.2"></circle></svg><span>已就绪</span></div></td>
+            <td>单卡吞吐 ≥ 1.6×，TTFT 降 35%</td>
+          </tr>
+          <tr>
+            <td><strong>2027 Q2</strong></td>
+            <td>全网 3.2 万卡完成训推混部接入；上线秒级抢占与自动账单计量</td>
+            <td>云平台与商业</td>
+            <td><div class="hb-cell"><svg width="15" height="15" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#0B1F33" stroke-width="1.2"></circle><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="#005EA2"></path></svg><span>推进中</span></div></td>
+            <td>全天候平均利用率 ≥ 70%</td>
+          </tr>
+          <tr>
+            <td><strong>2027 Q3</strong></td>
+            <td>华北冷板液冷新枢纽一期 8,000 卡投运；签署年度 6 亿度绿电长协</td>
+            <td>基础设施部</td>
+            <td><div class="hb-cell"><svg width="15" height="15" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#0B1F33" stroke-width="1.2"></circle><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="#005EA2"></path></svg><span>推进中</span></div></td>
+            <td>实测运行 PUE ≤ 1.15</td>
+          </tr>
+          <tr>
+            <td><strong>2027 Q4</strong></td>
+            <td>存量裸金属合同到期有序转签 Token 托管；年度单卡毛利复盘</td>
+            <td>销售与财务</td>
+            <td><div class="hb-cell"><svg width="15" height="15" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#0B1F33" stroke-width="1.2"></circle></svg><span>待启动</span></div></td>
+            <td>推理综合毛利率 ≥ 46.5%</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="gov-grid">
+      <div class="gov-item">
+        <span class="num">01 / 稳定性红线</span>
+        <h2>在线推理 99.95% 可用率</h2>
+        <p>混部抢占机制实行熔断保护，若在线业务延迟 P99 连续 3 分钟超阈值，自动暂停离线任务派发。</p>
+      </div>
+      <div class="gov-item">
+        <span class="num">02 / 资本开支纪律</span>
+        <h2>利用率达标才放行扩卡</h2>
+        <p>单个区域枢纽平均利用率连续 60 天超过 72% 后，方触发下一批液冷机柜采购审批，严控闲置折旧。</p>
+      </div>
+      <div class="gov-item">
+        <span class="num">03 / 销售激励重塑</span>
+        <h2>毛利权重提升至 60%</h2>
+        <p>大幅下调低毛利裸金属转租提成，向弹性 Token 平台与行业专属推理集群倾斜佣金系数。</p>
+      </div>
+    </section>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 智算云 PMO 效能升级专项办公室 · 2026 Q4</span>
+    <span>06 / 06</span>
+  </footer>
+</div>
+
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #141923;
+  --accent: #8C1D2C;
+  --accent-light: #B83244;
+  --bg-base: #FFFFFF;
+  --bg-surface: #FAF9F7;
+  --table-header: #F3F1ED;
+  --text-main: #1F242D;
+  --text-light: #5C6470;
+  --grid-line: #E5E1DA;
+  --data-muted: #9CA3AF;
+  --data-neg: #64748B;
+  --font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 46px 64px 36px 64px; gap: 18px;
+  background: var(--bg-base); color: var(--text-main); font-family: var(--font-sans);
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 14px; border-bottom: 1px solid var(--grid-line); position: relative; }
+.slide-header::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 44px; height: 2px; background: var(--accent); }
+h1 { font-family: var(--font-serif); font-size: 25.5px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.26; }
+p.lead { font-size: 13.5px; line-height: 1.5; color: var(--text-light); margin: 0; }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; }
+.bridge-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.48fr 0.78fr; gap: 42px; align-items: stretch; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--grid-line); }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-unit { font-size: 12px; color: var(--text-light); }
+.x-labels { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; text-align: center; }
+.x-labels div { font-size: 12px; line-height: 1.38; color: var(--text-main); }
+.lever-list { display: flex; flex-direction: column; gap: 13px; }
+.lever-item { padding-top: 10px; border-top: 1px solid var(--grid-line); }
+.lever-item:first-child { border-top: none; padding-top: 0; }
+.lever-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+.lever-name { font-size: 13.5px; font-weight: 700; color: var(--primary); }
+.lever-delta { font-size: 14.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); }
+.lever-delta.neg { color: var(--data-neg); }
+.lever-desc { font-size: 13px; line-height: 1.54; color: var(--text-main); margin: 0; }
+.takeaway-bar {
+  margin-top: auto; background: var(--bg-surface); border-top: 1px solid var(--grid-line); border-bottom: 1px solid var(--grid-line);
+  padding: 11px 18px; display: flex; align-items: baseline; gap: 14px;
+  font-size: 13px; line-height: 1.5; color: var(--text-main);
+}
+.takeaway-bar .tag { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; padding-right: 12px; border-right: 1px solid var(--grid-line); }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>0.8 倍保守杠杆叠加前置发行费，扣除信用损耗后净回报达 12.6%</h1>
+    <p class="lead">目标基金从底层资产毛收益率至 LP 净内部收益率（Net IRR）全链路归因。负向信用损失与费用均按压力情景足额计提。</p>
+  </header>
+  <main class="slide-main">
+    <div class="bridge-grid">
+      <section>
+        <div class="exhibit-head">
+          <span class="exhibit-title">目标另类信贷基金收益率归因桥接 (Gross to Net)</span>
+          <span class="exhibit-unit">单位：% / 百分点 (pp) · 模拟测算</span>
+        </div>
+        <!-- Scale: 0% to 17%, y=300 is 0%, 1% = 15.3px -->
+        <svg viewBox="0 0 720 318" style="width:100%; height:auto; display:block;">
+          <!-- Layer 1: Grid & Reference -->
+          <line x1="20" y1="300" x2="700" y2="300" stroke="#141923" stroke-width="1.3"/>
+          <line x1="20" y1="223.5" x2="700" y2="223.5" stroke="#E5E1DA" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="20" y1="147" x2="700" y2="147" stroke="#E5E1DA" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="20" y1="70.5" x2="700" y2="70.5" stroke="#E5E1DA" stroke-width="1" stroke-dasharray="3,3"/>
+          <!-- LP Hurdle 12.0% -> 300 - 12*15.3 = 116.4 -->
+          <line x1="20" y1="116.4" x2="700" y2="116.4" stroke="#8C1D2C" stroke-width="1.1" stroke-dasharray="5,4"/>
+
+          <!-- Layer 2: Bars (slimmer 64px width for editorial poise) -->
+          <!-- Bar 1: Asset Gross Yield 10.8% -> h=165.2, y=134.8 -->
+          <rect x="46" y="134.8" width="64" height="165.2" fill="#141923"/>
+          <line x1="110" y1="134.8" x2="162" y2="134.8" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3,2"/>
+
+          <!-- Bar 2: Upfront OID & Fee +1.1pp -> 11.9% -> y=117.9, h=16.9 -->
+          <rect x="162" y="117.9" width="64" height="16.9" fill="#8C1D2C"/>
+          <line x1="226" y1="117.9" x2="278" y2="117.9" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3,2"/>
+
+          <!-- Bar 3: 0.8x Fund Leverage +2.9pp -> 14.8% -> y=73.6, h=44.3 -->
+          <rect x="278" y="73.6" width="64" height="44.3" fill="#8C1D2C"/>
+          <line x1="342" y1="73.6" x2="394" y2="73.6" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3,2"/>
+
+          <!-- Bar 4: Stress Credit Loss -0.7pp -> 14.1% -> y=73.6, h=10.7 (muted slate --data-neg!) -->
+          <rect x="394" y="73.6" width="64" height="10.7" fill="#64748B"/>
+          <line x1="458" y1="84.3" x2="510" y2="84.3" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3,2"/>
+
+          <!-- Bar 5: Mgmt Fee & Carry -1.5pp -> 12.6% -> y=84.3, h=22.9 (muted slate --data-neg!) -->
+          <rect x="510" y="84.3" width="64" height="22.9" fill="#64748B"/>
+          <line x1="574" y1="107.2" x2="626" y2="107.2" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3,2"/>
+
+          <!-- Bar 6: Net LP IRR 12.6% -> y=107.2, h=192.8 -->
+          <rect x="626" y="107.2" width="64" height="192.8" fill="#141923"/>
+
+          <!-- Layer 3: Crisp Labels on top, zero collision -->
+          <text x="24" y="108" text-anchor="start" font-size="11.5" font-weight="600" fill="#8C1D2C">LP 目标门槛 12.0%</text>
+          <text x="78" y="126" text-anchor="middle" font-size="13.5" font-weight="700" fill="#141923">10.8%</text>
+          <text x="194" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#8C1D2C">+1.1pp</text>
+          <text x="310" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#8C1D2C">+2.9pp</text>
+          <text x="426" y="64" text-anchor="middle" font-size="13" font-weight="600" fill="#64748B">-0.7pp</text>
+          <text x="542" y="75" text-anchor="middle" font-size="13" font-weight="600" fill="#64748B">-1.5pp</text>
+          <text x="658" y="97" text-anchor="middle" font-size="14" font-weight="700" fill="#141923">12.6%</text>
+        </svg>
+        <div class="x-labels">
+          <div>底层直贷<br>毛收益率</div>
+          <div>发行折价<br>与前置费</div>
+          <div>0.8 倍基金<br>审慎杠杆</div>
+          <div>压力情景<br>信用损失</div>
+          <div>管理费与<br>超额分成</div>
+          <div><strong>目标 LP<br>净 IRR</strong></div>
+        </div>
+      </section>
+      <section>
+        <div class="exhibit-head">
+          <span class="exhibit-title">收益与风控归因说明</span>
+          <span class="exhibit-unit">保守口径</span>
+        </div>
+        <div class="lever-list">
+          <div class="lever-item">
+            <div class="lever-head"><span class="lever-name">1. 审慎基金级融资杠杆</span><span class="lever-delta">+2.9 pp</span></div>
+            <p class="lever-desc">仅采用 0.8 倍无追索权循环信贷额度，融资成本锁定基准 +175 bps，严禁高杠杆错配。</p>
+          </div>
+          <div class="lever-item">
+            <div class="lever-head"><span class="lever-name">2. 原始发行折价 (OID)</span><span class="lever-delta">+1.1 pp</span></div>
+            <p class="lever-desc">机构直投平均收取 2.5%–3.0% 一次性发行费，按 3 年实际平均存续期摊销增厚组合收益。</p>
+          </div>
+          <div class="lever-item">
+            <div class="lever-head"><span class="lever-name">3. 压力情景违约拨备</span><span class="lever-delta neg">-0.7 pp</span></div>
+            <p class="lever-desc">按历史违约率 2.5 倍（2.8%）与 75% 第一顺位回收率测算，充分覆盖宏观下行尾部风险。</p>
+          </div>
+          <div class="lever-item">
+            <div class="lever-head"><span class="lever-name">4. 透明费率结构</span><span class="lever-delta neg">-1.5 pp</span></div>
+            <p class="lever-desc">管理费按实际已投规模计提（1.0%），业绩报酬门槛收益锁定 7.0%，高度对齐 LP 利益。</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="takeaway-bar">
+      <span class="tag">风控韧性</span>
+      <span>即便违约率攀升至 2008 年危机水平（4.5%），叠加第一顺位抵押处置回收，基金仍可守住 10.8% 以上正收益。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 恒信产品结构与风险管理部压力测试模型</span>
+    <span>04 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

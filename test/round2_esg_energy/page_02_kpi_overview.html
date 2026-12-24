@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #0F291E;
+  --accent: #059669;
+  --accent-light: #10B981;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F6F9F7;
+  --table-header: #ECF3EF;
+  --text-main: #1C2B24;
+  --text-light: #52665C;
+  --grid-line: #DCE6E0;
+  --data-muted: #94A89E;
+  --data-neg: #B91C1C;
+  --font-serif: "Georgia", "Songti SC", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 44px 56px 34px 56px; gap: 16px;
+  background: var(--bg-base); color: var(--text-main); font-family: var(--font-sans);
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 12px; border-bottom: 1px solid var(--grid-line); }
+h1 { font-family: var(--font-serif); font-size: 25px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.25; }
+p.lead { font-size: 13.5px; line-height: 1.48; color: var(--text-light); margin: 0; }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 18px; }
+.kpi-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;
+  padding-bottom: 16px; border-bottom: 1px solid var(--grid-line);
+}
+.kpi-cell .k-lbl { font-size: 12px; font-weight: 600; color: var(--text-light); margin-bottom: 4px; }
+.kpi-cell .kpi-num { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; color: var(--primary); line-height: 1.1; }
+.kpi-cell .kpi-num.accent { color: var(--accent); }
+.kpi-cell .kpi-num .unit { font-size: 13px; font-weight: 600; margin-left: 2px; }
+.kpi-cell .k-sub { font-size: 12px; color: var(--text-light); margin-top: 4px; }
+.split-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 38px; align-items: start; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 7px; margin-bottom: 10px; border-bottom: 1.5px solid var(--primary); }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-unit { font-size: 12px; color: var(--text-light); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { background: var(--table-header); text-align: left; padding: 8px 11px; font-size: 12.5px; font-weight: 700; color: var(--primary); border-bottom: 2px solid var(--primary); }
+td { border-bottom: 1px solid var(--grid-line); padding: 9px 11px; font-size: 12.5px; line-height: 1.4; color: var(--text-main); }
+th.num-col, td.num-col { text-align: right; }
+tr.total-row td { background: var(--bg-surface); font-weight: 700; color: var(--primary); border-top: 1.5px solid var(--primary); border-bottom: 1.5px solid var(--primary); }
+p { font-size: 13.5px; line-height: 1.56; color: var(--text-main); margin: 0 0 11px 0; }
+strong { color: var(--primary); font-weight: 700; }
+.takeaway-bar {
+  margin-top: auto; background: var(--bg-surface); border-top: 2px solid var(--primary);
+  padding: 11px 16px; display: flex; align-items: baseline; gap: 14px;
+  font-size: 13px; line-height: 1.48; color: var(--text-main);
+}
+.takeaway-bar .tag { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>单一容量租赁模式已触顶，现货市场套利贡献 62% 的盈利弹性</h1>
+    <p class="lead">2025–2026 年已投运 1.2 GWh 电站收益复盘。仅靠容量租赁已无法覆盖融资成本，交易型收益成为分水岭。</p>
+  </header>
+  <main class="slide-main">
+    <section class="kpi-strip">
+      <div class="kpi-cell">
+        <div class="k-lbl">在运电站平均等效利用</div>
+        <div class="kpi-num">312<span class="unit">次/年</span></div>
+        <div class="k-sub">距设计上限仍有 +38% 空间</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="k-lbl">容量租赁均价跌幅</div>
+        <div class="kpi-num">-24<span class="unit">%</span></div>
+        <div class="k-sub">由 320 降至 243 元/kW·年</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="k-lbl">峰谷价差平均捕捉率</div>
+        <div class="kpi-num accent">78.5<span class="unit">%</span></div>
+        <div class="k-sub">AI 策略较人工调度高 +19pp</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="k-lbl">现货套利贡献占比</div>
+        <div class="kpi-num accent">62<span class="unit">%</span></div>
+        <div class="k-sub">取代租赁成为第一收入来源</div>
+      </div>
+    </section>
+    <section class="split-body">
+      <div>
+        <div class="exhibit-head">
+          <span class="exhibit-title">200MW/400MWh 标杆电站年度收益结构对比</span>
+          <span class="exhibit-unit">模拟口径 · 单位：万元/年</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>收益项</th><th class="num-col">传统租赁型</th><th class="num-col">现货交易型</th><th class="num-col">年度增量</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>容量租赁与容量补偿</td><td class="num-col">4,860</td><td class="num-col">3,920</td><td class="num-col">-940</td></tr>
+            <tr><td>电力现货峰谷套利</td><td class="num-col">2,140</td><td class="num-col">8,460</td><td class="num-col">+6,320</td></tr>
+            <tr><td>一次调频与辅助服务</td><td class="num-col">980</td><td class="num-col">1,450</td><td class="num-col">+470</td></tr>
+            <tr><td>运维与充放电损耗</td><td class="num-col">-1,820</td><td class="num-col">-2,310</td><td class="num-col">-490</td></tr>
+            <tr class="total-row"><td>电站年度 EBITDA</td><td class="num-col">6,160</td><td class="num-col">11,520</td><td class="num-col">+5,360</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="exhibit-head">
+          <span class="exhibit-title">核心经营诊断</span>
+          <span class="exhibit-unit">商业模式拐点</span>
+        </div>
+        <p><strong>租赁市场陷入价格内卷</strong>：新能源配储指标松动叠加民营资本涌入，纯租赁项目资本金 IRR 已跌破 6% 门槛。</p>
+        <p><strong>交易能力直接决定资产估值</strong>：在广东、山东与山西现货市场，高准确率电价预测可把日均套利价差放大至 0.58 元/kWh。</p>
+        <p><strong>资产配置逻辑必须重写</strong>：新建项目严禁按“保底租赁”立项，必须优先卡位现货价差波动大、网架阻塞明显的节点。</p>
+      </div>
+    </section>
+    <div class="takeaway-bar">
+      <span class="tag">战略判断</span>
+      <span>独立储能已从“类基建固定收益资产”演进为“电力市场交易型资产”，2027 年起所有新立项必须以现货交易能力为第一评估准绳。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 集团能源战略与投委会评估口径 · 2026 Q4</span>
+    <span>02 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

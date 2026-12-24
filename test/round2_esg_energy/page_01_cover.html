@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #0F291E;
+  --accent: #059669;
+  --accent-light: #10B981;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F6F9F7;
+  --table-header: #ECF3EF;
+  --text-main: #1C2B24;
+  --text-light: #52665C;
+  --grid-line: #DCE6E0;
+  --data-muted: #94A89E;
+  --data-neg: #B91C1C;
+  --font-serif: "Georgia", "Songti SC", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 56px 68px 40px 68px; gap: 20px;
+  background: var(--primary); color: #FFFFFF; font-family: var(--font-sans);
+}
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.cover-hero { padding-top: 28px; }
+.cover-accent-rule { width: 56px; height: 4px; background: var(--accent-light); margin-bottom: 24px; }
+.slide.cover h1 {
+  font-family: var(--font-serif); font-size: 40px; font-weight: 700; line-height: 1.24;
+  color: #FFFFFF; margin: 0 0 18px 0; max-width: 960px; letter-spacing: -0.01em;
+}
+.slide.cover .subtitle {
+  font-size: 15.5px; line-height: 1.6; color: rgba(255,255,255,0.78); margin: 0; max-width: 800px;
+}
+.cover-kpis {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px;
+  padding-top: 26px; border-top: 1px solid rgba(255,255,255,0.2);
+}
+.kpi-label { font-size: 12.5px; color: var(--accent-light); font-weight: 600; margin-bottom: 8px; }
+.kpi-num {
+  font-family: var(--font-sans); font-variant-numeric: tabular-nums;
+  font-size: 34px; font-weight: 800; color: #FFFFFF; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 6px;
+}
+.kpi-num .unit { font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.85); margin-left: 2px; }
+.kpi-note { font-size: 12px; color: rgba(255,255,255,0.68); }
+.slide-footer {
+  flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center;
+  padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.14);
+  font-size: 12px; color: rgba(255,255,255,0.6);
+}
+</style>
+</head>
+<body>
+<div class="slide cover">
+  <main class="slide-main">
+    <div class="cover-hero">
+      <div class="cover-accent-rule"></div>
+      <h1>系统集成降本与现货套利双轨并行，电网侧储能项目资本金 IRR 可跃升至 11.4%</h1>
+      <p class="subtitle">远景绿储 2026–2028 年电网侧独立储能投资与运营重构方案。通过标准化构网型集成与 AI 现货竞价，突破当前 5.8% 的行业回报瓶颈。</p>
+    </div>
+    <div class="cover-kpis">
+      <div>
+        <div class="kpi-label">规划并网装机规模</div>
+        <div class="kpi-num">4.8<span class="unit">GWh</span></div>
+        <div class="kpi-note">覆盖华东、华南与西北 6 省</div>
+      </div>
+      <div>
+        <div class="kpi-label">目标单位 EPC 造价</div>
+        <div class="kpi-num">0.68<span class="unit">元/Wh</span></div>
+        <div class="kpi-note">较 2025 基准下降 -22%</div>
+      </div>
+      <div>
+        <div class="kpi-label">重构后资本金 IRR</div>
+        <div class="kpi-num">11.4<span class="unit">%</span></div>
+        <div class="kpi-note">较基准提升 +5.6 个百分点</div>
+      </div>
+      <div>
+        <div class="kpi-label">全生命周期度电成本</div>
+        <div class="kpi-num">0.29<span class="unit">元/kWh</span></div>
+        <div class="kpi-note">具备跨省现货稳定套利空间</div>
+      </div>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 集团能源战略与投委会评估口径 · 2026 Q4</span>
+    <span>01 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

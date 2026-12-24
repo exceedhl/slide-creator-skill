@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+:root {
+  --bg-base: #FFFFFF; --bg-surface: #EFF3F0; --text-main: #172F27; --text-light: #556357;
+  --primary: #164B39; --green: #297254; --teal: #42827F; --accent: #B24520; --rust: #8E361E;
+  --grid-line: #CAD8D2; --peach: #F4D9BF; --amber: #EFB080; --copper: #DE8758;
+  --font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --serif: "KingHwaOldSong", "KingHwa_OldSong", "京華老宋体", "京華老宋體", "Noto Serif SC", "Songti SC", SimSun, serif;
+  --mono: Menlo, Consolas, "Liberation Mono", monospace;
+}
+.slide, .slide * { box-sizing: border-box; }
+.slide { width: 1280px; height: 720px; position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 40px 56px 28px; gap: 20px; font-family: var(--font-family); color: var(--text-main); background: var(--bg-base); }
+.slide-header { flex: none; height: 84px; text-align: left; }
+h1 { margin: 0; font: 400 40px/1.2 var(--serif); }
+.slide-header p { margin: 8px 0 0; color: var(--text-light); font-size: 19px; line-height: 1.35; }
+.slide-main { flex: 1; min-height: 0; position: relative; }
+.slide-main svg { display: block; width: 100%; height: 100%; }
+.label { position: absolute; white-space: nowrap; line-height: 1.25; }
+.panel-title { font-family: "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 700; }
+.knockout { background: var(--bg-base); padding: 1px 4px; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.slide-footer { flex: none; height: 34px; display: flex; justify-content: space-between; border-top: 1px dotted var(--teal); padding-top: 10px; color: var(--text-light); font-size: 15px; line-height: 20px; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>入夜后，仓储港区和旧城还在发热</h1>
+    <p>21:00 地表温度快照（模拟数据）。六个城区按实际东西向布局绘制，网点越密表示地表蓄热越高。</p>
+  </header>
+  <main class="slide-main">
+    <svg viewBox="0 0 1168 488" aria-hidden="true">
+      <defs>
+        <pattern id="uh1-light" width="4" height="4" patternUnits="userSpaceOnUse"><path fill="var(--teal)" shape-rendering="crispEdges" d="M0 0h1v1H0z"/></pattern>
+        <pattern id="uh1-mid" width="4" height="4" patternUnits="userSpaceOnUse"><path fill="var(--primary)" shape-rendering="crispEdges" d="M0 0h1v1H0zM2 0h1v1H2zM0 2h1v1H0zM2 2h1v1H2z"/></pattern>
+        <pattern id="uh1-warm" width="4" height="4" patternUnits="userSpaceOnUse"><path fill="var(--copper)" shape-rendering="crispEdges" d="M0 0h1v1H0zM2 0h1v1H2zM0 2h1v1H0zM2 2h1v1H2z"/></pattern>
+        <pattern id="uh1-hot" width="4" height="4" patternUnits="userSpaceOnUse"><path fill="var(--accent)" shape-rendering="crispEdges" d="M0 0h1v1H0zM2 0h1v1H2zM1 1h1v1H1zM0 2h1v1H0zM2 2h1v1H2zM1 3h1v1H1z"/></pattern>
+      </defs>
+      <!-- West River corridor -->
+      <path d="M44 48 C62 150, 74 280, 62 430" fill="none" stroke="var(--teal)" stroke-width="14" stroke-linecap="butt"/>
+      <path d="M44 48 C62 150, 74 280, 62 430" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="6 8"/>
+      <!-- Prevailing cool river breeze arrows -->
+      <g stroke="var(--teal)" stroke-width="1.5" fill="none">
+        <line x1="84" y1="126" x2="122" y2="126"/><polyline points="115,121 122,126 115,131"/>
+        <line x1="90" y1="312" x2="128" y2="312"/><polyline points="121,307 128,312 121,317"/>
+      </g>
+
+      <!-- 6 clean non-overlapping urban blocks (3 cols x 2 rows) -->
+      <!-- Col 1: West (Cool) -->
+      <polygon points="134,56 322,48 332,228 144,238" fill="url(#uh1-light)" stroke="var(--primary)" stroke-width="1.4"/>
+      <polygon points="146,256 334,246 344,432 156,442" fill="url(#uh1-light)" stroke="var(--primary)" stroke-width="1.4"/>
+      <!-- Col 2: Central (Mid & Warm) -->
+      <polygon points="342,48 548,54 542,234 352,228" fill="url(#uh1-mid)" stroke="var(--primary)" stroke-width="1.4"/>
+      <polygon points="354,246 544,252 538,434 364,432" fill="url(#uh1-warm)" stroke="var(--rust)" stroke-width="1.4"/>
+      <!-- Col 3: East (Hot) -->
+      <polygon points="564,54 786,44 794,236 558,234" fill="url(#uh1-hot)" stroke="var(--accent)" stroke-width="1.6"/>
+      <polygon points="560,252 796,252 806,434 554,434" fill="url(#uh1-hot)" stroke="var(--accent)" stroke-width="1.8"/>
+
+      <!-- Thermal sensor pins -->
+      <g fill="var(--primary)"><circle cx="232" cy="144" r="4"/><circle cx="244" cy="346" r="4"/><circle cx="446" cy="142" r="4"/></g>
+      <g fill="var(--accent)"><circle cx="448" cy="342" r="4"/><circle cx="676" cy="142" r="4"/><circle cx="680" cy="346" r="5"/></g>
+
+      <!-- Transect dashed reference line connecting West->East -->
+      <line x1="134" y1="242" x2="806" y2="242" stroke="var(--text-light)" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+      <!-- Right Readout Table divider lines -->
+      <line x1="846" y1="78" x2="1156" y2="78" stroke="var(--primary)" stroke-width="1.4"/>
+      <line x1="846" y1="114" x2="1156" y2="114" stroke="var(--grid-line)" stroke-dasharray="1 4"/>
+      <line x1="846" y1="150" x2="1156" y2="150" stroke="var(--grid-line)" stroke-dasharray="1 4"/>
+      <line x1="846" y1="186" x2="1156" y2="186" stroke="var(--grid-line)" stroke-dasharray="1 4"/>
+      <line x1="846" y1="222" x2="1156" y2="222" stroke="var(--grid-line)" stroke-dasharray="1 4"/>
+      <line x1="846" y1="258" x2="1156" y2="258" stroke="var(--grid-line)" stroke-dasharray="1 4"/>
+      <line x1="846" y1="294" x2="1156" y2="294" stroke="var(--teal)" stroke-dasharray="2 3"/>
+
+      <!-- Halftone Legend Swatches -->
+      <rect x="846" y="324" width="28" height="16" fill="url(#uh1-light)" stroke="var(--primary)" stroke-width="1"/>
+      <rect x="846" y="352" width="28" height="16" fill="url(#uh1-mid)" stroke="var(--primary)" stroke-width="1"/>
+      <rect x="846" y="380" width="28" height="16" fill="url(#uh1-warm)" stroke="var(--rust)" stroke-width="1"/>
+      <rect x="846" y="408" width="28" height="16" fill="url(#uh1-hot)" stroke="var(--accent)" stroke-width="1"/>
+    </svg>
+
+    <!-- Map Labels -->
+    <span class="label" style="left:16px;top:446px;font-size:15px;color:var(--teal);font-weight:600;">西河廊道</span>
+    <span class="label" style="left:82px;top:98px;font-size:13px;color:var(--teal);">夜风 →</span>
+    <span class="label knockout" style="left:158px;top:76px;font-size:17px;font-weight:700;">河畔公园</span>
+    <span class="label knockout num" style="left:158px;top:106px;font-size:22px;font-weight:700;color:var(--primary);">24.1°C</span>
+    <span class="label knockout" style="left:170px;top:276px;font-size:17px;font-weight:700;">林荫社区</span>
+    <span class="label knockout num" style="left:170px;top:306px;font-size:22px;font-weight:700;color:var(--primary);">25.4°C</span>
+    <span class="label knockout" style="left:368px;top:74px;font-size:17px;font-weight:700;">大学城</span>
+    <span class="label knockout num" style="left:368px;top:104px;font-size:22px;font-weight:700;color:var(--primary);">26.8°C</span>
+    <span class="label knockout" style="left:374px;top:272px;font-size:17px;font-weight:700;">地铁新城</span>
+    <span class="label knockout num" style="left:374px;top:302px;font-size:22px;font-weight:700;color:var(--rust);">29.1°C</span>
+    <span class="label knockout" style="left:584px;top:74px;font-size:17px;font-weight:700;color:var(--accent);">旧城街巷</span>
+    <span class="label knockout num" style="left:584px;top:104px;font-size:22px;font-weight:700;color:var(--accent);">31.6°C</span>
+    <span class="label knockout" style="left:582px;top:274px;font-size:17px;font-weight:700;color:var(--accent);">仓储港区</span>
+    <span class="label knockout num" style="left:582px;top:304px;font-size:23px;font-weight:700;color:var(--accent);">32.9°C</span>
+    <span class="label knockout" style="left:412px;top:454px;font-size:14px;color:var(--text-light);">西 → 东 东西剖面观测轴（6 站同步测温）</span>
+
+    <!-- Right Structured Readout Table -->
+    <span class="label panel-title" style="left:846px;top:22px;font-size:21px;color:var(--primary);">21:00 读数排序</span>
+    <span class="label" style="left:846px;top:52px;font-size:14px;color:var(--text-light);">全市均值 28.3°C · 较公园温差</span>
+
+    <span class="label" style="left:846px;top:86px;font-size:15px;font-weight:700;color:var(--accent);">仓储港区</span>
+    <span class="label num" style="left:996px;top:86px;font-size:16px;font-weight:700;color:var(--accent);">32.9°C</span>
+    <span class="label num" style="left:1084px;top:86px;font-size:15px;font-weight:700;color:var(--accent);">+8.8</span>
+
+    <span class="label" style="left:846px;top:122px;font-size:15px;font-weight:600;color:var(--accent);">旧城街巷</span>
+    <span class="label num" style="left:996px;top:122px;font-size:16px;font-weight:600;color:var(--accent);">31.6°C</span>
+    <span class="label num" style="left:1084px;top:122px;font-size:15px;color:var(--accent);">+7.5</span>
+
+    <span class="label" style="left:846px;top:158px;font-size:15px;">地铁新城</span>
+    <span class="label num" style="left:996px;top:158px;font-size:16px;color:var(--rust);">29.1°C</span>
+    <span class="label num" style="left:1084px;top:158px;font-size:15px;color:var(--text-light);">+5.0</span>
+
+    <span class="label" style="left:846px;top:194px;font-size:15px;">大学城</span>
+    <span class="label num" style="left:996px;top:194px;font-size:16px;">26.8°C</span>
+    <span class="label num" style="left:1084px;top:194px;font-size:15px;color:var(--text-light);">+2.7</span>
+
+    <span class="label" style="left:846px;top:230px;font-size:15px;">林荫社区</span>
+    <span class="label num" style="left:996px;top:230px;font-size:16px;">25.4°C</span>
+    <span class="label num" style="left:1084px;top:230px;font-size:15px;color:var(--text-light);">+1.3</span>
+
+    <span class="label" style="left:846px;top:266px;font-size:15px;color:var(--primary);">河畔公园（基准）</span>
+    <span class="label num" style="left:996px;top:266px;font-size:16px;color:var(--primary);">24.1°C</span>
+    <span class="label num" style="left:1084px;top:266px;font-size:15px;color:var(--text-light);">0.0</span>
+
+    <!-- Legend Text -->
+    <span class="label num" style="left:886px;top:324px;font-size:14px;color:var(--text-light);">24.0–25.9°C · 疏点（凉爽）</span>
+    <span class="label num" style="left:886px;top:352px;font-size:14px;color:var(--text-light);">26.0–28.9°C · 中点（温和）</span>
+    <span class="label num" style="left:886px;top:380px;font-size:14px;color:var(--rust);">29.0–30.9°C · 暖点（偏热）</span>
+    <span class="label num" style="left:886px;top:408px;font-size:14px;font-weight:700;color:var(--accent);">31.0°C 以上 · 热点（强蓄热）</span>
+    <span class="label" style="left:846px;top:446px;font-size:14px;color:var(--text-main);">西河夜风在大学城以东被高密建筑阻断。</span>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 虚构城市六城区 21:00 地表温度同步观测，单位 °C。</span>
+    <span class="num">01 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

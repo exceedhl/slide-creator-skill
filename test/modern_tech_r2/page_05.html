@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kestrel Workspace 3.0 · SLA</title>
+  <style>
+    :root {
+      --primary: #1D1D1F;
+      --accent: #0071E3;
+      --accent-light: #2997FF;
+      --accent-soft: rgba(0, 113, 227, 0.08);
+      --bg-base: #F5F5F7;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #ECEEF2;
+      --text-main: #3A3A3C;
+      --text-light: #6E6E73;
+      --border: rgba(0, 0, 0, 0.08);
+      --specular: rgba(255, 255, 255, 0.9);
+      --grid-line: rgba(0, 0, 0, 0.07);
+      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 12px 28px -12px rgba(0, 0, 0, 0.07);
+      --data-pos: #059669;
+      --data-neg: #DC2626;
+      --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      background: var(--bg-base); color: var(--text-main);
+      font-family: var(--font-family);
+      padding: 46px 56px 34px; gap: 18px;
+    }
+    .slide-header, .slide-footer { flex: 0 0 auto; position: relative; z-index: 1; }
+    .slide-main { flex: 1; min-height: 0; position: relative; z-index: 1; display: flex; flex-direction: column; gap: 18px; }
+    h1 {
+      margin: 0; font-size: 30px; font-weight: 600;
+      letter-spacing: -0.025em; line-height: 1.18; color: var(--primary);
+    }
+    h1 .muted { color: var(--text-light); font-weight: 500; }
+    .lead { margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--text-light); }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--text-light);
+    }
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+      padding-bottom: 16px; border-bottom: 1px solid var(--grid-line);
+    }
+    .kpi-strip > div:not(:first-child) {
+      border-left: 1px solid var(--grid-line); padding-left: 22px;
+    }
+    .kpi-label { font-size: 12.5px; font-weight: 600; color: var(--text-light); }
+    .kpi-num {
+      margin-top: 8px; font-variant-numeric: tabular-nums; font-weight: 600;
+      letter-spacing: -0.035em; line-height: 1.02; color: var(--primary); font-size: 36px;
+    }
+    .kpi-num.focus { color: var(--accent); }
+    .kpi-num span { font-size: 15px; font-weight: 500; color: var(--text-light); margin-left: 3px; }
+    .kpi-note { margin-top: 6px; font-size: 12.5px; color: var(--text-light); }
+    .surface-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      padding: 18px 24px;
+      flex: 1; min-height: 0;
+      display: flex; flex-direction: column;
+    }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th {
+      text-align: left; padding: 10px 14px; font-size: 12.5px; font-weight: 600;
+      color: var(--text-light); border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 14px; font-size: 13.5px; line-height: 1.45; color: var(--text-main);
+      border-bottom: 1px solid var(--grid-line);
+    }
+    tr:last-child td { border-bottom: none; }
+    th.num, td.num { text-align: right; font-family: var(--font-mono); }
+    th.status-col, td.status-col { padding-left: 24px; }
+    tr.highlight td { color: var(--primary); font-weight: 600; background: var(--accent-soft); }
+    tr.highlight td .status-pos { color: var(--data-pos); }
+    .status-badge { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; font-size: 13px; font-weight: 500; }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; flex: 0 0 auto; }
+    .status-dot.pos { background: var(--data-pos); }
+    .status-pos { color: var(--data-pos); }
+    .takeaway { margin: 14px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--text-main); }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <header class="slide-header">
+      <h1>SLA 全面达标，<span class="muted">发布门禁可以关闭</span></h1>
+      <p class="lead">面向企业租户的可用性、延迟、恢复与持久性口径。下表为发布前冻结样本。</p>
+    </header>
+    <main class="slide-main">
+      <div class="kpi-strip">
+        <div>
+          <div class="kpi-label">可用性</div>
+          <div class="kpi-num">99.99<span>%</span></div>
+          <div class="kpi-note">滚动 30 天 · 示意</div>
+        </div>
+        <div>
+          <div class="kpi-label">P99 交互延迟</div>
+          <div class="kpi-num focus">18<span>ms</span></div>
+          <div class="kpi-note">目标 ≤ 25 ms</div>
+        </div>
+        <div>
+          <div class="kpi-label">索引吞吐提升</div>
+          <div class="kpi-num">4.2<span>×</span></div>
+          <div class="kpi-note">相对 2.4 基线</div>
+        </div>
+        <div>
+          <div class="kpi-label">离线可工作窗口</div>
+          <div class="kpi-num">72<span>h</span></div>
+          <div class="kpi-note">本地索引完整可用</div>
+        </div>
+      </div>
+      <section class="surface-panel">
+        <table>
+          <thead>
+            <tr>
+              <th>服务项</th>
+              <th>口径</th>
+              <th class="num">目标</th>
+              <th class="num">实测</th>
+              <th class="status-col">状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight">
+              <td>交互响应 P99</td>
+              <td>桌面端编辑与检索</td>
+              <td class="num">≤ 25 ms</td>
+              <td class="num">18 ms</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>达标</span></td>
+            </tr>
+            <tr>
+              <td>同步收敛</td>
+              <td>弱网重连后增量合并</td>
+              <td class="num">≤ 800 ms</td>
+              <td class="num">540 ms</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>达标</span></td>
+            </tr>
+            <tr>
+              <td>月度可用性</td>
+              <td>控制面与同步入口</td>
+              <td class="num">99.95%</td>
+              <td class="num">99.99%</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>达标</span></td>
+            </tr>
+            <tr>
+              <td>恢复时间 RTO</td>
+              <td>区域故障切换</td>
+              <td class="num">≤ 15 min</td>
+              <td class="num">6 min</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>达标</span></td>
+            </tr>
+            <tr>
+              <td>数据持久性</td>
+              <td>密文差异块年化</td>
+              <td class="num">11 个 9</td>
+              <td class="num">11 个 9</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>达标</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="takeaway">五项门禁全部落在目标内侧。对外承诺仍以合同 SLA 为准，本页数字仅用于发布评审。</p>
+      </section>
+    </main>
+    <footer class="slide-footer">
+      <span>示意数据 · 样本：12 个企业租户 / 2026-11 至 2026-12 冻结窗口 · 单位见表内</span>
+      <span style="font-family:var(--font-mono);">05 / 06</span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kestrel Workspace 3.0 · 性能趋势</title>
+  <style>
+    :root {
+      --primary: #F7F8F8;
+      --accent: #2997FF;
+      --accent-light: #7CC4FF;
+      --accent-soft: rgba(41, 151, 255, 0.13);
+      --bg-base: #08090A;
+      --bg-surface: #111215;
+      --bg-surface-2: #181A1F;
+      --text-main: #D0D6E0;
+      --text-light: #8A8F98;
+      --border: rgba(255, 255, 255, 0.09);
+      --specular: rgba(255, 255, 255, 0.10);
+      --grid-line: rgba(255, 255, 255, 0.08);
+      --card-shadow: inset 0 1px 0 var(--specular), 0 16px 36px -18px rgba(0, 0, 0, 0.7);
+      --data-pos: #34D399;
+      --data-neg: #F87171;
+      --data-muted: #8A8F98;
+      --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      background: var(--bg-base); color: var(--text-main);
+      font-family: var(--font-family);
+      padding: 46px 56px 34px; gap: 18px;
+    }
+    .slide-header, .slide-footer { flex: 0 0 auto; position: relative; z-index: 1; }
+    .slide-main { flex: 1; min-height: 0; position: relative; z-index: 1; }
+    h1 {
+      margin: 0; font-size: 30px; font-weight: 600;
+      letter-spacing: -0.025em; line-height: 1.18; color: var(--primary);
+    }
+    h1 .muted { color: var(--text-light); font-weight: 500; }
+    .lead { margin: 8px 0 0; font-size: 15.5px; line-height: 1.55; color: var(--text-light); max-width: 920px; }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--text-light);
+    }
+    .split-62 {
+      display: grid; grid-template-columns: 1.63fr 1fr; gap: 36px; height: 100%; min-height: 0;
+    }
+    .chart-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+    .exhibit-head {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 8px;
+    }
+    .exhibit-title { font-size: 14px; font-weight: 600; color: var(--primary); }
+    .legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-light); }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 16px; height: 2px; display: inline-block; }
+    .swatch.now { background: var(--accent); height: 2.5px; }
+    .swatch.prev { background: repeating-linear-gradient(90deg, rgba(138,143,152,0.6) 0 4px, transparent 4px 7px); }
+    .chart-geometry { width: 100%; height: 392px; display: block; }
+    .chart-labels {
+      position: relative; list-style: none; margin: 4px 0 0; padding: 0;
+      height: 20px; font-size: 12px; color: var(--text-light);
+    }
+    .chart-labels li { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+    .insight-pane { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+    .insight { padding: 18px 0; border-bottom: 1px solid var(--grid-line); }
+    .insight:first-child { padding-top: 0; }
+    .insight:last-child { border-bottom: 0; }
+    .insight h2 { margin: 0 0 8px; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; color: var(--primary); }
+    .insight p { margin: 0; font-size: 15.5px; line-height: 1.58; color: var(--text-main); }
+    .insight strong { color: var(--accent-light); font-weight: 600; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <header class="slide-header">
+      <h1>延迟曲线被压平，<span class="muted">规模不再惩罚体验</span></h1>
+      <p class="lead">P99 延迟随文档规模变化。3.0 在百万文档处仍贴近交互阈值，2.4 基线近似线性抬升。</p>
+    </header>
+    <main class="slide-main">
+      <div class="split-62">
+        <section class="chart-pane">
+          <div class="exhibit-head">
+            <div class="exhibit-title">P99 交互延迟 · 单位 ms</div>
+            <div class="legend">
+              <span><i class="swatch now"></i>Kestrel 3.0</span>
+              <span><i class="swatch prev"></i>Kestrel 2.4</span>
+            </div>
+          </div>
+          <svg class="chart-geometry" viewBox="0 0 720 400" aria-hidden="true">
+            <defs>
+              <linearGradient id="p03AreaFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2997FF" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#2997FF" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <line x1="52" y1="36" x2="52" y2="340" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <line x1="52" y1="340" x2="688" y2="340" stroke="rgba(255,255,255,0.10)" stroke-width="1.2"/>
+            <line x1="52" y1="264" x2="688" y2="264" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <line x1="52" y1="188" x2="688" y2="188" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <line x1="52" y1="112" x2="688" y2="112" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <line x1="52" y1="36" x2="688" y2="36" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <text x="44" y="344" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="SF Mono, Menlo, monospace">0</text>
+            <text x="44" y="268" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="SF Mono, Menlo, monospace">50</text>
+            <text x="44" y="192" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="SF Mono, Menlo, monospace">100</text>
+            <text x="44" y="116" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="SF Mono, Menlo, monospace">150</text>
+            <text x="44" y="40" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="SF Mono, Menlo, monospace">200</text>
+            <path d="M92,316 L230,313 L368,308 L506,296 L644,278 L644,340 L92,340 Z" fill="url(#p03AreaFill)"/>
+            <polyline fill="none" stroke="rgba(138,143,152,0.6)" stroke-width="1.5" stroke-dasharray="6 5"
+              points="92,276 230,252 368,220 506,145 644,57"/>
+            <polyline fill="none" stroke="var(--accent)" stroke-width="2.5"
+              points="92,316 230,313 368,308 506,296 644,278"/>
+            <circle cx="92" cy="276" r="3.2" fill="var(--data-muted)"/>
+            <circle cx="230" cy="252" r="3.2" fill="var(--data-muted)"/>
+            <circle cx="368" cy="220" r="3.2" fill="var(--data-muted)"/>
+            <circle cx="506" cy="145" r="3.2" fill="var(--data-muted)"/>
+            <circle cx="644" cy="57" r="3.2" fill="var(--data-muted)"/>
+            <circle cx="92" cy="316" r="4" fill="var(--accent)"/>
+            <circle cx="230" cy="313" r="4" fill="var(--accent)"/>
+            <circle cx="368" cy="308" r="4" fill="var(--accent)"/>
+            <circle cx="506" cy="296" r="4" fill="var(--accent)"/>
+            <circle cx="644" cy="278" r="4" fill="var(--accent)"/>
+            <line x1="644" y1="36" x2="644" y2="340" stroke="rgba(41,151,255,0.35)" stroke-width="1" stroke-dasharray="3 4"/>
+            <rect x="548" y="148" width="86" height="28" rx="8" fill="#111215" stroke="rgba(41,151,255,0.35)"/>
+            <text x="591" y="167" text-anchor="middle" fill="#7CC4FF" font-size="13" font-weight="600" font-family="SF Mono, Menlo, monospace">-78%</text>
+            <text x="656" y="52" fill="var(--text-light)" font-size="13" font-family="SF Mono, Menlo, monospace">186</text>
+            <text x="656" y="282" fill="var(--accent-light)" font-size="13" font-family="SF Mono, Menlo, monospace">41</text>
+          </svg>
+          <ul class="chart-labels">
+            <li style="left:12.78%;">1 万</li>
+            <li style="left:31.94%;">5 万</li>
+            <li style="left:51.11%;">10 万</li>
+            <li style="left:70.28%;">50 万</li>
+            <li style="left:89.44%;">100 万</li>
+          </ul>
+        </section>
+        <aside class="insight-pane">
+          <article class="insight">
+            <h2>百万文档仍可交互</h2>
+            <p>100 万条记录下，P99 从 <strong>186 ms</strong> 降至 <strong>41 ms</strong>，差值 <strong>-78%</strong>。规模扩大不再把编辑器推入可感知卡顿区。</p>
+          </article>
+          <article class="insight">
+            <h2>弱网重连更快收敛</h2>
+            <p>断线后的增量同步收敛时间缩短 <strong>3.1×</strong>。本地日志先合并，云端只补齐缺失差异块。</p>
+          </article>
+          <article class="insight">
+            <h2>云端往返显著下降</h2>
+            <p>端侧缓存命中后，云端往返次数下降 <strong>72%</strong>。现场弱网演示不再依赖预热缓存。</p>
+          </article>
+        </aside>
+      </div>
+    </main>
+    <footer class="slide-footer">
+      <span>示意数据 · 内部压测口径 · 横轴为文档规模，纵轴为 P99 延迟（ms）· 非正式对外 SLA</span>
+      <span style="font-family:var(--font-mono);">03 / 06</span>
+    </footer>
+  </div>
+</body>
+</html>

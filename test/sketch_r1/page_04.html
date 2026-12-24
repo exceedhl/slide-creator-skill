@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>优先级矩阵</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #262626;
+      --ink-light: #635E56;
+      --primary: var(--ink);
+      --accent: #E5484D;
+      --accent-blue: #2563EB;
+      --accent-green: #16A34A;
+      --highlight: #FEF08A;
+      --sticky-yellow: #FFFBEB;
+      --sticky-blue: #F0F7FF;
+      --sticky-mint: #F0FDF4;
+      --bg-base: #FDFBF6;
+      --bg-surface: #FFFFFF;
+      --text-main: var(--ink);
+      --text-light: var(--ink-light);
+      --grid-line: #E4DFD5;
+      --font-display: "Kalam", "Marker Felt", "Kaiti SC", "STKaiti", "PingFang SC", cursive;
+      --font-family: "Patrick Hand", "Bradley Hand", "Noteworthy", "Kaiti SC", "PingFang SC", sans-serif;
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      font-family: var(--font-family); color: var(--ink);
+      background-color: var(--bg-base);
+      background-image: radial-gradient(#DED8CC 1.25px, transparent 1.25px);
+      background-size: 22px 22px;
+      padding: 44px 54px 34px; gap: 16px;
+    }
+    .slide-header, .slide-footer { flex: 0 0 auto; position: relative; z-index: 1; }
+    .slide-main { flex: 1; min-height: 0; position: relative; z-index: 1; }
+    h1 {
+      font-family: var(--font-display); font-size: 36px; font-weight: 700;
+      line-height: 1.18; margin: 0; color: var(--ink);
+    }
+    h2 { font-family: var(--font-display); font-size: 20px; font-weight: 700; margin: 0; color: var(--ink); line-height: 1.25; }
+    p { font-size: 15px; line-height: 1.5; color: var(--ink); margin: 0; }
+    .lead { margin-top: 6px; font-size: 16px; color: var(--ink-light); line-height: 1.5; }
+    .mark {
+      background: linear-gradient(180deg, transparent 48%, var(--highlight) 48%, var(--highlight) 92%, transparent 92%);
+      padding: 0 4px;
+    }
+    .tag {
+      display: inline-block; width: fit-content; padding: 2px 10px;
+      border: 1.5px solid var(--accent); color: var(--accent);
+      border-radius: 999px; font-size: 13px; font-weight: 700;
+    }
+    .card {
+      position: relative; background: var(--bg-surface);
+      border: 2px solid var(--ink);
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 18px 16px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 0;
+    }
+    .card.sticky-yellow { background: var(--sticky-yellow); }
+    .card.sticky-blue { background: var(--sticky-blue); }
+    .card.sticky-mint { background: var(--sticky-mint); }
+    .tilt-a { transform: rotate(-1.2deg); }
+    .tilt-b { transform: rotate(1.2deg); }
+    .tape {
+      position: absolute; top: -11px; left: 50%; transform: translateX(-50%) rotate(-3deg);
+      width: 68px; height: 18px; background: rgba(254, 240, 138, 0.82);
+      border-left: 1px dashed rgba(38,38,38,0.18); border-right: 1px dashed rgba(38,38,38,0.18);
+      pointer-events: none;
+    }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 10px; border-top: 1.5px dashed var(--grid-line);
+      font-size: 13px; color: var(--ink-light);
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <header class="slide-header">
+      <span class="tag">Sprint 42 · 优先级评审</span>
+      <h1 style="margin-top:8px;">先做<span class="mark">高影响、低成本</span>的结账改动</h1>
+      <p class="lead">纵轴为用户影响，横轴为实现成本。象限便签来自工作坊投票，示意。</p>
+    </header>
+    <main class="slide-main" style="display:grid; grid-template-columns:28px 1fr; grid-template-rows:1fr 24px; gap:8px 10px; padding:8px 4px 4px;">
+      <div style="writing-mode:vertical-rl; transform:rotate(180deg); display:flex; align-items:center; justify-content:center; font-size:13px; color:var(--ink-light);">用户影响 低 → 高</div>
+      <div style="position:relative; min-height:0;">
+        <svg viewBox="0 0 1100 460" preserveAspectRatio="none" style="position:absolute; inset:0; width:100%; height:100%;" aria-hidden="true">
+          <path d="M 550 8 Q 546 230 554 452" fill="none" stroke="#262626" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round"/>
+          <path d="M 8 230 Q 550 224 1092 234" fill="none" stroke="#262626" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round"/>
+        </svg>
+        <div style="position:relative; z-index:1; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:28px; height:100%; padding:18px 22px;">
+          <section class="card sticky-yellow tilt-a" style="justify-content:center; max-width:340px; justify-self:center; align-self:center;">
+            <span class="tape"></span>
+            <h2>先做 · 高影响低成本</h2>
+            <p>购物车提前展示送达窗口。改文案与信息顺序即可上线。</p>
+          </section>
+          <section class="card sticky-blue tilt-b" style="justify-content:center; max-width:340px; justify-self:center; align-self:center;">
+            <span class="tape" style="background:rgba(191,219,254,0.82); transform:translateX(-50%) rotate(3deg);"></span>
+            <h2>排期 · 高影响高成本</h2>
+            <p>常购清单与库存实时校验，需要目录服务改造。</p>
+          </section>
+          <section class="card sticky-mint" style="justify-content:center; max-width:340px; justify-self:center; align-self:center;">
+            <span class="tape" style="background:rgba(187,247,208,0.82);"></span>
+            <h2>顺手 · 低影响低成本</h2>
+            <p>付款页保留原时效提示，作为对照，不单独开实验。</p>
+          </section>
+          <section class="card" style="justify-content:center; max-width:340px; justify-self:center; align-self:center;">
+            <h2>放下 · 低影响高成本</h2>
+            <p>重做整站会员积分墙，本冲刺不碰。</p>
+          </section>
+        </div>
+      </div>
+      <div></div>
+      <div style="text-align:center; font-size:13px; color:var(--ink-light);">实现成本 低 → 高</div>
+    </main>
+    <footer class="slide-footer">
+      <span>增长实验白板 · 优先级矩阵 · 投票为示意</span>
+      <span>04 / 05</span>
+    </footer>
+  </div>
+</body>
+</html>

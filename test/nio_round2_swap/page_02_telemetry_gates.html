@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #0F172A;
+  --accent: #00A3A6;
+  --accent-dark: #0E7490;
+  --accent-light: #22D3EE;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F6F8FA;
+  --bg-surface-tint: #F2F8F9;
+  --bg-dark: #0B0E14;
+  --text-main: #1E293B;
+  --text-light: #64748B;
+  --grid-line: #E2E8F0;
+  --data-muted: #94A3B8;
+  --data-neg: #DC2626;
+  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif;
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide { width: 1280px; height: 720px; overflow: hidden; position: relative; display: flex; flex-direction: column; padding: 46px 64px 36px 64px; gap: 18px; background: var(--bg-base); color: var(--text-main); font-family: var(--font-family); }
+.slide-header { flex: 0 0 auto; padding-bottom: 10px; }
+.horizon-tick { width: 32px; height: 2px; background: var(--accent); margin-bottom: 10px; }
+h1 { margin: 0 0 6px 0; font-size: 26px; font-weight: 700; color: var(--primary); letter-spacing: -0.02em; line-height: 1.25; }
+p.lead { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--text-light); }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 18px; }
+.kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--grid-line); }
+.kpi-strip > div:not(:first-child) { border-left: 1px solid var(--grid-line); padding-left: 22px; }
+.k-lbl { font-size: 12px; color: var(--text-light); margin-bottom: 5px; font-weight: 500; }
+.kpi-num { font-size: 32px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: var(--primary); line-height: 1.08; }
+.kpi-num.focal { color: var(--accent); }
+.kpi-num .unit { font-size: 13px; font-weight: 400; color: var(--text-light); margin-left: 3px; }
+.k-sub { font-size: 12px; color: var(--text-light); margin-top: 5px; }
+.split-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.38fr 0.72fr; gap: 44px; align-items: start; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-unit { font-size: 12px; color: var(--text-light); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { background: var(--bg-surface); text-align: left; padding: 9px 12px; font-size: 12.5px; font-weight: 600; color: var(--primary); border-bottom: 1.5px solid var(--primary); }
+td { border-bottom: 1px solid var(--grid-line); padding: 10px 12px; font-size: 12.5px; line-height: 1.45; color: var(--text-main); }
+th.num-col, td.num-col { text-align: right; }
+th.status-col, td.status-col { padding-left: 22px; }
+tr.focus-row td { background: var(--bg-surface-tint); font-weight: 600; color: var(--primary); }
+.status { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 500; }
+.dot { width: 7px; height: 7px; display: inline-block; flex: 0 0 auto; }
+.dot.pass { background: var(--accent); }
+.dot.pending { background: var(--data-muted); }
+p { font-size: 13.5px; line-height: 1.6; color: var(--text-main); margin: 0 0 11px 0; }
+strong { color: var(--primary); font-weight: 600; }
+.nio-summary { margin-top: auto; background: var(--bg-surface-tint); padding: 12px 18px; display: flex; align-items: baseline; gap: 14px; font-size: 13px; line-height: 1.5; color: var(--text-main); }
+.nio-summary .tag { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <div class="horizon-tick"></div>
+    <h1>六颗超广角激光雷达实现 10 秒离车泊入，换电全流程缩短 40 秒</h1>
+    <p class="lead">第四代换电站 320 座已投运站点实测数据复核。机械手协同与一键离车泊入成为提效核心。</p>
+  </header>
+  <main class="slide-main">
+    <section class="kpi-strip">
+      <div><div class="k-lbl">01 / 全流程换电时长</div><div class="kpi-num focal">144<span class="unit">秒</span></div><div class="k-sub">三代站基准为 184 秒</div></div>
+      <div><div class="k-lbl">02 / 离车泊入成功率</div><div class="kpi-num">99.4<span class="unit">%</span></div><div class="k-sub">较视觉泊入提升 +3.1pp</div></div>
+      <div><div class="k-lbl">03 / 站内光伏绿电占比</div><div class="kpi-num">18.5<span class="unit">%</span></div><div class="k-sub">60㎡ 顶棚日均发电 72 度</div></div>
+      <div><div class="k-lbl">04 / 设备综合可用率</div><div class="kpi-num">99.8<span class="unit">%</span></div><div class="k-sub">单次故障远程自愈率 89%</div></div>
+    </section>
+    <section class="split-body">
+      <div>
+        <div class="exhibit-head">
+          <span class="exhibit-title">四代站 vs. 三代站换电分阶段耗时拆解</span>
+          <span class="exhibit-unit">单位：秒 · 320 座站点均值模拟</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>换电阶段</th><th class="num-col">三代站</th><th class="num-col">四代站</th><th class="num-col">提速</th><th class="status-col">验收</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>全自动引导泊入</td><td class="num-col">38 s</td><td class="num-col">22 s</td><td class="num-col">-16 s</td><td class="status-col"><span class="status"><span class="dot pass"></span>达标</span></td></tr>
+            <tr><td>举升与底盘解锁</td><td class="num-col">44 s</td><td class="num-col">34 s</td><td class="num-col">-10 s</td><td class="status-col"><span class="status"><span class="dot pass"></span>达标</span></td></tr>
+            <tr><td>双轨电池更换</td><td class="num-col">64 s</td><td class="num-col">54 s</td><td class="num-col">-10 s</td><td class="status-col"><span class="status"><span class="dot pass"></span>达标</span></td></tr>
+            <tr><td>自检上电与驶离</td><td class="num-col">38 s</td><td class="num-col">34 s</td><td class="num-col">-4 s</td><td class="status-col"><span class="status"><span class="dot pending"></span>优化中</span></td></tr>
+            <tr class="focus-row"><td>全流程总耗时</td><td class="num-col">184 s</td><td class="num-col">144 s</td><td class="num-col">-40 s</td><td class="status-col"><span class="status"><span class="dot pass"></span>已验收</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="exhibit-head" style="padding-bottom:8px; border-bottom:1px solid var(--grid-line); margin-bottom:12px;">
+          <span class="exhibit-title">工程效率拆解</span>
+          <span class="exhibit-unit">核心改进</span>
+        </div>
+        <p><strong>站端算力接管泊入</strong>：4 颗 Orin-X 站端算力与 6 颗激光雷达协同，彻底消除强光与雨夜倒车犹豫。</p>
+        <p><strong>兼容多品牌电池包</strong>：自适应浮动加解锁机构支持 75–150kWh 多规格电池，无需人工切换治具。</p>
+        <p><strong>自检上电仍有压缩空间</strong>：下一版 BMS 握手协议将把高压绝缘自检再压降 6 秒，向 138 秒冲刺。</p>
+      </div>
+    </section>
+    <div class="nio-summary">
+      <span class="tag">运维结论</span>
+      <span>四代站硬件机械节拍已全部达标，2027 年新建站点 100% 采用四代标准站型并开放乐道与合作伙伴共享换电。</span>
+    </div>
+  </main>
+  <footer class="slide-footer"><span>模拟数据 · 蔚来能源硬件工程中心 · 2026 Q4</span><span>02 / 04</span></footer>
+</div>
+</body>
+</html>

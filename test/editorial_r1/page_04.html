@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>三大设计准则</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #171717;
+      --accent: #8B6914;
+      --accent-light: #C6A454;
+      --accent-soft: rgba(139, 105, 20, 0.08);
+      --bg-base: #FAF8F4;
+      --bg-surface: #F2EFE9;
+      --bg-dark: #161615;
+      --text-main: #2A2927;
+      --text-light: #6B6863;
+      --grid-line: #DDD8CE;
+      --font-serif: "Playfair Display", "Baskerville", "Georgia", "Source Han Serif CN", "Songti SC", serif;
+      --font-sans: "Inter", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-family: var(--font-sans);
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      background: var(--bg-base); color: var(--text-main);
+      font-family: var(--font-family);
+      padding: 50px 64px 36px; gap: 20px;
+      border-radius: 0; box-shadow: none;
+    }
+    .slide-header, .slide-footer { flex: 0 0 auto; position: relative; z-index: 1; }
+    .slide-main { flex: 1; min-height: 0; position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 12px; margin: 0 0 12px;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent);
+    }
+    .eyebrow::before { content: ""; width: 20px; height: 1px; background: var(--accent); flex: 0 0 auto; }
+    h1 {
+      font-family: var(--font-serif); font-size: 36px; font-weight: 600;
+      letter-spacing: -0.02em; line-height: 1.18; margin: 0; color: var(--primary);
+    }
+    h1 em { font-style: italic; font-weight: 500; color: var(--accent); }
+    h2 {
+      font-family: var(--font-serif); font-size: 24px; font-weight: 600;
+      letter-spacing: -0.015em; line-height: 1.28; margin: 0; color: var(--primary);
+    }
+    .col {
+      display: flex; flex-direction: column; gap: 16px; min-width: 0;
+      padding-top: 18px; border-top: 1px solid var(--primary);
+    }
+    .col-num {
+      font-family: var(--font-serif); font-size: 56px; font-weight: 500;
+      letter-spacing: -0.03em; line-height: 1; color: var(--accent);
+    }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 12px; border-top: 1px solid var(--grid-line);
+      font-size: 12px; color: var(--text-light); letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <header class="slide-header">
+      <p class="eyebrow">04 / Design Canons</p>
+      <h1>三条准则，约束<em>每一道接缝</em></h1>
+    </header>
+    <main class="slide-main" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:40px; align-items:start; padding-top:12px;">
+      <article class="col">
+        <div class="col-num">01</div>
+        <h2>材料诚实</h2>
+        <p style="margin:0; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-light);">Material Honesty</p>
+        <p style="margin:0; font-size:17px; line-height:1.72;">石、木、金属以原貌出现。覆面、仿纹与高光涂层一律退出展厅。</p>
+        <p style="margin:0; font-size:15.5px; line-height:1.62; color:var(--text-light);">Surfaces stay as quarried or milled. Imitation grain is refused.</p>
+      </article>
+      <article class="col">
+        <div class="col-num">02</div>
+        <h2>光影秩序</h2>
+        <p style="margin:0; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-light);">Light Order</p>
+        <p style="margin:0; font-size:17px; line-height:1.72;">开口、进深与遮阳按日照路径排布。人工光只补足，不抢戏。</p>
+        <p style="margin:0; font-size:15.5px; line-height:1.62; color:var(--text-light);">Openings follow the sun path. Artificial light only fills the remainder.</p>
+      </article>
+      <article class="col">
+        <div class="col-num">03</div>
+        <h2>比例克制</h2>
+        <p style="margin:0; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-light);">Proportion Restraint</p>
+        <p style="margin:0; font-size:17px; line-height:1.72;">立面、家具与标识共用 60/40 与 3 mm 阴角，避免尺度互相打架。</p>
+        <p style="margin:0; font-size:15.5px; line-height:1.62; color:var(--text-light);">Facade, furniture, and signage share one module so scales do not compete.</p>
+      </article>
+    </main>
+    <footer class="slide-footer">
+      <span>ATELIER MONO · 设计准则专栏</span>
+      <span>04 / 06</span>
+    </footer>
+  </div>
+</body>
+</html>

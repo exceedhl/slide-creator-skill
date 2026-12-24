@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Editorial Luxury 杂志叙事页</title>
+<style>
+:root {
+  --primary: #1A1A1A;
+  --accent: #8B6914;
+  --accent-light: #C9A84C;
+  --bg-base: #FDFBF7;
+  --bg-surface: #F7F4EE;
+  --text-main: #2D2D2D;
+  --text-light: #6B6B6B;
+  --grid-line: #D4D0C8;
+  --font-serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 52px 68px 36px; gap: 24px;
+  background: var(--bg-base); color: var(--text-main); font-family: var(--font-sans);
+}
+.slide-header { flex: 0 0 auto; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px 0; }
+.eyebrow::before { content: ""; display: inline-block; width: 18px; height: 1px; background: var(--accent); margin-right: 12px; vertical-align: middle; }
+h1 { font-family: var(--font-serif); font-size: 46px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; margin: 0; color: var(--primary); }
+.slide-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 52px; align-items: center; }
+.quote { font-family: var(--font-serif); font-size: 23px; line-height: 1.65; color: var(--primary); margin: 0 0 22px 0; padding-left: 0; }
+/* 杂志疏朗叙事页：正文放大至 17.5px，行高 1.8 */
+p.body-copy { font-size: 17.5px; line-height: 1.82; color: var(--text-main); margin: 0 0 18px 0; }
+p.caption { font-size: 14px; line-height: 1.6; color: var(--text-light); margin: 0; }
+.frame {
+  position: relative; height: 380px; background: var(--bg-surface);
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 40px 44px;
+}
+.frame::before, .frame::after { content: ""; position: absolute; width: 24px; height: 24px; border: 1px solid var(--accent-light); }
+.frame::before { top: 12px; left: 12px; border-right: 0; border-bottom: 0; }
+.frame::after { right: 12px; bottom: 12px; border-left: 0; border-top: 0; }
+.frame-num { font-family: var(--font-serif); font-size: 64px; font-weight: 600; color: var(--accent); line-height: 1; margin-bottom: 14px; }
+.frame-title { font-family: var(--font-serif); font-size: 22px; color: var(--primary); margin: 0 0 12px 0; }
+.frame p { font-size: 16px; line-height: 1.75; color: var(--text-light); margin: 0; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <p class="eyebrow">EDITORIAL LUXURY · 杂志 60/40 叙事</p>
+    <h1>慢速工艺是穿越周期的唯一护城河</h1>
+  </header>
+  <main class="slide-main">
+    <div>
+      <p class="quote">“真正决定品牌定价权的，从来不是季度上新频率，而是三十年后依然经得起凝视的材质与比例。”</p>
+      <p class="body-copy">在高度同质化的快时尚周期之外，工坊坚持以天然羊绒与手工精纺工艺构筑触觉记忆。每一批原料均需历经三十道低温水洗与自然静置工序，以时间换取织物本身的呼吸感。</p>
+      <p class="caption">疏朗杂志页正文放大至 17.5px（行高 1.82），与大号衬线标题形成从容的编辑节奏。</p>
+    </div>
+    <div class="frame">
+      <div class="frame-num">30</div>
+      <h2 class="frame-title">道低温水洗与静置工序</h2>
+      <p>不采用化学柔顺剂速成手感，保留天然纤维原初弹性，成衣穿着周期延长至普通产品的四倍以上。</p>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · Editorial Luxury 疏朗叙事页字号验证</span>
+    <span>04 / 04</span>
+  </footer>
+</div>
+</body>
+</html>

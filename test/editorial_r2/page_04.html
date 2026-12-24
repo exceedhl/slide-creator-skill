@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>三条展陈准则</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #171717;
+      --accent: #D92B04;
+      --accent-light: #F97316;
+      --accent-soft: rgba(217, 43, 4, 0.07);
+      --bg-base: #FAF8F4;
+      --bg-surface: #F2EFE9;
+      --bg-dark: #161615;
+      --text-main: #2A2927;
+      --text-light: #6B6863;
+      --grid-line: #DDD8CE;
+      --font-serif: "Playfair Display", "Baskerville", "Georgia", "Source Han Serif CN", "Songti SC", serif;
+      --font-sans: "Inter", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-family: var(--font-sans);
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      background: var(--bg-base); color: var(--text-main);
+      font-family: var(--font-family);
+      padding: 50px 64px 36px; gap: 20px;
+      border-radius: 0; box-shadow: none;
+    }
+    .slide-header, .slide-footer { flex: 0 0 auto; position: relative; z-index: 1; }
+    .slide-main { flex: 1; min-height: 0; position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 12px; margin: 0 0 12px;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent);
+    }
+    .eyebrow::before { content: ""; width: 20px; height: 1px; background: var(--accent); flex: 0 0 auto; }
+    h1 {
+      font-family: var(--font-serif); font-size: 36px; font-weight: 600;
+      letter-spacing: -0.02em; line-height: 1.18; margin: 0; color: var(--primary);
+    }
+    h1 em { font-style: italic; font-weight: 500; color: var(--accent); }
+    h2 {
+      font-family: var(--font-serif); font-size: 24px; font-weight: 600;
+      letter-spacing: -0.015em; line-height: 1.28; margin: 0; color: var(--primary);
+    }
+    .col {
+      display: flex; flex-direction: column; min-width: 0; min-height: 0;
+      padding-top: 16px; border-top: 1px solid var(--primary);
+    }
+    .col-num {
+      font-family: var(--font-serif); font-size: 52px; font-weight: 500;
+      letter-spacing: -0.03em; line-height: 1; color: var(--accent);
+    }
+    .col-anchor {
+      margin-top: auto; padding-top: 14px; border-top: 1px solid var(--grid-line);
+    }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 12px; border-top: 1px solid var(--grid-line);
+      font-size: 12px; color: var(--text-light); letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <header class="slide-header">
+      <p class="eyebrow">04 / Review Canons</p>
+      <h1>三条准则，约束<em>每一面公共展墙</em></h1>
+    </header>
+    <main class="slide-main" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:40px; align-items:stretch;">
+      <article class="col">
+        <div class="col-num">01</div>
+        <h2 style="margin-top:14px;">展陈网格</h2>
+        <p style="margin:8px 0 0; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-light);">Exhibition Grid</p>
+        <p style="margin:16px 0 0; font-size:16.5px; line-height:1.7;">墙面按 1.2 m 模数划分。作品、展签与灯光共用同一竖向节奏，避免各自为政。</p>
+        <p style="margin:10px 0 0; font-size:15.5px; line-height:1.62; color:var(--text-light);">Walls, labels, and light share one vertical beat.</p>
+        <div class="col-anchor">
+          <div style="font-family:var(--font-serif); font-size:28px; color:var(--primary);">1.2 m</div>
+          <div style="margin-top:4px; font-size:13px; color:var(--text-light);">悬挂模数 · Hanging module · 示意</div>
+        </div>
+      </article>
+      <article class="col">
+        <div class="col-num">02</div>
+        <h2 style="margin-top:14px;">观看比例</h2>
+        <p style="margin:8px 0 0; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-light);">Viewing Proportion</p>
+        <p style="margin:16px 0 0; font-size:16.5px; line-height:1.7;">作品中心落在 1.55 m。大幅作品向下延伸，不把视平线抬到天花。</p>
+        <p style="margin:10px 0 0; font-size:15.5px; line-height:1.62; color:var(--text-light);">The datum stays at eye level, even when the work grows.</p>
+        <div class="col-anchor">
+          <div style="font-family:var(--font-serif); font-size:28px; color:var(--primary);">1.55 m</div>
+          <div style="margin-top:4px; font-size:13px; color:var(--text-light);">作品中心视平线 · Eye datum · 示意</div>
+        </div>
+      </article>
+      <article class="col">
+        <div class="col-num">03</div>
+        <h2 style="margin-top:14px;">城市公共</h2>
+        <p style="margin:8px 0 0; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:var(--text-light);">Civic Threshold</p>
+        <p style="margin:16px 0 0; font-size:16.5px; line-height:1.7;">门厅对街道保持可进入。画廊首先是城市房间，其次才是收藏容器。</p>
+        <p style="margin:10px 0 0; font-size:15.5px; line-height:1.62; color:var(--text-light);">The hall remains a civic room before it is a vault.</p>
+        <div class="col-anchor">
+          <div style="font-family:var(--font-serif); font-size:28px; color:var(--primary);">2.4 m</div>
+          <div style="margin-top:4px; font-size:13px; color:var(--text-light);">主通道净宽 · Clear aisle · 示意</div>
+        </div>
+      </article>
+    </main>
+    <footer class="slide-footer">
+      <span>KUNSTHALLE 2026 · 设计评审准则 · 尺度为示意</span>
+      <span>04 / 06</span>
+    </footer>
+  </div>
+</body>
+</html>

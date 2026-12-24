@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #18181B;
+  --accent: #B45309;
+  --accent-light: #D97706;
+  --bg-base: #FFFFFF;
+  --bg-surface: #FAFAFA;
+  --table-header: #F4F4F5;
+  --text-main: #27272A;
+  --text-light: #52525B;
+  --grid-line: #E4E4E7;
+  --data-muted: #A1A1AA;
+  --data-neg: #52525B;
+  --font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 46px 64px 36px 64px; gap: 18px;
+  background: var(--bg-base); color: var(--text-main); font-family: var(--font-sans);
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 14px; border-bottom: 1px solid var(--grid-line); position: relative; }
+.slide-header::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 44px; height: 2px; background: var(--accent); }
+h1 { font-family: var(--font-serif); font-size: 25.5px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.26; }
+p.lead { font-size: 13.5px; line-height: 1.5; color: var(--text-light); margin: 0; }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 18px; }
+.kpi-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  padding-bottom: 16px; border-bottom: 1px solid var(--grid-line);
+}
+.kpi-cell:not(:first-child) { border-left: 1px solid var(--grid-line); padding-left: 22px; }
+.kpi-cell .k-lbl { font-size: 12px; font-weight: 500; color: var(--text-light); margin-bottom: 5px; }
+.kpi-cell .kpi-num { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: var(--primary); line-height: 1.08; }
+.kpi-cell .kpi-num.focal { color: var(--accent); }
+.kpi-cell .kpi-num .unit { font-size: 13px; font-weight: 400; color: var(--text-light); margin-left: 3px; }
+.kpi-cell .k-sub { font-size: 12px; color: var(--text-light); margin-top: 5px; }
+.split-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.32fr 0.78fr; gap: 44px; align-items: start; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--grid-line); }
+.exhibit-head.no-rule { border-bottom: none; padding-bottom: 0; margin-bottom: 8px; }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-unit { font-size: 12px; color: var(--text-light); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { background: var(--table-header); text-align: left; padding: 9px 12px; font-size: 12.5px; font-weight: 600; color: var(--primary); border-top: 1.5px solid var(--primary); border-bottom: 1px solid var(--primary); }
+td { border-bottom: 1px solid var(--grid-line); padding: 10px 12px; font-size: 12.5px; line-height: 1.45; color: var(--text-main); }
+th.num-col, td.num-col { text-align: right; }
+tr.total-row td { background: var(--bg-surface); font-weight: 700; color: var(--primary); border-top: 1px solid var(--primary); border-bottom: 1.5px solid var(--primary); }
+p { font-size: 13.5px; line-height: 1.6; color: var(--text-main); margin: 0 0 11px 0; }
+strong { color: var(--primary); font-weight: 600; }
+.takeaway-bar {
+  margin-top: auto; background: var(--bg-surface); border-top: 1px solid var(--grid-line); border-bottom: 1px solid var(--grid-line);
+  padding: 11px 18px; display: flex; align-items: baseline; gap: 14px;
+  font-size: 13px; line-height: 1.5; color: var(--text-main);
+}
+.takeaway-bar .tag { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; padding-right: 12px; border-right: 1px solid var(--grid-line); }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>碳化硅功率模块占整机 BOM 46%，垂直整合是破局毛利的核心抓手</h1>
+    <p class="lead">当前 250kW 800V 三合一电驱总成单台成本拆解。外购海外标准模块导致成本居高不下，已逼近主机厂年降红线。</p>
+  </header>
+  <main class="slide-main">
+    <section class="kpi-strip">
+      <div class="kpi-cell">
+        <div class="k-lbl">当前单台 BOM 成本</div>
+        <div class="kpi-num">4,850<span class="unit">元</span></div>
+        <div class="k-sub">高于头部自研友商 +18%</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="k-lbl">SiC 模块成本占比</div>
+        <div class="kpi-num focal">46.2<span class="unit">%</span></div>
+        <div class="k-sub">单台高达 2,240 元</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="k-lbl">当前综合产品毛利率</div>
+        <div class="kpi-num">17.8<span class="unit">%</span></div>
+        <div class="k-sub">距 24% 目标仍有 6.2pp 缺口</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="k-lbl">主机厂年度降价压力</div>
+        <div class="kpi-num">-8.0<span class="unit">%/年</span></div>
+        <div class="k-sub">须靠架构革新而非商务压价</div>
+      </div>
+    </section>
+    <section class="split-body">
+      <div>
+        <div class="exhibit-head no-rule">
+          <span class="exhibit-title">800V 三合一电驱总成单台 BOM 结构与目标</span>
+          <span class="exhibit-unit">模拟口径 · 单位：元/台</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>核心子总成</th><th class="num-col">2026 基准</th><th class="num-col">2028 目标</th><th class="num-col">降幅</th><th class="num-col">占降本贡献</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>SiC 功率模块与驱动</strong></td><td class="num-col">2,240</td><td class="num-col">1,360</td><td class="num-col"><strong>-39.3%</strong></td><td class="num-col"><strong>61.5%</strong></td></tr>
+            <tr><td>扁线定转子与永磁体</td><td class="num-col">1,180</td><td class="num-col">920</td><td class="num-col">-22.0%</td><td class="num-col">18.2%</td></tr>
+            <tr><td>减速器齿轮与压铸壳体</td><td class="num-col">890</td><td class="num-col">710</td><td class="num-col">-20.2%</td><td class="num-col">12.6%</td></tr>
+            <tr><td>控制器 PCB 与传感器</td><td class="num-col">540</td><td class="num-col">430</td><td class="num-col">-20.4%</td><td class="num-col">7.7%</td></tr>
+            <tr class="total-row"><td>单台 BOM 成本合计</td><td class="num-col">4,850</td><td class="num-col">3,420</td><td class="num-col">-29.5%</td><td class="num-col">100.0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="exhibit-head">
+          <span class="exhibit-title">结构性成本瓶颈诊断</span>
+          <span class="exhibit-unit">工程与采购</span>
+        </div>
+        <p><strong>外购标准模块溢价过重</strong>：目前全量采购海外 Tier-1 成品模块，封装与品牌加价合计占模块单价 34%。</p>
+        <p><strong>6 英寸晶圆利用率偏低</strong>：现行 6 英寸产线边缘损耗大，向 8 英寸国产+海外双源切换可直接压降裸片成本 26%。</p>
+        <p><strong>多合一壳体集成度不足</strong>：逆变器与减速器壳体仍采用分体螺栓连接，改用一体压铸共壳体可削减 14 个紧固件。</p>
+      </div>
+    </section>
+    <div class="takeaway-bar">
+      <span class="tag">降本逻辑</span>
+      <span>800V 平台竞争已进入“半导体封装自研 + 一体化结构”深水区，仅 SiC 模块自研封装即可贡献超六成降本空间。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 星驰成本工程部 2026 Q3 量产 BOM 核算口径</span>
+    <span>02 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

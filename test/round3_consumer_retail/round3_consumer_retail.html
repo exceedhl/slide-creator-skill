@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>素然生活全渠道盈利重构与出海增长规划 (Round 3)</title>
+    
+    <style>
+        body {
+            background-color: #f0f0f0; /* Default background outside slides */
+            padding: 40px 0;           /* Top/bottom padding for the whole page */
+            display: flex;
+            flex-direction: column;
+            align-items: center;       /* Center slides horizontally */
+            gap: 40px;                 /* Gap between slides */
+            margin: 0;
+        }
+        .slide {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Optional: add a shadow to make slides pop */
+            margin: 0 !important;      /* Override individual slide margins */
+        }
+        @media print {
+            body { background: #fff !important; padding: 0 !important; gap: 0 !important; }
+            .slide { box-shadow: none !important; margin: 0 !important; page-break-after: always; }
+        }
+/* Global Boilerplate Injected */
+
+    :root {
+      --border-default: #E2E8F0;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      margin: 0;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      /* background stays on the page so each slide can set its own */
+    }
+
+/* Slide Specific CSS */
+
+/* from: page_01_cover.html (scoped) */
+#slide-auto-1361308368{--primary: #1C1917;--accent: #C2410C;--accent-light: #EA580C;--bg-base: #FFFFFF;--bg-surface: #FAFAF9;--table-header: #F5F5F4;--text-main: #292524;--text-light: #57534E;--grid-line: #E7E5E4;--data-muted: #A8A29E;--data-neg: #991B1B;--font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;--font-family: var(--font-sans)}
+#slide-auto-1361308368.slide,#slide-auto-1361308368.slide *,#slide-auto-1361308368.slide *::before,#slide-auto-1361308368.slide *::after{box-sizing:border-box}
+#slide-auto-1361308368.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:56px 68px 40px 68px;gap:20px;background:var(--primary);color:#FFFFFF;font-family:var(--font-sans)}
+#slide-auto-1361308368 .cover-bg-svg{position:absolute;right:0;top:0;width:520px;height:720px;pointer-events:none;z-index:0}
+#slide-auto-1361308368 .slide-main,#slide-auto-1361308368 .slide-footer{position:relative;z-index:1}
+#slide-auto-1361308368 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between}
+#slide-auto-1361308368 .cover-hero{padding-top:44px;max-width:880px}
+#slide-auto-1361308368 .cover-accent-rule{width:56px;height:4px;background:var(--accent-light);margin-bottom:24px}
+#slide-auto-1361308368.slide.cover h1{font-family:var(--font-serif);font-size:40px;font-weight:700;line-height:1.26;color:#FFFFFF;margin:0 0 20px 0;letter-spacing:-0.01em}
+#slide-auto-1361308368.slide.cover .subtitle{font-size:15.5px;line-height:1.62;color:rgba(255,255,255,0.78);margin:0;max-width:740px}
+#slide-auto-1361308368 .cover-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;padding-top:26px;border-top:1px solid rgba(255,255,255,0.2)}
+#slide-auto-1361308368 .kpi-label{font-size:12.5px;color:var(--accent-light);font-weight:600;margin-bottom:8px}
+#slide-auto-1361308368 .kpi-num{font-family:var(--font-sans);font-variant-numeric:tabular-nums;font-size:34px;font-weight:800;color:#FFFFFF;line-height:1.1;letter-spacing:-0.02em;margin-bottom:6px}
+#slide-auto-1361308368 .kpi-num .unit{font-size:15px;font-weight:600;color:rgba(255,255,255,0.85);margin-left:2px}
+#slide-auto-1361308368 .kpi-note{font-size:12px;color:rgba(255,255,255,0.68)}
+#slide-auto-1361308368 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid rgba(255,255,255,0.14);font-size:12px;color:rgba(255,255,255,0.6)}
+
+/* from: page_02_kpi_channel.html (scoped) */
+#slide-auto-86553950{--primary: #1C1917;--accent: #C2410C;--accent-light: #EA580C;--bg-base: #FFFFFF;--bg-surface: #FAFAF9;--table-header: #F5F5F4;--text-main: #292524;--text-light: #57534E;--grid-line: #E7E5E4;--data-muted: #A8A29E;--data-neg: #991B1B;--font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;--font-family: var(--font-sans)}
+#slide-auto-86553950.slide,#slide-auto-86553950.slide *,#slide-auto-86553950.slide *::before,#slide-auto-86553950.slide *::after{box-sizing:border-box}
+#slide-auto-86553950.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:44px 56px 34px 56px;gap:16px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-sans)}
+#slide-auto-86553950 .slide-header{flex:0 0 auto;padding-bottom:12px;border-bottom:1px solid var(--grid-line)}
+#slide-auto-86553950 h1{font-family:var(--font-serif);font-size:25px;font-weight:700;letter-spacing:-0.01em;margin:0 0 6px 0;color:var(--primary);line-height:1.25}
+#slide-auto-86553950 p.lead{font-size:13.5px;line-height:1.48;color:var(--text-light);margin:0}
+#slide-auto-86553950 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:18px}
+#slide-auto-86553950 .kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding-bottom:16px;border-bottom:1px solid var(--grid-line)}
+#slide-auto-86553950 .kpi-cell .k-lbl{font-size:12px;font-weight:600;color:var(--text-light);margin-bottom:4px}
+#slide-auto-86553950 .kpi-cell .kpi-num{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-0.02em;color:var(--primary);line-height:1.1}
+#slide-auto-86553950 .kpi-cell .kpi-num.accent{color:var(--accent)}
+#slide-auto-86553950 .kpi-cell .kpi-num .unit{font-size:13px;font-weight:600;margin-left:2px}
+#slide-auto-86553950 .kpi-cell .k-sub{font-size:12px;color:var(--text-light);margin-top:4px}
+#slide-auto-86553950 .split-body{flex:1;min-height:0;display:grid;grid-template-columns:1.32fr 0.78fr;gap:38px;align-items:start}
+#slide-auto-86553950 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:7px;margin-bottom:10px;border-bottom:1.5px solid var(--primary)}
+#slide-auto-86553950 .exhibit-title{font-size:14px;font-weight:700;color:var(--primary)}
+#slide-auto-86553950 .exhibit-unit{font-size:12px;color:var(--text-light)}
+#slide-auto-86553950 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#slide-auto-86553950 th{background:var(--table-header);text-align:left;padding:8px 11px;font-size:12.5px;font-weight:700;color:var(--primary);border-bottom:2px solid var(--primary)}
+#slide-auto-86553950 td{border-bottom:1px solid var(--grid-line);padding:9px 11px;font-size:12.5px;line-height:1.4;color:var(--text-main)}
+#slide-auto-86553950 th.num-col,#slide-auto-86553950 td.num-col{text-align:right}
+#slide-auto-86553950 tr.total-row td{background:var(--bg-surface);font-weight:700;color:var(--primary);border-top:1.5px solid var(--primary);border-bottom:1.5px solid var(--primary)}
+#slide-auto-86553950 p{font-size:13.5px;line-height:1.56;color:var(--text-main);margin:0 0 11px 0}
+#slide-auto-86553950 strong{color:var(--primary);font-weight:700}
+#slide-auto-86553950 .takeaway-bar{margin-top:auto;background:var(--bg-surface);border-top:2px solid var(--primary);padding:11px 16px;display:flex;align-items:baseline;gap:14px;font-size:13px;line-height:1.48;color:var(--text-main)}
+#slide-auto-86553950 .takeaway-bar .tag{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--accent);letter-spacing:0.04em}
+#slide-auto-86553950 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--grid-line);font-size:12px;color:var(--text-light)}
+
+/* from: page_03_waterfall_margin.html (scoped) */
+#slide-auto-1345918642{--primary: #1C1917;--accent: #C2410C;--accent-light: #EA580C;--bg-base: #FFFFFF;--bg-surface: #FAFAF9;--table-header: #F5F5F4;--text-main: #292524;--text-light: #57534E;--grid-line: #E7E5E4;--data-muted: #A8A29E;--data-neg: #991B1B;--font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;--font-family: var(--font-sans)}
+#slide-auto-1345918642.slide,#slide-auto-1345918642.slide *,#slide-auto-1345918642.slide *::before,#slide-auto-1345918642.slide *::after{box-sizing:border-box}
+#slide-auto-1345918642.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:44px 56px 34px 56px;gap:16px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-sans)}
+#slide-auto-1345918642 .slide-header{flex:0 0 auto;padding-bottom:12px;border-bottom:1px solid var(--grid-line)}
+#slide-auto-1345918642 h1{font-family:var(--font-serif);font-size:25px;font-weight:700;letter-spacing:-0.01em;margin:0 0 6px 0;color:var(--primary);line-height:1.25}
+#slide-auto-1345918642 p.lead{font-size:13.5px;line-height:1.48;color:var(--text-light);margin:0}
+#slide-auto-1345918642 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:16px}
+#slide-auto-1345918642 .bridge-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.45fr 0.75fr;gap:38px;align-items:stretch}
+#slide-auto-1345918642 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:7px;margin-bottom:12px;border-bottom:1.5px solid var(--primary)}
+#slide-auto-1345918642 .exhibit-title{font-size:14px;font-weight:700;color:var(--primary)}
+#slide-auto-1345918642 .exhibit-unit{font-size:12px;color:var(--text-light)}
+#slide-auto-1345918642 .chart-wrap{display:flex;flex-direction:column;flex:1}
+#slide-auto-1345918642 .x-labels{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px;text-align:center}
+#slide-auto-1345918642 .x-labels div{font-size:12px;line-height:1.35;color:var(--text-main);font-weight:500}
+#slide-auto-1345918642 .lever-list{display:flex;flex-direction:column;gap:14px}
+#slide-auto-1345918642 .lever-item{padding-top:10px;border-top:1px solid var(--grid-line)}
+#slide-auto-1345918642 .lever-item:first-child{border-top:none;padding-top:0}
+#slide-auto-1345918642 .lever-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+#slide-auto-1345918642 .lever-name{font-size:14px;font-weight:700;color:var(--primary)}
+#slide-auto-1345918642 .lever-delta{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent)}
+#slide-auto-1345918642 .lever-delta.neg{color:var(--data-neg)}
+#slide-auto-1345918642 .lever-desc{font-size:13px;line-height:1.52;color:var(--text-main);margin:0}
+#slide-auto-1345918642 .takeaway-bar{margin-top:auto;background:var(--bg-surface);border-top:2px solid var(--primary);padding:11px 16px;display:flex;align-items:baseline;gap:14px;font-size:13px;line-height:1.48;color:var(--text-main)}
+#slide-auto-1345918642 .takeaway-bar .tag{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--accent);letter-spacing:0.04em}
+#slide-auto-1345918642 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--grid-line);font-size:12px;color:var(--text-light)}
+
+/* from: page_04_store_tiering.html (scoped) */
+#slide-auto--2129275614{--primary: #1C1917;--accent: #C2410C;--accent-light: #EA580C;--bg-base: #FFFFFF;--bg-surface: #FAFAF9;--table-header: #F5F5F4;--text-main: #292524;--text-light: #57534E;--grid-line: #E7E5E4;--data-muted: #A8A29E;--data-neg: #991B1B;--font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;--font-family: var(--font-sans)}
+#slide-auto--2129275614.slide,#slide-auto--2129275614.slide *,#slide-auto--2129275614.slide *::before,#slide-auto--2129275614.slide *::after{box-sizing:border-box}
+#slide-auto--2129275614.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:44px 56px 34px 56px;gap:16px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-sans)}
+#slide-auto--2129275614 .slide-header{flex:0 0 auto;padding-bottom:12px;border-bottom:1px solid var(--grid-line)}
+#slide-auto--2129275614 h1{font-family:var(--font-serif);font-size:25px;font-weight:700;letter-spacing:-0.01em;margin:0 0 6px 0;color:var(--primary);line-height:1.25}
+#slide-auto--2129275614 p.lead{font-size:13.5px;line-height:1.48;color:var(--text-light);margin:0}
+#slide-auto--2129275614 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:16px}
+#slide-auto--2129275614 .asym-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.55fr 0.95fr;gap:40px;align-items:stretch}
+#slide-auto--2129275614 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:7px;margin-bottom:12px;border-bottom:1.5px solid var(--primary)}
+#slide-auto--2129275614 .exhibit-title{font-size:14px;font-weight:700;color:var(--primary)}
+#slide-auto--2129275614 .exhibit-unit{font-size:12px;color:var(--text-light)}
+#slide-auto--2129275614 .kpi-inline{display:flex;gap:32px;padding:10px 0 14px 0;border-bottom:1px solid var(--grid-line);margin-bottom:14px}
+#slide-auto--2129275614 .kpi-inline .ki-lbl{font-size:12px;color:var(--text-light);margin-bottom:2px}
+#slide-auto--2129275614 .kpi-inline .ki-val{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent);line-height:1.1}
+#slide-auto--2129275614 .kpi-inline .ki-val.dark{color:var(--primary)}
+#slide-auto--2129275614 .insight-block{padding-top:12px;border-top:1px solid var(--grid-line);margin-bottom:12px}
+#slide-auto--2129275614 .insight-block:first-of-type{border-top:none;padding-top:0}
+#slide-auto--2129275614 .insight-block h2{font-family:var(--font-serif);font-size:16.5px;font-weight:700;color:var(--primary);margin:0 0 5px 0}
+#slide-auto--2129275614 .insight-block p{font-size:13.5px;line-height:1.54;color:var(--text-main);margin:0}
+#slide-auto--2129275614 .takeaway-bar{margin-top:auto;background:var(--bg-surface);border-top:2px solid var(--primary);padding:11px 16px;display:flex;align-items:baseline;gap:14px;font-size:13px;line-height:1.48;color:var(--text-main)}
+#slide-auto--2129275614 .takeaway-bar .tag{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--accent);letter-spacing:0.04em}
+#slide-auto--2129275614 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--grid-line);font-size:12px;color:var(--text-light)}
+
+/* from: page_05_three_pillars.html (scoped) */
+#slide-auto-948891579{--primary: #1C1917;--accent: #C2410C;--accent-light: #EA580C;--bg-base: #FFFFFF;--bg-surface: #FAFAF9;--table-header: #F5F5F4;--text-main: #292524;--text-light: #57534E;--grid-line: #E7E5E4;--data-muted: #A8A29E;--data-neg: #991B1B;--font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;--font-family: var(--font-sans)}
+#slide-auto-948891579.slide,#slide-auto-948891579.slide *,#slide-auto-948891579.slide *::before,#slide-auto-948891579.slide *::after{box-sizing:border-box}
+#slide-auto-948891579.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:44px 56px 34px 56px;gap:18px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-sans)}
+#slide-auto-948891579 .slide-header{flex:0 0 auto;padding-bottom:12px;border-bottom:1px solid var(--grid-line)}
+#slide-auto-948891579 h1{font-family:var(--font-serif);font-size:25px;font-weight:700;letter-spacing:-0.01em;margin:0 0 6px 0;color:var(--primary);line-height:1.25}
+#slide-auto-948891579 p.lead{font-size:13.5px;line-height:1.48;color:var(--text-light);margin:0}
+#slide-auto-948891579 .slide-main{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:38px;padding-top:8px}
+#slide-auto-948891579 .pillar{border-top:2px solid var(--primary);padding-top:16px;display:flex;flex-direction:column}
+#slide-auto-948891579 .num{font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:0.04em;display:block;margin-bottom:6px}
+#slide-auto-948891579 .pillar h2{font-family:var(--font-serif);font-size:19px;font-weight:700;color:var(--primary);margin:0 0 14px 0}
+#slide-auto-948891579 .anchor-box{padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--grid-line)}
+#slide-auto-948891579 .kpi-num{font-size:36px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-0.02em;color:var(--accent);line-height:1.08}
+#slide-auto-948891579 .kpi-num .unit{font-size:15px;font-weight:600;margin-left:2px}
+#slide-auto-948891579 .anchor-sub{font-size:12.5px;color:var(--text-light);margin-top:5px}
+#slide-auto-948891579 .pillar p{font-size:13.5px;line-height:1.62;color:var(--text-main);margin:0 0 13px 0}
+#slide-auto-948891579 strong{color:var(--primary);font-weight:700}
+#slide-auto-948891579 .pillar-foot{margin-top:auto;padding-top:12px;border-top:1px solid var(--grid-line);font-size:12.5px;color:var(--text-light);line-height:1.45}
+#slide-auto-948891579 .pillar-foot strong{color:var(--primary)}
+#slide-auto-948891579 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--grid-line);font-size:12px;color:var(--text-light)}
+
+/* from: page_06_roadmap_matrix.html (scoped) */
+#slide-auto-876605484{--primary: #1C1917;--accent: #C2410C;--accent-light: #EA580C;--bg-base: #FFFFFF;--bg-surface: #FAFAF9;--table-header: #F5F5F4;--text-main: #292524;--text-light: #57534E;--grid-line: #E7E5E4;--data-muted: #A8A29E;--data-neg: #991B1B;--font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;--font-family: var(--font-sans)}
+#slide-auto-876605484.slide,#slide-auto-876605484.slide *,#slide-auto-876605484.slide *::before,#slide-auto-876605484.slide *::after{box-sizing:border-box}
+#slide-auto-876605484.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;padding:44px 56px 34px 56px;gap:18px;background:var(--bg-base);color:var(--text-main);font-family:var(--font-sans)}
+#slide-auto-876605484 .slide-header{flex:0 0 auto;padding-bottom:12px;border-bottom:1px solid var(--grid-line)}
+#slide-auto-876605484 h1{font-family:var(--font-serif);font-size:25px;font-weight:700;letter-spacing:-0.01em;margin:0 0 6px 0;color:var(--primary);line-height:1.25}
+#slide-auto-876605484 p.lead{font-size:13.5px;line-height:1.48;color:var(--text-light);margin:0}
+#slide-auto-876605484 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:24px}
+#slide-auto-876605484 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:7px;margin-bottom:10px;border-bottom:1.5px solid var(--primary)}
+#slide-auto-876605484 .exhibit-title{font-size:14px;font-weight:700;color:var(--primary)}
+#slide-auto-876605484 .hb-legend{display:flex;gap:18px;align-items:center;font-size:12px;color:var(--text-light)}
+#slide-auto-876605484 .hb-legend span{display:inline-flex;align-items:center;gap:5px}
+#slide-auto-876605484 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#slide-auto-876605484 th{background:var(--table-header);text-align:left;padding:10px 12px;font-size:12.5px;font-weight:700;color:var(--primary);border-bottom:2px solid var(--primary)}
+#slide-auto-876605484 td{border-bottom:1px solid var(--grid-line);padding:11px 12px;font-size:12.5px;line-height:1.48;color:var(--text-main);vertical-align:middle}
+#slide-auto-876605484 tr:last-child td{border-bottom:1.5px solid var(--primary)}
+#slide-auto-876605484 .hb-cell{display:flex;align-items:center;gap:8px}
+#slide-auto-876605484 .gov-section{flex:1;display:flex;flex-direction:column;justify-content:center}
+#slide-auto-876605484 .gov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;padding-top:16px;border-top:1px solid var(--grid-line)}
+#slide-auto-876605484 .gov-item .num{font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:0.04em;margin-bottom:6px;display:block}
+#slide-auto-876605484 .gov-item h2{font-family:var(--font-serif);font-size:16.5px;font-weight:700;color:var(--primary);margin:0 0 8px 0}
+#slide-auto-876605484 .gov-item p{font-size:13.5px;line-height:1.58;color:var(--text-main);margin:0}
+#slide-auto-876605484 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--grid-line);font-size:12px;color:var(--text-light)}
+
+    </style>
+</head>
+<body>
+
+<!-- from: page_01_cover.html -->
+<div id="slide-auto-1361308368" class="slide cover">
+  <!-- Architectural hairline grid watermark (opacity <= 0.08) -->
+  <svg class="cover-bg-svg" viewBox="0 0 520 720" fill="none">
+    <g stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1">
+      <line x1="120" y1="0" x2="120" y2="720"></line>
+      <line x1="260" y1="0" x2="260" y2="720"></line>
+      <line x1="400" y1="0" x2="400" y2="720"></line>
+      <line x1="0" y1="160" x2="520" y2="160"></line>
+      <line x1="0" y1="320" x2="520" y2="320"></line>
+      <line x1="0" y1="480" x2="520" y2="480"></line>
+      <rect x="260" y="160" width="140" height="160" fill="#EA580C" fill-opacity="0.06" stroke="none"></rect>
+      <rect x="400" y="320" width="120" height="160" fill="#FFFFFF" fill-opacity="0.03" stroke="none"></rect>
+    </g>
+  </svg>
+  <main class="slide-main">
+    <div class="cover-hero">
+      <div class="cover-accent-rule"></div>
+      <h1>收缩低效门店并加速海外 DTC 扩张，集团营业利润率将于 18 个月内回升至 16.4%</h1>
+      <p class="subtitle">素然生活 2027–2028 年全渠道盈利重构与出海增长规划。通过门店网络瘦身、SKU 精简与北美独立站提效，扭转国内同店承压态势。</p>
+    </div>
+    <div class="cover-kpis">
+      <div>
+        <div class="kpi-label">2026 预计全渠道营收</div>
+        <div class="kpi-num">18.6<span class="unit">亿元</span></div>
+        <div class="kpi-note">海外 DTC 占比升至 31%</div>
+      </div>
+      <div>
+        <div class="kpi-label">当前营业利润率</div>
+        <div class="kpi-num">11.2<span class="unit">%</span></div>
+        <div class="kpi-note">受低效门店租金拖累 -3.4pp</div>
+      </div>
+      <div>
+        <div class="kpi-label">目标重构利润率</div>
+        <div class="kpi-num">16.4<span class="unit">%</span></div>
+        <div class="kpi-note">释放 +5.2 个百分点空间</div>
+      </div>
+      <div>
+        <div class="kpi-label">目标库存周转天数</div>
+        <div class="kpi-num">58<span class="unit">天</span></div>
+        <div class="kpi-note">较当前 84 天压缩 -26 天</div>
+      </div>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 集团战略与零售运营中心 · 2026 Q4 经营规划会</span>
+    <span>01 / 06</span>
+  </footer>
+</div>
+
+<!-- from: page_02_kpi_channel.html -->
+<div id="slide-auto-86553950" class="slide">
+  <header class="slide-header">
+    <h1>海外 DTC 贡献 54% 的渠道利润，国内直营门店正陷入固定租金拖累</h1>
+    <p class="lead">2026 年全渠道损益结构拆解。北美与欧洲线上直营客单价高出国内 2.1 倍，而国内尾部门店持续失血。</p>
+  </header>
+  <main class="slide-main">
+    <section class="kpi-strip">
+      <div class="kpi-cell">
+        <div class="k-lbl">海外 DTC 同比增速</div>
+        <div class="kpi-num accent">+64<span class="unit">%</span></div>
+        <div class="k-sub">北美复购率达 41%</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="k-lbl">海外 DTC 渠道利润率</div>
+        <div class="kpi-num accent">24.8<span class="unit">%</span></div>
+        <div class="k-sub">高于国内直营 19.6pp</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="k-lbl">国内同店销售增速</div>
+        <div class="kpi-num">-6.8<span class="unit">%</span></div>
+        <div class="k-sub">二三线购物中心客流下滑</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="k-lbl">亏损门店数量占比</div>
+        <div class="kpi-num">28<span class="unit">%</span></div>
+        <div class="k-sub">34 家门店吞噬 0.42 亿利润</div>
+      </div>
+    </section>
+    <section class="split-body">
+      <div>
+        <div class="exhibit-head">
+          <span class="exhibit-title">2026 年分渠道营收与贡献利润表现</span>
+          <span class="exhibit-unit">模拟口径 · 单位：亿元</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>业务渠道</th><th class="num-col">营收</th><th class="num-col">同比</th><th class="num-col">毛利率</th><th class="num-col">渠道利润率</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>海外 DTC 独立站</td><td class="num-col">5.76</td><td class="num-col">+64%</td><td class="num-col">68.5%</td><td class="num-col">24.8%</td></tr>
+            <tr><td>国内电商平台</td><td class="num-col">4.65</td><td class="num-col">+11%</td><td class="num-col">56.2%</td><td class="num-col">12.4%</td></tr>
+            <tr><td>国内直营门店 (122 家)</td><td class="num-col">6.32</td><td class="num-col">-5%</td><td class="num-col">61.0%</td><td class="num-col">5.2%</td></tr>
+            <tr><td>海外买手店与批发</td><td class="num-col">1.87</td><td class="num-col">+29%</td><td class="num-col">48.0%</td><td class="num-col">16.5%</td></tr>
+            <tr class="total-row"><td>集团全渠道合计</td><td class="num-col">18.60</td><td class="num-col">+17%</td><td class="num-col">60.8%</td><td class="num-col">11.2%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="exhibit-head">
+          <span class="exhibit-title">盈利分化根因诊断</span>
+          <span class="exhibit-unit">渠道结构洞察</span>
+        </div>
+        <p><strong>定价权在海外充分兑现</strong>：同等材质家居织物在欧美市场溢价显著，扣除头程海运与海外仓履约后仍保持近 25% 净利。</p>
+        <p><strong>国内门店固定费用刚性</strong>：租金与导购编制占门店营收 39%，客流一旦下滑 5% 即触发经营杠杆反向放大。</p>
+        <p><strong>SKU 过度膨胀拖累现金</strong>：过去两年盲目扩充 1,400 个季节性 SKU，导致尾货折扣率走高、周转天数拉长至 84 天。</p>
+      </div>
+    </section>
+    <div class="takeaway-bar">
+      <span class="tag">核心判断</span>
+      <span>集团已具备清晰的全球化品牌溢价能力，当前利润率偏低并非产品力问题，而是国内尾部门店与长尾 SKU 拖累所致。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 集团财务中心 2026 年度全渠道管理会计预估口径</span>
+    <span>02 / 06</span>
+  </footer>
+</div>
+
+<!-- from: page_03_waterfall_margin.html -->
+<div id="slide-auto-1345918642" class="slide">
+  <header class="slide-header">
+    <h1>关停尾部门店叠加海外结构占比提升，净释放 +5.2pp 营业利润率</h1>
+    <p class="lead">2026 至 2028 年集团营业利润率桥接路径。关店止血与海外高毛利放量合计贡献 +5.3pp，完全覆盖海外仓与品牌营销追加投入。</p>
+  </header>
+  <main class="slide-main">
+    <div class="bridge-grid">
+      <section class="chart-wrap">
+        <div class="exhibit-head">
+          <span class="exhibit-title">集团营业利润率 (EBIT Margin) 18 个月桥接</span>
+          <span class="exhibit-unit">单位：% / 百分点 (pp) · 模拟推演</span>
+        </div>
+        <!-- Scale: 0% to 20%, y=300 is 0%, y=40 is 20% -> 1% = 13px -->
+        <svg viewBox="0 0 720 318" style="width:100%; height:auto; display:block;">
+          <!-- Layer 1: Grid lines & reference line -->
+          <line x1="20" y1="300" x2="700" y2="300" stroke="#1C1917" stroke-width="1.5"></line>
+          <line x1="20" y1="235" x2="700" y2="235" stroke="#E7E5E4" stroke-width="1" stroke-dasharray="3,3"></line>
+          <line x1="20" y1="170" x2="700" y2="170" stroke="#E7E5E4" stroke-width="1" stroke-dasharray="3,3"></line>
+          <line x1="20" y1="105" x2="700" y2="105" stroke="#E7E5E4" stroke-width="1" stroke-dasharray="3,3"></line>
+          <!-- Target Reference Line 16.0%: 300 - 16*13 = 92 -->
+          <line x1="20" y1="92" x2="700" y2="92" stroke="#C2410C" stroke-width="1.2" stroke-dasharray="5,4"></line>
+
+          <!-- Layer 2: Bars & Connectors -->
+          <!-- Bar 1: 2026 Base 11.2% -> h=145.6, y=154.4 -->
+          <rect x="40" y="154.4" width="76" height="145.6" fill="#1C1917"></rect>
+          <line x1="116" y1="154.4" x2="156" y2="154.4" stroke="#A8A29E" stroke-width="1" stroke-dasharray="3,2"></line>
+
+          <!-- Bar 2: Store Pruning +2.3pp -> 13.5% -> y=124.5, h=29.9 -->
+          <rect x="156" y="124.5" width="76" height="29.9" fill="#C2410C"></rect>
+          <line x1="232" y1="124.5" x2="272" y2="124.5" stroke="#A8A29E" stroke-width="1" stroke-dasharray="3,2"></line>
+
+          <!-- Bar 3: Overseas DTC Mix +3.0pp -> 16.5% -> y=85.5, h=39.0 -->
+          <rect x="272" y="85.5" width="76" height="39.0" fill="#C2410C"></rect>
+          <line x1="348" y1="85.5" x2="388" y2="85.5" stroke="#A8A29E" stroke-width="1" stroke-dasharray="3,2"></line>
+
+          <!-- Bar 4: SKU & Supply Chain +1.1pp -> 17.6% -> y=71.2, h=14.3 -->
+          <rect x="388" y="71.2" width="76" height="14.3" fill="#EA580C"></rect>
+          <line x1="464" y1="71.2" x2="504" y2="71.2" stroke="#A8A29E" stroke-width="1" stroke-dasharray="3,2"></line>
+
+          <!-- Bar 5: Overseas Brand & Warehouse -1.2pp -> 16.4% -> y=71.2, h=15.6 -->
+          <rect x="504" y="71.2" width="76" height="15.6" fill="#991B1B"></rect>
+          <line x1="580" y1="86.8" x2="620" y2="86.8" stroke="#A8A29E" stroke-width="1" stroke-dasharray="3,2"></line>
+
+          <!-- Bar 6: 2028 Target 16.4% -> y=86.8, h=213.2 -->
+          <rect x="620" y="86.8" width="76" height="213.2" fill="#1C1917"></rect>
+
+          <!-- Layer 3: All labels on top, placed in open sky (zero collision!) -->
+          <text x="24" y="84" text-anchor="start" font-size="12" font-weight="700" fill="#C2410C">董事会目标线 16.0%</text>
+          <text x="78" y="144" text-anchor="middle" font-size="14" font-weight="800" fill="#1C1917">11.2%</text>
+          <text x="194" y="114" text-anchor="middle" font-size="13.5" font-weight="800" fill="#C2410C">+2.3pp</text>
+          <text x="310" y="75" text-anchor="middle" font-size="13.5" font-weight="800" fill="#C2410C">+3.0pp</text>
+          <text x="426" y="61" text-anchor="middle" font-size="13.5" font-weight="800" fill="#C2410C">+1.1pp</text>
+          <text x="542" y="61" text-anchor="middle" font-size="13.5" font-weight="800" fill="#991B1B">-1.2pp</text>
+          <text x="658" y="76" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1C1917">16.4%</text>
+        </svg>
+        <div class="x-labels">
+          <div>2026 基准<br>营业利润率</div>
+          <div>关停 34 家<br>低效门店</div>
+          <div>海外 DTC<br>占比提升</div>
+          <div>SKU 精简<br>采购降本</div>
+          <div>海外仓与<br>品牌投放</div>
+          <div><strong>2028 目标<br>营业利润率</strong></div>
+        </div>
+      </section>
+      <section>
+        <div class="exhibit-head">
+          <span class="exhibit-title">利润修复杠杆拆解</span>
+          <span class="exhibit-unit">按兑现确定性</span>
+        </div>
+        <div class="lever-list">
+          <div class="lever-item">
+            <div class="lever-head"><span class="lever-name">1. 海外 DTC 占比升至 45%</span><span class="lever-delta">+3.0 pp</span></div>
+            <p class="lever-desc">北美与英德独立站客单价稳定在 145 美元以上，结构占比每提升 5pp 拉动集团净利 1.1pp。</p>
+          </div>
+          <div class="lever-item">
+            <div class="lever-head"><span class="lever-name">2. 尾部门店有序止血</span><span class="lever-delta">+2.3 pp</span></div>
+            <p class="lever-desc">12 个月内随租约到期关闭 34 家负现金流门店，减少年化固定租金与人工支出 0.42 亿元。</p>
+          </div>
+          <div class="lever-item">
+            <div class="lever-head"><span class="lever-name">3. 核心大单品集中采购</span><span class="lever-delta">+1.1 pp</span></div>
+            <p class="lever-desc">砍掉 40% 长尾滞销 SKU，将 80% 产能集中至 120 款常青床品与器皿，单件制造成本下降 9%。</p>
+          </div>
+          <div class="lever-item">
+            <div class="lever-head"><span class="lever-name">4. 海外履约与内容投入</span><span class="lever-delta neg">-1.2 pp</span></div>
+            <p class="lever-desc">增设美东与德国本地前置仓，将配送时效压缩至 3 日达，并前置投入本地设计师联名内容。</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="takeaway-bar">
+      <span class="tag">财务结论</span>
+      <span>前三项内部重构杠杆均具备高可控性，即便海外扩张增速较基准下调 15%，集团利润率仍可稳守 15% 以上。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 财务规划与分析 (FP&amp;A) 2027–2028 中期盈利预测模型</span>
+    <span>03 / 06</span>
+  </footer>
+</div>
+
+<!-- from: page_04_store_tiering.html -->
+<div id="slide-auto--2129275614" class="slide">
+  <header class="slide-header">
+    <h1>仅一线核心商圈旗舰店达标，二三线常规门店须停止续租</h1>
+    <p class="lead">122 家国内直营门店按城市能级与商圈类型拆解门店级 EBITDA 利润率。15% 健康门槛线划分出清晰的留存边界。</p>
+  </header>
+  <main class="slide-main">
+    <div class="asym-grid">
+      <section>
+        <div class="exhibit-head">
+          <span class="exhibit-title">各层级直营门店平均门店级 EBITDA 利润率</span>
+          <span class="exhibit-unit">单位：% · 2026 Q1-Q3 模拟统计</span>
+        </div>
+        <!-- Scale: -10% to +30% (40pp span across x=196..596 -> 1% = 10px; 0% is at x=296; 15% is at x=446) -->
+        <!-- Y-axis labels end at x=146; most negative bar (-6.8%) ends at x=228 -> 82px buffer for "-6.8%" label! -->
+        <svg viewBox="0 0 680 346" style="width:100%; height:auto; display:block;">
+          <!-- Layer 1: Grid & Reference Lines -->
+          <line x1="296" y1="32" x2="296" y2="314" stroke="#1C1917" stroke-width="1.5"></line>
+          <line x1="196" y1="32" x2="196" y2="314" stroke="#E7E5E4" stroke-width="1"></line>
+          <line x1="396" y1="32" x2="396" y2="314" stroke="#E7E5E4" stroke-width="1"></line>
+          <line x1="496" y1="32" x2="496" y2="314" stroke="#E7E5E4" stroke-width="1"></line>
+          <line x1="596" y1="32" x2="596" y2="314" stroke="#E7E5E4" stroke-width="1"></line>
+          <!-- Vertical 15% Healthy Threshold Line at x=446; Label placed cleanly at TOP (y=18) -->
+          <line x1="446" y1="28" x2="446" y2="314" stroke="#C2410C" stroke-width="1.5" stroke-dasharray="5,4"></line>
+
+          <!-- Layer 2: Bars -->
+          <!-- Row 1: 一线顶奢/标杆旗舰 (18家) +24.6% -> w=246 -->
+          <rect x="296" y="48" width="246" height="26" fill="#C2410C"></rect>
+          <!-- Row 2: 新一线核心商圈 (26家) +17.8% -> w=178 -->
+          <rect x="296" y="96" width="178" height="26" fill="#C2410C"></rect>
+          <!-- Row 3: 一线社区体验店 (22家) +11.4% -> w=114 -->
+          <rect x="296" y="144" width="114" height="26" fill="#1C1917"></rect>
+          <!-- Row 4: 二线区域购物中心 (22家) +4.2% -> w=42 -->
+          <rect x="296" y="192" width="42" height="26" fill="#A8A29E"></rect>
+          <!-- Row 5: 三线百货专厅 (20家) -3.5% -> x=296-35=261, w=35 -->
+          <rect x="261" y="240" width="35" height="26" fill="#991B1B"></rect>
+          <!-- Row 6: 机场与奥莱快闪 (14家) -6.8% -> x=296-68=228, w=68 -->
+          <rect x="228" y="288" width="68" height="26" fill="#991B1B"></rect>
+
+          <!-- Layer 3: All text labels on TOP with white halo backing where near reference lines -->
+          <text x="446" y="18" text-anchor="middle" font-size="12" font-weight="800" fill="#C2410C">门店留存健康线 15.0%</text>
+
+          <!-- Y-axis labels -->
+          <text x="146" y="66" text-anchor="end" font-size="13" font-weight="700" fill="#1C1917">一线标杆旗舰 (18)</text>
+          <text x="146" y="114" text-anchor="end" font-size="13" font-weight="700" fill="#1C1917">新一线核心商圈 (26)</text>
+          <text x="146" y="162" text-anchor="end" font-size="13" fill="#292524">一线社区体验店 (22)</text>
+          <text x="146" y="210" text-anchor="end" font-size="13" fill="#57534E">二线购物中心 (22)</text>
+          <text x="146" y="258" text-anchor="end" font-size="13" fill="#57534E">三线百货专厅 (20)</text>
+          <text x="146" y="306" text-anchor="end" font-size="13" fill="#57534E">低效交通枢纽 (14)</text>
+
+          <!-- Value labels (with white halo rect on row 3 so 15% dashed line never slices text!) -->
+          <text x="550" y="66" font-size="13.5" font-weight="800" fill="#C2410C">+24.6%</text>
+          <text x="482" y="114" font-size="13.5" font-weight="800" fill="#C2410C">+17.8%</text>
+          <rect x="415" y="148" width="54" height="18" fill="#FFFFFF"></rect>
+          <text x="418" y="162" font-size="13" font-weight="700" fill="#1C1917">+11.4%</text>
+          <text x="346" y="210" font-size="13" font-weight="700" fill="#57534E">+4.2%</text>
+          <text x="253" y="258" text-anchor="end" font-size="13" font-weight="700" fill="#991B1B">-3.5%</text>
+          <text x="220" y="306" text-anchor="end" font-size="13" font-weight="700" fill="#991B1B">-6.8%</text>
+
+          <!-- X-axis ticks cleanly spaced -->
+          <text x="196" y="336" text-anchor="middle" font-size="11.5" fill="#57534E">-10%</text>
+          <text x="296" y="336" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1C1917">0%</text>
+          <text x="396" y="336" text-anchor="middle" font-size="11.5" fill="#57534E">+10%</text>
+          <text x="496" y="336" text-anchor="middle" font-size="11.5" fill="#57534E">+20%</text>
+          <text x="596" y="336" text-anchor="middle" font-size="11.5" fill="#57534E">+30%</text>
+
+          <!-- Bracket for top 2 -->
+          <path d="M 610 50 L 620 50 L 620 120 L 610 120" fill="none" stroke="#C2410C" stroke-width="1.5"></path>
+          <text x="628" y="81" font-size="12" font-weight="800" fill="#C2410C">保留</text>
+          <text x="628" y="98" font-size="12" font-weight="800" fill="#C2410C">升级</text>
+        </svg>
+      </section>
+      <section>
+        <div class="exhibit-head">
+          <span class="exhibit-title">门店网络分级处置策略</span>
+          <span class="exhibit-unit">122 家 → 88 家</span>
+        </div>
+        <div class="kpi-inline">
+          <div>
+            <div class="ki-lbl">计划关停门店</div>
+            <div class="ki-val">34 家</div>
+          </div>
+          <div>
+            <div class="ki-lbl">释放年化现金流</div>
+            <div class="ki-val dark">0.42 亿</div>
+          </div>
+        </div>
+        <div class="insight-block">
+          <h2>核心保留区（44 家）：升级为品牌体验舱</h2>
+          <p>一二线标杆商圈店承担高客单新品首发与私域会员触达，保持 18% 以上健康门店利润率。</p>
+        </div>
+        <div class="insight-block">
+          <h2>降本观察区（44 家）：租约重谈压降扣点</h2>
+          <p>社区店与二线商城店启动租金重谈，要求纯扣点上限 ≤ 14%，未达标者到期直接退出。</p>
+        </div>
+        <div class="insight-block">
+          <h2>坚决退出区（34 家）：12 个月内清零</h2>
+          <p>三线百货专厅与高租金交通枢纽店不再投入翻新费用，到期自然闭店并同步导流至线上小程序。</p>
+        </div>
+      </section>
+    </div>
+    <div class="takeaway-bar">
+      <span class="tag">渠道纪律</span>
+      <span>2027 年国内严禁净增常规零售门店，线下资本开支 100% 转向北上广深及海外首店级品牌灯塔空间。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 零售拓展部 2026 Q1-Q3 门店单店损益审计口径</span>
+    <span>04 / 06</span>
+  </footer>
+</div>
+
+<!-- from: page_05_three_pillars.html -->
+<div id="slide-auto-948891579" class="slide">
+  <header class="slide-header">
+    <h1>围绕“海外本土化、商品大单品、快反供应链”三大支柱重塑竞争壁垒</h1>
+    <p class="lead">打破国内重门店依赖路径，将资金与组织能力全面聚焦至高毛利海外直营与高周转核心商品池。</p>
+  </header>
+  <main class="slide-main">
+    <section class="pillar">
+      <span class="num">01 / 海外增长引擎</span>
+      <h2>欧美 DTC 本地化深耕</h2>
+      <div class="anchor-box">
+        <div class="kpi-num">45<span class="unit">%</span></div>
+        <div class="anchor-sub">2028 年海外收入目标占比（+14pp）</div>
+      </div>
+      <p><strong>前置仓三日达网络</strong>：在美东新泽西与德国杜伊斯堡落地自有托管仓，彻底解决跨境退换货体验痛点。</p>
+      <p><strong>本土内容与联名</strong>：签约 12 位欧美室内建筑师共创胶囊系列，摆脱低价流量买量依赖，将获客成本压降 18%。</p>
+      <p><strong>线下买手店背书</strong>：精选纽约、伦敦与哥本哈根 30 家高端生活方式集合店进驻，反哺独立站自然搜索转化。</p>
+      <div class="pillar-foot"><strong>关键验证指标</strong>：北美 12 个月复购率 ≥ 45%，ROAS ≥ 3.8。</div>
+    </section>
+    <section class="pillar">
+      <span class="num">02 / 商品组合瘦身</span>
+      <h2>常青大单品矩阵战略</h2>
+      <div class="anchor-box">
+        <div class="kpi-num">-40<span class="unit">%</span></div>
+        <div class="anchor-sub">精简长尾 SKU 至 850 款核心商品</div>
+      </div>
+      <p><strong>80/20 货盘重构</strong>：聚焦长绒棉床品、天然亚麻餐厨与手工陶艺三大核心品类，砍掉低复购装饰小件。</p>
+      <p><strong>全球一盘货标准</strong>：统一面料克重、环保认证（OEKO-TEX）与包装视觉体系，降低跨区域模具与研发重复投入。</p>
+      <p><strong>正价销售纪律</strong>：除换季清仓专场外，核心常青款全年执行零折扣策略，守住 65% 以上产品级毛利率。</p>
+      <div class="pillar-foot"><strong>关键验证指标</strong>：Top 120 大单品营收贡献占比突破 72%。</div>
+    </section>
+    <section class="pillar">
+      <span class="num">03 / 敏捷履约底座</span>
+      <h2>小单快反与库存瘦身</h2>
+      <div class="anchor-box">
+        <div class="kpi-num">58<span class="unit">天</span></div>
+        <div class="anchor-sub">全集团库存周转天数目标（-26 天）</div>
+      </div>
+      <p><strong>首单 40% + 追单 60%</strong>：改变一次性买断式季前备货，依托江苏与浙江核心织造基地实现 15 天快速补单。</p>
+      <p><strong>全渠道一盘库存</strong>：打通国内门店与电商中心仓调拨链路，滞销款 30 天内自动触发跨区调货预警。</p>
+      <p><strong>海运与海外仓协同</strong>：建立按周滚动的海外需求预测模型，将欧美空运应急补货比例由 18% 压降至 5% 以内。</p>
+      <div class="pillar-foot"><strong>关键验证指标</strong>：季末高库龄尾货占比降至 6% 以下。</div>
+    </section>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 集团战略部、商品企划中心与海外事业部联合规划</span>
+    <span>05 / 06</span>
+  </footer>
+</div>
+
+<!-- from: page_06_roadmap_matrix.html -->
+<div id="slide-auto-876605484" class="slide">
+  <header class="slide-header">
+    <h1>18 个月分四阶段推进，先完成门店止血与 SKU 清理再全面放量海外</h1>
+    <p class="lead">执行节奏严格绑定现金流回笼节点：前两个季度优先释放国内营运资金，再滚动投入欧美前置仓与品牌投放。</p>
+  </header>
+  <main class="slide-main">
+    <section>
+      <div class="exhibit-head">
+        <span class="exhibit-title">2027–2028 关键转型里程碑与当前就绪度</span>
+        <div class="hb-legend">
+          <span><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#C2410C" stroke="#1C1917" stroke-width="1.2"></circle></svg> 已就绪</span>
+          <span><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#1C1917" stroke-width="1.2"></circle><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="#C2410C"></path></svg> 推进中</span>
+          <span><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#1C1917" stroke-width="1.2"></circle></svg> 待启动</span>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th style="width:14%;">执行阶段</th><th style="width:35%;">核心交付事项</th><th style="width:13%;">责任部门</th><th style="width:12%;">就绪度</th><th style="width:26%;">阶段验收门禁</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>2027 Q1</strong></td>
+            <td>冻结国内新增低效开店；首批 14 家到期亏损门店闭店与货品调拨</td>
+            <td>零售运营部</td>
+            <td><div class="hb-cell"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#C2410C" stroke="#1C1917" stroke-width="1.2"></circle></svg><span>已就绪</span></div></td>
+            <td>闭店止损 ≥ 1,800 万元/年</td>
+          </tr>
+          <tr>
+            <td><strong>2027 Q2</strong></td>
+            <td>完成 40% 长尾 SKU 退市清仓；上线美东新泽西前置托管仓</td>
+            <td>商品与供应链</td>
+            <td><div class="hb-cell"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#1C1917" stroke-width="1.2"></circle><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="#C2410C"></path></svg><span>推进中</span></div></td>
+            <td>库存周转压降至 68 天以内</td>
+          </tr>
+          <tr>
+            <td><strong>2027 H2</strong></td>
+            <td>完成剩余 20 家尾部门店退出；欧美设计师联名系列正式发售</td>
+            <td>海外事业部</td>
+            <td><div class="hb-cell"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#1C1917" stroke-width="1.2"></circle><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="#C2410C"></path></svg><span>推进中</span></div></td>
+            <td>海外 DTC 占比突破 38%</td>
+          </tr>
+          <tr>
+            <td><strong>2028 H1</strong></td>
+            <td>落地德国杜伊斯堡前置仓；进驻 30 家欧美标杆生活方式集合店</td>
+            <td>海外与品牌部</td>
+            <td><div class="hb-cell"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#1C1917" stroke-width="1.2"></circle></svg><span>待启动</span></div></td>
+            <td>集团 EBIT 利润率 ≥ 16.0%</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="gov-section">
+      <div class="gov-grid">
+        <div class="gov-item">
+          <span class="num">01 / 现金流护栏</span>
+          <h2>先回笼资金、后加码投放</h2>
+          <p>海外品牌营销预算严格与国内闭店止损及尾货回笼现金流挂钩，严禁在库存周转未达 70 天前透支投放。</p>
+        </div>
+        <div class="gov-item">
+          <span class="num">02 / 组织与激励</span>
+          <h2>从“规模导向”转向“单店净利”</h2>
+          <p>国内大区经理考核权重中，单店 EBITDA 利润率与同店正价率合计提至 70%，彻底废止纯开店数量奖励。</p>
+        </div>
+        <div class="gov-item">
+          <span class="num">03 / 董事会月度追踪</span>
+          <h2>三项硬指标一票预警</h2>
+          <p>每月经营会只盯三项红线：海外独立站 ROAS、全集团库存周转天数及国内留存门店平均利润率。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 集团 PMO 转型办公室 · 2026 Q4 行动路线图</span>
+    <span>06 / 06</span>
+  </footer>
+</div>
+
+
+</body>
+</html>

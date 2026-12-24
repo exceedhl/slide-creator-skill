@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #1C1917;
+  --accent: #C2410C;
+  --accent-light: #EA580C;
+  --bg-base: #FFFFFF;
+  --bg-surface: #FAFAF9;
+  --table-header: #F5F5F4;
+  --text-main: #292524;
+  --text-light: #57534E;
+  --grid-line: #E7E5E4;
+  --data-muted: #A8A29E;
+  --data-neg: #991B1B;
+  --font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 44px 56px 34px 56px; gap: 16px;
+  background: var(--bg-base); color: var(--text-main); font-family: var(--font-sans);
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 12px; border-bottom: 1px solid var(--grid-line); }
+h1 { font-family: var(--font-serif); font-size: 25px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.25; }
+p.lead { font-size: 13.5px; line-height: 1.48; color: var(--text-light); margin: 0; }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; }
+.bridge-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.45fr 0.75fr; gap: 38px; align-items: stretch; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 7px; margin-bottom: 12px; border-bottom: 1.5px solid var(--primary); }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-unit { font-size: 12px; color: var(--text-light); }
+.chart-wrap { display: flex; flex-direction: column; flex: 1; }
+.x-labels { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; text-align: center; }
+.x-labels div { font-size: 12px; line-height: 1.35; color: var(--text-main); font-weight: 500; }
+.lever-list { display: flex; flex-direction: column; gap: 14px; }
+.lever-item { padding-top: 10px; border-top: 1px solid var(--grid-line); }
+.lever-item:first-child { border-top: none; padding-top: 0; }
+.lever-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+.lever-name { font-size: 14px; font-weight: 700; color: var(--primary); }
+.lever-delta { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); }
+.lever-delta.neg { color: var(--data-neg); }
+.lever-desc { font-size: 13px; line-height: 1.52; color: var(--text-main); margin: 0; }
+.takeaway-bar {
+  margin-top: auto; background: var(--bg-surface); border-top: 2px solid var(--primary);
+  padding: 11px 16px; display: flex; align-items: baseline; gap: 14px;
+  font-size: 13px; line-height: 1.48; color: var(--text-main);
+}
+.takeaway-bar .tag { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>关停尾部门店叠加海外结构占比提升，净释放 +5.2pp 营业利润率</h1>
+    <p class="lead">2026 至 2028 年集团营业利润率桥接路径。关店止血与海外高毛利放量合计贡献 +5.3pp，完全覆盖海外仓与品牌营销追加投入。</p>
+  </header>
+  <main class="slide-main">
+    <div class="bridge-grid">
+      <section class="chart-wrap">
+        <div class="exhibit-head">
+          <span class="exhibit-title">集团营业利润率 (EBIT Margin) 18 个月桥接</span>
+          <span class="exhibit-unit">单位：% / 百分点 (pp) · 模拟推演</span>
+        </div>
+        <!-- Scale: 0% to 20%, y=300 is 0%, y=40 is 20% -> 1% = 13px -->
+        <svg viewBox="0 0 720 318" style="width:100%; height:auto; display:block;">
+          <!-- Layer 1: Grid lines & reference line -->
+          <line x1="20" y1="300" x2="700" y2="300" stroke="#1C1917" stroke-width="1.5"/>
+          <line x1="20" y1="235" x2="700" y2="235" stroke="#E7E5E4" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="20" y1="170" x2="700" y2="170" stroke="#E7E5E4" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="20" y1="105" x2="700" y2="105" stroke="#E7E5E4" stroke-width="1" stroke-dasharray="3,3"/>
+          <!-- Target Reference Line 16.0%: 300 - 16*13 = 92 -->
+          <line x1="20" y1="92" x2="700" y2="92" stroke="#C2410C" stroke-width="1.2" stroke-dasharray="5,4"/>
+
+          <!-- Layer 2: Bars & Connectors -->
+          <!-- Bar 1: 2026 Base 11.2% -> h=145.6, y=154.4 -->
+          <rect x="40" y="154.4" width="76" height="145.6" fill="#1C1917"/>
+          <line x1="116" y1="154.4" x2="156" y2="154.4" stroke="#A8A29E" stroke-width="1" stroke-dasharray="3,2"/>
+
+          <!-- Bar 2: Store Pruning +2.3pp -> 13.5% -> y=124.5, h=29.9 -->
+          <rect x="156" y="124.5" width="76" height="29.9" fill="#C2410C"/>
+          <line x1="232" y1="124.5" x2="272" y2="124.5" stroke="#A8A29E" stroke-width="1" stroke-dasharray="3,2"/>
+
+          <!-- Bar 3: Overseas DTC Mix +3.0pp -> 16.5% -> y=85.5, h=39.0 -->
+          <rect x="272" y="85.5" width="76" height="39.0" fill="#C2410C"/>
+          <line x1="348" y1="85.5" x2="388" y2="85.5" stroke="#A8A29E" stroke-width="1" stroke-dasharray="3,2"/>
+
+          <!-- Bar 4: SKU & Supply Chain +1.1pp -> 17.6% -> y=71.2, h=14.3 -->
+          <rect x="388" y="71.2" width="76" height="14.3" fill="#EA580C"/>
+          <line x1="464" y1="71.2" x2="504" y2="71.2" stroke="#A8A29E" stroke-width="1" stroke-dasharray="3,2"/>
+
+          <!-- Bar 5: Overseas Brand & Warehouse -1.2pp -> 16.4% -> y=71.2, h=15.6 -->
+          <rect x="504" y="71.2" width="76" height="15.6" fill="#991B1B"/>
+          <line x1="580" y1="86.8" x2="620" y2="86.8" stroke="#A8A29E" stroke-width="1" stroke-dasharray="3,2"/>
+
+          <!-- Bar 6: 2028 Target 16.4% -> y=86.8, h=213.2 -->
+          <rect x="620" y="86.8" width="76" height="213.2" fill="#1C1917"/>
+
+          <!-- Layer 3: All labels on top, placed in open sky (zero collision!) -->
+          <text x="24" y="84" text-anchor="start" font-size="12" font-weight="700" fill="#C2410C">董事会目标线 16.0%</text>
+          <text x="78" y="144" text-anchor="middle" font-size="14" font-weight="800" fill="#1C1917">11.2%</text>
+          <text x="194" y="114" text-anchor="middle" font-size="13.5" font-weight="800" fill="#C2410C">+2.3pp</text>
+          <text x="310" y="75" text-anchor="middle" font-size="13.5" font-weight="800" fill="#C2410C">+3.0pp</text>
+          <text x="426" y="61" text-anchor="middle" font-size="13.5" font-weight="800" fill="#C2410C">+1.1pp</text>
+          <text x="542" y="61" text-anchor="middle" font-size="13.5" font-weight="800" fill="#991B1B">-1.2pp</text>
+          <text x="658" y="76" text-anchor="middle" font-size="14.5" font-weight="800" fill="#1C1917">16.4%</text>
+        </svg>
+        <div class="x-labels">
+          <div>2026 基准<br>营业利润率</div>
+          <div>关停 34 家<br>低效门店</div>
+          <div>海外 DTC<br>占比提升</div>
+          <div>SKU 精简<br>采购降本</div>
+          <div>海外仓与<br>品牌投放</div>
+          <div><strong>2028 目标<br>营业利润率</strong></div>
+        </div>
+      </section>
+      <section>
+        <div class="exhibit-head">
+          <span class="exhibit-title">利润修复杠杆拆解</span>
+          <span class="exhibit-unit">按兑现确定性</span>
+        </div>
+        <div class="lever-list">
+          <div class="lever-item">
+            <div class="lever-head"><span class="lever-name">1. 海外 DTC 占比升至 45%</span><span class="lever-delta">+3.0 pp</span></div>
+            <p class="lever-desc">北美与英德独立站客单价稳定在 145 美元以上，结构占比每提升 5pp 拉动集团净利 1.1pp。</p>
+          </div>
+          <div class="lever-item">
+            <div class="lever-head"><span class="lever-name">2. 尾部门店有序止血</span><span class="lever-delta">+2.3 pp</span></div>
+            <p class="lever-desc">12 个月内随租约到期关闭 34 家负现金流门店，减少年化固定租金与人工支出 0.42 亿元。</p>
+          </div>
+          <div class="lever-item">
+            <div class="lever-head"><span class="lever-name">3. 核心大单品集中采购</span><span class="lever-delta">+1.1 pp</span></div>
+            <p class="lever-desc">砍掉 40% 长尾滞销 SKU，将 80% 产能集中至 120 款常青床品与器皿，单件制造成本下降 9%。</p>
+          </div>
+          <div class="lever-item">
+            <div class="lever-head"><span class="lever-name">4. 海外履约与内容投入</span><span class="lever-delta neg">-1.2 pp</span></div>
+            <p class="lever-desc">增设美东与德国本地前置仓，将配送时效压缩至 3 日达，并前置投入本地设计师联名内容。</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="takeaway-bar">
+      <span class="tag">财务结论</span>
+      <span>前三项内部重构杠杆均具备高可控性，即便海外扩张增速较基准下调 15%，集团利润率仍可稳守 15% 以上。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 财务规划与分析 (FP&A) 2027–2028 中期盈利预测模型</span>
+    <span>03 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

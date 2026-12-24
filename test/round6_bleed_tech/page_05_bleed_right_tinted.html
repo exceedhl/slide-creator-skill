@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #0B1F33;
+  --accent: #005EA2;
+  --accent-light: #38BDF8;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F8FAFC;
+  --table-header: #F1F5F9;
+  --text-main: #1E293B;
+  --text-light: #52637A;
+  --grid-line: #E2E8F0;
+  --data-muted: #94A3B8;
+  --data-neg: #9F1239;
+  --font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  font-family: var(--font-sans); color: var(--text-main);
+}
+.slide.split-bleed { padding: 0; gap: 0; display: grid; }
+.slide.split-bleed.bleed-right { grid-template-columns: 1.85fr 1fr; }
+.bleed-pane-light {
+  background: var(--bg-base); padding: 46px 48px 36px 64px;
+  display: flex; flex-direction: column; gap: 18px; min-width: 0; min-height: 0;
+}
+.bleed-pane-tinted {
+  background: var(--table-header); color: var(--text-main); border-left: 1px solid var(--grid-line);
+  padding: 46px 52px 36px 44px;
+  display: flex; flex-direction: column; gap: 18px; min-width: 0; min-height: 0;
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 14px; border-bottom: 1px solid var(--grid-line); position: relative; }
+.slide-header::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 44px; height: 2px; background: var(--accent); }
+h1 { font-family: var(--font-serif); font-size: 24px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.26; }
+p.lead { font-size: 13.5px; line-height: 1.5; color: var(--text-light); margin: 0; }
+.pane-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; margin-bottom: 14px; border-bottom: 1px solid var(--grid-line); }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-unit { font-size: 12px; color: var(--text-light); }
+
+/* Right Tinted Bleed Commentary Styling */
+.tint-head { padding-bottom: 16px; border-bottom: 1px solid var(--grid-line); }
+.tint-tag { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.05em; display: block; margin-bottom: 6px; }
+.tint-kpi { font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: var(--primary); line-height: 1.05; margin-bottom: 6px; }
+.tint-kpi .unit { font-size: 15px; font-weight: 400; color: var(--text-light); margin-left: 3px; }
+.tint-sub { font-size: 13px; color: var(--text-light); line-height: 1.5; }
+.tint-list { flex: 1; display: flex; flex-direction: column; gap: 18px; padding-top: 4px; }
+.tint-item .num { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; margin-bottom: 4px; display: block; }
+.tint-item h2 { font-family: var(--font-serif); font-size: 16.5px; font-weight: 700; color: var(--primary); margin: 0 0 5px 0; }
+.tint-item p { font-size: 13px; line-height: 1.58; color: var(--text-main); margin: 0; }
+
+.slide-footer {
+  flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center;
+  padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light);
+}
+.bleed-pane-tinted .slide-footer { justify-content: flex-end; }
+</style>
+</head>
+<body>
+<div class="slide split-bleed bleed-right">
+  <section class="bleed-pane-light">
+    <header class="slide-header">
+      <h1>训推混部拉平 24 小时负载曲线，夜间利用率提至 72%</h1>
+      <p class="lead">工作日 24 小时集群 GPU 利用率实测对比。在线业务低谷期由离线批任务无缝接管。</p>
+    </header>
+    <div class="pane-body">
+      <div class="exhibit-head">
+        <span class="exhibit-title">24 小时集群 GPU 算力利用率走势（混部前后对比）</span>
+        <span class="exhibit-unit">单位：% · 工作日均值模拟</span>
+      </div>
+      <!-- Plot: x=46..566 (7 points: 00, 04, 08, 12, 16, 20, 24 -> step=86.6px); y=350 is 0%, y=30 is 100% -> 1% = 3.2px -->
+      <svg viewBox="0 0 700 388" style="width:100%; height:auto; display:block;">
+        <!-- Off-peak night tint bands (00-08 and 22-24) -->
+        <rect x="46" y="30" width="173" height="320" fill="#F8FAFC"/>
+        <rect x="522" y="30" width="44" height="320" fill="#F8FAFC"/>
+        <text x="132" y="48" text-anchor="middle" font-size="11.5" fill="#94A3B8">夜间谷电混部窗 (00–08 时)</text>
+
+        <!-- Horizontal grid -->
+        <line x1="46" y1="350" x2="570" y2="350" stroke="#0B1F33" stroke-width="1.2"/>
+        <line x1="46" y1="270" x2="570" y2="270" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="46" y1="190" x2="570" y2="190" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="46" y1="110" x2="570" y2="110" stroke="#E2E8F0" stroke-width="1"/>
+
+        <text x="36" y="354" text-anchor="end" font-size="11.5" fill="#52637A">0%</text>
+        <text x="36" y="274" text-anchor="end" font-size="11.5" fill="#52637A">25%</text>
+        <text x="36" y="194" text-anchor="end" font-size="11.5" fill="#52637A">50%</text>
+        <text x="36" y="114" text-anchor="end" font-size="11.5" fill="#52637A">75%</text>
+
+        <!-- After mix:  72(119.6), 70(126), 73(116.4), 78(100.4), 76(106.8), 75(110), 72(119.6) -->
+        <!-- Before mix: 21(282.8), 18(292.4), 46(202.8), 74(113.2), 71(122.8), 58(164.4), 24(273.2) -->
+        <polygon points="46,119.6 132.6,126 219.3,116.4 306,100.4 392.6,106.8 479.3,110 566,119.6 566,273.2 479.3,164.4 392.6,122.8 306,113.2 219.3,202.8 132.6,292.4 46,282.8" fill="#005EA2" fill-opacity="0.08"/>
+
+        <polyline points="46,282.8 132.6,292.4 219.3,202.8 306,113.2 392.6,122.8 479.3,164.4 566,273.2" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4,3"/>
+        <polyline points="46,119.6 132.6,126 219.3,116.4 306,100.4 392.6,106.8 479.3,110 566,119.6" fill="none" stroke="#005EA2" stroke-width="2.5"/>
+
+        <circle cx="566" cy="119.6" r="4" fill="#005EA2"/>
+        <circle cx="566" cy="273.2" r="3.5" fill="#94A3B8"/>
+
+        <!-- Lift arrow at 04:00 (x=132.6) -->
+        <line x1="132.6" y1="134" x2="132.6" y2="284" stroke="#005EA2" stroke-width="1.2"/>
+        <rect x="92" y="198" width="82" height="20" fill="#FFFFFF" fill-opacity="0.92"/>
+        <text x="133" y="212" text-anchor="middle" font-size="12" font-weight="700" fill="#005EA2">+52 pp 释放</text>
+
+        <!-- Direct end labels -->
+        <text x="578" y="117" font-size="13" font-weight="700" fill="#005EA2">混部后均值 74%</text>
+        <text x="578" y="133" font-size="11.5" fill="#52637A">全天候平稳高载</text>
+
+        <text x="578" y="270" font-size="12.5" font-weight="600" fill="#52637A">混部前均值 48%</text>
+        <text x="578" y="286" font-size="11.5" fill="#94A3B8">夜间潮汐闲置</text>
+
+        <!-- X ticks -->
+        <text x="46" y="374" text-anchor="middle" font-size="12" fill="#52637A">00:00</text>
+        <text x="132.6" y="374" text-anchor="middle" font-size="12" fill="#52637A">04:00</text>
+        <text x="219.3" y="374" text-anchor="middle" font-size="12" fill="#52637A">08:00</text>
+        <text x="306" y="374" text-anchor="middle" font-size="12" fill="#52637A">12:00</text>
+        <text x="392.6" y="374" text-anchor="middle" font-size="12" fill="#52637A">16:00</text>
+        <text x="479.3" y="374" text-anchor="middle" font-size="12" fill="#52637A">20:00</text>
+        <text x="566" y="374" text-anchor="middle" font-size="12" fill="#52637A">24:00</text>
+      </svg>
+    </div>
+    <footer class="slide-footer">
+      <span>模拟数据 · 智算云调度中心 30 日工作日采样均值</span>
+    </footer>
+  </section>
+  <aside class="bleed-pane-tinted">
+    <div class="tint-head">
+      <span class="tint-tag">调度效能锚点</span>
+      <div class="tint-kpi">74.0<span class="unit">%</span></div>
+      <div class="tint-sub">全天候平均利用率目标，等效零资本开支扩容 1.5 万张等效推理卡。</div>
+    </div>
+    <div class="tint-list">
+      <div class="tint-item">
+        <span class="num">01 / 秒级弹性抢占</span>
+        <h2>在线流量零损 SLA 保障</h2>
+        <p>当早高峰在线请求突增时，离线训练与批处理容器在 800 毫秒内完成检查点保存并释放显存。</p>
+      </div>
+      <div class="tint-item">
+        <span class="num">02 / 阶梯折扣定价</span>
+        <h2>谷电批处理 API 变现</h2>
+        <p>面向企业客户推出 24 小时异步 Batch API（5 折阶梯价），将夜间闲置算力转化为纯增量现金流。</p>
+      </div>
+      <div class="tint-item">
+        <span class="num">03 / 算电协同降本</span>
+        <h2>绑定省级谷段电价政策</h2>
+        <p>离线满载时段精准对齐 0.28 元/度低谷电价窗口，进一步放大单卡度电产出比。</p>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>05 / 06</span>
+    </footer>
+  </aside>
+</div>
+</body>
+</html>

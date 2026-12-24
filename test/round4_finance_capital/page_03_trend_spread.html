@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #141923;
+  --accent: #8C1D2C;
+  --accent-light: #B83244;
+  --bg-base: #FFFFFF;
+  --bg-surface: #FAF9F7;
+  --table-header: #F3F1ED;
+  --text-main: #1F242D;
+  --text-light: #5C6470;
+  --grid-line: #E5E1DA;
+  --data-muted: #9CA3AF;
+  --data-neg: #64748B;
+  --font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 46px 64px 36px 64px; gap: 18px;
+  background: var(--bg-base); color: var(--text-main); font-family: var(--font-sans);
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 14px; border-bottom: 1px solid var(--grid-line); position: relative; }
+.slide-header::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 44px; height: 2px; background: var(--accent); }
+h1 { font-family: var(--font-serif); font-size: 25.5px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.26; }
+p.lead { font-size: 13.5px; line-height: 1.5; color: var(--text-light); margin: 0; }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; }
+.asym-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 44px; align-items: stretch; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--grid-line); }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-unit { font-size: 12px; color: var(--text-light); }
+.kpi-callout { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--grid-line); display: flex; gap: 32px; }
+.kc-lbl { font-size: 12px; color: var(--text-light); margin-bottom: 4px; }
+.kc-val { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: var(--primary); line-height: 1.08; }
+.kc-val.focal { color: var(--accent); }
+.kc-val .unit { font-size: 13px; font-weight: 400; color: var(--text-light); margin-left: 2px; }
+.note-item { margin-bottom: 14px; }
+.note-item h2 { font-family: var(--font-serif); font-size: 16px; font-weight: 700; color: var(--primary); margin: 0 0 5px 0; }
+.note-item p { font-size: 13.5px; line-height: 1.58; color: var(--text-main); margin: 0; }
+.takeaway-bar {
+  margin-top: auto; background: var(--bg-surface); border-top: 1px solid var(--grid-line); border-bottom: 1px solid var(--grid-line);
+  padding: 11px 18px; display: flex; align-items: baseline; gap: 14px;
+  font-size: 13px; line-height: 1.5; color: var(--text-main);
+}
+.takeaway-bar .tag { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; padding-right: 12px; border-right: 1px solid var(--grid-line); }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>直贷利差仍处近五年 85% 分位，当前为锁定期限收益的最佳窗口</h1>
+    <p class="lead">2021–2026 年优先抵押私募信贷 vs. 投资级企业债到期收益率走势。尽管基准利率见顶回落，非银直贷利差仍维持 +340 bps 高位。</p>
+  </header>
+  <main class="slide-main">
+    <div class="asym-grid">
+      <section>
+        <div class="exhibit-head">
+          <span class="exhibit-title">优先抵押私募信贷 vs. 投资级债收益率走势</span>
+          <span class="exhibit-unit">单位：% · 季度模拟均值</span>
+        </div>
+        <!-- Plot area: x=50..560 (6 points: 2021, 2022, 2023, 2024, 2025, 2026 -> step=102px) -->
+        <!-- Y-axis: 0% at y=300, 14% at y=20 -> 1% = 20px -->
+        <svg viewBox="0 0 690 340" style="width:100%; height:auto; display:block;">
+          <!-- Layer 1: Horizontal grid lines (0%, 4%, 8%, 12%) -->
+          <line x1="48" y1="300" x2="565" y2="300" stroke="#141923" stroke-width="1.2"/>
+          <line x1="48" y1="220" x2="565" y2="220" stroke="#E5E1DA" stroke-width="1"/>
+          <line x1="48" y1="140" x2="565" y2="140" stroke="#E5E1DA" stroke-width="1"/>
+          <line x1="48" y1="60" x2="565" y2="60" stroke="#E5E1DA" stroke-width="1"/>
+
+          <!-- Y ticks -->
+          <text x="38" y="304" text-anchor="end" font-size="11.5" fill="#5C6470">0%</text>
+          <text x="38" y="224" text-anchor="end" font-size="11.5" fill="#5C6470">4%</text>
+          <text x="38" y="144" text-anchor="end" font-size="11.5" fill="#5C6470">8%</text>
+          <text x="38" y="64" text-anchor="end" font-size="11.5" fill="#5C6470">12%</text>
+
+          <!-- Subtle 6% area wash between Private Credit and IG Bond -->
+          <!-- PC points: 2021:6.8(164), 2022:9.4(112), 2023:11.6(68), 2024:11.8(64), 2025:11.1(78), 2026:10.8(84) -->
+          <!-- IG points: 2021:2.9(242), 2022:5.1(198), 2023:5.8(184), 2024:5.5(190), 2025:5.1(198), 2026:4.8(204) -->
+          <!-- BSL points: 2021:4.6(208), 2022:7.2(156), 2023:8.7(126), 2024:8.4(132), 2025:7.8(144), 2026:7.4(152) -->
+          <polygon points="50,164 152,112 254,68 356,64 458,78 560,84 560,152 458,144 356,132 254,126 152,156 50,208" fill="#8C1D2C" fill-opacity="0.06"/>
+
+          <!-- Layer 2: Series Lines -->
+          <!-- IG Corporate Bond (muted) -->
+          <polyline points="50,242 152,198 254,184 356,190 458,198 560,204" fill="none" stroke="#9CA3AF" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <!-- Leveraged Loan (primary thin) -->
+          <polyline points="50,208 152,156 254,126 356,132 458,144 560,152" fill="none" stroke="#141923" stroke-width="1.6"/>
+          <!-- Private Credit (accent focal) -->
+          <polyline points="50,164 152,112 254,68 356,64 458,78 560,84" fill="none" stroke="#8C1D2C" stroke-width="2.6"/>
+
+          <!-- End dots -->
+          <circle cx="560" cy="84" r="4" fill="#8C1D2C"/>
+          <circle cx="560" cy="152" r="3.5" fill="#141923"/>
+          <circle cx="560" cy="204" r="3.5" fill="#9CA3AF"/>
+
+          <!-- Spread double-arrow callout at 2026 between PC (84) and BSL (152) -->
+          <line x1="538" y1="90" x2="538" y2="146" stroke="#8C1D2C" stroke-width="1.2"/>
+          <line x1="534" y1="90" x2="542" y2="90" stroke="#8C1D2C" stroke-width="1.2"/>
+          <line x1="534" y1="146" x2="542" y2="146" stroke="#8C1D2C" stroke-width="1.2"/>
+          <rect x="462" y="108" width="70" height="18" fill="#FFFFFF" fill-opacity="0.9"/>
+          <text x="530" y="121" text-anchor="end" font-size="12" font-weight="700" fill="#8C1D2C">+340 bps</text>
+
+          <!-- Layer 3: Direct End Labels (no legend box!) -->
+          <text x="572" y="81" font-size="13" font-weight="700" fill="#8C1D2C">私募信贷 10.8%</text>
+          <text x="572" y="96" font-size="11.5" fill="#5C6470">优先抵押直贷</text>
+
+          <text x="572" y="150" font-size="12.5" font-weight="600" fill="#141923">银团贷款 7.4%</text>
+          <text x="572" y="165" font-size="11.5" fill="#5C6470">公开二级市场</text>
+
+          <text x="572" y="202" font-size="12.5" font-weight="500" fill="#5C6470">投资级债 4.8%</text>
+          <text x="572" y="217" font-size="11.5" fill="#9CA3AF">基准固收</text>
+
+          <!-- X-axis ticks -->
+          <text x="50" y="324" text-anchor="middle" font-size="12" fill="#5C6470">2021</text>
+          <text x="152" y="324" text-anchor="middle" font-size="12" fill="#5C6470">2022</text>
+          <text x="254" y="324" text-anchor="middle" font-size="12" fill="#5C6470">2023</text>
+          <text x="356" y="324" text-anchor="middle" font-size="12" fill="#5C6470">2024</text>
+          <text x="458" y="324" text-anchor="middle" font-size="12" fill="#5C6470">2025</text>
+          <text x="560" y="324" text-anchor="middle" font-size="12" font-weight="700" fill="#141923">2026</text>
+        </svg>
+      </section>
+      <section>
+        <div class="exhibit-head">
+          <span class="exhibit-title">窗口期核心研判</span>
+          <span class="exhibit-unit">周期与供给</span>
+        </div>
+        <div class="kpi-callout">
+          <div>
+            <div class="kc-lbl">当前直贷溢价</div>
+            <div class="kc-val focal">+340<span class="unit">bps</span></div>
+          </div>
+          <div>
+            <div class="kc-lbl">2027 到期再融资壁垒</div>
+            <div class="kc-val">1.8<span class="unit">万亿</span></div>
+          </div>
+        </div>
+        <div class="note-item">
+          <h2>商业银行资本新规形成长期供给缺口</h2>
+          <p>巴塞尔协议 III 终局版推高银行表内中端企业信贷资本占用，优质中型企业被迫转向非银直贷机构融资。</p>
+        </div>
+        <div class="note-item">
+          <h2>再融资高峰赋予买方极强条款议价权</h2>
+          <p>2027–2028 年将迎来存量杠杆贷款集中到期潮，管理人可借机嵌入 2%–3% 的基准利率下限保护（SOFR Floor）。</p>
+        </div>
+      </section>
+    </div>
+    <div class="takeaway-bar">
+      <span class="tag">择时判断</span>
+      <span>应把握未来 3 个季度利差高位窗口完成 60% 承诺出资投放，并通过利率下限条款对冲 2027 年下半年降息斜率。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 恒信宏观固收研究组与彭博信贷指数（截至 2026 Q3）</span>
+    <span>03 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

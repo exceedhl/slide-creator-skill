@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>疏朗分栏半出血决策页</title>
+<style>
+:root {
+  --primary: #0F172A;
+  --accent: #00A3A6;
+  --accent-dark: #0E7490;
+  --accent-light: #22D3EE;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F6F8FA;
+  --bg-surface-tint: #F2F8F9;
+  --bg-dark: #0B0E14;
+  --text-main: #1E293B;
+  --text-light: #64748B;
+  --grid-line: #E2E8F0;
+  --data-muted: #94A3B8;
+  --data-neg: #DC2626;
+  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif;
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative; border-radius: 0;
+  font-family: var(--font-family); background: var(--bg-base); color: var(--text-main);
+}
+.slide.split-bleed { padding: 0; gap: 0; display: grid; grid-template-columns: 1.58fr 1fr; }
+.bleed-pane-light {
+  background: var(--bg-base); padding: 52px 56px 36px 64px;
+  display: flex; flex-direction: column; gap: 22px; min-width: 0; min-height: 0;
+}
+.bleed-pane-dark {
+  background: var(--bg-dark); color: #F8FAFC; padding: 52px 56px 36px 48px;
+  display: flex; flex-direction: column; gap: 22px; min-width: 0; min-height: 0;
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 12px; }
+.horizon-tick { width: 32px; height: 2px; background: var(--accent); margin-bottom: 12px; }
+h1 { margin: 0 0 10px 0; font-size: 27px; font-weight: 700; color: var(--primary); letter-spacing: -0.02em; line-height: 1.28; }
+/* 疏朗决策页：主动放大至 16px–17.5px */
+p.lead { margin: 0; font-size: 16px; line-height: 1.6; color: var(--text-light); }
+.light-main { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+.point { padding-top: 22px; border-top: 1px solid var(--grid-line); }
+.point:first-child { padding-top: 0; border-top: none; }
+.point h2 { margin: 0 0 8px 0; font-size: 20px; font-weight: 700; color: var(--primary); }
+.point p { margin: 0; font-size: 17px; line-height: 1.68; color: var(--text-main); }
+.dark-main { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+.dark-tag { font-size: 13px; font-weight: 600; color: var(--accent-light); letter-spacing: 0.06em; }
+.dark-kpi { font-size: 54px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: #FFFFFF; line-height: 1.05; }
+.dark-kpi span { font-size: 18px; font-weight: 400; color: #94A3B8; margin-left: 4px; }
+.dark-copy { margin: 0; font-size: 17px; line-height: 1.72; color: rgba(248,250,252,0.84); }
+.horizon-line { height: 1px; width: 100%; background: linear-gradient(90deg, var(--accent-light) 0%, rgba(34,211,238,0.22) 45%, rgba(255,255,255,0.06) 100%); }
+.dark-note { margin: 0; font-size: 15.5px; line-height: 1.65; color: #94A3B8; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-light); }
+.bleed-pane-dark .slide-footer { color: rgba(255,255,255,0.48); }
+</style>
+</head>
+<body>
+<div class="slide split-bleed">
+  <section class="bleed-pane-light">
+    <header class="slide-header">
+      <div class="horizon-tick"></div>
+      <h1>立即冻结 NT3.2 标定包，保留单一风险项下班车闭环</h1>
+      <p class="lead">疏朗工程决议页（L2 分栏半出血 · 正文 17px / 导语 16px）</p>
+    </header>
+    <div class="light-main">
+      <div class="point">
+        <h2>01 / 不因局部 0.4°C 偏差拖延整车夏季交付窗口</h2>
+        <p>座舱预冷与高速功耗两项用户强感知指标均已大幅优于门禁线，按期冻结可确保夏季全量用户第一时间享受到续航与舒适性双提升。</p>
+      </div>
+      <div class="point">
+        <h2>02 / 成立均温专项双周冲刺，锁定 NT3.3 唯一入口</h2>
+        <p>由热泵控制与电池热仿真联合闭环冷板流量分配，两周内完成台架复测并直接合入 NT3.3 候车分支，杜绝跨版本遗留。</p>
+      </div>
+    </div>
+    <footer class="slide-footer">
+      <span>模拟数据 · 整车软件门禁最终决议</span>
+      <span></span>
+    </footer>
+  </section>
+
+  <aside class="bleed-pane-dark">
+    <div class="dark-main">
+      <div class="dark-tag">下一里程碑倒计时</div>
+      <div class="dark-kpi">14<span>天</span></div>
+      <p class="dark-copy">完成 NT3.2 整车 OTA 灰度包签名发布，并同步冻结 NT3.3 电池均温标定候选版本。</p>
+      <div class="horizon-line"></div>
+      <p class="dark-note">责任人：热管理软件架构组 & 电池热仿真组，每周五向工程委员会同步回归曲线。</p>
+    </div>
+    <footer class="slide-footer">
+      <span>发版节奏确认</span>
+      <span>04 / 04</span>
+    </footer>
+  </aside>
+</div>
+</body>
+</html>

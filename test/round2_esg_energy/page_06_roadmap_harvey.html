@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #0F291E;
+  --accent: #059669;
+  --accent-light: #10B981;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F6F9F7;
+  --table-header: #ECF3EF;
+  --text-main: #1C2B24;
+  --text-light: #52665C;
+  --grid-line: #DCE6E0;
+  --data-muted: #94A89E;
+  --data-neg: #B91C1C;
+  --font-serif: "Georgia", "Songti SC", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 44px 56px 34px 56px; gap: 16px;
+  background: var(--bg-base); color: var(--text-main); font-family: var(--font-sans);
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 12px; border-bottom: 1px solid var(--grid-line); }
+h1 { font-family: var(--font-serif); font-size: 25px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.25; }
+p.lead { font-size: 13.5px; line-height: 1.48; color: var(--text-light); margin: 0; }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 20px; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 7px; margin-bottom: 10px; border-bottom: 1.5px solid var(--primary); }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-unit { font-size: 12px; color: var(--text-light); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { background: var(--table-header); text-align: left; padding: 9px 12px; font-size: 12.5px; font-weight: 700; color: var(--primary); border-bottom: 2px solid var(--primary); }
+td { border-bottom: 1px solid var(--grid-line); padding: 10px 12px; font-size: 12.5px; line-height: 1.45; color: var(--text-main); vertical-align: middle; }
+tr:last-child td { border-bottom: 1.5px solid var(--primary); }
+.hb-cell { display: flex; align-items: center; gap: 8px; }
+.hb-legend { display: flex; gap: 18px; align-items: center; font-size: 12px; color: var(--text-light); }
+.hb-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.gov-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; padding-top: 14px; border-top: 1px solid var(--grid-line); }
+.gov-item .num { font-size: 12.5px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; margin-bottom: 5px; display: block; }
+.gov-item h2 { font-family: var(--font-serif); font-size: 16px; font-weight: 700; color: var(--primary); margin: 0 0 6px 0; }
+.gov-item p { font-size: 13px; line-height: 1.55; color: var(--text-main); margin: 0; }
+.takeaway-bar {
+  margin-top: auto; background: var(--bg-surface); border-top: 2px solid var(--primary);
+  padding: 11px 16px; display: flex; align-items: baseline; gap: 14px;
+  font-size: 13px; line-height: 1.48; color: var(--text-main);
+}
+.takeaway-bar .tag { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>12 个月分三阶段落地，优先跑通粤鲁现货交易再扩大集采放量</h1>
+    <p class="lead">执行路径以“先验证单站交易模型、后释放重资产投资”为原则，每阶段设置硬性投委会放行门禁。</p>
+  </header>
+  <main class="slide-main">
+    <section>
+      <div class="exhibit-head">
+        <span class="exhibit-title">2027 年度关键里程碑与当前就绪度评估</span>
+        <div class="hb-legend">
+          <span><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#059669" stroke="#0F291E" stroke-width="1.2"/></svg> 已就绪</span>
+          <span><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#0F291E" stroke-width="1.2"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="#059669"/></svg> 推进中</span>
+          <span><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#0F291E" stroke-width="1.2"/></svg> 待启动</span>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th style="width:13%;">时间窗口</th><th style="width:35%;">核心交付事项</th><th style="width:14%;">牵头人</th><th style="width:12%;">就绪度</th><th style="width:26%;">投委会放行门禁</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Q1 (1–3 月)</strong></td>
+            <td>上线 AI 现货交易中台 V2；在广东、山东 3 座在运电站全量实盘切换</td>
+            <td>数字交易部</td>
+            <td><div class="hb-cell"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#059669" stroke="#0F291E" stroke-width="1.2"/></svg><span>已就绪</span></div></td>
+            <td>连续 60 天峰谷捕捉率 ≥ 75%</td>
+          </tr>
+          <tr>
+            <td><strong>Q2 (4–6 月)</strong></td>
+            <td>完成 3 GWh 5MWh 标准液冷舱集采定标；锁定粤鲁晋首批 1.8 GWh 接入指标</td>
+            <td>供应链与开发</td>
+            <td><div class="hb-cell"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#0F291E" stroke-width="1.2"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="#059669"/></svg><span>推进中</span></div></td>
+            <td>含土建 EPC 落地价 ≤ 0.70 元/Wh</td>
+          </tr>
+          <tr>
+            <td><strong>Q3 (7–9 月)</strong></td>
+            <td>完成首期 15 亿元绿色银团签约；首批 1.2 GWh 构网型电站开工建设</td>
+            <td>财务与工程</td>
+            <td><div class="hb-cell"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#0F291E" stroke-width="1.2"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="#059669"/></svg><span>推进中</span></div></td>
+            <td>综合融资利率 ≤ 3.50%</td>
+          </tr>
+          <tr>
+            <td><strong>Q4 (10–12 月)</strong></td>
+            <td>启动存量成熟电站 Pre-REITs 估值与资产包剥离；年度 IRR 全面复盘</td>
+            <td>资本运作部</td>
+            <td><div class="hb-cell"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#0F291E" stroke-width="1.2"/></svg><span>待启动</span></div></td>
+            <td>回笼资本金 ≥ 6 亿元，IRR ≥ 11%</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="gov-grid">
+      <div class="gov-item">
+        <span class="num">01 / 价格风险护栏</span>
+        <h2>政策与价差压力测试</h2>
+        <p>所有新项目须通过“峰谷价差收窄 15%”极端情景测算，资本金 IRR 仍不低于 8.5% 方可放行。</p>
+      </div>
+      <div class="gov-item">
+        <span class="num">02 / 安全质量底线</span>
+        <h2>全生命周期热失控红线</h2>
+        <p>电芯与 PACK 供应商实行一票否决制，强制接入集团 BMS 云端预警平台，实现 7×24 毫秒级故障隔离。</p>
+      </div>
+      <div class="gov-item">
+        <span class="num">03 / 考核机制对齐</span>
+        <h2>开发与交易联合背指标</h2>
+        <p>废止纯按“装机规模”发奖金的做法，开发团队 40% 绩效递延至电站投运满 12 个月后按实际 IRR 兑现。</p>
+      </div>
+    </section>
+    <div class="takeaway-bar">
+      <span class="tag">即刻行动</span>
+      <span>本周投委会需批复两项前置授权：3 GWh 标准舱集采招标书，以及数字交易部增配 6 名电力现货算法研究员编制。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 集团 PMO 储能转型专项工作组 · 2026 Q4</span>
+    <span>06 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

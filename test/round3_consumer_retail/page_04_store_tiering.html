@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #1C1917;
+  --accent: #C2410C;
+  --accent-light: #EA580C;
+  --bg-base: #FFFFFF;
+  --bg-surface: #FAFAF9;
+  --table-header: #F5F5F4;
+  --text-main: #292524;
+  --text-light: #57534E;
+  --grid-line: #E7E5E4;
+  --data-muted: #A8A29E;
+  --data-neg: #991B1B;
+  --font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 44px 56px 34px 56px; gap: 16px;
+  background: var(--bg-base); color: var(--text-main); font-family: var(--font-sans);
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 12px; border-bottom: 1px solid var(--grid-line); }
+h1 { font-family: var(--font-serif); font-size: 25px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.25; }
+p.lead { font-size: 13.5px; line-height: 1.48; color: var(--text-light); margin: 0; }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; }
+.asym-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.55fr 0.95fr; gap: 40px; align-items: stretch; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 7px; margin-bottom: 12px; border-bottom: 1.5px solid var(--primary); }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-unit { font-size: 12px; color: var(--text-light); }
+.kpi-inline { display: flex; gap: 32px; padding: 10px 0 14px 0; border-bottom: 1px solid var(--grid-line); margin-bottom: 14px; }
+.kpi-inline .ki-lbl { font-size: 12px; color: var(--text-light); margin-bottom: 2px; }
+.kpi-inline .ki-val { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); line-height: 1.1; }
+.kpi-inline .ki-val.dark { color: var(--primary); }
+.insight-block { padding-top: 12px; border-top: 1px solid var(--grid-line); margin-bottom: 12px; }
+.insight-block:first-of-type { border-top: none; padding-top: 0; }
+.insight-block h2 { font-family: var(--font-serif); font-size: 16.5px; font-weight: 700; color: var(--primary); margin: 0 0 5px 0; }
+.insight-block p { font-size: 13.5px; line-height: 1.54; color: var(--text-main); margin: 0; }
+.takeaway-bar {
+  margin-top: auto; background: var(--bg-surface); border-top: 2px solid var(--primary);
+  padding: 11px 16px; display: flex; align-items: baseline; gap: 14px;
+  font-size: 13px; line-height: 1.48; color: var(--text-main);
+}
+.takeaway-bar .tag { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>仅一线核心商圈旗舰店达标，二三线常规门店须停止续租</h1>
+    <p class="lead">122 家国内直营门店按城市能级与商圈类型拆解门店级 EBITDA 利润率。15% 健康门槛线划分出清晰的留存边界。</p>
+  </header>
+  <main class="slide-main">
+    <div class="asym-grid">
+      <section>
+        <div class="exhibit-head">
+          <span class="exhibit-title">各层级直营门店平均门店级 EBITDA 利润率</span>
+          <span class="exhibit-unit">单位：% · 2026 Q1-Q3 模拟统计</span>
+        </div>
+        <!-- Scale: -10% to +30% (40pp span across x=196..596 -> 1% = 10px; 0% is at x=296; 15% is at x=446) -->
+        <!-- Y-axis labels end at x=146; most negative bar (-6.8%) ends at x=228 -> 82px buffer for "-6.8%" label! -->
+        <svg viewBox="0 0 680 346" style="width:100%; height:auto; display:block;">
+          <!-- Layer 1: Grid & Reference Lines -->
+          <line x1="296" y1="32" x2="296" y2="314" stroke="#1C1917" stroke-width="1.5"/>
+          <line x1="196" y1="32" x2="196" y2="314" stroke="#E7E5E4" stroke-width="1"/>
+          <line x1="396" y1="32" x2="396" y2="314" stroke="#E7E5E4" stroke-width="1"/>
+          <line x1="496" y1="32" x2="496" y2="314" stroke="#E7E5E4" stroke-width="1"/>
+          <line x1="596" y1="32" x2="596" y2="314" stroke="#E7E5E4" stroke-width="1"/>
+          <!-- Vertical 15% Healthy Threshold Line at x=446; Label placed cleanly at TOP (y=18) -->
+          <line x1="446" y1="28" x2="446" y2="314" stroke="#C2410C" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+          <!-- Layer 2: Bars -->
+          <!-- Row 1: 一线顶奢/标杆旗舰 (18家) +24.6% -> w=246 -->
+          <rect x="296" y="48" width="246" height="26" fill="#C2410C"/>
+          <!-- Row 2: 新一线核心商圈 (26家) +17.8% -> w=178 -->
+          <rect x="296" y="96" width="178" height="26" fill="#C2410C"/>
+          <!-- Row 3: 一线社区体验店 (22家) +11.4% -> w=114 -->
+          <rect x="296" y="144" width="114" height="26" fill="#1C1917"/>
+          <!-- Row 4: 二线区域购物中心 (22家) +4.2% -> w=42 -->
+          <rect x="296" y="192" width="42" height="26" fill="#A8A29E"/>
+          <!-- Row 5: 三线百货专厅 (20家) -3.5% -> x=296-35=261, w=35 -->
+          <rect x="261" y="240" width="35" height="26" fill="#991B1B"/>
+          <!-- Row 6: 机场与奥莱快闪 (14家) -6.8% -> x=296-68=228, w=68 -->
+          <rect x="228" y="288" width="68" height="26" fill="#991B1B"/>
+
+          <!-- Layer 3: All text labels on TOP with white halo backing where near reference lines -->
+          <text x="446" y="18" text-anchor="middle" font-size="12" font-weight="800" fill="#C2410C">门店留存健康线 15.0%</text>
+
+          <!-- Y-axis labels -->
+          <text x="146" y="66" text-anchor="end" font-size="13" font-weight="700" fill="#1C1917">一线标杆旗舰 (18)</text>
+          <text x="146" y="114" text-anchor="end" font-size="13" font-weight="700" fill="#1C1917">新一线核心商圈 (26)</text>
+          <text x="146" y="162" text-anchor="end" font-size="13" fill="#292524">一线社区体验店 (22)</text>
+          <text x="146" y="210" text-anchor="end" font-size="13" fill="#57534E">二线购物中心 (22)</text>
+          <text x="146" y="258" text-anchor="end" font-size="13" fill="#57534E">三线百货专厅 (20)</text>
+          <text x="146" y="306" text-anchor="end" font-size="13" fill="#57534E">低效交通枢纽 (14)</text>
+
+          <!-- Value labels (with white halo rect on row 3 so 15% dashed line never slices text!) -->
+          <text x="550" y="66" font-size="13.5" font-weight="800" fill="#C2410C">+24.6%</text>
+          <text x="482" y="114" font-size="13.5" font-weight="800" fill="#C2410C">+17.8%</text>
+          <rect x="415" y="148" width="54" height="18" fill="#FFFFFF"/>
+          <text x="418" y="162" font-size="13" font-weight="700" fill="#1C1917">+11.4%</text>
+          <text x="346" y="210" font-size="13" font-weight="700" fill="#57534E">+4.2%</text>
+          <text x="253" y="258" text-anchor="end" font-size="13" font-weight="700" fill="#991B1B">-3.5%</text>
+          <text x="220" y="306" text-anchor="end" font-size="13" font-weight="700" fill="#991B1B">-6.8%</text>
+
+          <!-- X-axis ticks cleanly spaced -->
+          <text x="196" y="336" text-anchor="middle" font-size="11.5" fill="#57534E">-10%</text>
+          <text x="296" y="336" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1C1917">0%</text>
+          <text x="396" y="336" text-anchor="middle" font-size="11.5" fill="#57534E">+10%</text>
+          <text x="496" y="336" text-anchor="middle" font-size="11.5" fill="#57534E">+20%</text>
+          <text x="596" y="336" text-anchor="middle" font-size="11.5" fill="#57534E">+30%</text>
+
+          <!-- Bracket for top 2 -->
+          <path d="M 610 50 L 620 50 L 620 120 L 610 120" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+          <text x="628" y="81" font-size="12" font-weight="800" fill="#C2410C">保留</text>
+          <text x="628" y="98" font-size="12" font-weight="800" fill="#C2410C">升级</text>
+        </svg>
+      </section>
+      <section>
+        <div class="exhibit-head">
+          <span class="exhibit-title">门店网络分级处置策略</span>
+          <span class="exhibit-unit">122 家 → 88 家</span>
+        </div>
+        <div class="kpi-inline">
+          <div>
+            <div class="ki-lbl">计划关停门店</div>
+            <div class="ki-val">34 家</div>
+          </div>
+          <div>
+            <div class="ki-lbl">释放年化现金流</div>
+            <div class="ki-val dark">0.42 亿</div>
+          </div>
+        </div>
+        <div class="insight-block">
+          <h2>核心保留区（44 家）：升级为品牌体验舱</h2>
+          <p>一二线标杆商圈店承担高客单新品首发与私域会员触达，保持 18% 以上健康门店利润率。</p>
+        </div>
+        <div class="insight-block">
+          <h2>降本观察区（44 家）：租约重谈压降扣点</h2>
+          <p>社区店与二线商城店启动租金重谈，要求纯扣点上限 ≤ 14%，未达标者到期直接退出。</p>
+        </div>
+        <div class="insight-block">
+          <h2>坚决退出区（34 家）：12 个月内清零</h2>
+          <p>三线百货专厅与高租金交通枢纽店不再投入翻新费用，到期自然闭店并同步导流至线上小程序。</p>
+        </div>
+      </section>
+    </div>
+    <div class="takeaway-bar">
+      <span class="tag">渠道纪律</span>
+      <span>2027 年国内严禁净增常规零售门店，线下资本开支 100% 转向北上广深及海外首店级品牌灯塔空间。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 零售拓展部 2026 Q1-Q3 门店单店损益审计口径</span>
+    <span>04 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

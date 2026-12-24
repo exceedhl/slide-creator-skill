@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>展陈动线</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #171717;
+      --accent: #D92B04;
+      --accent-light: #F97316;
+      --accent-soft: rgba(217, 43, 4, 0.07);
+      --bg-base: #FAF8F4;
+      --bg-surface: #F2EFE9;
+      --bg-dark: #161615;
+      --text-main: #2A2927;
+      --text-light: #6B6863;
+      --grid-line: #DDD8CE;
+      --font-serif: "Playfair Display", "Baskerville", "Georgia", "Source Han Serif CN", "Songti SC", serif;
+      --font-sans: "Inter", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-family: var(--font-sans);
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      background: var(--bg-base); color: var(--text-main);
+      font-family: var(--font-family);
+      padding: 0; gap: 0; display: grid;
+      grid-template-columns: 1.85fr 1fr;
+      border-radius: 0; box-shadow: none;
+    }
+    .bleed-pane-light {
+      background: var(--bg-base);
+      padding: 46px 48px 36px 64px;
+      display: flex; flex-direction: column; gap: 16px; min-width: 0; min-height: 0;
+    }
+    .bleed-pane-dark {
+      background: var(--bg-dark); color: #FAF8F4;
+      padding: 46px 52px 36px 44px;
+      display: flex; flex-direction: column; gap: 16px; min-width: 0; min-height: 0;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 12px; margin: 0;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent);
+    }
+    .eyebrow::before { content: ""; width: 20px; height: 1px; background: var(--accent); flex: 0 0 auto; }
+    .bleed-pane-dark .eyebrow { color: var(--accent-light); }
+    .bleed-pane-dark .eyebrow::before { background: var(--accent-light); }
+    h1 {
+      font-family: var(--font-serif); font-size: 28px; font-weight: 600;
+      letter-spacing: -0.02em; line-height: 1.22; margin: 0; color: var(--primary);
+    }
+    h1 em { font-style: italic; font-weight: 500; color: var(--accent); }
+    .step {
+      display: grid; grid-template-columns: 44px 1fr; gap: 14px;
+      padding: 11px 0; border-top: 1px solid var(--grid-line);
+    }
+    .step:last-child { border-bottom: 1px solid var(--grid-line); }
+    .step-num {
+      font-family: var(--font-serif); font-size: 22px; font-weight: 500;
+      color: var(--accent); line-height: 1.2;
+    }
+    .kpi-num {
+      font-family: var(--font-serif); font-variant-numeric: tabular-nums;
+      font-weight: 500; letter-spacing: -0.03em; line-height: 1.02; color: #FAF8F4;
+    }
+    .pane-footer {
+      margin-top: auto; padding-top: 12px; border-top: 1px solid var(--grid-line);
+      font-size: 12px; color: var(--text-light); letter-spacing: 0.03em;
+      display: flex; justify-content: space-between;
+    }
+    .bleed-pane-dark .pane-footer {
+      border-top-color: rgba(250,248,244,0.16); color: rgba(250,248,244,0.52);
+    }
+  </style>
+</head>
+<body>
+  <div class="slide split-bleed bleed-right">
+    <section class="bleed-pane-light">
+      <p class="eyebrow">03 / Visitor Sequence</p>
+      <h1>四步把观众送进<em>可被阅读的展墙</em></h1>
+      <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:center;">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div>
+            <div style="font-size:16px; font-weight:600; color:var(--primary);">入厅 · Arrive</div>
+            <p style="margin:4px 0 0; font-size:15px; line-height:1.58;">门厅先给出全馆平面与今日动线，不急于推到第一面墙。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div>
+            <div style="font-size:16px; font-weight:600; color:var(--primary);">定向 · Orient</div>
+            <p style="margin:4px 0 0; font-size:15px; line-height:1.58;">沿 2.4 m 主通道进入，视平线与悬挂基准同时被看见。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div>
+            <div style="font-size:16px; font-weight:600; color:var(--primary);">停留 · Dwell</div>
+            <p style="margin:4px 0 0; font-size:15px; line-height:1.58;">每组作品前留出 1.8 m 驻足带，避免通道与观看互相侵占。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div>
+            <div style="font-size:16px; font-weight:600; color:var(--primary);">回望 · Return</div>
+            <p style="margin:4px 0 0; font-size:15px; line-height:1.58;">出口回到城市界面，让公共画廊重新成为街道的一部分。</p>
+          </div>
+        </div>
+      </div>
+      <div class="pane-footer">
+        <span>展陈动线 · 四步路径示意</span>
+      </div>
+    </section>
+    <section class="bleed-pane-dark">
+      <p class="eyebrow">Core Claim</p>
+      <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:center; gap:18px;">
+        <div class="kpi-num" style="font-size:68px;">2.4<span style="font-size:22px; margin-left:6px; color:var(--accent-light);">m</span></div>
+        <p style="margin:0; font-size:13px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(250,248,244,0.52);">主通道净宽 · Clear Aisle · 示意</p>
+        <div style="height:1px; background:rgba(250,248,244,0.18);"></div>
+        <p style="margin:0; font-family:var(--font-serif); font-size:26px; line-height:1.35; color:#FAF8F4;">
+          先保证通行，再安排观看。
+        </p>
+        <p style="margin:0; font-size:16px; line-height:1.66; color:rgba(250,248,244,0.74);">
+          Circulation is set before the hang. A civic gallery fails when the aisle becomes leftover space.
+        </p>
+      </div>
+      <div style="padding-top:12px; border-top:1px solid rgba(250,248,244,0.16);">
+        <p style="margin:0; font-size:12px; line-height:1.55; color:rgba(250,248,244,0.52);">校样注脚 · 主展厅标准层 · 通道 / 驻足 / 视平线为提案示意，非正式施工图。</p>
+      </div>
+      <div class="pane-footer">
+        <span>KUNSTHALLE 2026</span>
+        <span>03 / 06</span>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

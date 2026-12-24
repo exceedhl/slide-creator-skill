@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #0F172A;
+  --accent: #00A3A6;
+  --accent-dark: #0E7490;
+  --accent-light: #22D3EE;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F6F8FA;
+  --bg-surface-tint: #F2F8F9;
+  --bg-dark: #0B0E14;
+  --text-main: #1E293B;
+  --text-light: #64748B;
+  --grid-line: #E2E8F0;
+  --data-muted: #94A3B8;
+  --data-neg: #DC2626;
+  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif;
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide { width: 1280px; height: 720px; overflow: hidden; position: relative; display: flex; flex-direction: column; padding: 46px 64px 36px 64px; gap: 18px; background: var(--bg-base); color: var(--text-main); font-family: var(--font-family); }
+.slide-header { flex: 0 0 auto; padding-bottom: 10px; }
+.horizon-tick { width: 32px; height: 2px; background: var(--accent); margin-bottom: 10px; }
+h1 { margin: 0 0 6px 0; font-size: 26px; font-weight: 700; color: var(--primary); letter-spacing: -0.02em; line-height: 1.25; }
+p.lead { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--text-light); }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 18px; }
+.kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--grid-line); }
+.kpi-strip > div:not(:first-child) { border-left: 1px solid var(--grid-line); padding-left: 22px; }
+.k-lbl { font-size: 12px; color: var(--text-light); margin-bottom: 5px; font-weight: 500; }
+.kpi-num { font-size: 32px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: var(--primary); line-height: 1.08; }
+.kpi-num.focal { color: var(--accent); }
+.kpi-num .unit { font-size: 13px; font-weight: 400; color: var(--text-light); margin-left: 3px; }
+.k-sub { font-size: 12px; color: var(--text-light); margin-top: 5px; }
+.split-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.35fr 0.75fr; gap: 44px; align-items: start; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-unit { font-size: 12px; color: var(--text-light); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { background: var(--bg-surface); text-align: left; padding: 9px 12px; font-size: 12.5px; font-weight: 600; color: var(--primary); border-bottom: 1.5px solid var(--primary); }
+td { border-bottom: 1px solid var(--grid-line); padding: 10px 12px; font-size: 12.5px; line-height: 1.45; color: var(--text-main); }
+th.num-col, td.num-col { text-align: right; }
+tr.focus-row td { background: var(--bg-surface-tint); font-weight: 600; color: var(--primary); }
+.status { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 500; }
+.dot { width: 7px; height: 7px; display: inline-block; flex: 0 0 auto; }
+.dot.pass { background: var(--accent); }
+.dot.fail { background: var(--data-neg); }
+p { font-size: 13.5px; line-height: 1.6; color: var(--text-main); margin: 0 0 11px 0; }
+strong { color: var(--primary); font-weight: 600; }
+.nio-summary { margin-top: auto; background: var(--bg-surface-tint); padding: 12px 18px; display: flex; align-items: baseline; gap: 14px; font-size: 13px; line-height: 1.5; color: var(--text-main); }
+.nio-summary .tag { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <div class="horizon-tick"></div>
+    <h1>感知与规控模块时延全面达标，仅暴雨极端场景召回率差 1.2pp</h1>
+    <p class="lead">Banyan 3.2 候选冻结包全链路实车台架复核结果（涵盖 420 个城市高频交互场景与 18 万公里仿真回归）。</p>
+  </header>
+  <main class="slide-main">
+    <section class="kpi-strip">
+      <div><div class="k-lbl">01 / 端到端时延 P99</div><div class="kpi-num focal">94<span class="unit">ms</span></div><div class="k-sub">优于 100ms 冻结红线</div></div>
+      <div><div class="k-lbl">02 / 显存峰值占用</div><div class="kpi-num">11.4<span class="unit">GB</span></div><div class="k-sub">较 3.1 版本压降 -3.8 GB</div></div>
+      <div><div class="k-lbl">03 / 重刹误触发率</div><div class="kpi-num">0.12<span class="unit">次/千km</span></div><div class="k-sub">环比下降 -58%</div></div>
+      <div><div class="k-lbl">04 / 暴雨静态障碍召回</div><div class="kpi-num">97.3<span class="unit">%</span></div><div class="k-sub" style="color:var(--data-neg);">距 98.5% 门禁差 1.2pp</div></div>
+    </section>
+    <section class="split-body">
+      <div>
+        <div class="exhibit-head">
+          <span class="exhibit-title">核心链路模块时延与门禁验收状态</span>
+          <span class="exhibit-unit">神玑 NX9031 · 模拟台架口径</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>链路阶段</th><th class="num-col">3.1 基准</th><th class="num-col">3.2 实测</th><th class="num-col">门禁上限</th><th>状态</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>多模态图像预处理</td><td class="num-col">24 ms</td><td class="num-col">14 ms</td><td class="num-col">≤ 18 ms</td><td><span class="status"><span class="dot pass"></span>通过</span></td></tr>
+            <tr><td>稀疏 BEV 时序融合</td><td class="num-col">68 ms</td><td class="num-col">34 ms</td><td class="num-col">≤ 38 ms</td><td><span class="status"><span class="dot pass"></span>通过</span></td></tr>
+            <tr><td>端到端轨迹解码规划</td><td class="num-col">56 ms</td><td class="num-col">31 ms</td><td class="num-col">≤ 35 ms</td><td><span class="status"><span class="dot pass"></span>通过</span></td></tr>
+            <tr><td>暴雨激光点云补盲</td><td class="num-col">20 ms</td><td class="num-col">15 ms</td><td class="num-col">召回≥98.5%</td><td><span class="status"><span class="dot fail"></span>待收口</span></td></tr>
+            <tr class="focus-row"><td>全链路端到端合计</td><td class="num-col">168 ms</td><td class="num-col">94 ms</td><td class="num-col">≤ 100 ms</td><td><span class="status"><span class="dot pass"></span>时延达标</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="exhibit-head" style="padding-bottom:8px; border-bottom:1px solid var(--grid-line); margin-bottom:12px;">
+          <span class="exhibit-title">工程评审关键发现</span>
+          <span class="exhibit-unit">冻结研判</span>
+        </div>
+        <p><strong>算子融合兑现核心降耗</strong>：将 14 个零碎后处理算子合入单一 TensorRT 引擎，消除 CPU-GPU 间冗余显存拷贝。</p>
+        <p><strong>规控丝滑度跨代跃升</strong>：端到端联合训练把变道博弈抖动率压低 58%，实车体感接近人类老司机。</p>
+        <p><strong>唯一阻塞项已定位根因</strong>：夜间强降雨时前视水雾导致点云噪声上升，需补采 2,000 组雨夜困难样本微调。</p>
+      </div>
+    </section>
+    <div class="nio-summary">
+      <span class="tag">评审建议</span>
+      <span>先冻结当前 94ms 主干网络与量化权重；暴雨点云补盲模型作为独立热补丁，在 10 天专项微调通过门禁后合入量产包。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 智能驾驶系统集成与验证中心 · 2026 Q4</span>
+    <span>02 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

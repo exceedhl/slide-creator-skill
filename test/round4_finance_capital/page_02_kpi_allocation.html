@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #141923;
+  --accent: #8C1D2C;
+  --accent-light: #B83244;
+  --bg-base: #FFFFFF;
+  --bg-surface: #FAF9F7;
+  --table-header: #F3F1ED;
+  --text-main: #1F242D;
+  --text-light: #5C6470;
+  --grid-line: #E5E1DA;
+  --data-muted: #9CA3AF;
+  --data-neg: #64748B;
+  --font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 46px 64px 36px 64px; gap: 18px;
+  background: var(--bg-base); color: var(--text-main); font-family: var(--font-sans);
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 14px; border-bottom: 1px solid var(--grid-line); position: relative; }
+.slide-header::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 44px; height: 2px; background: var(--accent); }
+h1 { font-family: var(--font-serif); font-size: 25.5px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.26; }
+p.lead { font-size: 13.5px; line-height: 1.5; color: var(--text-light); margin: 0; }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 18px; }
+.kpi-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+  padding-bottom: 16px; border-bottom: 1px solid var(--grid-line);
+}
+.kpi-cell:not(:first-child) { border-left: 1px solid var(--grid-line); padding-left: 22px; }
+.kpi-cell .k-lbl { font-size: 12px; font-weight: 500; color: var(--text-light); margin-bottom: 5px; }
+.kpi-cell .kpi-num { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: var(--primary); line-height: 1.08; }
+.kpi-cell .kpi-num.focal { color: var(--accent); }
+.kpi-cell .kpi-num .unit { font-size: 13px; font-weight: 400; color: var(--text-light); margin-left: 3px; }
+.kpi-cell .k-sub { font-size: 12px; color: var(--text-light); margin-top: 5px; }
+.split-body { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.32fr 0.78fr; gap: 44px; align-items: start; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--grid-line); }
+.exhibit-head.no-rule { border-bottom: none; padding-bottom: 0; margin-bottom: 8px; }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-unit { font-size: 12px; color: var(--text-light); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { background: var(--table-header); text-align: left; padding: 9px 12px; font-size: 12.5px; font-weight: 600; color: var(--primary); border-top: 1.5px solid var(--primary); border-bottom: 1px solid var(--primary); }
+td { border-bottom: 1px solid var(--grid-line); padding: 10px 12px; font-size: 12.5px; line-height: 1.45; color: var(--text-main); }
+th.num-col, td.num-col { text-align: right; }
+tr.total-row td { background: var(--bg-surface); font-weight: 700; color: var(--primary); border-top: 1px solid var(--primary); border-bottom: 1.5px solid var(--primary); }
+p { font-size: 13.5px; line-height: 1.6; color: var(--text-main); margin: 0 0 11px 0; }
+strong { color: var(--primary); font-weight: 600; }
+.takeaway-bar {
+  margin-top: auto; background: var(--bg-surface); border-top: 1px solid var(--grid-line); border-bottom: 1px solid var(--grid-line);
+  padding: 11px 18px; display: flex; align-items: baseline; gap: 14px;
+  font-size: 13px; line-height: 1.5; color: var(--text-main);
+}
+.takeaway-bar .tag { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; padding-right: 12px; border-right: 1px solid var(--grid-line); }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>私募直接借贷夏普比率居首，应替代部分低效公开高收益债仓位</h1>
+    <p class="lead">2021–2026 年五大固收与信贷资产风险收益复盘。浮动利率结构与定制财务契约使私募信贷在加息与震荡期保持极低回撤。</p>
+  </header>
+  <main class="slide-main">
+    <section class="kpi-strip">
+      <div class="kpi-cell">
+        <div class="k-lbl">私募信贷 5 年年化回报</div>
+        <div class="kpi-num focal">11.4<span class="unit">%</span></div>
+        <div class="k-sub">领先公开高收益债 +4.6pp</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="k-lbl">历史年化波动率</div>
+        <div class="kpi-num">3.8<span class="unit">%</span></div>
+        <div class="k-sub">仅为公开高收益债的 42%</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="k-lbl">组合夏普比率</div>
+        <div class="kpi-num">1.82</div>
+        <div class="k-sub">全资产类别排名第一</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="k-lbl">平均现金派息比率</div>
+        <div class="kpi-num">8.9<span class="unit">%</span></div>
+        <div class="k-sub">按季分派，久期风险极低</div>
+      </div>
+    </section>
+    <section class="split-body">
+      <div>
+        <div class="exhibit-head no-rule">
+          <span class="exhibit-title">主流固定收益与另类信贷资产 5 年表现对比</span>
+          <span class="exhibit-unit">2021–2026 模拟指数口径</span>
+        </div>
+        <table>
+          <thead>
+            <tr><th>资产类别</th><th class="num-col">年化回报</th><th class="num-col">年化波动</th><th class="num-col">最大回撤</th><th class="num-col">夏普比率</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>优先抵押私募信贷</strong></td><td class="num-col"><strong>11.4%</strong></td><td class="num-col">3.8%</td><td class="num-col">-2.6%</td><td class="num-col"><strong>1.82</strong></td></tr>
+            <tr><td>基础设施夹层债权</td><td class="num-col">10.2%</td><td class="num-col">4.4%</td><td class="num-col">-3.9%</td><td class="num-col">1.36</td></tr>
+            <tr><td>银团杠杆贷款 (BSL)</td><td class="num-col">7.6%</td><td class="num-col">6.9%</td><td class="num-col">-8.4%</td><td class="num-col">0.58</td></tr>
+            <tr><td>公开高收益公司债</td><td class="num-col">6.8%</td><td class="num-col">9.1%</td><td class="num-col">-14.2%</td><td class="num-col">0.35</td></tr>
+            <tr class="total-row"><td>投资级企业债基准</td><td class="num-col">4.9%</td><td class="num-col">5.8%</td><td class="num-col">-11.5%</td><td class="num-col">0.16</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <div class="exhibit-head">
+          <span class="exhibit-title">配置替代核心逻辑</span>
+          <span class="exhibit-unit">资产再平衡</span>
+        </div>
+        <p><strong>非流动性溢价真实可兑现</strong>：银行收缩中型企业信贷额度，机构直投基金享有 250–350 bps 的结构性发债利差。</p>
+        <p><strong>契约保护远胜公开市场</strong>：直接借贷普遍内嵌季度杠杆率红线与现金流清扫条款，违约后回收率高达 76%。</p>
+        <p><strong>降低组合利率久期暴露</strong>：浮动利率按季重定价，即便宏观通胀出现二次反复，组合净值仍保持平稳。</p>
+      </div>
+    </section>
+    <div class="takeaway-bar">
+      <span class="tag">配置建议</span>
+      <span>建议将公开高收益债权重由 18% 下调至 6%，释放的 12% 风险预算定向转入第一顺位私募信贷与基建夹层策略。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 恒信研究部与全球另类信贷指数基准测算（2021 Q1–2026 Q3）</span>
+    <span>02 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

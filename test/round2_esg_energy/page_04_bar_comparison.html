@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #0F291E;
+  --accent: #059669;
+  --accent-light: #10B981;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F6F9F7;
+  --table-header: #ECF3EF;
+  --text-main: #1C2B24;
+  --text-light: #52665C;
+  --grid-line: #DCE6E0;
+  --data-muted: #94A89E;
+  --data-neg: #B91C1C;
+  --font-serif: "Georgia", "Songti SC", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 44px 56px 34px 56px; gap: 16px;
+  background: var(--bg-base); color: var(--text-main); font-family: var(--font-sans);
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 12px; border-bottom: 1px solid var(--grid-line); }
+h1 { font-family: var(--font-serif); font-size: 25px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.25; }
+p.lead { font-size: 13.5px; line-height: 1.48; color: var(--text-light); margin: 0; }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; }
+.asym-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.55fr 0.95fr; gap: 40px; align-items: stretch; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 7px; margin-bottom: 14px; border-bottom: 1.5px solid var(--primary); }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-unit { font-size: 12px; color: var(--text-light); }
+.insight-block { padding-top: 14px; border-top: 1px solid var(--grid-line); margin-bottom: 14px; }
+.insight-block:first-of-type { border-top: none; padding-top: 0; }
+.insight-block h2 { font-family: var(--font-serif); font-size: 16.5px; font-weight: 700; color: var(--primary); margin: 0 0 6px 0; }
+.insight-block p { font-size: 13.5px; line-height: 1.56; color: var(--text-main); margin: 0; }
+.kpi-inline { display: flex; gap: 28px; padding: 12px 0; border-top: 1px solid var(--grid-line); border-bottom: 1px solid var(--grid-line); margin-bottom: 14px; }
+.kpi-inline .ki-lbl { font-size: 12px; color: var(--text-light); margin-bottom: 2px; }
+.kpi-inline .ki-val { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); line-height: 1.1; }
+.kpi-inline .ki-val.dark { color: var(--primary); }
+.takeaway-bar {
+  margin-top: auto; background: var(--bg-surface); border-top: 2px solid var(--primary);
+  padding: 11px 16px; display: flex; align-items: baseline; gap: 14px;
+  font-size: 13px; line-height: 1.48; color: var(--text-main);
+}
+.takeaway-bar .tag { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>广东、山东与山西现货净价差领先全国，应承接 75% 新增资本开支</h1>
+    <p class="lead">六大重点省级电网“现货峰谷净价差 vs. 全生命周期度电成本 (LCOS)”对比。仅三省具备持续高回报扩张条件。</p>
+  </header>
+  <main class="slide-main">
+    <div class="asym-grid">
+      <section>
+        <div class="exhibit-head">
+          <span class="exhibit-title">各省现货日均峰谷净价差对比（vs. 目标 LCOS 0.29 元）</span>
+          <span class="exhibit-unit">单位：元/kWh · 2026 Q1-Q3 模拟</span>
+        </div>
+        <svg viewBox="0 0 680 340" style="width:100%; height:auto; display:block;">
+          <!-- Scale: x=140 is 0.00, x=600 is 0.70 (1 unit = 657px; 0.10 = 65.7px) -->
+          <!-- Vertical grid lines -->
+          <line x1="140" y1="16" x2="140" y2="306" stroke="#0F291E" stroke-width="1.5"/>
+          <line x1="271.4" y1="16" x2="271.4" y2="306" stroke="#DCE6E0" stroke-width="1"/>
+          <line x1="402.8" y1="16" x2="402.8" y2="306" stroke="#DCE6E0" stroke-width="1"/>
+          <line x1="534.2" y1="16" x2="534.2" y2="306" stroke="#DCE6E0" stroke-width="1"/>
+          <!-- LCOS Reference Line at 0.29 -> 140 + 0.29*657.1 = 330.6 -->
+          <line x1="330.6" y1="10" x2="330.6" y2="306" stroke="#0F291E" stroke-width="1.5" stroke-dasharray="5,4"/>
+          <text x="330.6" y="328" text-anchor="middle" font-size="12" font-weight="700" fill="#0F291E">目标 LCOS 0.29</text>
+          <text x="140" y="328" text-anchor="middle" font-size="11.5" fill="#52665C">0.00</text>
+          <text x="271.4" y="328" text-anchor="middle" font-size="11.5" fill="#52665C">0.20</text>
+          <text x="402.8" y="328" text-anchor="middle" font-size="11.5" fill="#52665C">0.40</text>
+          <text x="534.2" y="328" text-anchor="middle" font-size="11.5" fill="#52665C">0.60</text>
+
+          <!-- Row 1: 广东 0.62 -> w=407.4 -->
+          <text x="128" y="54" text-anchor="end" font-size="13.5" font-weight="700" fill="#0F291E">广东电网</text>
+          <rect x="140" y="36" width="407.4" height="26" fill="#059669"/>
+          <text x="557" y="54" font-size="13.5" font-weight="800" fill="#059669">0.62</text>
+
+          <!-- Row 2: 山东 0.57 -> w=374.5 -->
+          <text x="128" y="102" text-anchor="end" font-size="13.5" font-weight="700" fill="#0F291E">山东电网</text>
+          <rect x="140" y="84" width="374.5" height="26" fill="#059669"/>
+          <text x="524" y="102" font-size="13.5" font-weight="800" fill="#059669">0.57</text>
+
+          <!-- Row 3: 山西 0.51 -> w=335.1 -->
+          <text x="128" y="150" text-anchor="end" font-size="13.5" font-weight="700" fill="#0F291E">山西电网</text>
+          <rect x="140" y="132" width="335.1" height="26" fill="#059669"/>
+          <text x="485" y="150" font-size="13.5" font-weight="800" fill="#059669">0.51</text>
+
+          <!-- Row 4: 江苏 0.39 -> w=256.3 -->
+          <text x="128" y="198" text-anchor="end" font-size="13" fill="#1C2B24">江苏电网</text>
+          <rect x="140" y="180" width="256.3" height="26" fill="#0F291E"/>
+          <text x="406" y="198" font-size="13" font-weight="700" fill="#0F291E">0.39</text>
+
+          <!-- Row 5: 内蒙古 0.31 -> w=203.7 -->
+          <text x="128" y="246" text-anchor="end" font-size="13" fill="#52665C">蒙西电网</text>
+          <rect x="140" y="228" width="203.7" height="26" fill="#94A89E"/>
+          <text x="353" y="246" font-size="13" font-weight="700" fill="#52665C">0.31</text>
+
+          <!-- Row 6: 甘肃 0.24 -> w=157.7 -->
+          <text x="128" y="294" text-anchor="end" font-size="13" fill="#52665C">甘肃电网</text>
+          <rect x="140" y="276" width="157.7" height="26" fill="#94A89E"/>
+          <text x="307" y="294" font-size="13" font-weight="700" fill="#52665C">0.24</text>
+
+          <!-- Callout Bracket on top 3 -->
+          <path d="M 608 38 L 620 38 L 620 156 L 608 156" fill="none" stroke="#059669" stroke-width="1.5"/>
+          <text x="630" y="92" font-size="12.5" font-weight="800" fill="#059669">优先</text>
+          <text x="630" y="110" font-size="12.5" font-weight="800" fill="#059669">重仓区</text>
+        </svg>
+      </section>
+      <section>
+        <div class="exhibit-head">
+          <span class="exhibit-title">区域资本配置原则</span>
+          <span class="exhibit-unit">2027–2028 CapEx</span>
+        </div>
+        <div class="kpi-inline">
+          <div>
+            <div class="ki-lbl">核心三省 CapEx 占比</div>
+            <div class="ki-val">75%</div>
+          </div>
+          <div>
+            <div class="ki-lbl">单省最高净价差</div>
+            <div class="ki-val dark">0.33 元</div>
+          </div>
+        </div>
+        <div class="insight-block">
+          <h2>第一梯队（粤、鲁、晋）：重仓现货套利</h2>
+          <p>午间光伏深谷频繁出现零电价或负电价，晚高峰顶峰电价坚挺，净价差覆盖 LCOS 后仍有 0.22–0.33 元/kWh 净利空间。</p>
+        </div>
+        <div class="insight-block">
+          <h2>第二梯队（苏、蒙西）：仅做高门槛精选</h2>
+          <p>仅审批具备地方容量补偿叠加的 220kV 枢纽站，禁止参与低价竞争性配储项目。</p>
+        </div>
+        <div class="insight-block">
+          <h2>红灯暂停区（甘、青等）：暂缓纯投资</h2>
+          <p>现货日均价差低于 0.29 元度电成本线，存量项目转为轻资产代运维输出，不再新增重资产资本开支。</p>
+        </div>
+      </section>
+    </div>
+    <div class="takeaway-bar">
+      <span class="tag">资源纪律</span>
+      <span>严禁“撒胡椒面”式全国铺点；2027 年 3.6 GWh 新增指标须 100% 锁定在现货净价差 ≥ 0.45 元/kWh 的核心变电站节点。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 各地电力交易中心 2026 Q1-Q3 现货出清均价统计与内部 LCOS 测算</span>
+    <span>04 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

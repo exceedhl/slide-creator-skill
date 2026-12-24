@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #141923;
+  --accent: #8C1D2C;
+  --accent-light: #B83244;
+  --bg-base: #FFFFFF;
+  --bg-surface: #FAF9F7;
+  --table-header: #F3F1ED;
+  --text-main: #1F242D;
+  --text-light: #5C6470;
+  --grid-line: #E5E1DA;
+  --data-muted: #9CA3AF;
+  --data-neg: #64748B;
+  --font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 46px 64px 36px 64px; gap: 18px;
+  background: var(--bg-base); color: var(--text-main); font-family: var(--font-sans);
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 14px; border-bottom: 1px solid var(--grid-line); position: relative; }
+.slide-header::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 44px; height: 2px; background: var(--accent); }
+h1 { font-family: var(--font-serif); font-size: 25.5px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.26; }
+p.lead { font-size: 13.5px; line-height: 1.5; color: var(--text-light); margin: 0; }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 26px; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.hb-legend { display: flex; gap: 18px; align-items: center; font-size: 12px; color: var(--text-light); }
+.hb-legend span { display: inline-flex; align-items: center; gap: 5px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { background: var(--table-header); text-align: left; padding: 10px 12px; font-size: 12.5px; font-weight: 600; color: var(--primary); border-top: 1.5px solid var(--primary); border-bottom: 1px solid var(--primary); }
+td { border-bottom: 1px solid var(--grid-line); padding: 11px 12px; font-size: 12.5px; line-height: 1.48; color: var(--text-main); vertical-align: middle; }
+tr:last-child td { border-bottom: 1.5px solid var(--primary); }
+.hb-cell { display: flex; align-items: center; gap: 8px; }
+.gov-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 38px; padding-top: 18px; border-top: 1px solid var(--grid-line); }
+.gov-item .num { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.05em; margin-bottom: 6px; display: block; }
+.gov-item h2 { font-family: var(--font-serif); font-size: 16.5px; font-weight: 700; color: var(--primary); margin: 0 0 8px 0; }
+.gov-item p { font-size: 13.5px; line-height: 1.6; color: var(--text-main); margin: 0; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>分四季度平滑建仓 85 亿元，严守单一借款人 5% 集中度红线</h1>
+    <p class="lead">2027 年投放节奏采取“先核心直贷、后夹层增厚”策略，同步落实独立投后预警与季度估值复核机制。</p>
+  </header>
+  <main class="slide-main">
+    <section>
+      <div class="exhibit-head">
+        <span class="exhibit-title">2027 年度资金投放路线图与尽调就绪度</span>
+        <div class="hb-legend">
+          <span><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#8C1D2C" stroke="#141923" stroke-width="1.2"/></svg> 尽调完成</span>
+          <span><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#141923" stroke-width="1.2"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="#8C1D2C"/></svg> 审批中</span>
+          <span><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#141923" stroke-width="1.2"/></svg> 储备期</span>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th style="width:13%;">投放窗口</th><th style="width:36%;">核心配置动作</th><th style="width:14%;">牵头团队</th><th style="width:13%;">尽调状态</th><th style="width:24%;">风控准入门禁</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>2027 Q1</strong></td>
+            <td>赎回 12% 公开高收益债；首批 25 亿元落地医疗与软件优先直贷</td>
+            <td>直贷投资组</td>
+            <td><div class="hb-cell"><svg width="15" height="15" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#8C1D2C" stroke="#141923" stroke-width="1.2"/></svg><span>尽调完成</span></div></td>
+            <td>第一顺位 LTV ≤ 45%</td>
+          </tr>
+          <tr>
+            <td><strong>2027 Q2</strong></td>
+            <td>签约 2 家头部基建夹层管理人；投放 22 亿元算力与电网储能债权</td>
+            <td>基建信贷组</td>
+            <td><div class="hb-cell"><svg width="15" height="15" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#141923" stroke-width="1.2"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="#8C1D2C"/></svg><span>审批中</span></div></td>
+            <td>DSCR 偿债覆盖 ≥ 1.6×</td>
+          </tr>
+          <tr>
+            <td><strong>2027 Q3</strong></td>
+            <td>完成 12 亿元设备抵押 ABF 建仓，同步签署基金级 0.8× 循环授信</td>
+            <td>结构化融资</td>
+            <td><div class="hb-cell"><svg width="15" height="15" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#141923" stroke-width="1.2"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="#8C1D2C"/></svg><span>审批中</span></div></td>
+            <td>融资利差 ≤ +180 bps</td>
+          </tr>
+          <tr>
+            <td><strong>2027 Q4</strong></td>
+            <td>视宏观信贷周期择机释放剩余 26 亿元（含 7 亿元特殊机会额度）</td>
+            <td>投委会统筹</td>
+            <td><div class="hb-cell"><svg width="15" height="15" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#141923" stroke-width="1.2"/></svg><span>储备期</span></div></td>
+            <td>组合加权净 IRR ≥ 12.2%</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="gov-grid">
+      <div class="gov-item">
+        <span class="num">01 / 分散度红线</span>
+        <h2>单一敞口严控 5% 上限</h2>
+        <p>单笔底层借款人占比不超过 5%，单一细分行业敞口不超过 25%，彻底杜绝个体信用事件演变为净值冲击。</p>
+      </div>
+      <div class="gov-item">
+        <span class="num">02 / 投后穿透监控</span>
+        <h2>月度财务契约自动预警</h2>
+        <p>要求底层项目按月报送现金流与利息覆盖倍数，一旦触发预警阈值即自动冻结借款人分红并启动重组谈判。</p>
+      </div>
+      <div class="gov-item">
+        <span class="num">03 / 独立第三方估值</span>
+        <h2>季度逐笔公允价值复核</h2>
+        <p>聘请独立估值机构每季度对非公开资产逐笔核验，严禁以“摊余成本法”掩盖底层信用恶化迹象。</p>
+      </div>
+    </section>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 恒信风控委员会与投资运营中心 · 2026 Q4</span>
+    <span>06 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

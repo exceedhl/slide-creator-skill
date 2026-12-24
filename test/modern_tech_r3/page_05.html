@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vesper Cloud 2.0 · SLA</title>
+  <style>
+    :root {
+      --primary: #1D1D1F;
+      --accent: #5E6AD2;
+      --accent-light: #7B85E8;
+      --accent-soft: rgba(94, 106, 210, 0.08);
+      --accent-border: rgba(94, 106, 210, 0.24);
+      --accent-glow: rgba(94, 106, 210, 0.08);
+      --bg-base: #F5F5F7;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #ECEEF2;
+      --text-main: #3A3A3C;
+      --text-light: #6E6E73;
+      --border: rgba(0, 0, 0, 0.08);
+      --specular: rgba(255, 255, 255, 0.9);
+      --grid-line: rgba(0, 0, 0, 0.07);
+      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 12px 28px -12px rgba(0, 0, 0, 0.07);
+      --data-pos: #059669;
+      --data-neg: #DC2626;
+      --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      background: var(--bg-base); color: var(--text-main);
+      font-family: var(--font-family);
+      padding: 46px 56px 34px; gap: 18px;
+    }
+    .slide-header, .slide-footer { flex: 0 0 auto; position: relative; z-index: 1; }
+    .slide-main { flex: 1; min-height: 0; position: relative; z-index: 1; display: flex; flex-direction: column; gap: 18px; }
+    h1 {
+      margin: 0; font-size: 30px; font-weight: 600;
+      letter-spacing: -0.025em; line-height: 1.18; color: var(--primary);
+    }
+    h1 .muted { color: var(--text-light); font-weight: 500; }
+    .lead { margin: 8px 0 0; font-size: 15px; line-height: 1.5; color: var(--text-light); }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--text-light);
+    }
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+      padding-bottom: 16px; border-bottom: 1px solid var(--grid-line);
+    }
+    .kpi-strip > div:not(:first-child) {
+      border-left: 1px solid var(--grid-line); padding-left: 22px;
+    }
+    .kpi-label { font-size: 12.5px; font-weight: 600; color: var(--text-light); }
+    .kpi-num {
+      margin-top: 8px; font-variant-numeric: tabular-nums; font-weight: 600;
+      letter-spacing: -0.035em; line-height: 1.02; color: var(--primary); font-size: 36px;
+    }
+    .kpi-num.focus { color: var(--accent); }
+    .kpi-num span { font-size: 15px; font-weight: 500; color: var(--text-light); margin-left: 3px; }
+    .kpi-note { margin-top: 6px; font-size: 12.5px; color: var(--text-light); }
+    .surface-panel {
+      flex: 0 0 auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      padding: 18px 24px;
+    }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th {
+      text-align: left; padding: 11px 14px; font-size: 12.5px; font-weight: 600;
+      color: var(--text-light); border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 14px 16px; font-size: 13.5px; line-height: 1.45; color: var(--text-main);
+      border-bottom: 1px solid var(--grid-line);
+    }
+    tr:last-child td { border-bottom: none; }
+    th.num, td.num { text-align: right; font-family: var(--font-mono); }
+    th.status-col, td.status-col { padding-left: 24px; }
+    tr.highlight td { color: var(--primary); font-weight: 600; background: var(--accent-soft); }
+    tr.highlight td .status-pos { color: var(--data-pos); }
+    .status-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; flex: 0 0 auto; }
+    .status-dot.pos { background: var(--data-pos); }
+    .status-pos { color: var(--data-pos); }
+    .takeaway { margin: 14px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--text-main); }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <header class="slide-header">
+      <h1>边缘 SLA 全面达标，<span class="muted">发布门禁可以关闭</span></h1>
+      <p class="lead">面向全球边缘租户的冷启动、可用性、调度命中与恢复口径。下表为发布前冻结样本。</p>
+    </header>
+    <main class="slide-main">
+      <div class="kpi-strip">
+        <div>
+          <div class="kpi-label">边缘节点</div>
+          <div class="kpi-num">320<span>+</span></div>
+          <div class="kpi-note">全球 PoP · 示意</div>
+        </div>
+        <div>
+          <div class="kpi-label">P99 冷启动</div>
+          <div class="kpi-num focus">14<span>ms</span></div>
+          <div class="kpi-note">目标 ≤ 25 ms</div>
+        </div>
+        <div>
+          <div class="kpi-label">调度命中率</div>
+          <div class="kpi-num">97<span>%</span></div>
+          <div class="kpi-note">50 ms 内可达节点</div>
+        </div>
+        <div>
+          <div class="kpi-label">月度可用性</div>
+          <div class="kpi-num">99.99<span>%</span></div>
+          <div class="kpi-note">滚动 30 天</div>
+        </div>
+      </div>
+      <section class="surface-panel">
+        <table>
+          <thead>
+            <tr>
+              <th>服务项</th>
+              <th>口径</th>
+              <th class="num">目标</th>
+              <th class="num">实测</th>
+              <th class="status-col">状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight">
+              <td>冷启动 P99</td>
+              <td>隔离实例唤醒</td>
+              <td class="num">≤ 25 ms</td>
+              <td class="num">14 ms</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>达标</span></td>
+            </tr>
+            <tr>
+              <td>调度命中</td>
+              <td>50 ms 内可达节点</td>
+              <td class="num">≥ 95%</td>
+              <td class="num">97%</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>达标</span></td>
+            </tr>
+            <tr>
+              <td>月度可用性</td>
+              <td>接入层与边缘运行时</td>
+              <td class="num">99.95%</td>
+              <td class="num">99.99%</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>达标</span></td>
+            </tr>
+            <tr>
+              <td>恢复时间 RTO</td>
+              <td>单 PoP 故障切换</td>
+              <td class="num">≤ 30 s</td>
+              <td class="num">11 s</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>达标</span></td>
+            </tr>
+            <tr>
+              <td>回源比例</td>
+              <td>热点路径回源占比</td>
+              <td class="num">≤ 8%</td>
+              <td class="num">3.4%</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>达标</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="takeaway">五项门禁全部落在目标内侧。对外承诺仍以合同 SLA 为准，本页数字仅用于发布评审。</p>
+      </section>
+    </main>
+    <footer class="slide-footer">
+      <span>示意数据 · 样本：18 个边缘租户 / 2026-11 至 2026-12 冻结窗口 · 单位见表内</span>
+      <span style="font-family:var(--font-mono);">05 / 06</span>
+    </footer>
+  </div>
+</body>
+</html>

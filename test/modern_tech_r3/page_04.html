@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vesper Cloud 2.0 · 架构</title>
+  <style>
+    :root {
+      --primary: #1D1D1F;
+      --accent: #5E6AD2;
+      --accent-light: #7B85E8;
+      --accent-soft: rgba(94, 106, 210, 0.08);
+      --accent-border: rgba(94, 106, 210, 0.24);
+      --accent-glow: rgba(94, 106, 210, 0.08);
+      --bg-base: #F5F5F7;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #ECEEF2;
+      --text-main: #3A3A3C;
+      --text-light: #6E6E73;
+      --border: rgba(0, 0, 0, 0.08);
+      --specular: rgba(255, 255, 255, 0.9);
+      --grid-line: rgba(0, 0, 0, 0.07);
+      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 12px 28px -12px rgba(0, 0, 0, 0.07);
+      --data-pos: #059669;
+      --data-neg: #DC2626;
+      --obsidian: #08090A;
+      --obsidian-primary: #F7F8F8;
+      --obsidian-text: #D0D6E0;
+      --obsidian-muted: #8A8F98;
+      --obsidian-accent: #A5AEFF;
+      --obsidian-line: rgba(255, 255, 255, 0.10);
+      --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      background: var(--bg-surface); color: var(--text-main);
+      font-family: var(--font-family);
+    }
+    .slide.split-bleed { padding: 0; gap: 0; display: grid; }
+    .slide.split-bleed.bleed-right { grid-template-columns: 1.85fr 1fr; }
+    .bleed-pane-light {
+      background: var(--bg-surface);
+      padding: 46px 40px 36px 56px;
+      display: flex; flex-direction: column; gap: 14px; min-width: 0; min-height: 0;
+    }
+    .bleed-pane-dark {
+      background: var(--obsidian); color: var(--obsidian-primary);
+      padding: 46px 44px 36px 40px;
+      display: flex; flex-direction: column; gap: 16px; min-width: 0; min-height: 0;
+    }
+    .bleed-pane-light h1 {
+      margin: 0; font-size: 26px; font-weight: 600;
+      letter-spacing: -0.025em; line-height: 1.22; color: var(--primary);
+    }
+    .bleed-pane-light h1 .muted { color: var(--text-light); font-weight: 500; }
+    .pane-lead { margin: 8px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--text-light); }
+    .arch { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+    .arch-layer { display: grid; grid-template-columns: 88px 1fr; gap: 12px; align-items: center; }
+    .layer-name { font-size: 12px; font-weight: 600; color: var(--text-light); }
+    .layer-mods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .mod {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px 10px;
+    }
+    .mod b { display: block; font-size: 14.5px; font-weight: 600; color: var(--primary); }
+    .mod span { display: block; margin-top: 3px; font-size: 12px; line-height: 1.4; color: var(--text-light); }
+    .focus-box {
+      background: var(--accent-soft);
+      border: 1px dashed var(--accent-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .focus-box .mod { background: var(--bg-surface); }
+    .focus-tag {
+      margin: 0 0 10px; font-size: 12px; font-weight: 600; color: var(--accent);
+    }
+    .arch-links { display: grid; grid-template-columns: 88px 1fr; gap: 12px; height: 20px; }
+    .arch-links .arrows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .arch-links svg { width: 100%; height: 20px; display: block; }
+    .slide-footer {
+      margin-top: auto; display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--text-light);
+    }
+    .bleed-pane-dark .slide-footer { color: var(--obsidian-muted); }
+    .dark-kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: var(--obsidian-accent); }
+    .bleed-pane-dark h2 {
+      margin: 10px 0 0; font-size: 28px; font-weight: 600; letter-spacing: -0.03em;
+      line-height: 1.18; color: var(--obsidian-primary);
+    }
+    .dark-num {
+      font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: -0.035em;
+      line-height: 1.02; color: #FFFFFF; font-size: 56px;
+    }
+    .dark-num span { font-size: 18px; font-weight: 500; color: var(--obsidian-muted); margin-left: 4px; }
+    .dark-copy { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--obsidian-muted); }
+    .dark-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .dark-list li { font-size: 15.5px; line-height: 1.5; color: var(--obsidian-text); }
+    .dark-list strong { color: var(--obsidian-primary); font-weight: 600; }
+    .dark-specs {
+      margin-top: auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px;
+      padding-top: 16px; border-top: 1px solid var(--obsidian-line);
+    }
+    .dark-specs .spec-k { font-family: var(--font-mono); font-size: 12px; color: var(--obsidian-muted); margin-bottom: 4px; }
+    .dark-specs .spec-v { font-size: 14px; font-weight: 500; color: var(--obsidian-primary); }
+  </style>
+</head>
+<body>
+  <div class="slide split-bleed bleed-right">
+    <section class="bleed-pane-light">
+      <header>
+        <h1>一次边缘请求，<span class="muted">在快照层完成唤醒</span></h1>
+        <p class="pane-lead">接入层分流，边缘运行时恢复快照，控制面授权，区域原点只承接必要回源。</p>
+      </header>
+      <div class="arch">
+        <div class="arch-layer">
+          <div class="layer-name">接入层</div>
+          <div class="layer-mods">
+            <div class="mod"><b>Anycast</b><span>全球入口分流</span></div>
+            <div class="mod"><b>TLS Edge</b><span>就近终止加密</span></div>
+            <div class="mod"><b>Route Map</b><span>租户与地域路由</span></div>
+          </div>
+        </div>
+        <div class="arch-links">
+          <div></div>
+          <div class="arrows">
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--accent)" stroke-width="1.2"/><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--accent)" stroke-width="1.2"/></svg>
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--accent)" stroke-width="1.2"/><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--accent)" stroke-width="1.2"/></svg>
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--accent)" stroke-width="1.2"/><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--accent)" stroke-width="1.2"/></svg>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="layer-name">边缘运行时</div>
+          <div class="focus-box">
+            <div class="focus-tag">零冷启动边界 · Snapshot Boundary</div>
+            <div class="layer-mods">
+              <div class="mod"><b>Isolate</b><span>租户级隔离实例</span></div>
+              <div class="mod"><b>Snapshot</b><span>区域快照恢复</span></div>
+              <div class="mod"><b>Warm Hint</b><span>热点路径预置</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="arch-links">
+          <div></div>
+          <div class="arrows">
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--accent)" stroke-width="1.2"/><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--accent)" stroke-width="1.2"/></svg>
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--accent)" stroke-width="1.2"/><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--accent)" stroke-width="1.2"/></svg>
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--accent)" stroke-width="1.2"/><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--accent)" stroke-width="1.2"/></svg>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="layer-name">控制面</div>
+          <div class="layer-mods">
+            <div class="mod"><b>Scheduler</b><span>容量与亲和调度</span></div>
+            <div class="mod"><b>Policy</b><span>租户策略与审计</span></div>
+            <div class="mod"><b>Telemetry</b><span>匿名性能回执</span></div>
+          </div>
+        </div>
+        <div class="arch-links">
+          <div></div>
+          <div class="arrows">
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--text-light)" stroke-width="1.2"/><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--text-light)" stroke-width="1.2"/></svg>
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--text-light)" stroke-width="1.2"/><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--text-light)" stroke-width="1.2"/></svg>
+            <svg viewBox="0 0 40 20" fill="none" aria-hidden="true"><path d="M20 0 V14" stroke="var(--text-light)" stroke-width="1.2"/><path d="M16.5 10 L20 14 L23.5 10" stroke="var(--text-light)" stroke-width="1.2"/></svg>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="layer-name">区域原点</div>
+          <div class="layer-mods">
+            <div class="mod"><b>Origin API</b><span>必要回源接口</span></div>
+            <div class="mod"><b>Object Store</b><span>区域对象存储</span></div>
+            <div class="mod"><b>Key Domain</b><span>区域密钥域</span></div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>架构示意 · 虚线框仅包裹零冷启动节点组</span>
+        <span></span>
+      </footer>
+    </section>
+    <aside class="bleed-pane-dark">
+      <div>
+        <div class="dark-kicker">核心结论</div>
+        <h2>唤醒走快照层。<br>不再进入排队。</h2>
+      </div>
+      <div>
+        <div class="dark-num">14<span>ms</span></div>
+        <p class="dark-copy">示意：P99 隔离实例唤醒延迟</p>
+      </div>
+      <ul class="dark-list">
+        <li><strong>快照先于调度。</strong> 请求到达时执行上下文已经固化。</li>
+        <li><strong>密钥不出区域。</strong> 跨域只同步策略与计量。</li>
+        <li><strong>回源成为例外。</strong> 热点路径默认在边缘闭环。</li>
+      </ul>
+      <div class="dark-specs">
+        <div><div class="spec-k">COLD START</div><div class="spec-v">14 ms P99 唤醒</div></div>
+        <div><div class="spec-k">FABRIC</div><div class="spec-v">320+ PoP 就近接入</div></div>
+        <div><div class="spec-k">HIT RATE</div><div class="spec-v">97% 边缘调度命中</div></div>
+        <div><div class="spec-k">TRUST</div><div class="spec-v">租户隔离 · 区域密钥</div></div>
+      </div>
+      <footer class="slide-footer">
+        <span>Vesper Cloud 2.0</span>
+        <span style="font-family:var(--font-mono);">04 / 06</span>
+      </footer>
+    </aside>
+  </div>
+</body>
+</html>

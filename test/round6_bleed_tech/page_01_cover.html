@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #0B1F33;
+  --accent: #005EA2;
+  --accent-light: #38BDF8;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F8FAFC;
+  --table-header: #F1F5F9;
+  --text-main: #1E293B;
+  --text-light: #52637A;
+  --grid-line: #E2E8F0;
+  --data-muted: #94A3B8;
+  --data-neg: #9F1239;
+  --font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 56px 68px 40px 68px; gap: 20px;
+  background: var(--primary); color: #FFFFFF; font-family: var(--font-sans);
+}
+.cover-bg-svg { position: absolute; right: 0; top: 0; width: 480px; height: 720px; pointer-events: none; z-index: 0; }
+.slide-main, .slide-footer { position: relative; z-index: 1; }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.cover-hero { padding-top: 48px; max-width: 860px; }
+.cover-accent-rule { width: 48px; height: 2.5px; background: var(--accent-light); margin-bottom: 26px; }
+.slide.cover h1 {
+  font-family: var(--font-serif); font-size: 40px; font-weight: 700; line-height: 1.26;
+  color: #FFFFFF; margin: 0 0 20px 0; letter-spacing: -0.015em;
+}
+.slide.cover .subtitle { font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.76); margin: 0; max-width: 720px; }
+.cover-kpis {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;
+  padding-top: 26px; border-top: 1px solid rgba(255,255,255,0.16);
+}
+.cover-kpis > div:not(:first-child) { border-left: 1px solid rgba(255,255,255,0.14); padding-left: 24px; }
+.kpi-label { font-size: 12px; color: rgba(255,255,255,0.62); font-weight: 500; margin-bottom: 8px; }
+.kpi-label.focal { color: var(--accent-light); font-weight: 600; }
+.kpi-num { font-size: 34px; font-weight: 600; font-variant-numeric: tabular-nums; color: #FFFFFF; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 6px; }
+.kpi-num .unit { font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.72); margin-left: 3px; }
+.kpi-note { font-size: 12px; color: rgba(255,255,255,0.56); }
+.slide-footer {
+  flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center;
+  padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.12);
+  font-size: 12px; color: rgba(255,255,255,0.54);
+}
+</style>
+</head>
+<body>
+<div class="slide cover">
+  <svg class="cover-bg-svg" viewBox="0 0 480 720" fill="none">
+    <g stroke="#FFFFFF" stroke-opacity="0.065" stroke-width="1">
+      <line x1="120" y1="0" x2="120" y2="720"/>
+      <line x1="260" y1="0" x2="260" y2="720"/>
+      <line x1="400" y1="0" x2="400" y2="720"/>
+      <line x1="0" y1="180" x2="480" y2="180"/>
+      <line x1="0" y1="360" x2="480" y2="360"/>
+      <line x1="0" y1="540" x2="480" y2="540"/>
+    </g>
+  </svg>
+  <main class="slide-main">
+    <div class="cover-hero">
+      <div class="cover-accent-rule"></div>
+      <h1>异构推理调度叠加液冷能效升级，<br>智算集群单卡毛利率跃升至 46.8%</h1>
+      <p class="subtitle">智算云 2027 年度 AI 基础设施盈利重构规划。通过 Prefill/Decode 分离部署与分时电力协同，打破算力租赁同质化价格战。</p>
+    </div>
+    <div class="cover-kpis">
+      <div>
+        <div class="kpi-label">在运智算集群规模</div>
+        <div class="kpi-num">32,000<span class="unit">卡</span></div>
+        <div class="kpi-note">覆盖华东与华北 4 座核心枢纽</div>
+      </div>
+      <div>
+        <div class="kpi-label focal">目标推理综合毛利率</div>
+        <div class="kpi-num">46.8<span class="unit">%</span></div>
+        <div class="kpi-note">较当前 31.2% 提升 +15.6pp</div>
+      </div>
+      <div>
+        <div class="kpi-label">平均算力有效利用率</div>
+        <div class="kpi-num">74<span class="unit">%</span></div>
+        <div class="kpi-note">较传统静态切分提升 +26pp</div>
+      </div>
+      <div>
+        <div class="kpi-label">液冷机房年均 PUE</div>
+        <div class="kpi-num">1.14</div>
+        <div class="kpi-note">单机柜年省电费 18.4 万元</div>
+      </div>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 智算云基础架构与财务规划部 · 2026 Q4</span>
+    <span>01 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

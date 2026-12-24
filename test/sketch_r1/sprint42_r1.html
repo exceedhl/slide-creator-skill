@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprint 42 — Sketch R1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f0f0f0; /* Default background outside slides */
+            padding: 40px 0;           /* Top/bottom padding for the whole page */
+            display: flex;
+            flex-direction: column;
+            align-items: center;       /* Center slides horizontally */
+            gap: 40px;                 /* Gap between slides */
+            margin: 0;
+        }
+        .slide {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Optional: add a shadow to make slides pop */
+            margin: 0 !important;      /* Override individual slide margins */
+        }
+        @media print {
+            body { background: #fff !important; padding: 0 !important; gap: 0 !important; }
+            .slide { box-shadow: none !important; margin: 0 !important; page-break-after: always; }
+        }
+/* Global Boilerplate Injected */
+
+    :root {
+      --border-default: #E2E8F0;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      margin: 0;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      /* background stays on the page so each slide can set its own */
+    }
+
+/* Slide Specific CSS */
+
+/* from: page_01.html (scoped) */
+#slide-auto-1593695688{--ink: #262626;--ink-light: #635E56;--primary: var(--ink);--accent: #E5484D;--accent-blue: #2563EB;--accent-green: #16A34A;--highlight: #FEF08A;--sticky-yellow: #FFFBEB;--sticky-blue: #F0F7FF;--sticky-mint: #F0FDF4;--bg-base: #FDFBF6;--bg-surface: #FFFFFF;--text-main: var(--ink);--text-light: var(--ink-light);--grid-line: #E4DFD5;--font-display: "Kalam", "Marker Felt", "Kaiti SC", "STKaiti", "PingFang SC", cursive;--font-family: "Patrick Hand", "Bradley Hand", "Noteworthy", "Kaiti SC", "PingFang SC", sans-serif}
+#slide-auto-1593695688.slide,#slide-auto-1593695688.slide *,#slide-auto-1593695688.slide *::before,#slide-auto-1593695688.slide *::after{box-sizing:border-box}
+#slide-auto-1593695688.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;font-family:var(--font-family);color:var(--ink);background-color:var(--bg-base);background-image:radial-gradient(#DED8CC 1.25px,transparent 1.25px);background-size:22px 22px;padding:44px 54px 34px;gap:20px}
+#slide-auto-1593695688 .slide-header,#slide-auto-1593695688 .slide-footer{flex:0 0 auto;position:relative;z-index:1}
+#slide-auto-1593695688 .slide-main{flex:1;min-height:0;position:relative;z-index:1}
+#slide-auto-1593695688 h1{font-family:var(--font-display);font-size:56px;font-weight:700;line-height:1.14;margin:0;color:var(--ink)}
+#slide-auto-1593695688 .mark{background:linear-gradient(180deg,transparent 48%,var(--highlight) 48%,var(--highlight) 92%,transparent 92%);padding:0 4px}
+#slide-auto-1593695688 .tag{display:inline-block;width:fit-content;padding:2px 10px;border:1.5px solid var(--accent);color:var(--accent);border-radius:999px;font-size:13px;font-weight:700}
+#slide-auto-1593695688 .card{position:relative;background:var(--bg-surface);border:2px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;box-shadow:4px 4px 0 var(--ink);padding:22px 24px;display:flex;flex-direction:column;gap:10px;min-height:0}
+#slide-auto-1593695688 .card.sticky-yellow{background:var(--sticky-yellow)}
+#slide-auto-1593695688 .tape{position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-3deg);width:82px;height:20px;background:rgba(254,240,138,0.82);border-left:1px dashed rgba(38,38,38,0.18);border-right:1px dashed rgba(38,38,38,0.18);pointer-events:none}
+#slide-auto-1593695688 .kpi-num{font-family:var(--font-display);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.02;color:var(--ink)}
+#slide-auto-1593695688 .slide-footer{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1.5px dashed var(--grid-line);font-size:13px;color:var(--ink-light)}
+
+/* from: page_02.html (scoped) */
+#slide-auto-1622324839{--ink: #262626;--ink-light: #635E56;--primary: var(--ink);--accent: #E5484D;--accent-blue: #2563EB;--accent-green: #16A34A;--highlight: #FEF08A;--sticky-yellow: #FFFBEB;--sticky-blue: #F0F7FF;--sticky-mint: #F0FDF4;--bg-base: #FDFBF6;--bg-surface: #FFFFFF;--text-main: var(--ink);--text-light: var(--ink-light);--grid-line: #E4DFD5;--font-display: "Kalam", "Marker Felt", "Kaiti SC", "STKaiti", "PingFang SC", cursive;--font-family: "Patrick Hand", "Bradley Hand", "Noteworthy", "Kaiti SC", "PingFang SC", sans-serif}
+#slide-auto-1622324839.slide,#slide-auto-1622324839.slide *,#slide-auto-1622324839.slide *::before,#slide-auto-1622324839.slide *::after{box-sizing:border-box}
+#slide-auto-1622324839.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;font-family:var(--font-family);color:var(--ink);background-color:var(--bg-base);background-image:radial-gradient(#DED8CC 1.25px,transparent 1.25px);background-size:22px 22px;padding:44px 54px 34px;gap:18px}
+#slide-auto-1622324839 .slide-header,#slide-auto-1622324839 .slide-footer{flex:0 0 auto;position:relative;z-index:1}
+#slide-auto-1622324839 .slide-main{flex:1;min-height:0;position:relative;z-index:1}
+#slide-auto-1622324839 h1{font-family:var(--font-display);font-size:38px;font-weight:700;line-height:1.18;margin:0;color:var(--ink)}
+#slide-auto-1622324839 h2{font-family:var(--font-display);font-size:22px;font-weight:700;margin:0;color:var(--ink);line-height:1.25}
+#slide-auto-1622324839 p,#slide-auto-1622324839 li{font-size:16.5px;line-height:1.55;color:var(--ink);margin:0}
+#slide-auto-1622324839 .lead{margin-top:6px;font-size:16.5px;color:var(--ink-light);line-height:1.5}
+#slide-auto-1622324839 .mark{background:linear-gradient(180deg,transparent 48%,var(--highlight) 48%,var(--highlight) 92%,transparent 92%);padding:0 4px}
+#slide-auto-1622324839 .tag{display:inline-block;width:fit-content;padding:2px 10px;border:1.5px solid var(--accent);color:var(--accent);border-radius:999px;font-size:13px;font-weight:700}
+#slide-auto-1622324839 .card{position:relative;background:var(--bg-surface);border:2px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;box-shadow:4px 4px 0 var(--ink);padding:22px 24px;display:flex;flex-direction:column;gap:10px;min-height:0}
+#slide-auto-1622324839 .card.sticky-yellow{background:var(--sticky-yellow)}
+#slide-auto-1622324839 .card.sticky-blue{background:var(--sticky-blue)}
+#slide-auto-1622324839 .card.sticky-mint{background:var(--sticky-mint)}
+#slide-auto-1622324839 .tilt-a{transform:rotate(-1.3deg)}
+#slide-auto-1622324839 .tilt-b{transform:rotate(1.1deg)}
+#slide-auto-1622324839 .tape{position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-3deg);width:82px;height:20px;background:rgba(254,240,138,0.82);border-left:1px dashed rgba(38,38,38,0.18);border-right:1px dashed rgba(38,38,38,0.18);pointer-events:none}
+#slide-auto-1622324839 .slide-footer{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1.5px dashed var(--grid-line);font-size:13px;color:var(--ink-light)}
+
+/* from: page_03.html (scoped) */
+#slide-auto-1650953990{--ink: #262626;--ink-light: #635E56;--primary: var(--ink);--accent: #E5484D;--accent-blue: #2563EB;--accent-green: #16A34A;--highlight: #FEF08A;--sticky-yellow: #FFFBEB;--sticky-blue: #F0F7FF;--sticky-mint: #F0FDF4;--bg-base: #FDFBF6;--bg-surface: #FFFFFF;--text-main: var(--ink);--text-light: var(--ink-light);--grid-line: #E4DFD5;--font-display: "Kalam", "Marker Felt", "Kaiti SC", "STKaiti", "PingFang SC", cursive;--font-family: "Patrick Hand", "Bradley Hand", "Noteworthy", "Kaiti SC", "PingFang SC", sans-serif}
+#slide-auto-1650953990.slide,#slide-auto-1650953990.slide *,#slide-auto-1650953990.slide *::before,#slide-auto-1650953990.slide *::after{box-sizing:border-box}
+#slide-auto-1650953990.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;font-family:var(--font-family);color:var(--ink);background-color:var(--bg-base);background-image:radial-gradient(#DED8CC 1.25px,transparent 1.25px);background-size:22px 22px;padding:44px 54px 34px;gap:18px}
+#slide-auto-1650953990 .slide-header,#slide-auto-1650953990 .slide-footer{flex:0 0 auto;position:relative;z-index:1}
+#slide-auto-1650953990 .slide-main{flex:1;min-height:0;position:relative;z-index:1}
+#slide-auto-1650953990 h1{font-family:var(--font-display);font-size:38px;font-weight:700;line-height:1.18;margin:0;color:var(--ink)}
+#slide-auto-1650953990 h2{font-family:var(--font-display);font-size:22px;font-weight:700;margin:0;color:var(--ink);line-height:1.25}
+#slide-auto-1650953990 p{font-size:16.5px;line-height:1.55;color:var(--ink);margin:0}
+#slide-auto-1650953990 .lead{margin-top:6px;font-size:16.5px;color:var(--ink-light);line-height:1.5}
+#slide-auto-1650953990 .mark{background:linear-gradient(180deg,transparent 48%,var(--highlight) 48%,var(--highlight) 92%,transparent 92%);padding:0 4px}
+#slide-auto-1650953990 .tag{display:inline-block;width:fit-content;padding:2px 10px;border:1.5px solid var(--accent);color:var(--accent);border-radius:999px;font-size:13px;font-weight:700}
+#slide-auto-1650953990 .card{position:relative;background:var(--bg-surface);border:2px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;box-shadow:4px 4px 0 var(--ink);padding:20px 16px;display:flex;flex-direction:column;gap:10px;min-height:0}
+#slide-auto-1650953990 .card.sticky-yellow{background:var(--sticky-yellow)}
+#slide-auto-1650953990 .card.sticky-blue{background:var(--sticky-blue)}
+#slide-auto-1650953990 .card.sticky-mint{background:var(--sticky-mint)}
+#slide-auto-1650953990 .card.is-current{outline:2px dashed var(--accent);outline-offset:4px}
+#slide-auto-1650953990 .tilt-a{transform:rotate(-1.2deg)}
+#slide-auto-1650953990 .tilt-b{transform:rotate(1.2deg)}
+#slide-auto-1650953990 .tape{position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-3deg);width:72px;height:18px;background:rgba(254,240,138,0.82);border-left:1px dashed rgba(38,38,38,0.18);border-right:1px dashed rgba(38,38,38,0.18);pointer-events:none}
+#slide-auto-1650953990 .slide-footer{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1.5px dashed var(--grid-line);font-size:13px;color:var(--ink-light)}
+
+/* from: page_04.html (scoped) */
+#slide-auto-1679583141{--ink: #262626;--ink-light: #635E56;--primary: var(--ink);--accent: #E5484D;--accent-blue: #2563EB;--accent-green: #16A34A;--highlight: #FEF08A;--sticky-yellow: #FFFBEB;--sticky-blue: #F0F7FF;--sticky-mint: #F0FDF4;--bg-base: #FDFBF6;--bg-surface: #FFFFFF;--text-main: var(--ink);--text-light: var(--ink-light);--grid-line: #E4DFD5;--font-display: "Kalam", "Marker Felt", "Kaiti SC", "STKaiti", "PingFang SC", cursive;--font-family: "Patrick Hand", "Bradley Hand", "Noteworthy", "Kaiti SC", "PingFang SC", sans-serif}
+#slide-auto-1679583141.slide,#slide-auto-1679583141.slide *,#slide-auto-1679583141.slide *::before,#slide-auto-1679583141.slide *::after{box-sizing:border-box}
+#slide-auto-1679583141.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;font-family:var(--font-family);color:var(--ink);background-color:var(--bg-base);background-image:radial-gradient(#DED8CC 1.25px,transparent 1.25px);background-size:22px 22px;padding:44px 54px 34px;gap:16px}
+#slide-auto-1679583141 .slide-header,#slide-auto-1679583141 .slide-footer{flex:0 0 auto;position:relative;z-index:1}
+#slide-auto-1679583141 .slide-main{flex:1;min-height:0;position:relative;z-index:1}
+#slide-auto-1679583141 h1{font-family:var(--font-display);font-size:36px;font-weight:700;line-height:1.18;margin:0;color:var(--ink)}
+#slide-auto-1679583141 h2{font-family:var(--font-display);font-size:20px;font-weight:700;margin:0;color:var(--ink);line-height:1.25}
+#slide-auto-1679583141 p{font-size:15px;line-height:1.5;color:var(--ink);margin:0}
+#slide-auto-1679583141 .lead{margin-top:6px;font-size:16px;color:var(--ink-light);line-height:1.5}
+#slide-auto-1679583141 .mark{background:linear-gradient(180deg,transparent 48%,var(--highlight) 48%,var(--highlight) 92%,transparent 92%);padding:0 4px}
+#slide-auto-1679583141 .tag{display:inline-block;width:fit-content;padding:2px 10px;border:1.5px solid var(--accent);color:var(--accent);border-radius:999px;font-size:13px;font-weight:700}
+#slide-auto-1679583141 .card{position:relative;background:var(--bg-surface);border:2px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;box-shadow:4px 4px 0 var(--ink);padding:18px 16px 16px;display:flex;flex-direction:column;gap:8px;min-height:0}
+#slide-auto-1679583141 .card.sticky-yellow{background:var(--sticky-yellow)}
+#slide-auto-1679583141 .card.sticky-blue{background:var(--sticky-blue)}
+#slide-auto-1679583141 .card.sticky-mint{background:var(--sticky-mint)}
+#slide-auto-1679583141 .tilt-a{transform:rotate(-1.2deg)}
+#slide-auto-1679583141 .tilt-b{transform:rotate(1.2deg)}
+#slide-auto-1679583141 .tape{position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-3deg);width:68px;height:18px;background:rgba(254,240,138,0.82);border-left:1px dashed rgba(38,38,38,0.18);border-right:1px dashed rgba(38,38,38,0.18);pointer-events:none}
+#slide-auto-1679583141 .slide-footer{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1.5px dashed var(--grid-line);font-size:13px;color:var(--ink-light)}
+
+/* from: page_05.html (scoped) */
+#slide-auto-1708212292{--ink: #262626;--ink-light: #635E56;--primary: var(--ink);--accent: #E5484D;--accent-blue: #2563EB;--accent-green: #16A34A;--highlight: #FEF08A;--sticky-yellow: #FFFBEB;--sticky-blue: #F0F7FF;--sticky-mint: #F0FDF4;--bg-base: #FDFBF6;--bg-surface: #FFFFFF;--text-main: var(--ink);--text-light: var(--ink-light);--grid-line: #E4DFD5;--font-display: "Kalam", "Marker Felt", "Kaiti SC", "STKaiti", "PingFang SC", cursive;--font-family: "Patrick Hand", "Bradley Hand", "Noteworthy", "Kaiti SC", "PingFang SC", sans-serif}
+#slide-auto-1708212292.slide,#slide-auto-1708212292.slide *,#slide-auto-1708212292.slide *::before,#slide-auto-1708212292.slide *::after{box-sizing:border-box}
+#slide-auto-1708212292.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;font-family:var(--font-family);color:var(--ink);background-color:var(--bg-base);background-image:radial-gradient(#DED8CC 1.25px,transparent 1.25px);background-size:22px 22px;padding:44px 54px 34px;gap:18px}
+#slide-auto-1708212292 .slide-header,#slide-auto-1708212292 .slide-footer{flex:0 0 auto;position:relative;z-index:1}
+#slide-auto-1708212292 .slide-main{flex:1;min-height:0;position:relative;z-index:1}
+#slide-auto-1708212292 h1{font-family:var(--font-display);font-size:40px;font-weight:700;line-height:1.16;margin:0;color:var(--ink)}
+#slide-auto-1708212292 h2{font-family:var(--font-display);font-size:22px;font-weight:700;margin:0;color:var(--ink);line-height:1.25}
+#slide-auto-1708212292 p,#slide-auto-1708212292 li{font-size:17px;line-height:1.55;color:var(--ink);margin:0}
+#slide-auto-1708212292 .mark{background:linear-gradient(180deg,transparent 48%,var(--highlight) 48%,var(--highlight) 92%,transparent 92%);padding:0 4px}
+#slide-auto-1708212292 .tag{display:inline-block;width:fit-content;padding:2px 10px;border:1.5px solid var(--accent);color:var(--accent);border-radius:999px;font-size:13px;font-weight:700}
+#slide-auto-1708212292 .card{position:relative;background:var(--bg-surface);border:2px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;box-shadow:4px 4px 0 var(--ink);padding:22px 24px;display:flex;flex-direction:column;gap:12px;min-height:0}
+#slide-auto-1708212292 .card.sticky-yellow{background:var(--sticky-yellow)}
+#slide-auto-1708212292 .card.sticky-mint{background:var(--sticky-mint)}
+#slide-auto-1708212292 .tilt-a{transform:rotate(-1.3deg)}
+#slide-auto-1708212292 .tilt-b{transform:rotate(1.1deg)}
+#slide-auto-1708212292 .tape{position:absolute;top:-11px;left:50%;transform:translateX(-50%) rotate(-3deg);width:82px;height:20px;background:rgba(254,240,138,0.82);border-left:1px dashed rgba(38,38,38,0.18);border-right:1px dashed rgba(38,38,38,0.18);pointer-events:none}
+#slide-auto-1708212292 .slide-footer{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1.5px dashed var(--grid-line);font-size:13px;color:var(--ink-light)}
+
+    </style>
+</head>
+<body>
+
+<!-- from: page_01.html -->
+<div id="slide-auto-1593695688" class="slide cover">
+    <header class="slide-header">
+      <span class="tag">Sprint 42 · 产品冲刺复盘</span>
+    </header>
+    <main class="slide-main" style="display:grid; grid-template-columns:1.15fr 0.85fr; gap:36px; align-items:center; padding-top:8px;">
+      <div>
+        <h1>结账体验与<br><span class="mark">复购增长</span>白板</h1>
+        <p style="margin:16px 0 0; font-size:19px; line-height:1.55; color:var(--ink-light); max-width:560px;">
+          两周冲刺把配送时效提前到购物车，并用常购清单验证老客复购。数字来自工作坊草图，均为示意。
+        </p>
+      </div>
+      <section class="card sticky-yellow" style="margin-top:12px;">
+        <span class="tape"></span>
+        <h2 style="font-family:var(--font-display); font-size:22px; margin:8px 0 0;">冲刺关键数字</h2>
+        <div style="display:flex; flex-direction:column; gap:16px; padding-top:6px;">
+          <div>
+            <div class="kpi-num" style="font-size:42px; color:var(--accent);">11%</div>
+            <div style="font-size:15px; color:var(--ink-light);">改版后弃单率 · 示意</div>
+          </div>
+          <div>
+            <div class="kpi-num" style="font-size:42px; color:var(--accent-blue);">2.1×</div>
+            <div style="font-size:15px; color:var(--ink-light);">老客 30 天复购目标 · 示意</div>
+          </div>
+          <div>
+            <div class="kpi-num" style="font-size:42px;">3,200</div>
+            <div style="font-size:15px; color:var(--ink-light);">结账会话录屏样本 · 示意</div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="slide-footer">
+      <span>增长实验白板 · 2026 Q4 · 示意数据</span>
+      <span>01 / 05</span>
+    </footer>
+  </div>
+
+<!-- from: page_02.html -->
+<div id="slide-auto-1622324839" class="slide">
+    <header class="slide-header">
+      <span class="tag">Sprint 42 · 结账体验复盘</span>
+      <h1 style="margin-top:8px;">把配送时效提前展示，弃单率<span class="mark">明显回落</span></h1>
+      <p class="lead">基于结账会话录屏与两周对照实验草图。样本与比率为工作坊示意。</p>
+    </header>
+    <main class="slide-main" style="display:grid; grid-template-columns:1.15fr 0.85fr; gap:30px; align-items:stretch; padding:16px 8px 8px;">
+      <section class="card sticky-yellow tilt-a" style="justify-content:space-between;">
+        <span class="tape"></span>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <h2>01 / 用户怕的不是慢，是未知</h2>
+          <p>旧流程把预计送达藏在付款最后一步，新客填完地址后更容易直接离开。</p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:14px; color:var(--ink-light); margin-bottom:4px;">
+              <span>改版前弃单率</span><strong style="color:var(--ink);">32%</strong>
+            </div>
+            <svg viewBox="0 0 420 28" style="width:100%; height:28px;" aria-hidden="true">
+              <rect x="4" y="4" width="300" height="20" rx="3" fill="#FFFFFF" stroke="#262626" stroke-width="2"></rect>
+              <path d="M 10 14 Q 80 11 150 15 T 296 13" fill="none" stroke="#635E56" stroke-width="1.5" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px;">
+              <span style="font-size:15px; font-weight:700;">提前展示时效</span>
+              <strong style="font-family:var(--font-display); font-size:22px; color:var(--accent);">11% (−21pp)</strong>
+            </div>
+            <svg viewBox="0 0 420 28" style="width:100%; height:28px;" aria-hidden="true">
+              <rect x="4" y="4" width="108" height="20" rx="3" fill="#FEF08A" stroke="#262626" stroke-width="2"></rect>
+              <path d="M 10 14 Q 40 11 70 15 T 106 13" fill="none" stroke="#E5484D" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M 150 8 Q 168 18 188 14" fill="none" stroke="#E5484D" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"></path>
+            </svg>
+          </div>
+        </div>
+        <p style="font-size:14.5px; color:var(--ink-light);">备注：未增加物流补贴，只调整信息顺序。来源为冲刺草图，示意。</p>
+      </section>
+      <div style="display:flex; flex-direction:column; gap:22px; min-height:0;">
+        <section class="card sticky-blue tilt-b" style="flex:1; justify-content:center;">
+          <span class="tape" style="background:rgba(191,219,254,0.82); transform:translateX(-50%) rotate(3deg);"></span>
+          <h2>02 / 下一轮待验证假设</h2>
+          <p>若购物车加入「一键带入常购清单」，老客 30 天复购能否靠近 <strong style="color:var(--accent-blue);">2.1×</strong>？</p>
+        </section>
+        <section class="card sticky-mint" style="flex:1; justify-content:center;">
+          <h2>03 / 本周已确认动作</h2>
+          <ul style="padding-left:20px; display:flex; flex-direction:column; gap:6px;">
+            <li>购物车页展示预计送达窗口</li>
+            <li>保留付款页原时效作为对照</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <footer class="slide-footer">
+      <span>增长实验白板 · 2026 Q4 · 示意数据</span>
+      <span>02 / 05</span>
+    </footer>
+  </div>
+
+<!-- from: page_03.html -->
+<div id="slide-auto-1650953990" class="slide">
+    <header class="slide-header">
+      <span class="tag">Sprint 42 · 结账路径</span>
+      <h1 style="margin-top:8px;">把未知时效<span class="mark">提前说清楚</span></h1>
+      <p class="lead">四步结账看板。当前焦点是购物车展示送达窗口，箭头为手绘示意。</p>
+    </header>
+    <main class="slide-main" style="display:grid; grid-template-columns:1fr 40px 1fr 40px 1fr 40px 1fr; gap:8px; align-items:stretch; padding:20px 6px 12px;">
+      <section class="card sticky-yellow tilt-a" style="justify-content:center;">
+        <span class="tape"></span>
+        <span class="tag">01</span>
+        <h2>浏览购物车</h2>
+        <p>用户确认商品与数量，尚未看到配送承诺。</p>
+        <p style="color:var(--ink-light);">这一步只收集意向，不给出到达时间。</p>
+      </section>
+      <svg viewBox="0 0 40 56" style="width:40px; height:56px; align-self:center;" aria-hidden="true">
+        <path d="M4 32 Q 18 12 34 28" fill="none" stroke="#262626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M24 20 L35 28 L25 36" fill="none" stroke="#262626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <section class="card sticky-blue is-current" style="justify-content:center;">
+        <span class="tape" style="background:rgba(191,219,254,0.82); transform:translateX(-50%) rotate(3deg);"></span>
+        <span class="tag" style="border-color:var(--accent-blue); color:var(--accent-blue);">02 · 当前</span>
+        <h2>展示送达窗口</h2>
+        <p>在购物车直接写出预计到达区间，减少未知焦虑。</p>
+        <p style="color:var(--ink-light);">本冲刺焦点：先把时效说清楚。</p>
+      </section>
+      <svg viewBox="0 0 40 56" style="width:40px; height:56px; align-self:center;" aria-hidden="true">
+        <path d="M4 24 Q 20 44 34 24" fill="none" stroke="#262626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M24 32 L35 24 L26 16" fill="none" stroke="#262626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <section class="card sticky-mint tilt-b" style="justify-content:center;">
+        <span class="tape" style="background:rgba(187,247,208,0.82);"></span>
+        <span class="tag" style="border-color:var(--accent-green); color:var(--accent-green);">03</span>
+        <h2>填写地址付款</h2>
+        <p>地址与支付仍保留，但时效信息不再藏到最后一步。</p>
+        <p style="color:var(--ink-light);">付款页只做对照，不重复解释。</p>
+      </section>
+      <svg viewBox="0 0 40 56" style="width:40px; height:56px; align-self:center;" aria-hidden="true">
+        <path d="M4 30 Q 18 12 34 30" fill="none" stroke="#262626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M24 20 L35 30 L24 38" fill="none" stroke="#262626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <section class="card" style="justify-content:center;">
+        <span class="tag">04</span>
+        <h2>完成并回访</h2>
+        <p>下单后进入复购观察，核对 30 天回访是否上升。</p>
+        <p style="color:var(--ink-light);">回访结果决定是否扩量。</p>
+      </section>
+    </main>
+    <footer class="slide-footer">
+      <span>增长实验白板 · 结账流程 · 路径为示意</span>
+      <span>03 / 05</span>
+    </footer>
+  </div>
+
+<!-- from: page_04.html -->
+<div id="slide-auto-1679583141" class="slide">
+    <header class="slide-header">
+      <span class="tag">Sprint 42 · 优先级评审</span>
+      <h1 style="margin-top:8px;">先做<span class="mark">高影响、低成本</span>的结账改动</h1>
+      <p class="lead">纵轴为用户影响，横轴为实现成本。象限便签来自工作坊投票，示意。</p>
+    </header>
+    <main class="slide-main" style="display:grid; grid-template-columns:28px 1fr; grid-template-rows:1fr 24px; gap:8px 10px; padding:8px 4px 4px;">
+      <div style="writing-mode:vertical-rl; transform:rotate(180deg); display:flex; align-items:center; justify-content:center; font-size:13px; color:var(--ink-light);">用户影响 低 → 高</div>
+      <div style="position:relative; min-height:0;">
+        <svg viewBox="0 0 1100 460" preserveAspectRatio="none" style="position:absolute; inset:0; width:100%; height:100%;" aria-hidden="true">
+          <path d="M 550 8 Q 546 230 554 452" fill="none" stroke="#262626" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round"></path>
+          <path d="M 8 230 Q 550 224 1092 234" fill="none" stroke="#262626" stroke-width="2" stroke-dasharray="7 6" stroke-linecap="round"></path>
+        </svg>
+        <div style="position:relative; z-index:1; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:28px; height:100%; padding:18px 22px;">
+          <section class="card sticky-yellow tilt-a" style="justify-content:center; max-width:340px; justify-self:center; align-self:center;">
+            <span class="tape"></span>
+            <h2>先做 · 高影响低成本</h2>
+            <p>购物车提前展示送达窗口。改文案与信息顺序即可上线。</p>
+          </section>
+          <section class="card sticky-blue tilt-b" style="justify-content:center; max-width:340px; justify-self:center; align-self:center;">
+            <span class="tape" style="background:rgba(191,219,254,0.82); transform:translateX(-50%) rotate(3deg);"></span>
+            <h2>排期 · 高影响高成本</h2>
+            <p>常购清单与库存实时校验，需要目录服务改造。</p>
+          </section>
+          <section class="card sticky-mint" style="justify-content:center; max-width:340px; justify-self:center; align-self:center;">
+            <span class="tape" style="background:rgba(187,247,208,0.82);"></span>
+            <h2>顺手 · 低影响低成本</h2>
+            <p>付款页保留原时效提示，作为对照，不单独开实验。</p>
+          </section>
+          <section class="card" style="justify-content:center; max-width:340px; justify-self:center; align-self:center;">
+            <h2>放下 · 低影响高成本</h2>
+            <p>重做整站会员积分墙，本冲刺不碰。</p>
+          </section>
+        </div>
+      </div>
+      <div></div>
+      <div style="text-align:center; font-size:13px; color:var(--ink-light);">实现成本 低 → 高</div>
+    </main>
+    <footer class="slide-footer">
+      <span>增长实验白板 · 优先级矩阵 · 投票为示意</span>
+      <span>04 / 05</span>
+    </footer>
+  </div>
+
+<!-- from: page_05.html -->
+<div id="slide-auto-1708212292" class="slide cover">
+    <header class="slide-header">
+      <span class="tag">Sprint 42 · 收束</span>
+      <h1 style="margin-top:8px;">下周只承诺<span class="mark">两件能核对的事</span></h1>
+    </header>
+    <main class="slide-main" style="display:grid; grid-template-columns:1.1fr 0.9fr; gap:28px; align-items:stretch; padding:14px 8px 8px;">
+      <section class="card sticky-yellow tilt-a">
+        <span class="tape"></span>
+        <h2>下周行动清单</h2>
+        <ul style="padding-left:20px; display:flex; flex-direction:column; gap:10px;">
+          <li>周二前上线购物车送达窗口，灰度 10% 流量</li>
+          <li>周四接入常购清单原型，仅对内测账号开放</li>
+          <li>周五复核弃单率、客单价与投诉是否异常</li>
+        </ul>
+      </section>
+      <section class="card sticky-mint tilt-b">
+        <span class="tape" style="background:rgba(187,247,208,0.82); transform:translateX(-50%) rotate(3deg);"></span>
+        <h2>实验承诺</h2>
+        <p>若灰度组弃单率未低于对照组，下周撤回展示改动，不追加补贴。</p>
+        <p>若常购清单让老客复购靠近 <strong style="color:var(--accent-blue);">2.1×</strong>，再扩到全量。目标为示意。</p>
+        <p style="font-size:15px; color:var(--ink-light);">负责人：结账体验小组 · 复核日：下周五</p>
+      </section>
+    </main>
+    <footer class="slide-footer">
+      <span>增长实验白板 · 2026 Q4 · 行动承诺</span>
+      <span>05 / 05</span>
+    </footer>
+  </div>
+
+
+</body>
+</html>

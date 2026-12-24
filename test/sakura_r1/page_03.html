@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>机芯与声学拆解</title>
+  <style>
+    :root {
+      --ink: #332014;
+      --ink-light: #6E5644;
+      --paper: #F2E8CF;
+      --paper-bright: #FAF4E4;
+      --red: #DF3626;
+      --pink: #E04384;
+      --orange: #EB8A2B;
+      --yellow: #EAB628;
+      --green: #389643;
+      --blue: #3680B8;
+      --primary: var(--ink);
+      --accent: var(--red);
+      --bg-base: var(--paper);
+      --bg-surface: var(--paper-bright);
+      --text-main: var(--ink);
+      --text-light: var(--ink-light);
+      --grid-line: rgba(51, 32, 20, 0.22);
+      --font-display: "Big Shoulders Display", "DIN Condensed", "Avenir Next Condensed", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-family: "Albert Sans", "Helvetica Neue", -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --font-mono: "JetBrains Mono", "JetBrains Mono NL", "SF Mono", ui-monospace, Menlo, monospace;
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      background: var(--paper); color: var(--ink);
+      font-family: var(--font-family);
+      padding: 0; gap: 0; display: grid;
+      grid-template-columns: 1.85fr 1fr;
+      border-radius: 0;
+    }
+    .bleed-pane-light {
+      background: var(--paper);
+      padding: 40px 40px 36px 52px;
+      display: flex; flex-direction: column; gap: 16px; min-width: 0; min-height: 0;
+      position: relative;
+    }
+    .bleed-pane-light::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.30; z-index: 0;
+      background-image: radial-gradient(circle at 1px 1px, rgba(51,32,20,0.22) 0.9px, transparent 1.5px);
+      background-size: 5px 5px;
+    }
+    .bleed-pane-light > * { position: relative; z-index: 1; }
+    .bleed-pane-dark {
+      background: var(--ink); color: var(--paper-bright);
+      padding: 40px 44px 36px 36px;
+      display: flex; flex-direction: column; gap: 16px; min-width: 0; min-height: 0;
+    }
+    h1 {
+      font-family: var(--font-family); font-weight: 800; color: var(--ink);
+      font-size: 28px; line-height: 1.16; margin: 0;
+    }
+    .mono { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em; }
+    .step {
+      display: grid; grid-template-columns: 52px 1fr; gap: 12px;
+      padding: 12px 0; border-top: 1.5px solid var(--ink);
+    }
+    .step:last-child { border-bottom: 1.5px solid var(--ink); }
+    .pane-footer {
+      margin-top: auto; padding-top: 10px; border-top: 1.5px solid var(--ink);
+      font-family: var(--font-mono); font-size: 12px; color: var(--ink-light);
+    }
+    .bleed-pane-dark .pane-footer {
+      border-top-color: rgba(242,232,207,0.28); color: rgba(250,244,228,0.62);
+      display: flex; justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide split-bleed bleed-right">
+    <section class="bleed-pane-light">
+      <p class="mono" style="margin:0; color:var(--red); font-weight:700;">03 // TRANSPORT &amp; ACOUSTICS</p>
+      <h1>机芯与声学四段拆解</h1>
+      <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:center;">
+        <div class="step">
+          <div class="mono" style="font-weight:700; color:var(--red);">01</div>
+          <div>
+            <div style="font-size:16px; font-weight:700; line-height:1.28;">石英锁相飞轮 · Quartz flywheel</div>
+            <p style="margin:4px 0 0; font-size:14.5px; line-height:1.55;">无刷直驱取代皮带，走带速度由晶振锁定。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="mono" style="font-weight:700; color:var(--red);">02</div>
+          <div>
+            <div style="font-size:16px; font-weight:700; line-height:1.28;">坡莫合金磁头 · Permalloy head</div>
+            <p style="margin:4px 0 0; font-size:14.5px; line-height:1.55;">窄缝磁头覆盖金属带到普通带的偏磁窗口。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="mono" style="font-weight:700; color:var(--red);">03</div>
+          <div>
+            <div style="font-size:16px; font-weight:700; line-height:1.28;">甲类前置 · Class-A preamp</div>
+            <p style="margin:4px 0 0; font-size:14.5px; line-height:1.55;">双级放大，饱和前保留 +8 dB 动态余量。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="mono" style="font-weight:700; color:var(--red);">04</div>
+          <div>
+            <div style="font-size:16px; font-weight:700; line-height:1.28;">镁合金腔体 · Magnesium shell</div>
+            <p style="margin:4px 0 0; font-size:14.5px; line-height:1.55;">压铸腔体抑制手持共振，重量控制在 240 g。</p>
+          </div>
+        </div>
+      </div>
+      <div class="pane-footer">机芯拆解 · 目录示意，非正式维修手册</div>
+    </section>
+    <section class="bleed-pane-dark">
+      <p class="mono" style="margin:0; color:var(--yellow); font-weight:700;">CORE CLAIM</p>
+      <div style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:center; gap:18px;">
+        <div>
+          <div style="font-family:var(--font-display); font-size:72px; font-weight:900; line-height:0.92; color:var(--paper-bright);">0.4<span style="font-size:22px; margin-left:6px; color:var(--red);">s</span></div>
+          <p class="mono" style="margin:8px 0 0; color:rgba(250,244,228,0.62);">COLD START TO LOCK · 示意</p>
+        </div>
+        <div style="height:1.5px; background:rgba(242,232,207,0.28);"></div>
+        <p style="margin:0; font-size:24px; font-weight:800; line-height:1.2; color:var(--paper-bright);">先锁速度，再谈音色。</p>
+        <p style="margin:0; font-size:16px; line-height:1.6; color:rgba(250,244,228,0.82);">
+          Speed is locked before tone is judged. A portable deck fails when the transport drifts.
+        </p>
+        <div style="display:inline-block; width:fit-content; padding:6px 10px; background:var(--red); color:var(--paper-bright); font-family:var(--font-mono); font-size:12px; font-weight:700;">QUARTZ LOCK</div>
+      </div>
+      <div class="pane-footer">
+        <span>KODAMA WM-84</span>
+        <span>03 / 05</span>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

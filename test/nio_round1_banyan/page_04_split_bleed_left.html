@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #0F172A;
+  --accent: #00A3A6;
+  --accent-dark: #0E7490;
+  --accent-light: #22D3EE;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F6F8FA;
+  --bg-surface-tint: #F2F8F9;
+  --bg-dark: #0B0E14;
+  --text-main: #1E293B;
+  --text-light: #64748B;
+  --grid-line: #E2E8F0;
+  --data-muted: #94A3B8;
+  --data-neg: #DC2626;
+  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif;
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide { width: 1280px; height: 720px; overflow: hidden; position: relative; font-family: var(--font-family); color: var(--text-main); }
+.slide.split-bleed { padding: 0; gap: 0; display: grid; grid-template-columns: 1fr 1.85fr; }
+.bleed-pane-dark { background: var(--bg-dark); color: #F8FAFC; padding: 46px 44px 36px 56px; display: flex; flex-direction: column; gap: 20px; min-width: 0; min-height: 0; }
+.bleed-pane-light { background: var(--bg-base); padding: 46px 64px 36px 48px; display: flex; flex-direction: column; gap: 18px; min-width: 0; min-height: 0; }
+.accent-tick { width: 36px; height: 2px; background: var(--accent-light); margin-bottom: 18px; }
+.bleed-pane-dark h1 { font-size: 26px; font-weight: 600; line-height: 1.32; color: #FFFFFF; margin: 0 0 14px 0; letter-spacing: -0.02em; }
+.dark-lead { font-size: 13.5px; line-height: 1.6; color: #94A3B8; margin: 0; }
+.dark-kpis { margin-top: auto; display: flex; flex-direction: column; gap: 18px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.12); }
+.dk-lbl { font-size: 12px; color: var(--accent-light); font-weight: 600; margin-bottom: 4px; }
+.dk-val { font-size: 34px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: #FFFFFF; line-height: 1.08; }
+.dk-val .unit { font-size: 14px; font-weight: 400; color: #94A3B8; margin-left: 3px; }
+.dk-sub { font-size: 12px; color: rgba(255,255,255,0.52); margin-top: 3px; }
+.right-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 18px; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--grid-line); }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.exhibit-unit { font-size: 12px; color: var(--text-light); }
+.nio-summary { margin-top: auto; background: var(--bg-surface-tint); padding: 12px 18px; display: flex; align-items: baseline; gap: 14px; font-size: 13px; line-height: 1.5; color: var(--text-main); }
+.nio-summary .tag { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-light); }
+.bleed-pane-dark .slide-footer { color: rgba(255,255,255,0.45); }
+.bleed-pane-light .slide-footer { justify-content: flex-end; }
+</style>
+</head>
+<body>
+<div class="slide split-bleed">
+  <aside class="bleed-pane-dark">
+    <div>
+      <div class="accent-tick"></div>
+      <h1>城区 MPI 连续四版阶跃增长，复杂博弈接管率腰斩</h1>
+      <p class="dark-lead">随着 2,000 万段高价值人类示范数据注入，无图城市领航在环岛、施工改道与无保护左转场景的通过率显著领先基准。</p>
+    </div>
+    <div class="dark-kpis">
+      <div>
+        <div class="dk-lbl">城区无图 MPI (3.2 候选)</div>
+        <div class="dk-val">480<span class="unit">km</span></div>
+        <div class="dk-sub">较 2.6 版本累计跃升 3.2 倍</div>
+      </div>
+      <div>
+        <div class="dk-lbl">复杂路口一次通过率</div>
+        <div class="dk-val">96.8<span class="unit">%</span></div>
+        <div class="dk-sub">覆盖全国 120 城晚高峰实测</div>
+      </div>
+    </div>
+    <footer class="slide-footer"><span>模拟数据 · 智驾路测评测组</span></footer>
+  </aside>
+  <section class="bleed-pane-light">
+    <div class="right-body">
+      <div>
+        <div class="exhibit-head">
+          <span class="exhibit-title">Banyan 2.6 → 3.2 城区平均接管里程 (MPI) 演进对比</span>
+          <span class="exhibit-unit">单位：km/次 · 120 城标准化路测</span>
+        </div>
+        <!-- Plot: x=46..560 (5 versions: 2.6, 2.8, 3.0, 3.1, 3.2 -> step=128.5px); Y: 0..550km (y=350 is 0, 100km=56px) -->
+        <svg viewBox="0 0 700 390" style="width:100%; height:auto; display:block;">
+          <line x1="46" y1="350" x2="565" y2="350" stroke="#0F172A" stroke-width="1.2"/>
+          <line x1="46" y1="238" x2="565" y2="238" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="46" y1="126" x2="565" y2="126" stroke="#E2E8F0" stroke-width="1"/>
+
+          <text x="36" y="354" text-anchor="end" font-size="11.5" fill="#64748B">0</text>
+          <text x="36" y="242" text-anchor="end" font-size="11.5" fill="#64748B">200</text>
+          <text x="36" y="130" text-anchor="end" font-size="11.5" fill="#64748B">400</text>
+
+          <!-- End-to-End: 150(266), 210(232.4), 295(184.8), 385(134.4), 480(81.2) -->
+          <!-- Rule-based: 140(271.6), 175(252), 205(235.2), 228(222.3), 245(212.8) -->
+          <polygon points="46,266 174.5,232.4 303,184.8 431.5,134.4 560,81.2 560,212.8 431.5,222.3 303,235.2 174.5,252 46,271.6" fill="#00A3A6" fill-opacity="0.08"/>
+
+          <polyline points="46,271.6 174.5,252 303,235.2 431.5,222.3 560,212.8" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4,3"/>
+          <polyline points="46,266 174.5,232.4 303,184.8 431.5,134.4 560,81.2" fill="none" stroke="#00A3A6" stroke-width="2.6"/>
+
+          <circle cx="560" cy="81.2" r="4.5" fill="#00A3A6"/>
+          <circle cx="560" cy="212.8" r="3.5" fill="#94A3B8"/>
+
+          <!-- Gap bracket -->
+          <line x1="538" y1="90" x2="538" y2="205" stroke="#00A3A6" stroke-width="1.2"/>
+          <rect x="462" y="138" width="70" height="20" fill="#FFFFFF" fill-opacity="0.92"/>
+          <text x="530" y="152" text-anchor="end" font-size="12" font-weight="700" fill="#00A3A6">+235 km</text>
+
+          <!-- Direct end labels -->
+          <text x="572" y="79" font-size="13" font-weight="700" fill="#00A3A6">端到端 480 km</text>
+          <text x="572" y="95" font-size="11.5" fill="#64748B">Banyan 3.2 候选</text>
+
+          <text x="572" y="210" font-size="12.5" font-weight="600" fill="#64748B">规则基线 245 km</text>
+          <text x="572" y="226" font-size="11.5" fill="#94A3B8">传统分段规控</text>
+
+          <text x="46" y="376" text-anchor="middle" font-size="12" fill="#64748B">2.6</text>
+          <text x="174.5" y="376" text-anchor="middle" font-size="12" fill="#64748B">2.8</text>
+          <text x="303" y="376" text-anchor="middle" font-size="12" fill="#64748B">3.0</text>
+          <text x="431.5" y="376" text-anchor="middle" font-size="12" fill="#64748B">3.1</text>
+          <text x="560" y="376" text-anchor="middle" font-size="12" font-weight="700" fill="#0F172A">3.2 候选</text>
+        </svg>
+      </div>
+      <div class="nio-summary">
+        <span class="tag">演进结论</span>
+        <span>端到端架构在 3.0 后显现清晰的 Scaling Law 拐点，单版本 MPI 增幅由 30 km 扩大至 95 km，彻底甩开传统规则架构上限。</span>
+      </div>
+    </div>
+    <footer class="slide-footer"><span>04 / 06</span></footer>
+  </section>
+</div>
+</body>
+</html>

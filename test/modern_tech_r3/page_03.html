@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vesper Cloud 2.0 · 冷启动趋势</title>
+  <style>
+    :root {
+      --primary: #F7F8F8;
+      --accent: #7B85E8;
+      --accent-light: #A5AEFF;
+      --accent-soft: rgba(123, 133, 232, 0.14);
+      --accent-border: rgba(123, 133, 232, 0.26);
+      --accent-glow: rgba(123, 133, 232, 0.15);
+      --bg-base: #08090A;
+      --bg-surface: #111215;
+      --bg-surface-2: #181A1F;
+      --text-main: #D0D6E0;
+      --text-light: #8A8F98;
+      --border: rgba(255, 255, 255, 0.09);
+      --specular: rgba(255, 255, 255, 0.10);
+      --grid-line: rgba(255, 255, 255, 0.08);
+      --card-shadow: inset 0 1px 0 var(--specular), 0 16px 36px -18px rgba(0, 0, 0, 0.7);
+      --data-pos: #34D399;
+      --data-neg: #F87171;
+      --data-muted: #8A8F98;
+      --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      background: var(--bg-base); color: var(--text-main);
+      font-family: var(--font-family);
+      padding: 46px 56px 34px; gap: 18px;
+    }
+    .slide-header, .slide-footer { flex: 0 0 auto; position: relative; z-index: 1; }
+    .slide-main { flex: 1; min-height: 0; position: relative; z-index: 1; }
+    h1 {
+      margin: 0; font-size: 30px; font-weight: 600;
+      letter-spacing: -0.025em; line-height: 1.18; color: var(--primary);
+    }
+    h1 .muted { color: var(--text-light); font-weight: 500; }
+    .lead { margin: 8px 0 0; font-size: 15.5px; line-height: 1.55; color: var(--text-light); max-width: 920px; }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--text-light);
+    }
+    .split-62 {
+      display: grid; grid-template-columns: 1.63fr 1fr; gap: 36px; height: 100%; min-height: 0;
+    }
+    .chart-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+    .exhibit-head {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 8px;
+    }
+    .exhibit-title { font-size: 14px; font-weight: 600; color: var(--primary); }
+    .legend { display: flex; gap: 16px; font-size: 12px; color: var(--text-light); }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 16px; height: 2px; display: inline-block; }
+    .swatch.now { background: var(--accent); height: 2.5px; }
+    .swatch.prev { background: repeating-linear-gradient(90deg, rgba(138,143,152,0.6) 0 4px, transparent 4px 7px); }
+    .chart-geometry { width: 100%; height: 392px; display: block; }
+    .chart-labels {
+      position: relative; list-style: none; margin: 4px 0 0; padding: 0;
+      height: 20px; font-size: 12px; color: var(--text-light);
+    }
+    .chart-labels li { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+    .insight-pane { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+    .insight { padding: 18px 0; border-bottom: 1px solid var(--grid-line); }
+    .insight:first-child { padding-top: 0; }
+    .insight:last-child { border-bottom: 0; }
+    .insight h2 { margin: 0 0 8px; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; color: var(--primary); }
+    .insight p { margin: 0; font-size: 15.5px; line-height: 1.58; color: var(--text-main); }
+    .insight strong { color: var(--accent-light); font-weight: 600; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <header class="slide-header">
+      <h1>并发升高时，<span class="muted">冷启动曲线不再抬头</span></h1>
+      <p class="lead">P99 冷启动延迟随并发变化。2.0 在千级并发仍贴近热路径，1.6 基线随排队近似线性抬升。</p>
+    </header>
+    <main class="slide-main">
+      <div class="split-62">
+        <section class="chart-pane">
+          <div class="exhibit-head">
+            <div class="exhibit-title">P99 冷启动延迟 · 单位 ms</div>
+            <div class="legend">
+              <span><i class="swatch now"></i>Vesper 2.0</span>
+              <span><i class="swatch prev"></i>Vesper 1.6</span>
+            </div>
+          </div>
+          <svg class="chart-geometry" viewBox="0 0 720 400" aria-hidden="true">
+            <defs>
+              <linearGradient id="p03VesperArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <line x1="52" y1="36" x2="52" y2="340" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <line x1="52" y1="340" x2="688" y2="340" stroke="rgba(255,255,255,0.10)" stroke-width="1.2"/>
+            <line x1="52" y1="264" x2="688" y2="264" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <line x1="52" y1="188" x2="688" y2="188" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <line x1="52" y1="112" x2="688" y2="112" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <line x1="52" y1="36" x2="688" y2="36" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+            <text x="44" y="344" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="SF Mono, Menlo, monospace">0</text>
+            <text x="44" y="268" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="SF Mono, Menlo, monospace">125</text>
+            <text x="44" y="192" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="SF Mono, Menlo, monospace">250</text>
+            <text x="44" y="116" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="SF Mono, Menlo, monospace">375</text>
+            <text x="44" y="40" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="SF Mono, Menlo, monospace">500</text>
+            <path d="M92,331 L230,330 L368,329 L506,325 L644,321 L644,340 L92,340 Z" fill="url(#p03VesperArea)"/>
+            <polyline fill="none" stroke="rgba(138,143,152,0.6)" stroke-width="1.5" stroke-dasharray="6 5"
+              points="92,227 230,210 368,177 506,126 644,48"/>
+            <polyline fill="none" stroke="var(--accent)" stroke-width="2.5"
+              points="92,331 230,330 368,329 506,325 644,321"/>
+            <circle cx="92" cy="227" r="3.2" fill="var(--data-muted)"/>
+            <circle cx="230" cy="210" r="3.2" fill="var(--data-muted)"/>
+            <circle cx="368" cy="177" r="3.2" fill="var(--data-muted)"/>
+            <circle cx="506" cy="126" r="3.2" fill="var(--data-muted)"/>
+            <circle cx="644" cy="48" r="3.2" fill="var(--data-muted)"/>
+            <circle cx="92" cy="331" r="4" fill="var(--accent)"/>
+            <circle cx="230" cy="330" r="4" fill="var(--accent)"/>
+            <circle cx="368" cy="329" r="4" fill="var(--accent)"/>
+            <circle cx="506" cy="325" r="4" fill="var(--accent)"/>
+            <circle cx="644" cy="321" r="4" fill="var(--accent)"/>
+            <line x1="644" y1="36" x2="644" y2="340" stroke="var(--accent-border)" stroke-width="1" stroke-dasharray="3 4"/>
+            <rect x="548" y="168" width="86" height="28" rx="8" fill="var(--bg-surface)" stroke="var(--accent-border)"/>
+            <text x="591" y="187" text-anchor="middle" fill="var(--accent-light)" font-size="13" font-weight="600" font-family="SF Mono, Menlo, monospace">-93%</text>
+            <text x="656" y="44" fill="var(--text-light)" font-size="13" font-family="SF Mono, Menlo, monospace">480</text>
+            <text x="656" y="316" fill="var(--accent-light)" font-size="13" font-family="SF Mono, Menlo, monospace">32</text>
+          </svg>
+          <ul class="chart-labels">
+            <li style="left:12.78%;">10</li>
+            <li style="left:31.94%;">50</li>
+            <li style="left:51.11%;">100</li>
+            <li style="left:70.28%;">500</li>
+            <li style="left:89.44%;">1000</li>
+          </ul>
+        </section>
+        <aside class="insight-pane">
+          <article class="insight">
+            <h2>千级并发仍贴近热路径</h2>
+            <p>1000 并发下，P99 冷启动从 <strong>480 ms</strong> 降至 <strong>32 ms</strong>，差值 <strong>-93%</strong>。高峰扩容不再把首包推进可感知等待。</p>
+          </article>
+          <article class="insight">
+            <h2>快照恢复替代现场拉起</h2>
+            <p>运行时上下文按区域预固化。新请求直接恢复，不再排队等待完整镜像加载。</p>
+          </article>
+          <article class="insight">
+            <h2>调度命中决定尾延迟</h2>
+            <p>97% 请求落入 50 ms 内可达节点。冷启动优化与就近调度必须同时成立。</p>
+          </article>
+        </aside>
+      </div>
+    </main>
+    <footer class="slide-footer">
+      <span>示意数据 · 内部压测口径 · 横轴为并发请求数，纵轴为 P99 冷启动延迟（ms）· 非正式对外 SLA</span>
+      <span style="font-family:var(--font-mono);">03 / 06</span>
+    </footer>
+  </div>
+</body>
+</html>

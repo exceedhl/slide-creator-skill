@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kestrel Workspace 3.0 · Capabilities</title>
+  <style>
+    :root {
+      --primary: #1D1D1F;
+      --accent: #0071E3;
+      --accent-light: #2997FF;
+      --accent-soft: rgba(0, 113, 227, 0.08);
+      --bg-base: #F5F5F7;
+      --bg-surface: #FFFFFF;
+      --bg-surface-2: #ECEEF2;
+      --text-main: #3A3A3C;
+      --text-light: #6E6E73;
+      --border: rgba(0, 0, 0, 0.08);
+      --specular: rgba(255, 255, 255, 0.9);
+      --grid-line: rgba(0, 0, 0, 0.07);
+      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 12px 28px -12px rgba(0, 0, 0, 0.07);
+      --data-pos: #059669;
+      --data-neg: #DC2626;
+      --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      --font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace;
+    }
+    .slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+    .slide {
+      width: 1280px; height: 720px; overflow: hidden; position: relative;
+      display: flex; flex-direction: column;
+      background: var(--bg-base); color: var(--text-main);
+      font-family: var(--font-family);
+      padding: 46px 56px 34px; gap: 20px;
+    }
+    .slide-header, .slide-footer { flex: 0 0 auto; position: relative; z-index: 1; }
+    .slide-main { flex: 1; min-height: 0; position: relative; z-index: 1; }
+    h1 {
+      margin: 0; font-size: 32px; font-weight: 600;
+      letter-spacing: -0.025em; line-height: 1.18; color: var(--primary);
+    }
+    h1 .muted { color: var(--text-light); font-weight: 500; }
+    h2 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; color: var(--primary); line-height: 1.3; }
+    .lead { margin: 8px 0 0; font-size: 15.5px; line-height: 1.55; color: var(--text-light); max-width: 860px; }
+    .kpi-num { font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; color: var(--primary); }
+    .slide-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--text-light);
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+      padding: 4px 11px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid rgba(0, 113, 227, 0.16);
+      font-size: 12px; font-weight: 500; letter-spacing: 0.02em;
+    }
+    .bento-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      padding: 22px 24px;
+      display: flex; flex-direction: column; min-height: 0;
+    }
+    .bento-card.accent-tint {
+      background: linear-gradient(160deg, var(--accent-soft) 0%, var(--bg-surface) 65%);
+    }
+    .card-kicker { font-size: 13px; font-weight: 600; color: var(--text-light); }
+    .card-note { margin: 8px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--text-light); }
+    .hero-copy { margin: 10px 0 0; font-size: 15.5px; line-height: 1.55; color: var(--text-light); }
+    .icon-row { display: flex; align-items: center; gap: 10px; }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <header class="slide-header">
+      <h1>五项能力同时到位，<span class="muted">工作台才真正像本地应用</span></h1>
+      <p class="lead">Local-first Sync、On-device Infer 与 Zero-Trust 链路一次发布。弱网与百万级文档下，交互仍保持原生流畅。</p>
+    </header>
+    <main class="slide-main" style="display:grid; grid-template-columns:1.22fr 1fr 1fr; grid-template-rows:1fr 1fr; gap:16px;">
+      <section class="bento-card accent-tint" style="grid-row:1 / 3; justify-content:space-between;">
+        <div>
+          <span class="pill">核心引擎 · Core Engine</span>
+          <h2 style="margin-top:14px; font-size:22px;">本地优先同步内核</h2>
+          <p class="hero-copy">状态变更先落盘，再异步增量合并。界面不再等待云端往返，离线编辑与在线协作共用同一套冲突模型。</p>
+        </div>
+        <div>
+          <div class="kpi-num" style="font-size:62px; color:var(--accent);">18<span style="font-size:20px; font-weight:500; color:var(--text-light); margin-left:4px;">ms</span></div>
+          <div style="font-size:13.5px; color:var(--text-light); margin-top:6px;">P99 交互响应延迟（示意，较 2.4 降低 72%）</div>
+        </div>
+      </section>
+      <section class="bento-card" style="justify-content:space-between;">
+        <div class="icon-row">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M3 13.5 L7.2 8.8 L10.1 11.2 L15 4.5" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="card-kicker">端侧推理 · On-device</div>
+        </div>
+        <div>
+          <div class="kpi-num" style="font-size:42px;">92<span style="font-size:16px; color:var(--text-light); margin-left:3px;">%</span></div>
+          <p class="card-note">请求在端侧闭环，云端只接收增量与策略回执</p>
+        </div>
+      </section>
+      <section class="bento-card" style="justify-content:space-between;">
+        <div class="icon-row">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <rect x="2.5" y="4" width="13" height="10" rx="2" stroke="var(--accent)" stroke-width="1.5"/>
+            <path d="M6 9 H12" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <div class="card-kicker">并发吞吐 · Throughput</div>
+        </div>
+        <div>
+          <div class="kpi-num" style="font-size:42px;">4.2<span style="font-size:16px; color:var(--text-light); margin-left:3px;">×</span></div>
+          <p class="card-note">单节点百万级文档索引构建提速（示意压测）</p>
+        </div>
+      </section>
+      <section class="bento-card" style="justify-content:space-between;">
+        <div class="icon-row">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M9 2.5 L14.5 5 V9.2 C14.5 12.4 12.2 14.8 9 15.5 C5.8 14.8 3.5 12.4 3.5 9.2 V5 Z" stroke="var(--accent)" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+          <div class="card-kicker">零信任 · Zero Trust</div>
+        </div>
+        <div>
+          <div class="kpi-num" style="font-size:28px; letter-spacing:-0.02em;">密钥不出设备</div>
+          <p class="card-note">服务端只同步密文差异块，离线检索不受影响</p>
+        </div>
+      </section>
+      <section class="bento-card" style="justify-content:space-between;">
+        <div class="icon-row">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6.2" stroke="var(--accent)" stroke-width="1.5"/>
+            <path d="M9 5.5 V9 L11.4 10.6" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <div class="card-kicker">弱网收敛 · Catch-up</div>
+        </div>
+        <div>
+          <div class="kpi-num" style="font-size:42px;">3.1<span style="font-size:16px; color:var(--text-light); margin-left:3px;">×</span></div>
+          <p class="card-note">断线重连后增量同步收敛时间缩短（示意）</p>
+        </div>
+      </section>
+    </main>
+    <footer class="slide-footer">
+      <span>示意数据 · Apple M4 / 100 万条记录压测样本 · 非正式 SLA</span>
+      <span style="font-family:var(--font-mono);">02 / 06</span>
+    </footer>
+  </div>
+</body>
+</html>

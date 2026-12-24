@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>常规架构三层拆解</title>
+<style>
+:root {
+  --primary: #0F172A;
+  --accent: #00A3A6;
+  --accent-dark: #0E7490;
+  --accent-light: #22D3EE;
+  --bg-base: #FFFFFF;
+  --bg-surface: #F6F8FA;
+  --bg-surface-tint: #F2F8F9;
+  --bg-dark: #0B0E14;
+  --text-main: #1E293B;
+  --text-light: #64748B;
+  --grid-line: #E2E8F0;
+  --data-muted: #94A3B8;
+  --data-neg: #DC2626;
+  --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Helvetica Neue", sans-serif;
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 46px 64px 36px 64px; gap: 20px; border-radius: 0;
+  font-family: var(--font-family); background: var(--bg-base); color: var(--text-main);
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 10px; position: relative; }
+.horizon-tick { width: 32px; height: 2px; background: var(--accent); margin-bottom: 10px; }
+h1 { margin: 0 0 6px 0; font-size: 26px; font-weight: 700; color: var(--primary); letter-spacing: -0.02em; line-height: 1.25; }
+p.lead { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--text-light); }
+/* 常规论述页：正文 15px */
+p, li { font-size: 15px; line-height: 1.62; color: var(--text-main); margin: 0; }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 20px; }
+.pillars { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; align-items: stretch; }
+.col { display: flex; flex-direction: column; border-top: 2px solid var(--primary); padding-top: 18px; }
+.col.focus { border-top-color: var(--accent); }
+.col-idx { font-size: 12.5px; font-weight: 600; color: var(--text-light); margin-bottom: 8px; }
+.col.focus .col-idx { color: var(--accent); }
+.col h2 { font-size: 19px; font-weight: 700; color: var(--primary); margin: 0 0 12px 0; line-height: 1.3; }
+.col-kpi { font-size: 34px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; color: var(--primary); line-height: 1.08; margin-bottom: 4px; }
+.col.focus .col-kpi { color: var(--accent); }
+.col-kpi-sub { font-size: 13px; color: var(--text-light); padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--grid-line); }
+.col ul { padding-left: 18px; margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.col-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--grid-line); font-size: 13px; color: var(--text-light); }
+.col-foot strong { color: var(--primary); font-weight: 600; }
+.nio-summary { background: var(--bg-surface-tint); padding: 13px 18px; display: flex; align-items: baseline; gap: 14px; font-size: 14px; line-height: 1.5; color: var(--text-main); }
+.nio-summary .tag { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <div class="horizon-tick"></div>
+    <h1>感知前馈、执行解耦与云端闭环共同撑起热管理能效上限</h1>
+    <p class="lead">常规架构论述页（正文 15px / 行高 1.62 · 三层控制链路全高拉伸，消除底部空洞）</p>
+  </header>
+  <main class="slide-main">
+    <div class="pillars">
+      <section class="col focus">
+        <div class="col-idx">01 / 感知前馈层</div>
+        <h2>多源热负荷实时估计</h2>
+        <div class="col-kpi">50<span style="font-size:14px; font-weight:400; color:var(--text-light); margin-left:3px;">ms</span></div>
+        <div class="col-kpi-sub">控制环路采样周期</div>
+        <ul>
+          <li>融合导航坡度、日照辐射与乘员舱红外温场，提前 180 秒预测热负荷拐点。</li>
+          <li>取消传统滞后式 PID 盲目超调，降低压缩机高频启停冲击。</li>
+          <li>为高温快充工况提前预留冷媒过冷度裕量。</li>
+        </ul>
+        <div class="col-foot"><strong>关键交付：</strong>前馈热负荷模型 v2.4 已合入主干</div>
+      </section>
+
+      <section class="col">
+        <div class="col-idx">02 / 执行解耦层</div>
+        <h2>冷媒与冷却液协同分配</h2>
+        <div class="col-kpi">3.4<span style="font-size:14px; font-weight:400; color:var(--text-light); margin-left:3px;">%</span></div>
+        <div class="col-kpi-sub">电子膨胀阀阶跃超调量</div>
+        <ul>
+          <li>将座舱冷媒回路与电池冷却液回路解耦，独立响应各自温度优先级。</li>
+          <li>水泵转速与膨胀阀开度联合寻优，避免单侧过冷导致的能耗浪费。</li>
+          <li>四通阀切换引入柔和压差平衡窗，显著压低车内体感异响。</li>
+        </ul>
+        <div class="col-foot"><strong>关键交付：</strong>域控解耦调度表通过台架回归</div>
+      </section>
+
+      <section class="col">
+        <div class="col-idx">03 / 云端诊断层</div>
+        <h2>车队级标定偏差自愈</h2>
+        <div class="col-kpi">12<span style="font-size:14px; font-weight:400; color:var(--text-light); margin-left:3px;">类</span></div>
+        <div class="col-kpi-sub">在线识别异常热工况</div>
+        <ul>
+          <li>按区域气候自动聚类车队实测压缩机功耗与温升曲线。</li>
+          <li>对冷凝器积灰或阀体漂移车辆提前下发诊断工单与补偿系数。</li>
+          <li>缩短极端气候标定迭代周期，实现月度 OTA 小步快跑。</li>
+        </ul>
+        <div class="col-foot"><strong>关键交付：</strong>云端异常指纹库覆盖全系车型</div>
+      </section>
+    </div>
+
+    <div class="nio-summary">
+      <span class="tag">架构收口</span>
+      <span>三层控制链在 NT3.2 已实现软件接口冻结，后续电池均温优化仅需迭代执行层标定参数，无需改动整车硬件拓扑。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 整车热管理软件架构白皮书</span>
+    <span>03 / 04</span>
+  </footer>
+</div>
+</body>
+</html>

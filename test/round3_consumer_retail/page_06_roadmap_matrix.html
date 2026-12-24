@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #1C1917;
+  --accent: #C2410C;
+  --accent-light: #EA580C;
+  --bg-base: #FFFFFF;
+  --bg-surface: #FAFAF9;
+  --table-header: #F5F5F4;
+  --text-main: #292524;
+  --text-light: #57534E;
+  --grid-line: #E7E5E4;
+  --data-muted: #A8A29E;
+  --data-neg: #991B1B;
+  --font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 44px 56px 34px 56px; gap: 18px;
+  background: var(--bg-base); color: var(--text-main); font-family: var(--font-sans);
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 12px; border-bottom: 1px solid var(--grid-line); }
+h1 { font-family: var(--font-serif); font-size: 25px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.25; }
+p.lead { font-size: 13.5px; line-height: 1.48; color: var(--text-light); margin: 0; }
+.slide-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 24px; }
+.exhibit-head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 7px; margin-bottom: 10px; border-bottom: 1.5px solid var(--primary); }
+.exhibit-title { font-size: 14px; font-weight: 700; color: var(--primary); }
+.hb-legend { display: flex; gap: 18px; align-items: center; font-size: 12px; color: var(--text-light); }
+.hb-legend span { display: inline-flex; align-items: center; gap: 5px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { background: var(--table-header); text-align: left; padding: 10px 12px; font-size: 12.5px; font-weight: 700; color: var(--primary); border-bottom: 2px solid var(--primary); }
+td { border-bottom: 1px solid var(--grid-line); padding: 11px 12px; font-size: 12.5px; line-height: 1.48; color: var(--text-main); vertical-align: middle; }
+tr:last-child td { border-bottom: 1.5px solid var(--primary); }
+.hb-cell { display: flex; align-items: center; gap: 8px; }
+.gov-section { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.gov-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; padding-top: 16px; border-top: 1px solid var(--grid-line); }
+.gov-item .num { font-size: 12.5px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; margin-bottom: 6px; display: block; }
+.gov-item h2 { font-family: var(--font-serif); font-size: 16.5px; font-weight: 700; color: var(--primary); margin: 0 0 8px 0; }
+.gov-item p { font-size: 13.5px; line-height: 1.58; color: var(--text-main); margin: 0; }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>18 个月分四阶段推进，先完成门店止血与 SKU 清理再全面放量海外</h1>
+    <p class="lead">执行节奏严格绑定现金流回笼节点：前两个季度优先释放国内营运资金，再滚动投入欧美前置仓与品牌投放。</p>
+  </header>
+  <main class="slide-main">
+    <section>
+      <div class="exhibit-head">
+        <span class="exhibit-title">2027–2028 关键转型里程碑与当前就绪度</span>
+        <div class="hb-legend">
+          <span><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#C2410C" stroke="#1C1917" stroke-width="1.2"/></svg> 已就绪</span>
+          <span><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#1C1917" stroke-width="1.2"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="#C2410C"/></svg> 推进中</span>
+          <span><svg width="14" height="14" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#1C1917" stroke-width="1.2"/></svg> 待启动</span>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th style="width:14%;">执行阶段</th><th style="width:35%;">核心交付事项</th><th style="width:13%;">责任部门</th><th style="width:12%;">就绪度</th><th style="width:26%;">阶段验收门禁</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>2027 Q1</strong></td>
+            <td>冻结国内新增低效开店；首批 14 家到期亏损门店闭店与货品调拨</td>
+            <td>零售运营部</td>
+            <td><div class="hb-cell"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#C2410C" stroke="#1C1917" stroke-width="1.2"/></svg><span>已就绪</span></div></td>
+            <td>闭店止损 ≥ 1,800 万元/年</td>
+          </tr>
+          <tr>
+            <td><strong>2027 Q2</strong></td>
+            <td>完成 40% 长尾 SKU 退市清仓；上线美东新泽西前置托管仓</td>
+            <td>商品与供应链</td>
+            <td><div class="hb-cell"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#1C1917" stroke-width="1.2"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="#C2410C"/></svg><span>推进中</span></div></td>
+            <td>库存周转压降至 68 天以内</td>
+          </tr>
+          <tr>
+            <td><strong>2027 H2</strong></td>
+            <td>完成剩余 20 家尾部门店退出；欧美设计师联名系列正式发售</td>
+            <td>海外事业部</td>
+            <td><div class="hb-cell"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#1C1917" stroke-width="1.2"/><path d="M8 1.5 A6.5 6.5 0 0 1 8 14.5 Z" fill="#C2410C"/></svg><span>推进中</span></div></td>
+            <td>海外 DTC 占比突破 38%</td>
+          </tr>
+          <tr>
+            <td><strong>2028 H1</strong></td>
+            <td>落地德国杜伊斯堡前置仓；进驻 30 家欧美标杆生活方式集合店</td>
+            <td>海外与品牌部</td>
+            <td><div class="hb-cell"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5" fill="#FFFFFF" stroke="#1C1917" stroke-width="1.2"/></svg><span>待启动</span></div></td>
+            <td>集团 EBIT 利润率 ≥ 16.0%</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="gov-section">
+      <div class="gov-grid">
+        <div class="gov-item">
+          <span class="num">01 / 现金流护栏</span>
+          <h2>先回笼资金、后加码投放</h2>
+          <p>海外品牌营销预算严格与国内闭店止损及尾货回笼现金流挂钩，严禁在库存周转未达 70 天前透支投放。</p>
+        </div>
+        <div class="gov-item">
+          <span class="num">02 / 组织与激励</span>
+          <h2>从“规模导向”转向“单店净利”</h2>
+          <p>国内大区经理考核权重中，单店 EBITDA 利润率与同店正价率合计提至 70%，彻底废止纯开店数量奖励。</p>
+        </div>
+        <div class="gov-item">
+          <span class="num">03 / 董事会月度追踪</span>
+          <h2>三项硬指标一票预警</h2>
+          <p>每月经营会只盯三项红线：海外独立站 ROAS、全集团库存周转天数及国内留存门店平均利润率。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 集团 PMO 转型办公室 · 2026 Q4 行动路线图</span>
+    <span>06 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

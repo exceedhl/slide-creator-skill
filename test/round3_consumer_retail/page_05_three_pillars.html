@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+:root {
+  --primary: #1C1917;
+  --accent: #C2410C;
+  --accent-light: #EA580C;
+  --bg-base: #FFFFFF;
+  --bg-surface: #FAFAF9;
+  --table-header: #F5F5F4;
+  --text-main: #292524;
+  --text-light: #57534E;
+  --grid-line: #E7E5E4;
+  --data-muted: #A8A29E;
+  --data-neg: #991B1B;
+  --font-serif: "Songti SC", "Noto Serif SC", "Georgia", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;
+  --font-family: var(--font-sans);
+}
+.slide, .slide *, .slide *::before, .slide *::after { box-sizing: border-box; }
+.slide {
+  width: 1280px; height: 720px; overflow: hidden; position: relative;
+  display: flex; flex-direction: column; padding: 44px 56px 34px 56px; gap: 18px;
+  background: var(--bg-base); color: var(--text-main); font-family: var(--font-sans);
+}
+.slide-header { flex: 0 0 auto; padding-bottom: 12px; border-bottom: 1px solid var(--grid-line); }
+h1 { font-family: var(--font-serif); font-size: 25px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.25; }
+p.lead { font-size: 13.5px; line-height: 1.48; color: var(--text-light); margin: 0; }
+.slide-main { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 38px; padding-top: 8px; }
+.pillar { border-top: 2px solid var(--primary); padding-top: 16px; display: flex; flex-direction: column; }
+.num { font-size: 12.5px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; display: block; margin-bottom: 6px; }
+.pillar h2 { font-family: var(--font-serif); font-size: 19px; font-weight: 700; color: var(--primary); margin: 0 0 14px 0; }
+.anchor-box { padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid var(--grid-line); }
+.kpi-num { font-size: 36px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; color: var(--accent); line-height: 1.08; }
+.kpi-num .unit { font-size: 15px; font-weight: 600; margin-left: 2px; }
+.anchor-sub { font-size: 12.5px; color: var(--text-light); margin-top: 5px; }
+.pillar p { font-size: 13.5px; line-height: 1.62; color: var(--text-main); margin: 0 0 13px 0; }
+strong { color: var(--primary); font-weight: 700; }
+.pillar-foot {
+  margin-top: auto; padding-top: 12px; border-top: 1px solid var(--grid-line);
+  font-size: 12.5px; color: var(--text-light); line-height: 1.45;
+}
+.pillar-foot strong { color: var(--primary); }
+.slide-footer { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--grid-line); font-size: 12px; color: var(--text-light); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <header class="slide-header">
+    <h1>围绕“海外本土化、商品大单品、快反供应链”三大支柱重塑竞争壁垒</h1>
+    <p class="lead">打破国内重门店依赖路径，将资金与组织能力全面聚焦至高毛利海外直营与高周转核心商品池。</p>
+  </header>
+  <main class="slide-main">
+    <section class="pillar">
+      <span class="num">01 / 海外增长引擎</span>
+      <h2>欧美 DTC 本地化深耕</h2>
+      <div class="anchor-box">
+        <div class="kpi-num">45<span class="unit">%</span></div>
+        <div class="anchor-sub">2028 年海外收入目标占比（+14pp）</div>
+      </div>
+      <p><strong>前置仓三日达网络</strong>：在美东新泽西与德国杜伊斯堡落地自有托管仓，彻底解决跨境退换货体验痛点。</p>
+      <p><strong>本土内容与联名</strong>：签约 12 位欧美室内建筑师共创胶囊系列，摆脱低价流量买量依赖，将获客成本压降 18%。</p>
+      <p><strong>线下买手店背书</strong>：精选纽约、伦敦与哥本哈根 30 家高端生活方式集合店进驻，反哺独立站自然搜索转化。</p>
+      <div class="pillar-foot"><strong>关键验证指标</strong>：北美 12 个月复购率 ≥ 45%，ROAS ≥ 3.8。</div>
+    </section>
+    <section class="pillar">
+      <span class="num">02 / 商品组合瘦身</span>
+      <h2>常青大单品矩阵战略</h2>
+      <div class="anchor-box">
+        <div class="kpi-num">-40<span class="unit">%</span></div>
+        <div class="anchor-sub">精简长尾 SKU 至 850 款核心商品</div>
+      </div>
+      <p><strong>80/20 货盘重构</strong>：聚焦长绒棉床品、天然亚麻餐厨与手工陶艺三大核心品类，砍掉低复购装饰小件。</p>
+      <p><strong>全球一盘货标准</strong>：统一面料克重、环保认证（OEKO-TEX）与包装视觉体系，降低跨区域模具与研发重复投入。</p>
+      <p><strong>正价销售纪律</strong>：除换季清仓专场外，核心常青款全年执行零折扣策略，守住 65% 以上产品级毛利率。</p>
+      <div class="pillar-foot"><strong>关键验证指标</strong>：Top 120 大单品营收贡献占比突破 72%。</div>
+    </section>
+    <section class="pillar">
+      <span class="num">03 / 敏捷履约底座</span>
+      <h2>小单快反与库存瘦身</h2>
+      <div class="anchor-box">
+        <div class="kpi-num">58<span class="unit">天</span></div>
+        <div class="anchor-sub">全集团库存周转天数目标（-26 天）</div>
+      </div>
+      <p><strong>首单 40% + 追单 60%</strong>：改变一次性买断式季前备货，依托江苏与浙江核心织造基地实现 15 天快速补单。</p>
+      <p><strong>全渠道一盘库存</strong>：打通国内门店与电商中心仓调拨链路，滞销款 30 天内自动触发跨区调货预警。</p>
+      <p><strong>海运与海外仓协同</strong>：建立按周滚动的海外需求预测模型，将欧美空运应急补货比例由 18% 压降至 5% 以内。</p>
+      <div class="pillar-foot"><strong>关键验证指标</strong>：季末高库龄尾货占比降至 6% 以下。</div>
+    </section>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 集团战略部、商品企划中心与海外事业部联合规划</span>
+    <span>05 / 06</span>
+  </footer>
+</div>
+</body>
+</html>

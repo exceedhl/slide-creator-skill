@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kestrel 3.0 Modern Tech R2</title>
+    
+    <style>
+        body {
+            background-color: #f0f0f0; /* Default background outside slides */
+            padding: 40px 0;           /* Top/bottom padding for the whole page */
+            display: flex;
+            flex-direction: column;
+            align-items: center;       /* Center slides horizontally */
+            gap: 40px;                 /* Gap between slides */
+            margin: 0;
+        }
+        .slide {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Optional: add a shadow to make slides pop */
+            margin: 0 !important;      /* Override individual slide margins */
+        }
+        @media print {
+            body { background: #fff !important; padding: 0 !important; gap: 0 !important; }
+            .slide { box-shadow: none !important; margin: 0 !important; page-break-after: always; }
+        }
+/* Global Boilerplate Injected */
+
+    :root {
+      --border-default: #E2E8F0;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      margin: 0;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      /* background stays on the page so each slide can set its own */
+    }
+
+/* Slide Specific CSS */
+
+/* from: page_01.html (scoped) */
+#slide-auto-1593695688{--primary: #F7F8F8;--accent: #2997FF;--accent-light: #7CC4FF;--accent-soft: rgba(41, 151, 255, 0.13);--bg-base: #08090A;--bg-surface: #111215;--bg-surface-2: #181A1F;--text-main: #D0D6E0;--text-light: #8A8F98;--border: rgba(255, 255, 255, 0.09);--specular: rgba(255, 255, 255, 0.10);--grid-line: rgba(255, 255, 255, 0.08);--card-shadow: inset 0 1px 0 var(--specular), 0 16px 36px -18px rgba(0, 0, 0, 0.7);--data-pos: #34D399;--data-neg: #F87171;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;--font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace}
+#slide-auto-1593695688.slide,#slide-auto-1593695688.slide *,#slide-auto-1593695688.slide *::before,#slide-auto-1593695688.slide *::after{box-sizing:border-box}
+#slide-auto-1593695688.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family)}
+#slide-auto-1593695688.slide.cover.dark-stage{padding:56px 72px 36px;gap:0;justify-content:space-between}
+#slide-auto-1593695688.slide.cover.dark-stage::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 70% 42%at 50% -8%,rgba(41,151,255,0.14),transparent 70%)}
+#slide-auto-1593695688 .slide-header,#slide-auto-1593695688 .slide-footer,#slide-auto-1593695688 .slide-main,#slide-auto-1593695688 .cover-foot{position:relative;z-index:1}
+#slide-auto-1593695688 .slide-header{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center}
+#slide-auto-1593695688 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:24px}
+#slide-auto-1593695688 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+#slide-auto-1593695688 .pill{display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:4px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid rgba(41,151,255,0.18);font-size:12px;font-weight:500;letter-spacing:0.02em}
+#slide-auto-1593695688 .status-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;flex:0 0 auto}
+#slide-auto-1593695688 .hero-title{margin:0;font-size:64px;font-weight:600;letter-spacing:-0.035em;line-height:1.06;color:var(--primary);max-width:940px}
+#slide-auto-1593695688 .hero-title .muted{color:var(--text-light);font-weight:500}
+#slide-auto-1593695688 .hero-lead{margin:0;font-size:19px;line-height:1.55;color:var(--text-light);max-width:640px}
+#slide-auto-1593695688 .meta-kicker{font-family:var(--font-mono);font-size:12px;color:var(--text-light);letter-spacing:0.04em}
+#slide-auto-1593695688 .cover-foot{display:flex;flex-direction:column;gap:20px}
+#slide-auto-1593695688 .cover-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-top:20px;border-top:1px solid var(--grid-line)}
+#slide-auto-1593695688 .cover-specs .spec-k{font-family:var(--font-mono);font-size:12px;color:var(--text-light);margin-bottom:6px}
+#slide-auto-1593695688 .cover-specs .spec-v{font-size:15px;font-weight:500;color:var(--primary)}
+
+/* from: page_02.html (scoped) */
+#slide-auto-1622324839{--primary: #1D1D1F;--accent: #0071E3;--accent-light: #2997FF;--accent-soft: rgba(0, 113, 227, 0.08);--bg-base: #F5F5F7;--bg-surface: #FFFFFF;--bg-surface-2: #ECEEF2;--text-main: #3A3A3C;--text-light: #6E6E73;--border: rgba(0, 0, 0, 0.08);--specular: rgba(255, 255, 255, 0.9);--grid-line: rgba(0, 0, 0, 0.07);--card-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 12px 28px -12px rgba(0, 0, 0, 0.07);--data-pos: #059669;--data-neg: #DC2626;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;--font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace}
+#slide-auto-1622324839.slide,#slide-auto-1622324839.slide *,#slide-auto-1622324839.slide *::before,#slide-auto-1622324839.slide *::after{box-sizing:border-box}
+#slide-auto-1622324839.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family);padding:46px 56px 34px;gap:20px}
+#slide-auto-1622324839 .slide-header,#slide-auto-1622324839 .slide-footer{flex:0 0 auto;position:relative;z-index:1}
+#slide-auto-1622324839 .slide-main{flex:1;min-height:0;position:relative;z-index:1}
+#slide-auto-1622324839 h1{margin:0;font-size:32px;font-weight:600;letter-spacing:-0.025em;line-height:1.18;color:var(--primary)}
+#slide-auto-1622324839 h1 .muted{color:var(--text-light);font-weight:500}
+#slide-auto-1622324839 h2{margin:0;font-size:19px;font-weight:600;letter-spacing:-0.015em;color:var(--primary);line-height:1.3}
+#slide-auto-1622324839 .lead{margin:8px 0 0;font-size:15.5px;line-height:1.55;color:var(--text-light);max-width:860px}
+#slide-auto-1622324839 .kpi-num{font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-0.035em;line-height:1.02;color:var(--primary)}
+#slide-auto-1622324839 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+#slide-auto-1622324839 .pill{display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:4px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid rgba(0,113,227,0.16);font-size:12px;font-weight:500;letter-spacing:0.02em}
+#slide-auto-1622324839 .bento-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--card-shadow);padding:22px 24px;display:flex;flex-direction:column;gap:12px;min-height:0}
+#slide-auto-1622324839 .bento-card.accent-tint{background:linear-gradient(160deg,var(--accent-soft) 0%,var(--bg-surface) 62%)}
+#slide-auto-1622324839 .status-badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500}
+#slide-auto-1622324839 .status-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;flex:0 0 auto}
+#slide-auto-1622324839 .status-dot.pos{background:var(--data-pos)}
+#slide-auto-1622324839 .hero-copy{margin:0;font-size:15px;line-height:1.55;color:var(--text-light)}
+#slide-auto-1622324839 .latency-panel{background:rgba(255,255,255,0.72);border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+#slide-auto-1622324839 .latency-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--text-light)}
+#slide-auto-1622324839 .latency-head strong{font-family:var(--font-mono);color:var(--accent);font-weight:600}
+#slide-auto-1622324839 .bar-meta{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+#slide-auto-1622324839 .bar-track{height:6px;background:var(--bg-surface-2);border-radius:999px;overflow:hidden}
+#slide-auto-1622324839 .bar-fill{height:100%;border-radius:999px}
+#slide-auto-1622324839 .aux-kicker{font-size:13px;font-weight:600;color:var(--text-light)}
+#slide-auto-1622324839 .aux-note{margin:0;font-size:14.5px;line-height:1.5;color:var(--text-light)}
+
+/* from: page_03.html (scoped) */
+#slide-auto-1650953990{--primary: #F7F8F8;--accent: #2997FF;--accent-light: #7CC4FF;--accent-soft: rgba(41, 151, 255, 0.13);--bg-base: #08090A;--bg-surface: #111215;--bg-surface-2: #181A1F;--text-main: #D0D6E0;--text-light: #8A8F98;--border: rgba(255, 255, 255, 0.09);--specular: rgba(255, 255, 255, 0.10);--grid-line: rgba(255, 255, 255, 0.08);--card-shadow: inset 0 1px 0 var(--specular), 0 16px 36px -18px rgba(0, 0, 0, 0.7);--data-pos: #34D399;--data-neg: #F87171;--data-muted: #8A8F98;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;--font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace}
+#slide-auto-1650953990.slide,#slide-auto-1650953990.slide *,#slide-auto-1650953990.slide *::before,#slide-auto-1650953990.slide *::after{box-sizing:border-box}
+#slide-auto-1650953990.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family);padding:46px 56px 34px;gap:18px}
+#slide-auto-1650953990 .slide-header,#slide-auto-1650953990 .slide-footer{flex:0 0 auto;position:relative;z-index:1}
+#slide-auto-1650953990 .slide-main{flex:1;min-height:0;position:relative;z-index:1}
+#slide-auto-1650953990 h1{margin:0;font-size:30px;font-weight:600;letter-spacing:-0.025em;line-height:1.18;color:var(--primary)}
+#slide-auto-1650953990 h1 .muted{color:var(--text-light);font-weight:500}
+#slide-auto-1650953990 .lead{margin:8px 0 0;font-size:15.5px;line-height:1.55;color:var(--text-light);max-width:920px}
+#slide-auto-1650953990 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+#slide-auto-1650953990 .split-62{display:grid;grid-template-columns:1.63fr 1fr;gap:36px;height:100%;min-height:0}
+#slide-auto-1650953990 .chart-pane{display:flex;flex-direction:column;min-width:0;min-height:0}
+#slide-auto-1650953990 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:8px}
+#slide-auto-1650953990 .exhibit-title{font-size:14px;font-weight:600;color:var(--primary)}
+#slide-auto-1650953990 .legend{display:flex;gap:16px;font-size:12px;color:var(--text-light)}
+#slide-auto-1650953990 .legend span{display:inline-flex;align-items:center;gap:6px}
+#slide-auto-1650953990 .swatch{width:16px;height:2px;display:inline-block}
+#slide-auto-1650953990 .swatch.now{background:var(--accent);height:2.5px}
+#slide-auto-1650953990 .swatch.prev{background:repeating-linear-gradient(90deg,rgba(138,143,152,0.6)0 4px,transparent 4px 7px)}
+#slide-auto-1650953990 .chart-geometry{width:100%;height:392px;display:block}
+#slide-auto-1650953990 .chart-labels{position:relative;list-style:none;margin:4px 0 0;padding:0;height:20px;font-size:12px;color:var(--text-light)}
+#slide-auto-1650953990 .chart-labels li{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+#slide-auto-1650953990 .insight-pane{display:flex;flex-direction:column;justify-content:center;min-width:0}
+#slide-auto-1650953990 .insight{padding:18px 0;border-bottom:1px solid var(--grid-line)}
+#slide-auto-1650953990 .insight:first-child{padding-top:0}
+#slide-auto-1650953990 .insight:last-child{border-bottom:0}
+#slide-auto-1650953990 .insight h2{margin:0 0 8px;font-size:18px;font-weight:600;letter-spacing:-0.015em;color:var(--primary)}
+#slide-auto-1650953990 .insight p{margin:0;font-size:15.5px;line-height:1.58;color:var(--text-main)}
+#slide-auto-1650953990 .insight strong{color:var(--accent-light);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* from: page_04.html (scoped) */
+#slide-auto-1679583141{--primary: #1D1D1F;--accent: #0071E3;--accent-light: #2997FF;--accent-soft: rgba(0, 113, 227, 0.08);--bg-base: #F5F5F7;--bg-surface: #FFFFFF;--bg-surface-2: #ECEEF2;--text-main: #3A3A3C;--text-light: #6E6E73;--border: rgba(0, 0, 0, 0.08);--specular: rgba(255, 255, 255, 0.9);--grid-line: rgba(0, 0, 0, 0.07);--card-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 12px 28px -12px rgba(0, 0, 0, 0.07);--data-pos: #059669;--data-neg: #DC2626;--obsidian: #08090A;--obsidian-primary: #F7F8F8;--obsidian-text: #D0D6E0;--obsidian-muted: #8A8F98;--obsidian-accent: #2997FF;--obsidian-line: rgba(255, 255, 255, 0.10);--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;--font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace}
+#slide-auto-1679583141.slide,#slide-auto-1679583141.slide *,#slide-auto-1679583141.slide *::before,#slide-auto-1679583141.slide *::after{box-sizing:border-box}
+#slide-auto-1679583141.slide{width:1280px;height:720px;overflow:hidden;position:relative;background:var(--bg-surface);color:var(--text-main);font-family:var(--font-family)}
+#slide-auto-1679583141.slide.split-bleed{padding:0;gap:0;display:grid}
+#slide-auto-1679583141.slide.split-bleed.bleed-right{grid-template-columns:1.85fr 1fr}
+#slide-auto-1679583141 .bleed-pane-light{background:var(--bg-surface);padding:46px 40px 36px 56px;display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0}
+#slide-auto-1679583141 .bleed-pane-dark{background:var(--obsidian);color:var(--obsidian-primary);padding:46px 44px 36px 40px;display:flex;flex-direction:column;gap:16px;min-width:0;min-height:0}
+#slide-auto-1679583141 .bleed-pane-light h1{margin:0;font-size:26px;font-weight:600;letter-spacing:-0.025em;line-height:1.22;color:var(--primary)}
+#slide-auto-1679583141 .bleed-pane-light h1 .muted{color:var(--text-light);font-weight:500}
+#slide-auto-1679583141 .pane-lead{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:var(--text-light)}
+#slide-auto-1679583141 .arch{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:10px}
+#slide-auto-1679583141 .arch-layer{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:stretch}
+#slide-auto-1679583141 .layer-name{display:flex;align-items:center;font-size:12px;font-weight:600;color:var(--text-light)}
+#slide-auto-1679583141 .layer-mods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#slide-auto-1679583141 .mod{background:var(--bg-base);border:1px solid var(--border);border-radius:12px;padding:11px 12px 10px}
+#slide-auto-1679583141 .mod b{display:block;font-size:14.5px;font-weight:600;color:var(--primary)}
+#slide-auto-1679583141 .mod span{display:block;margin-top:3px;font-size:12px;line-height:1.4;color:var(--text-light)}
+#slide-auto-1679583141 .focus-wrap{background:var(--accent-soft);border:1px dashed rgba(0,113,227,0.35);border-radius:14px;padding:12px 12px 12px 0}
+#slide-auto-1679583141 .focus-wrap .arch-layer{grid-template-columns:84px 1fr}
+#slide-auto-1679583141 .focus-tag{margin:0 0 8px 96px;font-size:12px;font-weight:600;color:var(--accent)}
+#slide-auto-1679583141 .focus-wrap .mod{background:var(--bg-surface)}
+#slide-auto-1679583141 .arch-links{display:grid;grid-template-columns:84px 1fr;gap:12px;height:22px}
+#slide-auto-1679583141 .arch-links .arrows{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#slide-auto-1679583141 .arch-links svg{width:100%;height:22px;display:block}
+#slide-auto-1679583141 .slide-footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+#slide-auto-1679583141 .bleed-pane-dark .slide-footer{color:var(--obsidian-muted)}
+#slide-auto-1679583141 .dark-kicker{font-size:12px;font-weight:600;letter-spacing:0.04em;color:var(--obsidian-accent)}
+#slide-auto-1679583141 .bleed-pane-dark h2{margin:0;font-size:28px;font-weight:600;letter-spacing:-0.03em;line-height:1.18;color:var(--obsidian-primary)}
+#slide-auto-1679583141 .dark-num{font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-0.035em;line-height:1.02;color:#FFFFFF;font-size:56px}
+#slide-auto-1679583141 .dark-num span{font-size:18px;font-weight:500;color:var(--obsidian-muted);margin-left:4px}
+#slide-auto-1679583141 .dark-copy{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--obsidian-muted)}
+#slide-auto-1679583141 .dark-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+#slide-auto-1679583141 .dark-list li{font-size:15.5px;line-height:1.5;color:var(--obsidian-text)}
+#slide-auto-1679583141 .dark-list strong{color:var(--obsidian-primary);font-weight:600}
+#slide-auto-1679583141 .dark-specs{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;padding-top:16px;border-top:1px solid var(--obsidian-line)}
+#slide-auto-1679583141 .dark-specs .spec-k{font-family:var(--font-mono);font-size:12px;color:var(--obsidian-muted);margin-bottom:4px}
+#slide-auto-1679583141 .dark-specs .spec-v{font-size:14px;font-weight:500;color:var(--obsidian-primary)}
+
+/* from: page_05.html (scoped) */
+#slide-auto-1708212292{--primary: #1D1D1F;--accent: #0071E3;--accent-light: #2997FF;--accent-soft: rgba(0, 113, 227, 0.08);--bg-base: #F5F5F7;--bg-surface: #FFFFFF;--bg-surface-2: #ECEEF2;--text-main: #3A3A3C;--text-light: #6E6E73;--border: rgba(0, 0, 0, 0.08);--specular: rgba(255, 255, 255, 0.9);--grid-line: rgba(0, 0, 0, 0.07);--card-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 12px 28px -12px rgba(0, 0, 0, 0.07);--data-pos: #059669;--data-neg: #DC2626;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;--font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace}
+#slide-auto-1708212292.slide,#slide-auto-1708212292.slide *,#slide-auto-1708212292.slide *::before,#slide-auto-1708212292.slide *::after{box-sizing:border-box}
+#slide-auto-1708212292.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family);padding:46px 56px 34px;gap:18px}
+#slide-auto-1708212292 .slide-header,#slide-auto-1708212292 .slide-footer{flex:0 0 auto;position:relative;z-index:1}
+#slide-auto-1708212292 .slide-main{flex:1;min-height:0;position:relative;z-index:1;display:flex;flex-direction:column;gap:18px}
+#slide-auto-1708212292 h1{margin:0;font-size:30px;font-weight:600;letter-spacing:-0.025em;line-height:1.18;color:var(--primary)}
+#slide-auto-1708212292 h1 .muted{color:var(--text-light);font-weight:500}
+#slide-auto-1708212292 .lead{margin:8px 0 0;font-size:15px;line-height:1.5;color:var(--text-light)}
+#slide-auto-1708212292 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+#slide-auto-1708212292 .kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-bottom:16px;border-bottom:1px solid var(--grid-line)}
+#slide-auto-1708212292 .kpi-strip>div:not(:first-child){border-left:1px solid var(--grid-line);padding-left:22px}
+#slide-auto-1708212292 .kpi-label{font-size:12.5px;font-weight:600;color:var(--text-light)}
+#slide-auto-1708212292 .kpi-num{margin-top:8px;font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-0.035em;line-height:1.02;color:var(--primary);font-size:36px}
+#slide-auto-1708212292 .kpi-num.focus{color:var(--accent)}
+#slide-auto-1708212292 .kpi-num span{font-size:15px;font-weight:500;color:var(--text-light);margin-left:3px}
+#slide-auto-1708212292 .kpi-note{margin-top:6px;font-size:12.5px;color:var(--text-light)}
+#slide-auto-1708212292 .surface-panel{background:var(--bg-surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--card-shadow);padding:18px 24px;flex:1;min-height:0;display:flex;flex-direction:column}
+#slide-auto-1708212292 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#slide-auto-1708212292 th{text-align:left;padding:10px 14px;font-size:12.5px;font-weight:600;color:var(--text-light);border-bottom:1px solid var(--border)}
+#slide-auto-1708212292 td{padding:14px;font-size:13.5px;line-height:1.45;color:var(--text-main);border-bottom:1px solid var(--grid-line)}
+#slide-auto-1708212292 tr:last-child td{border-bottom:none}
+#slide-auto-1708212292 th.num,#slide-auto-1708212292 td.num{text-align:right;font-family:var(--font-mono)}
+#slide-auto-1708212292 th.status-col,#slide-auto-1708212292 td.status-col{padding-left:24px}
+#slide-auto-1708212292 tr.highlight td{color:var(--primary);font-weight:600;background:var(--accent-soft)}
+#slide-auto-1708212292 tr.highlight td .status-pos{color:var(--data-pos)}
+#slide-auto-1708212292 .status-badge{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;font-size:13px;font-weight:500}
+#slide-auto-1708212292 .status-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;flex:0 0 auto}
+#slide-auto-1708212292 .status-dot.pos{background:var(--data-pos)}
+#slide-auto-1708212292 .status-pos{color:var(--data-pos)}
+#slide-auto-1708212292 .takeaway{margin:14px 0 0;font-size:14.5px;line-height:1.5;color:var(--text-main)}
+
+/* from: page_06.html (scoped) */
+#slide-auto-1736841443{--primary: #F7F8F8;--accent: #2997FF;--accent-light: #7CC4FF;--accent-soft: rgba(41, 151, 255, 0.13);--bg-base: #08090A;--bg-surface: #111215;--bg-surface-2: #181A1F;--text-main: #D0D6E0;--text-light: #8A8F98;--border: rgba(255, 255, 255, 0.09);--specular: rgba(255, 255, 255, 0.10);--grid-line: rgba(255, 255, 255, 0.08);--card-shadow: inset 0 1px 0 var(--specular), 0 16px 36px -18px rgba(0, 0, 0, 0.7);--data-pos: #34D399;--data-neg: #F87171;--font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;--font-mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, monospace}
+#slide-auto-1736841443.slide,#slide-auto-1736841443.slide *,#slide-auto-1736841443.slide *::before,#slide-auto-1736841443.slide *::after{box-sizing:border-box}
+#slide-auto-1736841443.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;background:var(--bg-base);color:var(--text-main);font-family:var(--font-family);padding:46px 56px 34px;gap:20px}
+#slide-auto-1736841443.slide.dark-stage::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 70% 42%at 50% -8%,rgba(41,151,255,0.14),transparent 70%)}
+#slide-auto-1736841443 .slide-header,#slide-auto-1736841443 .slide-footer,#slide-auto-1736841443 .slide-main{position:relative;z-index:1}
+#slide-auto-1736841443 .slide-header,#slide-auto-1736841443 .slide-footer{flex:0 0 auto}
+#slide-auto-1736841443 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:22px}
+#slide-auto-1736841443 h1{margin:0;font-size:32px;font-weight:600;letter-spacing:-0.025em;line-height:1.18;color:var(--primary)}
+#slide-auto-1736841443 h1 .muted{color:var(--text-light);font-weight:500}
+#slide-auto-1736841443 .lead{margin:8px 0 0;font-size:15.5px;line-height:1.55;color:var(--text-light);max-width:820px}
+#slide-auto-1736841443 .slide-footer{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text-light)}
+#slide-auto-1736841443 .timeline{position:relative}
+#slide-auto-1736841443 .timeline-axis-row{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;position:relative;height:24px}
+#slide-auto-1736841443 .timeline-axis-row::before{content:"";position:absolute;left:5px;right:0;top:11px;height:1.5px;background:rgba(255,255,255,0.16)}
+#slide-auto-1736841443 .tick{position:relative}
+#slide-auto-1736841443 .tick i{display:block;width:10px;height:10px;border-radius:50%;background:var(--bg-base);border:1.5px solid var(--accent-light);position:relative;z-index:1;margin-top:7px}
+#slide-auto-1736841443 .tick.now i{background:var(--accent);border-color:var(--accent)}
+#slide-auto-1736841443 .timeline-events{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+#slide-auto-1736841443 .timeline-events li{min-width:0;text-align:left}
+#slide-auto-1736841443 .timeline-events time{display:block;font-family:var(--font-mono);font-size:12px;color:var(--accent-light);letter-spacing:0.02em}
+#slide-auto-1736841443 .timeline-events strong{display:block;margin-top:8px;font-size:16px;font-weight:600;color:var(--primary);letter-spacing:-0.015em}
+#slide-auto-1736841443 .timeline-events p{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--text-light);text-align:left}
+#slide-auto-1736841443 .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-top:18px;border-top:1px solid var(--grid-line)}
+#slide-auto-1736841443 .pillar h2{margin:0 0 8px;font-size:17px;font-weight:600;color:var(--primary)}
+#slide-auto-1736841443 .pillar p{margin:0;font-size:15px;line-height:1.55;color:var(--text-light);text-align:left}
+#slide-auto-1736841443 .close-line{margin-top:auto;padding-top:20px;border-top:1px solid var(--grid-line)}
+#slide-auto-1736841443 .close-line p{margin:0;font-size:28px;line-height:1.3;font-weight:600;letter-spacing:-0.03em;color:var(--primary)}
+#slide-auto-1736841443 .close-line .muted{color:var(--text-light);font-weight:500}
+
+    </style>
+</head>
+<body>
+
+<!-- from: page_01.html -->
+<div id="slide-auto-1593695688" class="slide cover dark-stage">
+    <header class="slide-header">
+      <span class="pill"><span class="status-dot"></span>Kestrel Workspace 3.0 · 2026 Winter</span>
+      <span class="meta-kicker">KESTREL LABS · ENGINEERING BRIEF</span>
+    </header>
+    <main class="slide-main">
+      <h1 class="hero-title">
+        端云协同智能引擎。<br>
+        <span class="muted">化繁为简，快如直觉。</span>
+      </h1>
+      <p class="hero-lead">
+        端侧先完成检索、推理与草拟，云端只同步增量与策略。企业协作第一次接近本地应用的响应速度。
+      </p>
+    </main>
+    <div class="cover-foot">
+      <section class="cover-specs">
+        <div>
+          <div class="spec-k">01 / SYNC ENGINE</div>
+          <div class="spec-v">18ms P99 本地优先增量同步</div>
+        </div>
+        <div>
+          <div class="spec-k">02 / ON-DEVICE AI</div>
+          <div class="spec-v">92% 常规推理在终端闭环</div>
+        </div>
+        <div>
+          <div class="spec-k">03 / SECURITY</div>
+          <div class="spec-v">端到端零信任 · 密钥不出设备</div>
+        </div>
+      </section>
+      <footer class="slide-footer">
+        <span>Kestrel Labs · 产品与工程委员会 · 规格为示意口径</span>
+        <span style="font-family:var(--font-mono);">01 / 06</span>
+      </footer>
+    </div>
+  </div>
+
+<!-- from: page_02.html -->
+<div id="slide-auto-1622324839" class="slide">
+    <header class="slide-header">
+      <h1>端云融合一次到位，<span class="muted">工作台重新像本地应用</span></h1>
+      <p class="lead">本地优先同步、端侧推理与零信任链路同发。弱网和百万级文档下，交互仍保持原生流畅。</p>
+    </header>
+    <main class="slide-main" style="display:grid; grid-template-columns:1.65fr 1fr 1fr; grid-template-rows:1fr 1fr; gap:16px;">
+      <section class="bento-card accent-tint" style="grid-row:1 / 3; justify-content:space-between;">
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <span class="pill">核心引擎</span>
+          <h2 style="font-size:22px;">本地优先同步内核</h2>
+          <p class="hero-copy">状态变更先落盘，再异步增量合并。界面不再等待云端往返，离线编辑与在线协作共用同一套冲突模型。</p>
+        </div>
+        <div class="latency-panel">
+          <div class="latency-head">
+            <span>端侧响应延迟对比（P99）</span>
+            <strong>-72%</strong>
+          </div>
+          <div>
+            <div class="bar-meta">
+              <span style="color:var(--primary); font-weight:600;">Kestrel 3.0</span>
+              <span style="font-family:var(--font-mono); color:var(--accent); font-weight:600;">18 ms</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:28%; background:var(--accent);"></div></div>
+          </div>
+          <div>
+            <div class="bar-meta">
+              <span style="color:var(--text-light);">Kestrel 2.4 基线</span>
+              <span style="font-family:var(--font-mono); color:var(--text-light);">64 ms</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%; background:rgba(110,110,115,0.35);"></div></div>
+          </div>
+        </div>
+        <div>
+          <div class="kpi-num" style="font-size:56px; color:var(--accent);">18<span style="font-size:18px; font-weight:500; color:var(--text-light); margin-left:4px;">ms</span></div>
+          <div style="font-size:13px; color:var(--text-light); margin-top:4px;">P99 交互响应延迟 · 百万级记录压测（示意）</div>
+        </div>
+      </section>
+      <section class="bento-card" style="justify-content:center;">
+        <div class="aux-kicker">并发吞吐</div>
+        <div class="kpi-num" style="font-size:44px;">4.2<span style="font-size:16px; color:var(--text-light); margin-left:3px;">×</span></div>
+        <p class="aux-note">单节点百万级文档索引构建提速</p>
+      </section>
+      <section class="bento-card" style="justify-content:center;">
+        <div class="aux-kicker">内存占用</div>
+        <div class="kpi-num" style="font-size:44px;">-38<span style="font-size:16px; color:var(--text-light); margin-left:2px;">%</span></div>
+        <p class="aux-note">零拷贝序列化释放终端驻留内存</p>
+      </section>
+      <section class="bento-card" style="grid-column:2 / 4; justify-content:center;">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px;">
+          <h2>端到端零信任加密链路</h2>
+          <span class="status-badge" style="color:var(--data-pos);"><span class="status-dot pos"></span>密钥不出设备</span>
+        </div>
+        <p class="aux-note" style="font-size:15px; max-width:620px;">
+          客户端密钥留在本机，服务端只同步密文差异块。合规审计不牺牲离线检索，弱网下仍可完成草拟与批注。
+        </p>
+      </section>
+    </main>
+    <footer class="slide-footer">
+      <span>示意数据 · Apple M4 / 100 万条记录压测样本 · 非正式 SLA</span>
+      <span style="font-family:var(--font-mono);">02 / 06</span>
+    </footer>
+  </div>
+
+<!-- from: page_03.html -->
+<div id="slide-auto-1650953990" class="slide">
+    <header class="slide-header">
+      <h1>延迟曲线被压平，<span class="muted">规模不再惩罚体验</span></h1>
+      <p class="lead">P99 延迟随文档规模变化。3.0 在百万文档处仍贴近交互阈值，2.4 基线近似线性抬升。</p>
+    </header>
+    <main class="slide-main">
+      <div class="split-62">
+        <section class="chart-pane">
+          <div class="exhibit-head">
+            <div class="exhibit-title">P99 交互延迟 · 单位 ms</div>
+            <div class="legend">
+              <span><i class="swatch now"></i>Kestrel 3.0</span>
+              <span><i class="swatch prev"></i>Kestrel 2.4</span>
+            </div>
+          </div>
+          <svg class="chart-geometry" viewBox="0 0 720 400" aria-hidden="true">
+            <defs>
+              <linearGradient id="p03AreaFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2997FF" stop-opacity="0.15"></stop>
+                <stop offset="100%" stop-color="#2997FF" stop-opacity="0"></stop>
+              </linearGradient>
+            </defs>
+            <line x1="52" y1="36" x2="52" y2="340" stroke="rgba(255,255,255,0.06)" stroke-width="1"></line>
+            <line x1="52" y1="340" x2="688" y2="340" stroke="rgba(255,255,255,0.10)" stroke-width="1.2"></line>
+            <line x1="52" y1="264" x2="688" y2="264" stroke="rgba(255,255,255,0.06)" stroke-width="1"></line>
+            <line x1="52" y1="188" x2="688" y2="188" stroke="rgba(255,255,255,0.06)" stroke-width="1"></line>
+            <line x1="52" y1="112" x2="688" y2="112" stroke="rgba(255,255,255,0.06)" stroke-width="1"></line>
+            <line x1="52" y1="36" x2="688" y2="36" stroke="rgba(255,255,255,0.06)" stroke-width="1"></line>
+            <text x="44" y="344" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="SF Mono, Menlo, monospace">0</text>
+            <text x="44" y="268" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="SF Mono, Menlo, monospace">50</text>
+            <text x="44" y="192" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="SF Mono, Menlo, monospace">100</text>
+            <text x="44" y="116" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="SF Mono, Menlo, monospace">150</text>
+            <text x="44" y="40" text-anchor="end" fill="var(--text-light)" font-size="12" font-family="SF Mono, Menlo, monospace">200</text>
+            <path d="M92,316 L230,313 L368,308 L506,296 L644,278 L644,340 L92,340 Z" fill="url(#p03AreaFill)"></path>
+            <polyline fill="none" stroke="rgba(138,143,152,0.6)" stroke-width="1.5" stroke-dasharray="6 5" points="92,276 230,252 368,220 506,145 644,57"></polyline>
+            <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="92,316 230,313 368,308 506,296 644,278"></polyline>
+            <circle cx="92" cy="276" r="3.2" fill="var(--data-muted)"></circle>
+            <circle cx="230" cy="252" r="3.2" fill="var(--data-muted)"></circle>
+            <circle cx="368" cy="220" r="3.2" fill="var(--data-muted)"></circle>
+            <circle cx="506" cy="145" r="3.2" fill="var(--data-muted)"></circle>
+            <circle cx="644" cy="57" r="3.2" fill="var(--data-muted)"></circle>
+            <circle cx="92" cy="316" r="4" fill="var(--accent)"></circle>
+            <circle cx="230" cy="313" r="4" fill="var(--accent)"></circle>
+            <circle cx="368" cy="308" r="4" fill="var(--accent)"></circle>
+            <circle cx="506" cy="296" r="4" fill="var(--accent)"></circle>
+            <circle cx="644" cy="278" r="4" fill="var(--accent)"></circle>
+            <line x1="644" y1="36" x2="644" y2="340" stroke="rgba(41,151,255,0.35)" stroke-width="1" stroke-dasharray="3 4"></line>
+            <rect x="548" y="148" width="86" height="28" rx="8" fill="#111215" stroke="rgba(41,151,255,0.35)"></rect>
+            <text x="591" y="167" text-anchor="middle" fill="#7CC4FF" font-size="13" font-weight="600" font-family="SF Mono, Menlo, monospace">-78%</text>
+            <text x="656" y="52" fill="var(--text-light)" font-size="13" font-family="SF Mono, Menlo, monospace">186</text>
+            <text x="656" y="282" fill="var(--accent-light)" font-size="13" font-family="SF Mono, Menlo, monospace">41</text>
+          </svg>
+          <ul class="chart-labels">
+            <li style="left:12.78%;">1 万</li>
+            <li style="left:31.94%;">5 万</li>
+            <li style="left:51.11%;">10 万</li>
+            <li style="left:70.28%;">50 万</li>
+            <li style="left:89.44%;">100 万</li>
+          </ul>
+        </section>
+        <aside class="insight-pane">
+          <article class="insight">
+            <h2>百万文档仍可交互</h2>
+            <p>100 万条记录下，P99 从 <strong>186 ms</strong> 降至 <strong>41 ms</strong>，差值 <strong>-78%</strong>。规模扩大不再把编辑器推入可感知卡顿区。</p>
+          </article>
+          <article class="insight">
+            <h2>弱网重连更快收敛</h2>
+            <p>断线后的增量同步收敛时间缩短 <strong>3.1×</strong>。本地日志先合并，云端只补齐缺失差异块。</p>
+          </article>
+          <article class="insight">
+            <h2>云端往返显著下降</h2>
+            <p>端侧缓存命中后，云端往返次数下降 <strong>72%</strong>。现场弱网演示不再依赖预热缓存。</p>
+          </article>
+        </aside>
+      </div>
+    </main>
+    <footer class="slide-footer">
+      <span>示意数据 · 内部压测口径 · 横轴为文档规模，纵轴为 P99 延迟（ms）· 非正式对外 SLA</span>
+      <span style="font-family:var(--font-mono);">03 / 06</span>
+    </footer>
+  </div>
+
+<!-- from: page_04.html -->
+<div id="slide-auto-1679583141" class="slide split-bleed bleed-right">
+    <section class="bleed-pane-light">
+      <header>
+        <h1>一次协作请求，<span class="muted">默认在端侧完成闭环</span></h1>
+        <p class="pane-lead">体验层发起，边缘运行时决策，控制面授权，云端只承接增量与必要补全。</p>
+      </header>
+      <div class="arch">
+        <div class="arch-layer">
+          <div class="layer-name">体验层</div>
+          <div class="layer-mods">
+            <div class="mod"><b>Workspace</b><span>桌面主工作台</span></div>
+            <div class="mod"><b>Mobile</b><span>移动审阅与批注</span></div>
+            <div class="mod"><b>CLI / API</b><span>自动化入口</span></div>
+          </div>
+        </div>
+        <div class="arch-links">
+          <div></div>
+          <div class="arrows">
+            <svg viewBox="0 0 40 22" fill="none" aria-hidden="true"><path d="M20 0 V16" stroke="var(--accent)" stroke-width="1.2"></path><path d="M16.5 12 L20 16 L23.5 12" stroke="var(--accent)" stroke-width="1.2"></path></svg>
+            <svg viewBox="0 0 40 22" fill="none" aria-hidden="true"><path d="M20 0 V16" stroke="var(--accent)" stroke-width="1.2"></path><path d="M16.5 12 L20 16 L23.5 12" stroke="var(--accent)" stroke-width="1.2"></path></svg>
+            <svg viewBox="0 0 40 22" fill="none" aria-hidden="true"><path d="M20 0 V16" stroke="var(--accent)" stroke-width="1.2"></path><path d="M16.5 12 L20 16 L23.5 12" stroke="var(--accent)" stroke-width="1.2"></path></svg>
+          </div>
+        </div>
+        <div class="focus-wrap">
+          <div class="focus-tag">端侧闭环 · Local Boundary</div>
+          <div class="arch-layer">
+            <div class="layer-name">边缘运行时</div>
+            <div class="layer-mods">
+              <div class="mod"><b>Local Index</b><span>本地全文与向量索引</span></div>
+              <div class="mod"><b>On-device Infer</b><span>端侧检索与草拟</span></div>
+              <div class="mod"><b>Sync Agent</b><span>增量日志与冲突合并</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="arch-links">
+          <div></div>
+          <div class="arrows">
+            <svg viewBox="0 0 40 22" fill="none" aria-hidden="true"><path d="M20 0 V16" stroke="var(--accent)" stroke-width="1.2"></path><path d="M16.5 12 L20 16 L23.5 12" stroke="var(--accent)" stroke-width="1.2"></path></svg>
+            <svg viewBox="0 0 40 22" fill="none" aria-hidden="true"><path d="M20 0 V16" stroke="var(--accent)" stroke-width="1.2"></path><path d="M16.5 12 L20 16 L23.5 12" stroke="var(--accent)" stroke-width="1.2"></path></svg>
+            <svg viewBox="0 0 40 22" fill="none" aria-hidden="true"><path d="M20 0 V16" stroke="var(--accent)" stroke-width="1.2"></path><path d="M16.5 12 L20 16 L23.5 12" stroke="var(--accent)" stroke-width="1.2"></path></svg>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="layer-name">控制面</div>
+          <div class="layer-mods">
+            <div class="mod"><b>Identity</b><span>设备身份与会话</span></div>
+            <div class="mod"><b>Policy</b><span>租户策略与审计</span></div>
+            <div class="mod"><b>Telemetry</b><span>匿名性能回执</span></div>
+          </div>
+        </div>
+        <div class="arch-links">
+          <div></div>
+          <div class="arrows">
+            <svg viewBox="0 0 40 22" fill="none" aria-hidden="true"><path d="M20 0 V16" stroke="var(--text-light)" stroke-width="1.2"></path><path d="M16.5 12 L20 16 L23.5 12" stroke="var(--text-light)" stroke-width="1.2"></path></svg>
+            <svg viewBox="0 0 40 22" fill="none" aria-hidden="true"><path d="M20 0 V16" stroke="var(--text-light)" stroke-width="1.2"></path><path d="M16.5 12 L20 16 L23.5 12" stroke="var(--text-light)" stroke-width="1.2"></path></svg>
+            <svg viewBox="0 0 40 22" fill="none" aria-hidden="true"><path d="M20 0 V16" stroke="var(--text-light)" stroke-width="1.2"></path><path d="M16.5 12 L20 16 L23.5 12" stroke="var(--text-light)" stroke-width="1.2"></path></svg>
+          </div>
+        </div>
+        <div class="arch-layer">
+          <div class="layer-name">云织层</div>
+          <div class="layer-mods">
+            <div class="mod"><b>Object Store</b><span>密文差异块存储</span></div>
+            <div class="mod"><b>Vector Index</b><span>跨端共享检索</span></div>
+            <div class="mod"><b>Model Gateway</b><span>必要时云端补全</span></div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-footer">
+        <span>架构示意 · 虚线框标出端侧闭环边界</span>
+        <span></span>
+      </footer>
+    </section>
+    <aside class="bleed-pane-dark">
+      <div>
+        <div class="dark-kicker">核心结论</div>
+        <h2 style="margin-top:10px;">端侧先决策，云端只做增量。</h2>
+      </div>
+      <div>
+        <div class="dark-num">92<span>%</span></div>
+        <p class="dark-copy">示意：请求在端侧闭环的比例</p>
+      </div>
+      <ul class="dark-list">
+        <li><strong>密钥与原文不出设备。</strong> 云端只保存密文差异块。</li>
+        <li><strong>弱网仍可检索与草拟。</strong> 控制面恢复后再补齐策略。</li>
+        <li><strong>审计留在控制面。</strong> 性能回执默认匿名、可关闭。</li>
+      </ul>
+      <div class="dark-specs">
+        <div><div class="spec-k">P99 LATENCY</div><div class="spec-v">18 ms 交互响应</div></div>
+        <div><div class="spec-k">OFFLINE</div><div class="spec-v">72 h 本地可工作</div></div>
+        <div><div class="spec-k">TRUST</div><div class="spec-v">零信任 · 密钥不出设备</div></div>
+        <div><div class="spec-k">SYNC</div><div class="spec-v">540 ms 弱网收敛</div></div>
+      </div>
+      <footer class="slide-footer">
+        <span>Kestrel 3.0 Architecture</span>
+        <span style="font-family:var(--font-mono);">04 / 06</span>
+      </footer>
+    </aside>
+  </div>
+
+<!-- from: page_05.html -->
+<div id="slide-auto-1708212292" class="slide">
+    <header class="slide-header">
+      <h1>SLA 全面达标，<span class="muted">发布门禁可以关闭</span></h1>
+      <p class="lead">面向企业租户的可用性、延迟、恢复与持久性口径。下表为发布前冻结样本。</p>
+    </header>
+    <main class="slide-main">
+      <div class="kpi-strip">
+        <div>
+          <div class="kpi-label">可用性</div>
+          <div class="kpi-num">99.99<span>%</span></div>
+          <div class="kpi-note">滚动 30 天 · 示意</div>
+        </div>
+        <div>
+          <div class="kpi-label">P99 交互延迟</div>
+          <div class="kpi-num focus">18<span>ms</span></div>
+          <div class="kpi-note">目标 ≤ 25 ms</div>
+        </div>
+        <div>
+          <div class="kpi-label">索引吞吐提升</div>
+          <div class="kpi-num">4.2<span>×</span></div>
+          <div class="kpi-note">相对 2.4 基线</div>
+        </div>
+        <div>
+          <div class="kpi-label">离线可工作窗口</div>
+          <div class="kpi-num">72<span>h</span></div>
+          <div class="kpi-note">本地索引完整可用</div>
+        </div>
+      </div>
+      <section class="surface-panel">
+        <table>
+          <thead>
+            <tr>
+              <th>服务项</th>
+              <th>口径</th>
+              <th class="num">目标</th>
+              <th class="num">实测</th>
+              <th class="status-col">状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight">
+              <td>交互响应 P99</td>
+              <td>桌面端编辑与检索</td>
+              <td class="num">≤ 25 ms</td>
+              <td class="num">18 ms</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>达标</span></td>
+            </tr>
+            <tr>
+              <td>同步收敛</td>
+              <td>弱网重连后增量合并</td>
+              <td class="num">≤ 800 ms</td>
+              <td class="num">540 ms</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>达标</span></td>
+            </tr>
+            <tr>
+              <td>月度可用性</td>
+              <td>控制面与同步入口</td>
+              <td class="num">99.95%</td>
+              <td class="num">99.99%</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>达标</span></td>
+            </tr>
+            <tr>
+              <td>恢复时间 RTO</td>
+              <td>区域故障切换</td>
+              <td class="num">≤ 15 min</td>
+              <td class="num">6 min</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>达标</span></td>
+            </tr>
+            <tr>
+              <td>数据持久性</td>
+              <td>密文差异块年化</td>
+              <td class="num">11 个 9</td>
+              <td class="num">11 个 9</td>
+              <td class="status-col"><span class="status-badge status-pos"><span class="status-dot pos"></span>达标</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="takeaway">五项门禁全部落在目标内侧。对外承诺仍以合同 SLA 为准，本页数字仅用于发布评审。</p>
+      </section>
+    </main>
+    <footer class="slide-footer">
+      <span>示意数据 · 样本：12 个企业租户 / 2026-11 至 2026-12 冻结窗口 · 单位见表内</span>
+      <span style="font-family:var(--font-mono);">05 / 06</span>
+    </footer>
+  </div>
+
+<!-- from: page_06.html -->
+<div id="slide-auto-1736841443" class="slide dark-stage">
+    <header class="slide-header">
+      <h1>下一程，让智能留在工作发生的地方。<span class="muted"> 路线图覆盖 2026 Q4 至 2027 Q4。</span></h1>
+      <p class="lead">3.0 今日发布。后续四个季度只做一件事：把端云协同从工作台推进到行业工作流。</p>
+    </header>
+    <main class="slide-main">
+      <div class="timeline">
+        <div class="timeline-axis-row" aria-hidden="true">
+          <div class="tick now"><i></i></div>
+          <div class="tick"><i></i></div>
+          <div class="tick"><i></i></div>
+          <div class="tick"><i></i></div>
+          <div class="tick"><i></i></div>
+        </div>
+        <ol class="timeline-events">
+          <li>
+            <time>2026 Q4 · Now</time>
+            <strong>3.0 GA</strong>
+            <p>端云协同引擎正式发布，桌面与移动同步可用。</p>
+          </li>
+          <li>
+            <time>2027 Q1</time>
+            <strong>多模态工作流</strong>
+            <p>会议纪要、白板与文档进入同一增量日志。</p>
+          </li>
+          <li>
+            <time>2027 Q2</time>
+            <strong>私有化推理集群</strong>
+            <p>受监管行业可在客户机房部署模型网关。</p>
+          </li>
+          <li>
+            <time>2027 Q3</time>
+            <strong>行业智能体市场</strong>
+            <p>财务、法务、研发三类智能体受控分发。</p>
+          </li>
+          <li>
+            <time>2027 Q4</time>
+            <strong>自治运维</strong>
+            <p>同步健康与策略漂移由控制面自动收敛。</p>
+          </li>
+        </ol>
+      </div>
+      <div class="pillars">
+        <article class="pillar">
+          <h2>默认端侧闭环</h2>
+          <p>检索、草拟与冲突合并优先在设备完成，云端只同步增量。</p>
+        </article>
+        <article class="pillar">
+          <h2>合同 SLA 可审计</h2>
+          <p>延迟、可用性与恢复时间进入发布门禁，对外口径与合同一致。</p>
+        </article>
+        <article class="pillar">
+          <h2>私有化路径明确</h2>
+          <p>2027 Q2 提供客户机房模型网关，满足受监管行业部署。</p>
+        </article>
+      </div>
+      <div class="close-line">
+        <p>Kestrel Workspace 3.0 已经就绪。<span class="muted"> 把下一次协作，交给端侧完成。</span></p>
+      </div>
+    </main>
+    <footer class="slide-footer">
+      <span>Kestrel Labs · 产品发布与高管汇报</span>
+      <span style="font-family:var(--font-mono);">06 / 06</span>
+    </footer>
+  </div>
+
+
+</body>
+</html>
