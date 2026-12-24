@@ -62,13 +62,10 @@ description: "把 Markdown 或非结构化文本做成自包含的多风格 HTML
 
 | 风格关键字 | 参考文件 | 视觉特征与适用场景 |
 | :--- | :--- | :--- |
-| **Business** (默认) | `business.md` | 麦肯锡出版级战略权威：宋体/Georgia 衬线 Action Title、油墨感行业色板、单焦点色克制、零阴影去容器化、金融级发丝表格、左右分栏半出血对比。反卡片、反眉标等禁忌只约束本风格 |
-| **Research Report** | `research_report.md` | 学术线框分区、高信息密度、图表贴身论述。行研报告、技术白皮书 |
+| **Business** (默认) | `business.md` | 麦肯锡出版级战略与研报权威：宋体/Georgia 衬线 Action Title、油墨感行业色板、单焦点色克制、零阴影去容器化、金融级发丝表格、左右分栏半出血对比，兼顾高密行研报告与技术白皮书。反卡片、反眉标等禁忌只约束本风格 |
 | **Vals**（Vals AI / 点阵工程图） | `vals.md` | 白纸、左对齐京华老宋标题与墨绿网点图解，锈橙标出关键差异。标题默认无前置图标；像素图标可选，仅作局部强调。按[风格规范](references/styles/vals.md)复制完整单页 HTML/CSS 范例。折线、横条、哑铃和热力图按该规范手绘静态 HTML/CSS 与内联 SVG，打开页面不需要脚本。字体本地优先，无需生图 |
 | **Modern Tech** | `modern_tech.md` | 现代极简双模态（Apple × Linear × Dieter Rams × Nordic）：支持 5 套画布色温（曜石黑/深海蓝黑/拉姆斯暖炭黑/苹果雪花灰/北欧暖白）× 6 组全变量焦点色（含工业橙、鼠尾草绿），原生适配中英双语优质西文字体栈。新品发布、SaaS/AI、工业设计、消费空间与高管汇报 |
-| **Swiss Editorial** | `swiss_editorial.md` | 粗野主义排版、纯黑白加克制纯红、不对称分栏、超大号字体。设计评审、创意提案 |
-| **Editorial Luxury** | `editorial_luxury.md` | 暖调纸质噪点、经典衬线标题、60/40 杂志编辑分栏、校样角标。高端品牌叙事、ESG 报告 |
-| **Ethereal Glass** | `ethereal_glass.md` | 悬浮毛玻璃质感、内发光折射、克制径向光斑、不对称 Bento。前沿 AI 演讲、实验室展示 |
+| **Editorial** | `editorial.md` | 现代杂志与瑞士网格出版风（*Monocle / Kinfolk / Wallpaper\**）：微暖纸白底、经典衬线巨幅展示标题（斜体点睛）× 精密无衬线正文、60/40 不对称分栏、1px 发丝网格与校样角标，支持古铜金/瑞士朱红/深松绿油墨焦点色。品牌叙事、设计评审、建筑空间与 ESG 年报 |
 | **Sketch** | `sketch.md` | 不规则手绘圆角、实色硬偏移投影、纸张点阵、手写排版。创意白板、工作坊头脑风暴 |
 | **Sakura Chroma** | `sakura_chroma.md` | 奶油复古纸感、彩虹对角色带、JIS 印章、压缩黑体展示。独立品牌路演、复古产品目录 |
 | **NIO** | `nio.md` | 蔚来风格：以晴空青蓝（#00A3A6）为核心，现代无衬线、去容器化、纯粹直角（0圆角）、页脚不加分割线。Mode A 白底工程页约占八成，Mode B 深色全出血过渡页约占两成。日常内部沟通、业务汇报与科技演示 |
@@ -105,7 +102,7 @@ description: "把 Markdown 或非结构化文本做成自包含的多风格 HTML
      - 按幻灯片画布的原始尺寸预览组装后的页面，检查图表标签是否与对应的数据点、条形或单元格对齐。
      - 对用颜色区分数据组别或状态的图表，查看灰度预览。若难以区分，补充直接标注，或用线型、形状、纹理等加以区分。
      - Inspector 只能判定代码几何，无法感知设计审美。因此**在必要或复杂 Deck 时，应拉起独立的视觉审查**查看 `qa_slide_XX.png` 截图。
-     - Subagent 从独立上下文逐图检视，并先服从当前风格规范。Modern Tech 的 Bento 卡片、Research Report 的 kicker、Editorial Luxury 的 eyebrow 按各自风格保留。
+     - Subagent 从独立上下文逐图检视，并先服从当前风格规范。Modern Tech 的 Bento 卡片与 Editorial 的细线眉标按各自风格保留。
        - **去卡片化 (De-cardify)**：仅当当前风格禁止卡片时，才避免把内容塞进千篇一律的灰框。
        - **严禁彩条 (Anti-Border-Strip)**：Business 等禁止彩条的风格，不要在卡片、列表项或结论栏使用 `border-left` 彩条。
        - **严禁机械眉标 (Anti-Eyebrows)**：仅当当前风格禁止眉标时，才去掉主标题上方的英文分类标签。
