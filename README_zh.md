@@ -10,7 +10,7 @@ Slide Creator skill 用于将Markdown文本直接转化为格式工整、排版�
 - **AI 图片生成集成**：需要封面配图或者概念示意图？技能会自动探测可用的 AI 生图工具（内置工具或你自己的自定义脚本），并主动询问你使用哪种方式。生成的图片 Prompt 会持久化保存在 `image_prompts.json` 中，后续编辑时可以完美继承原始画风。
 - **强大的组件库 (Components)**：打破单调的纯文本，内置矩阵 (Matrix)、漏斗 (Funnel)、流程树 (Process Flow)、阶梯式 (Staircase) 等商业报告中高频使用的十几款核心排版组件。AI 会根据你的大纲语境自动调配。
 - **自动版式检查**：组装后，巡检器按 1280×720 截图，并标出文字裁切、画布外溢、可见文字低于 12px 和加载失败的图片。留白过大只警告，不判失败。AI 会在交付前自行修好硬错误。
-- **多种视觉风格**：可以指定商务经典、行研报告、空灵玻璃、手绘涂鸦、暖调奢华、瑞士编辑、Vals 点阵工程图或 NIO 等主题。
+- **多种视觉风格**：精选 7 套正交视觉体系——商务经典与行研（Business）、现代科技双模态（Modern Tech）、现代杂志出版（Editorial）、蔚来工程（NIO）、点阵工程图（Vals）、复古日系目录（Sakura Chroma）与手绘白板（Sketch）。
 - **全出血封面**：封面、封底，以及明确要求沉浸的页面会去掉内边距，让图片贴边。
 - **WYSIWYG 交互式可视化编辑器**：内置本地可视化编辑器（基于 Tweakpane 与 Node.js 服务器），支持在浏览器中实时微调文案、字号、颜色和布局，修改结果会自动写回本地 HTML 文件。现已内置 `@media print` 打印/PDF 导出支持。
 
@@ -18,114 +18,75 @@ Slide Creator skill 用于将Markdown文本直接转化为格式工整、排版�
 
 ## 🎨 支持的视觉风格与展示案例
 
-以下是使用该技能生成的 10 种代表性风格。点击网页预览可浏览完整幻灯片，或点击图片查看高清截图。全部风格见[风格矩阵](SKILL.md#4-视觉风格矩阵)。
+以下是技能内置的 7 套正交风格与最新 2x Retina 实测画廊，全部规范见[风格矩阵](SKILL.md#4-视觉风格矩阵)。整套画廊完整展示了 **8 大整页版式（`L1–L8`）** 与 **10/10 全部核心逻辑组件**：
+- **整页版式（`L1–L8`）**：`L1` 全出血封面（Modern Tech / Business / Editorial / NIO）· `L2` 左右分栏半出血（Modern Tech / Business / Sakura / NIO）· `L3` KPI+表格（Business / NIO）· `L4` 62/38 图表（Modern Tech）· `L5` 三支柱（Business / Editorial）· `L6` 路线图与护栏（Business）· `L7` 不对称 Bento（Modern Tech / Sakura / Sketch）· `L8` 杂志 60/40（Editorial）
+- **10 类逻辑组件全覆盖**：`CHART`（折线/频响/热力图）· `FLYWHEEL` 闭环飞轮（Modern Tech 图 4）· `VALUE_CHAIN` 价值链（Business 图 3）· `STAIRCASE` 进阶阶梯（Editorial 图 3）· `TIMELINE` 时间轴（Editorial 图 4）· `PYRAMID` 分层金字塔（Sakura 图 3）· `FUNNEL` 转化漏斗（Sketch 图 2）· `PROCESS_FLOW` 流程看板（Sketch 图 3）· `MATRIX` 战略矩阵（Business 图 4 / Sketch 图 4）· `SYSTEM_DIAGRAM` 系统架构（Vals 图 1）
 
-### 1. Executive Dark (暗夜行政风)
-> 极具科技感的 OLED 纯黑底板搭配精致发光的卡片边框。非常适用于高管汇报、董事会议 and 前沿科技演讲。
-> 🔗 [在线网页预览](gallery/styles/executive_dark/index.html)
-
-<table>
-  <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/executive_dark/slide_1.png"><img src="gallery/styles/executive_dark/slide_1.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/executive_dark/slide_2.png"><img src="gallery/styles/executive_dark/slide_2.png" width="100%" /></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/executive_dark/slide_3.png"><img src="gallery/styles/executive_dark/slide_3.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/executive_dark/slide_4.png"><img src="gallery/styles/executive_dark/slide_4.png" width="100%" /></a></td>
-  </tr>
-</table>
-
-### 2. Product Launch (产品发布风)
-> 苹果新品发布会（Keynote）极简美学。特色为 80px 超大号字重排版、全出血巨幅配图、深色背景以及舒畅的呼吸留白。
-> 🔗 [在线网页预览](gallery/styles/product_launch/index.html)
+### 1. Modern Tech (现代科技双模态风)
+> 原生支持 Light / Dark 双模态，融合 Apple Keynote 空间张力、Linear 1px 镜面发丝精度、Dieter Rams 暖工业克制与北欧暖白留白；提供 5 套画布色温 × 6 组全变量焦点色与中英双语西文字体栈。
+>
+> [离线 HTML 示例](gallery/styles/modern_tech/index.html) · [风格规范](references/styles/modern_tech.md)
 
 <table>
   <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/product_launch/slide_1.png"><img src="gallery/styles/product_launch/slide_1.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/product_launch/slide_2.png"><img src="gallery/styles/product_launch/slide_2.png" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/modern_tech/slide_1.png"><img src="gallery/styles/modern_tech/slide_1.png" alt="Modern Tech 深曜石双色调 Keynote 封面" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/modern_tech/slide_2.png"><img src="gallery/styles/modern_tech/slide_2.png" alt="Modern Tech 浅灰雪花底 Bento 核心能力网格" width="100%" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/product_launch/slide_3.png"><img src="gallery/styles/product_launch/slide_3.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/product_launch/slide_4.png"><img src="gallery/styles/product_launch/slide_4.png" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/modern_tech/slide_3.png"><img src="gallery/styles/modern_tech/slide_3.png" alt="Modern Tech 深色 62/38 性能延迟曲线与差值徽标" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/modern_tech/slide_4.png"><img src="gallery/styles/modern_tech/slide_4.png" alt="Modern Tech 浅白 × 深曜石左右分栏半出血四节点闭环飞轮" width="100%" /></a></td>
   </tr>
 </table>
 
-### 3. Soft Structure (柔性 SaaS 风)
-> 浅灰白色系柔和卡片，搭配精细的弥散阴影和低饱和度渐变点缀。非常适合软件产品介绍、SaaS 演讲以及初创团队的 Pitch Deck。
-> 🔗 [在线网页预览](gallery/styles/soft_structure/index.html)
+### 2. Business (商务经典与行研白皮书风)
+> 麦肯锡出版级战略与研报权威：宋体/Georgia 衬线结论标题、油墨感行业色板、单焦点色克制、金融级发丝表格、左右分栏半出血对比与高密行研贴身论述。反卡片、反眉标只约束本风格。
+>
+> [离线 HTML 示例（科技钴蓝）](gallery/styles/business/index.html) · [金融酒红](gallery/styles/business/finance.html) · [消费赤陶](gallery/styles/business/consumer.html) · [风格规范](references/styles/business.md)
 
 <table>
   <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/soft_structure/slide_1.png"><img src="gallery/styles/soft_structure/slide_1.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/soft_structure/slide_2.png"><img src="gallery/styles/soft_structure/slide_2.png" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/business/slide_1.png"><img src="gallery/styles/business/slide_1.png" alt="深海军蓝封面与竖线 KPI 带" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/business/slide_2.png"><img src="gallery/styles/business/slide_2.png" alt="KPI 指标带与金融级发丝表格" width="100%" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/soft_structure/slide_3.png"><img src="gallery/styles/soft_structure/slide_3.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/soft_structure/slide_4.png"><img src="gallery/styles/soft_structure/slide_4.png" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/business/slide_4.png"><img src="gallery/styles/business/slide_4.png" alt="Business 五环节箭头价值链与 L6 Harvey Balls 落地护栏" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/business/consumer_matrix.png"><img src="gallery/styles/business/consumer_matrix.png" alt="Business 消费赤陶右浅灰半出血区域扩张气泡矩阵" width="100%" /></a></td>
   </tr>
 </table>
 
-### 4. Swiss Editorial (瑞士编辑风)
-> 粗野主义排版美学。强调严密的网格排版系统、不对称分栏、极粗的纯黑网格线以及极度克制的纯红高亮点缀。
-> 🔗 [在线网页预览](gallery/styles/swiss_editorial/index.html)
+### 3. Editorial (现代杂志与瑞士网格出版风)
+> 融合瑞士国际主义不对称网格秩序与 *Monocle / Kinfolk* 现代独立杂志美学：微暖纸白底、经典衬线巨幅展示标题（斜体点睛）× 精密无衬线正文、1px 发丝结构线与印刷校样角标。
+>
+> [离线 HTML 示例](gallery/styles/editorial/index.html) · [风格规范](references/styles/editorial.md)
 
 <table>
   <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/swiss_editorial/slide_1.png"><img src="gallery/styles/swiss_editorial/slide_1.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/swiss_editorial/slide_2.png"><img src="gallery/styles/swiss_editorial/slide_2.png" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/editorial/slide_1.png"><img src="gallery/styles/editorial/slide_1.png" alt="Editorial 深炭墨全出血刊物封面" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/editorial/slide_2.png"><img src="gallery/styles/editorial/slide_2.png" alt="Editorial 60/40 不对称叙事与建筑比例校样框" width="100%" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/swiss_editorial/slide_3.png"><img src="gallery/styles/swiss_editorial/slide_3.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/swiss_editorial/slide_4.png"><img src="gallery/styles/swiss_editorial/slide_4.png" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/editorial/slide_3.png"><img src="gallery/styles/editorial/slide_3.png" alt="Editorial 四阶空间工艺演进阶梯图" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/editorial/slide_4.png"><img src="gallery/styles/editorial/slide_4.png" alt="Editorial 2018-2026 建筑材料演进时间轴与编者按" width="100%" /></a></td>
   </tr>
 </table>
 
-### 5. Editorial Luxury (暖调奢华风)
-> 带有暖色纸质纹理、极细排版分割线和衬线体排版。专为奢侈品行业报告、独立品牌叙事而设计。
-> 🔗 [在线网页预览](gallery/styles/editorial_luxury/index.html)
+### 4. NIO (蔚来工程风)
+> 北欧极简留白 × 精密车载 HUD 秩序：冰川白底 Mode A 工程页配晴空青蓝、纯粹直角、无页脚分割线，结合 Mode B 深空黑天际线页与 Mode A × Mode B 左右分栏半出血对比。
+>
+> [离线 HTML 示例（Banyan 智驾）](gallery/styles/nio/index.html) · [四代换电站与调峰](gallery/styles/nio/swap.html) · [风格规范](references/styles/nio.md)
 
 <table>
   <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/editorial_luxury/slide_1.png"><img src="gallery/styles/editorial_luxury/slide_1.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/editorial_luxury/slide_2.png"><img src="gallery/styles/editorial_luxury/slide_2.png" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/nio/slide_1.png"><img src="gallery/styles/nio/slide_1.png" alt="NIO Mode B 天际线封面与遥测指标" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/nio/slide_2.png"><img src="gallery/styles/nio/slide_2.png" alt="NIO Mode A 遥测带与状态点门禁表" width="100%" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/editorial_luxury/slide_3.png"><img src="gallery/styles/editorial_luxury/slide_3.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/editorial_luxury/slide_4.png"><img src="gallery/styles/editorial_luxury/slide_4.png" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/nio/slide_3.png"><img src="gallery/styles/nio/slide_3.png" alt="NIO 左右分栏半出血时延瀑布图" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/nio/slide_4.png"><img src="gallery/styles/nio/slide_4.png" alt="NIO Mode B 天际线过渡页" width="100%" /></a></td>
   </tr>
 </table>
 
-### 6. Sketch (手绘涂鸦风)
-> 粗糙的手绘风格边框、硬投影、白板式简笔图标、手写字体以及褶皱纸张质感。极度适用于头脑风暴、创意工坊与自由风格的讨论。
-> 🔗 [在线网页预览](gallery/styles/sketch/index.html)
-
-<table>
-  <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/sketch/slide_1.png"><img src="gallery/styles/sketch/slide_1.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/sketch/slide_2.png"><img src="gallery/styles/sketch/slide_2.png" width="100%" /></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/sketch/slide_3.png"><img src="gallery/styles/sketch/slide_3.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/sketch/slide_4.png"><img src="gallery/styles/sketch/slide_4.png" width="100%" /></a></td>
-  </tr>
-</table>
-
-### 7. Sakura Chroma (复古日系风)
-> 温暖的奶油色纸底，配以复古的彩虹斑斓边带、JIS印章图腾以及均衡器效果的数据卡片框架。
-> 🔗 [在线网页预览](gallery/styles/sakura_chroma/index.html)
-
-<table>
-  <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/sakura_chroma/slide_1.png"><img src="gallery/styles/sakura_chroma/slide_1.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/sakura_chroma/slide_2.png"><img src="gallery/styles/sakura_chroma/slide_2.png" width="100%" /></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/sakura_chroma/slide_3.png"><img src="gallery/styles/sakura_chroma/slide_3.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/sakura_chroma/slide_4.png"><img src="gallery/styles/sakura_chroma/slide_4.png" width="100%" /></a></td>
-  </tr>
-</table>
-
-### 8. Vals (点阵工程图)
+### 5. Vals (点阵工程图)
 > 宋体标题与墨绿网点图解左对齐，标题前默认不放图标。可选的像素图标仅用于局部强调。示例取材于 [Vals AI 的手写语言模型实验](https://www.vals.ai/research/hand-built-language-model)，六页中文图解均用内联 SVG 重绘。
 >
 > [示例目录](gallery/styles/vals/index.html) · [手写一个语言模型](gallery/styles/vals/slides.html) · [风格规范](references/styles/vals.md) · 调用示例：「用 Vals 风格把这份实验记录做成中文幻灯片。」
@@ -140,44 +101,44 @@ node scripts/build_presentation.js --in scratch/rain-garden --out scratch/rain-g
 
 <table>
   <tr>
-    <td width="50%"><a href="gallery/styles/vals/slide_1.png"><img src="gallery/styles/vals/slide_1.png" alt="模型拆解图" width="100%" /></a></td>
-    <td width="50%"><a href="gallery/styles/vals/slide_2.png"><img src="gallery/styles/vals/slide_2.png" alt="预测成本变化" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/vals/slide_1.png"><img src="gallery/styles/vals/slide_1.png" alt="模型拆解图" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/vals/slide_2.png"><img src="gallery/styles/vals/slide_2.png" alt="预测成本变化" width="100%" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="gallery/styles/vals/slide_3.png"><img src="gallery/styles/vals/slide_3.png" alt="非零权重分布" width="100%" /></a></td>
-    <td width="50%"><a href="gallery/styles/vals/slide_4.png"><img src="gallery/styles/vals/slide_4.png" alt="静默计算纸带" width="100%" /></a></td>
-  </tr>
-</table>
-
-### 9. Business (商务经典风)
-> 麦肯锡出版级战略权威：宋体/Georgia 衬线结论标题、油墨感行业色板、单焦点色克制、金融级发丝表格与左右分栏半出血对比。反卡片、反眉标只约束本风格。
->
-> [离线 HTML 示例（科技钴蓝）](gallery/styles/business/index.html) · [金融酒红](gallery/styles/business/finance.html) · [消费赤陶](gallery/styles/business/consumer.html) · [风格规范](references/styles/business.md)
-
-<table>
-  <tr>
-    <td width="50%"><a href="gallery/styles/business/slide_1.png"><img src="gallery/styles/business/slide_1.png" alt="深海军蓝封面与竖线 KPI 带" width="100%" /></a></td>
-    <td width="50%"><a href="gallery/styles/business/slide_2.png"><img src="gallery/styles/business/slide_2.png" alt="KPI 指标带与金融级表格" width="100%" /></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="gallery/styles/business/slide_3.png"><img src="gallery/styles/business/slide_3.png" alt="右深墨分栏半出血与瀑布桥接图" width="100%" /></a></td>
-    <td width="50%"><a href="gallery/styles/business/slide_4.png"><img src="gallery/styles/business/slide_4.png" alt="右浅灰分栏半出血与趋势折线图" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/vals/slide_3.png"><img src="gallery/styles/vals/slide_3.png" alt="非零权重分布" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/vals/slide_4.png"><img src="gallery/styles/vals/slide_4.png" alt="静默计算纸带" width="100%" /></a></td>
   </tr>
 </table>
 
-### 10. NIO (蔚来工程风)
-> 北欧极简留白 × 精密车载 HUD 秩序：冰川白底 Mode A 工程页配晴空青蓝、纯粹直角、无页脚分割线，结合 Mode B 深空黑天际线页与 Mode A × Mode B 左右分栏半出血对比。
+### 6. Sakura Chroma (复古日系目录风)
+> 致敬 1980 年代日本音频器材目录与印刷手册：奶油细网点纸底、深焙咖啡墨排版、硬切六色彩虹带、JIS 质检印章、实色硬投影主卡与深墨反白说明书规格表。
 >
-> [离线 HTML 示例（Banyan 智驾）](gallery/styles/nio/index.html) · [四代换电站与调峰](gallery/styles/nio/swap.html) · [风格规范](references/styles/nio.md)
+> [离线 HTML 示例](gallery/styles/sakura_chroma/index.html) · [风格规范](references/styles/sakura_chroma.md)
 
 <table>
   <tr>
-    <td width="50%"><a href="gallery/styles/nio/slide_1.png"><img src="gallery/styles/nio/slide_1.png" alt="NIO Mode B 天际线封面与遥测指标" width="100%" /></a></td>
-    <td width="50%"><a href="gallery/styles/nio/slide_2.png"><img src="gallery/styles/nio/slide_2.png" alt="NIO Mode A 遥测带与状态点门禁表" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/sakura_chroma/slide_1.png"><img src="gallery/styles/sakura_chroma/slide_1.png" alt="Sakura Chroma 复古音频目录海报封面" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/sakura_chroma/slide_2.png"><img src="gallery/styles/sakura_chroma/slide_2.png" alt="Sakura Chroma 实色硬投影主卡与 12 段 VU 电平表" width="100%" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="gallery/styles/nio/slide_3.png"><img src="gallery/styles/nio/slide_3.png" alt="NIO 左右分栏半出血时延瀑布图" width="100%" /></a></td>
-    <td width="50%"><a href="gallery/styles/nio/slide_4.png"><img src="gallery/styles/nio/slide_4.png" alt="NIO Mode B 天际线过渡页" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/sakura_chroma/slide_3.png"><img src="gallery/styles/sakura_chroma/slide_3.png" alt="Sakura Chroma 深焙咖啡墨半出血三层声学架构金字塔" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/sakura_chroma/slide_4.png"><img src="gallery/styles/sakura_chroma/slide_4.png" alt="Sakura Chroma 器材说明书反白规格表与频响曲线" width="100%" /></a></td>
+  </tr>
+</table>
+
+### 7. Sketch (手绘白板与工作坊风)
+> 米白点阵手账纸面、不规则手绘便签卡、实色硬投影、和纸胶带、荧光划重点以及手绘内联 SVG 流程箭头与 2×2 优先级矩阵，专为设计冲刺与创意工作坊打造。
+>
+> [离线 HTML 示例](gallery/styles/sketch/index.html) · [风格规范](references/styles/sketch.md)
+
+<table>
+  <tr>
+    <td width="50%"><a target="_blank" href="gallery/styles/sketch/slide_1.png"><img src="gallery/styles/sketch/slide_1.png" alt="Sketch 点阵手账设计冲刺封面" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/sketch/slide_2.png"><img src="gallery/styles/sketch/slide_2.png" alt="Sketch 不对称便利贴网格与手绘四层结账转化漏斗" width="100%" /></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a target="_blank" href="gallery/styles/sketch/slide_3.png"><img src="gallery/styles/sketch/slide_3.png" alt="Sketch 四步紧凑手绘流程看板" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/sketch/slide_4.png"><img src="gallery/styles/sketch/slide_4.png" alt="Sketch 2x2 手绘白板优先级矩阵" width="100%" /></a></td>
   </tr>
 </table>
 

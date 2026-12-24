@@ -10,7 +10,7 @@ Slide Creator is a skill used to convert Markdown text directly into neatly form
 - **AI Image Generation Integration**: Need a cover photo or a conceptual diagram? The skill automatically detects available image generation tools (built-in or your own custom scripts) and asks you which to use. Generated image prompts are persisted in `image_prompts.json`, so future edits can perfectly preserve the original art style.
 - **Powerful Built-in Components**: Break away from monotonous plain text. It comes with over a dozen core formatting components frequently used in business reports, such as Matrix, Funnel, Process Flow, and Staircase. AI will automatically apply them based on the context of your outline.
 - **Automated Layout Check**: After assembly, a layout inspector screenshots each 1280×720 slide and flags clipped text, elements outside the canvas, visible text below 12px, and images that failed to load. Sparse pages get a warning rather than a failure. The AI fixes hard errors before handing the deck over.
-- **Visual Styles**: Choose from themes including Business, Research Report, Ethereal Glass, Sketch, Editorial Luxury, Swiss Editorial, Sakura Chroma, Vals, and NIO.
+- **Visual Styles**: Choose from 7 orthogonal themes: Business, Modern Tech (Apple × Linear × Dieter Rams × Nordic), Editorial (Swiss Grid × Magazine), NIO, Vals, Sakura Chroma, and Sketch.
 - **Full-Bleed Cover Layouts**: Cover, closing, and explicitly immersive pages drop the slide padding so images sit edge to edge.
 - **Interactive WYSIWYG Editor**: Features a local visual editor (via Tweakpane & Node.js HTTP server) that allows real-time modifications of text, fonts, colors, and layouts directly in the browser, with changes synced back to your local files. Now with built-in print/PDF support via `@media print`.
 
@@ -18,114 +18,75 @@ Slide Creator is a skill used to convert Markdown text directly into neatly form
 
 ## 🎨 Supported Visual Styles & Gallery
 
-Explore ten examples below or see the [full style index](SKILL.md#4-视觉风格矩阵). Open the HTML links to view the decks, or click a screenshot to see it in detail.
+Explore all 7 orthogonal styles below or see the [full style index](SKILL.md#4-视觉风格矩阵). Together, the preview galleries demonstrate **all 8 page layouts (`L1–L8`)** and **all 10 core diagram components**:
+- **Layouts (`L1–L8`)**: `L1` Full-Bleed Cover (`Modern Tech`, `Business`, `Editorial`, `NIO`) · `L2` Split-Bleed (`Modern Tech`, `Business`, `Sakura`, `NIO`) · `L3` KPI + Table (`Business`, `NIO`) · `L4` 62/38 Chart (`Modern Tech`) · `L5` Three Pillars (`Business` / `Editorial`) · `L6` Roadmap & Governance (`Business`) · `L7` Asymmetric Bento (`Modern Tech`, `Sakura`, `Sketch`) · `L8` 60/40 Magazine (`Editorial`)
+- **All 10 Components**: `CHART` (Line, Frequency, Heatmap/Treemap) · `FLYWHEEL` (`Modern Tech #4`) · `VALUE_CHAIN` (`Business #3`) · `STAIRCASE` (`Editorial #3`) · `TIMELINE` (`Editorial #4`) · `PYRAMID` (`Sakura #3`) · `FUNNEL` (`Sketch #2`) · `PROCESS_FLOW` (`Sketch #3`) · `MATRIX` (`Business #4`, `Sketch #4`) · `SYSTEM_DIAGRAM` (`Vals #1`)
 
-### 1. Executive Dark (暗夜行政风)
-> Dark OLED backgrounds with subtle glowing borders. Designed for executive summaries, board meetings, and tech keynotes.
-> 🔗 [Live HTML Preview](gallery/styles/executive_dark/index.html)
-
-<table>
-  <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/executive_dark/slide_1.png"><img src="gallery/styles/executive_dark/slide_1.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/executive_dark/slide_2.png"><img src="gallery/styles/executive_dark/slide_2.png" width="100%" /></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/executive_dark/slide_3.png"><img src="gallery/styles/executive_dark/slide_3.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/executive_dark/slide_4.png"><img src="gallery/styles/executive_dark/slide_4.png" width="100%" /></a></td>
-  </tr>
-</table>
-
-### 2. Product Launch (产品发布风)
-> Apple Keynote-inspired style. Characterized by 80px giant typography, full-bleed images, dark backgrounds, and plenty of breathing room.
-> 🔗 [Live HTML Preview](gallery/styles/product_launch/index.html)
+### 1. Modern Tech (现代科技双模态风)
+> Native Light & Dark dual-mode system uniting Apple Keynote tension, Linear 1px specular precision, Dieter Rams warm-industrial restraint, and Nordic warm minimalism. Supports 5 canvas tones × 6 accent presets and bilingual EN/ZH typography.
+>
+> [Offline HTML deck](gallery/styles/modern_tech/index.html) · [Style guide](references/styles/modern_tech.md)
 
 <table>
   <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/product_launch/slide_1.png"><img src="gallery/styles/product_launch/slide_1.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/product_launch/slide_2.png"><img src="gallery/styles/product_launch/slide_2.png" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/modern_tech/slide_1.png"><img src="gallery/styles/modern_tech/slide_1.png" alt="Modern Tech Obsidian Keynote cover with two-tone headline" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/modern_tech/slide_2.png"><img src="gallery/styles/modern_tech/slide_2.png" alt="Modern Tech Apple Cool Light Bento grid with latency micro-visual" width="100%" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/product_launch/slide_3.png"><img src="gallery/styles/product_launch/slide_3.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/product_launch/slide_4.png"><img src="gallery/styles/product_launch/slide_4.png" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/modern_tech/slide_3.png"><img src="gallery/styles/modern_tech/slide_3.png" alt="Modern Tech Dark 62/38 performance trend chart with delta callout" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/modern_tech/slide_4.png"><img src="gallery/styles/modern_tech/slide_4.png" alt="Modern Tech Light × Obsidian split-bleed 4-node Flywheel diagram" width="100%" /></a></td>
   </tr>
 </table>
 
-### 3. Soft Structure (柔性 SaaS 风)
-> Soft light-gray cards with delicate diffuse shadows and subtle accent gradients. Tailored for software products, startups, and investor pitches.
-> 🔗 [Live HTML Preview](gallery/styles/soft_structure/index.html)
+### 2. Business (商务经典与行研白皮书风)
+> McKinsey editorial authority with Songti/Georgia action titles, ink-printed domain palettes, single-focal-point KPIs, hairline financial tables, split-bleed contrast layouts, and high-density research commentary. Card bans and eyebrow bans apply only to this style.
+>
+> [Offline HTML deck (Tech Cobalt)](gallery/styles/business/index.html) · [Finance Burgundy](gallery/styles/business/finance.html) · [Consumer Terracotta](gallery/styles/business/consumer.html) · [Style guide](references/styles/business.md)
 
 <table>
   <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/soft_structure/slide_1.png"><img src="gallery/styles/soft_structure/slide_1.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/soft_structure/slide_2.png"><img src="gallery/styles/soft_structure/slide_2.png" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/business/slide_1.png"><img src="gallery/styles/business/slide_1.png" alt="Business dark navy cover with vertical KPI strip" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/business/slide_2.png"><img src="gallery/styles/business/slide_2.png" alt="Business KPI strip and financial hairline table" width="100%" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/soft_structure/slide_3.png"><img src="gallery/styles/soft_structure/slide_3.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/soft_structure/slide_4.png"><img src="gallery/styles/soft_structure/slide_4.png" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/business/slide_4.png"><img src="gallery/styles/business/slide_4.png" alt="Business 5-stage Value Chain with L6 Harvey Balls governance milestones" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/business/consumer_matrix.png"><img src="gallery/styles/business/consumer_matrix.png" alt="Business Consumer Terracotta tinted split-bleed regional expansion Matrix" width="100%" /></a></td>
   </tr>
 </table>
 
-### 4. Swiss Editorial (瑞士编辑风)
-> Brutalist design style focusing on grids, massive typography, asymmetric column layout, heavy black grid lines, and strong red highlights.
-> 🔗 [Live HTML Preview](gallery/styles/swiss_editorial/index.html)
+### 3. Editorial (现代杂志与瑞士网格出版风)
+> Unites Swiss asymmetric grid discipline with *Monocle / Kinfolk* editorial typography: warm-ivory paper, monumental serif display titles with italic emphasis, crisp sans body, 1px hairline dividers, and proof-mark framing.
+>
+> [Offline HTML deck](gallery/styles/editorial/index.html) · [Style guide](references/styles/editorial.md)
 
 <table>
   <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/swiss_editorial/slide_1.png"><img src="gallery/styles/swiss_editorial/slide_1.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/swiss_editorial/slide_2.png"><img src="gallery/styles/swiss_editorial/slide_2.png" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/editorial/slide_1.png"><img src="gallery/styles/editorial/slide_1.png" alt="Editorial deep charcoal monograph cover" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/editorial/slide_2.png"><img src="gallery/styles/editorial/slide_2.png" alt="Editorial 60/40 asymmetric narrative with architectural proof frame" width="100%" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/swiss_editorial/slide_3.png"><img src="gallery/styles/swiss_editorial/slide_3.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/swiss_editorial/slide_4.png"><img src="gallery/styles/swiss_editorial/slide_4.png" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/editorial/slide_3.png"><img src="gallery/styles/editorial/slide_3.png" alt="Editorial 4-step architectural craft Staircase diagram" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/editorial/slide_4.png"><img src="gallery/styles/editorial/slide_4.png" alt="Editorial 2018-2026 architectural heritage Timeline with editor note" width="100%" /></a></td>
   </tr>
 </table>
 
-### 5. Editorial Luxury (暖调奢华风)
-> Elegantly printed look with warm paper textures, hairline dividers, and serif headers. Best for luxury brand pitches and narrative decks.
-> 🔗 [Live HTML Preview](gallery/styles/editorial_luxury/index.html)
+### 4. NIO (蔚来工程风)
+> Scandinavian minimalism meets automotive HUD precision: crisp glacier-white Mode A engineering pages with NIO cyan, 0-radius geometry, borderless footers, Mode B midnight horizon slides, and Mode A × Mode B split-bleed panels.
+>
+> [Offline HTML deck (Banyan ADAS)](gallery/styles/nio/index.html) · [Power Swap & VPP](gallery/styles/nio/swap.html) · [Style guide](references/styles/nio.md)
 
 <table>
   <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/editorial_luxury/slide_1.png"><img src="gallery/styles/editorial_luxury/slide_1.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/editorial_luxury/slide_2.png"><img src="gallery/styles/editorial_luxury/slide_2.png" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/nio/slide_1.png"><img src="gallery/styles/nio/slide_1.png" alt="NIO Mode B horizon cover with HUD telemetry" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/nio/slide_2.png"><img src="gallery/styles/nio/slide_2.png" alt="NIO Mode A telemetry strip and gate status table" width="100%" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/editorial_luxury/slide_3.png"><img src="gallery/styles/editorial_luxury/slide_3.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/editorial_luxury/slide_4.png"><img src="gallery/styles/editorial_luxury/slide_4.png" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/nio/slide_3.png"><img src="gallery/styles/nio/slide_3.png" alt="NIO split-bleed latency waterfall" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/nio/slide_4.png"><img src="gallery/styles/nio/slide_4.png" alt="NIO Mode B horizon transition slide" width="100%" /></a></td>
   </tr>
 </table>
 
-### 6. Sketch (手绘涂鸦风)
-> Hand-drawn sketchy borders, hard shadows, whiteboard-style icons, hand-written fonts, and crumpled paper texture. Ideal for brainstorming and creative workshops.
-> 🔗 [Live HTML Preview](gallery/styles/sketch/index.html)
-
-<table>
-  <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/sketch/slide_1.png"><img src="gallery/styles/sketch/slide_1.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/sketch/slide_2.png"><img src="gallery/styles/sketch/slide_2.png" width="100%" /></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/sketch/slide_3.png"><img src="gallery/styles/sketch/slide_3.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/sketch/slide_4.png"><img src="gallery/styles/sketch/slide_4.png" width="100%" /></a></td>
-  </tr>
-</table>
-
-### 7. Sakura Chroma (复古日系风)
-> Cream paper backgrounds with JIS stamp-style logos, retro colorful stripes, and equalizer-inspired visual structures.
-> 🔗 [Live HTML Preview](gallery/styles/sakura_chroma/index.html)
-
-<table>
-  <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/sakura_chroma/slide_1.png"><img src="gallery/styles/sakura_chroma/slide_1.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/sakura_chroma/slide_2.png"><img src="gallery/styles/sakura_chroma/slide_2.png" width="100%" /></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/sakura_chroma/slide_3.png"><img src="gallery/styles/sakura_chroma/slide_3.png" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/sakura_chroma/slide_4.png"><img src="gallery/styles/sakura_chroma/slide_4.png" width="100%" /></a></td>
-  </tr>
-</table>
-
-### 8. Vals (点阵工程图)
+### 5. Vals (点阵工程图)
 > Serif headlines start at the left margin without a leading icon by default. Optional pixel icons highlight individual details in the halftone diagrams. The six-slide Chinese example redraws figures from [Vals AI’s hand-built language model experiment](https://www.vals.ai/research/hand-built-language-model) as inline SVG.
 >
 > [Gallery index](gallery/styles/vals/index.html) · [Hand-built language model](gallery/styles/vals/slides.html) · [Style guide](references/styles/vals.md) · Try: “Turn these experiment notes into Chinese slides in the Vals style.”
@@ -140,44 +101,44 @@ node scripts/build_presentation.js --in scratch/rain-garden --out scratch/rain-g
 
 <table>
   <tr>
-    <td width="50%"><a href="gallery/styles/vals/slide_1.png"><img src="gallery/styles/vals/slide_1.png" alt="Exploded model diagram" width="100%" /></a></td>
-    <td width="50%"><a href="gallery/styles/vals/slide_2.png"><img src="gallery/styles/vals/slide_2.png" alt="Prediction cost over time" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/vals/slide_1.png"><img src="gallery/styles/vals/slide_1.png" alt="Exploded model diagram" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/vals/slide_2.png"><img src="gallery/styles/vals/slide_2.png" alt="Prediction cost over time" width="100%" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="gallery/styles/vals/slide_3.png"><img src="gallery/styles/vals/slide_3.png" alt="Distribution of nonzero weights" width="100%" /></a></td>
-    <td width="50%"><a href="gallery/styles/vals/slide_4.png"><img src="gallery/styles/vals/slide_4.png" alt="Silent computation tape" width="100%" /></a></td>
-  </tr>
-</table>
-
-### 9. Business (商务经典风)
-> McKinsey editorial authority with Songti/Georgia action titles, ink-printed domain palettes, single-focal-point KPIs, hairline financial tables, and split-bleed contrast layouts. Card bans and eyebrow bans apply only to this style.
->
-> [Offline HTML deck (Tech Cobalt)](gallery/styles/business/index.html) · [Finance Burgundy](gallery/styles/business/finance.html) · [Consumer Terracotta](gallery/styles/business/consumer.html) · [Style guide](references/styles/business.md)
-
-<table>
-  <tr>
-    <td width="50%"><a href="gallery/styles/business/slide_1.png"><img src="gallery/styles/business/slide_1.png" alt="Business dark navy cover with vertical KPI strip" width="100%" /></a></td>
-    <td width="50%"><a href="gallery/styles/business/slide_2.png"><img src="gallery/styles/business/slide_2.png" alt="Business KPI strip and financial table" width="100%" /></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="gallery/styles/business/slide_3.png"><img src="gallery/styles/business/slide_3.png" alt="Business right dark split-bleed waterfall bridge" width="100%" /></a></td>
-    <td width="50%"><a href="gallery/styles/business/slide_4.png"><img src="gallery/styles/business/slide_4.png" alt="Business tinted split-bleed trend chart" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/vals/slide_3.png"><img src="gallery/styles/vals/slide_3.png" alt="Distribution of nonzero weights" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/vals/slide_4.png"><img src="gallery/styles/vals/slide_4.png" alt="Silent computation tape" width="100%" /></a></td>
   </tr>
 </table>
 
-### 10. NIO (蔚来工程风)
-> Scandinavian minimalism meets automotive HUD precision: crisp glacier-white Mode A engineering pages with NIO cyan, 0-radius geometry, borderless footers, Mode B midnight horizon slides, and Mode A × Mode B split-bleed panels.
+### 6. Sakura Chroma (复古日系目录风)
+> 1980s Japanese audio hardware catalog aesthetic: warm cream halftone paper, deep coffee-ink typography, hard-cut 6-color rainbow stripe, JIS quality stamp, solid offset shadows, and inverted-ink spec sheets.
 >
-> [Offline HTML deck (Banyan ADAS)](gallery/styles/nio/index.html) · [Power Swap & VPP](gallery/styles/nio/swap.html) · [Style guide](references/styles/nio.md)
+> [Offline HTML deck](gallery/styles/sakura_chroma/index.html) · [Style guide](references/styles/sakura_chroma.md)
 
 <table>
   <tr>
-    <td width="50%"><a href="gallery/styles/nio/slide_1.png"><img src="gallery/styles/nio/slide_1.png" alt="NIO Mode B horizon cover with HUD telemetry" width="100%" /></a></td>
-    <td width="50%"><a href="gallery/styles/nio/slide_2.png"><img src="gallery/styles/nio/slide_2.png" alt="NIO Mode A telemetry strip and gate status table" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/sakura_chroma/slide_1.png"><img src="gallery/styles/sakura_chroma/slide_1.png" alt="Sakura Chroma vintage audio catalog poster cover" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/sakura_chroma/slide_2.png"><img src="gallery/styles/sakura_chroma/slide_2.png" alt="Sakura Chroma asymmetric catalog grid with analog VU meter" width="100%" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="gallery/styles/nio/slide_3.png"><img src="gallery/styles/nio/slide_3.png" alt="NIO split-bleed latency waterfall" width="100%" /></a></td>
-    <td width="50%"><a href="gallery/styles/nio/slide_4.png"><img src="gallery/styles/nio/slide_4.png" alt="NIO Mode B horizon transition slide" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/sakura_chroma/slide_3.png"><img src="gallery/styles/sakura_chroma/slide_3.png" alt="Sakura Chroma coffee-ink split-bleed 3-tier acoustic Pyramid" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/sakura_chroma/slide_4.png"><img src="gallery/styles/sakura_chroma/slide_4.png" alt="Sakura Chroma vintage service manual spec sheet and curve" width="100%" /></a></td>
+  </tr>
+</table>
+
+### 7. Sketch (手绘白板与工作坊风)
+> Dot-grid notebook canvas with hand-drawn irregular sticky notes, solid offset shadows, washi tape, highlighter accents, and sketchy inline SVG flows and matrices. Ideal for design sprints and creative workshops.
+>
+> [Offline HTML deck](gallery/styles/sketch/index.html) · [Style guide](references/styles/sketch.md)
+
+<table>
+  <tr>
+    <td width="50%"><a target="_blank" href="gallery/styles/sketch/slide_1.png"><img src="gallery/styles/sketch/slide_1.png" alt="Sketch dot-grid sprint notebook cover" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/sketch/slide_2.png"><img src="gallery/styles/sketch/slide_2.png" alt="Sketch sticky-note grid with hand-drawn 4-tier checkout Funnel" width="100%" /></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a target="_blank" href="gallery/styles/sketch/slide_3.png"><img src="gallery/styles/sketch/slide_3.png" alt="Sketch 4-step compact sticky-note process flow" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/sketch/slide_4.png"><img src="gallery/styles/sketch/slide_4.png" alt="Sketch 2x2 hand-drawn priority whiteboard matrix" width="100%" /></a></td>
   </tr>
 </table>
 

@@ -2,7 +2,7 @@
 
 ## 1. 风格定位与视觉哲学
 适用于高管战略汇报、董事会材料、财务与经营复盘、行业研究报告、技术白皮书及投融资决策。在确保商业与研究论证高密度、高效率传递的前提下，追求**出版级编辑优雅（Editorial Poise）与瑞士网格秩序**：
-- **双轨制字阶权威（克制衬线标题 × 精密无衬线数据）**：主标题（Action Title）与分节标题采用 `Songti SC / Noto Serif SC / Georgia` 经典衬线体，传达智识与战略分量；**正文、KPI 数值、表格与图表标注一律采用无衬线体并开启 `tabular-nums`**。摒弃满屏 `800` 特粗体的喧闹感，通过**大字号 + 精炼字重（`600`–`700`）+ 紧字距（`-0.03em`）**营造高管级气度。
+- **双轨制字阶权威（克制衬线主标题 × 粗体无衬线小标与数据）**：仅封面主标题与内容页主标题（Action Title `h1`）采用 `Songti SC / Noto Serif SC / Georgia` 经典衬线体，传达智识与战略分量；**页面内所有区块小标题（`h2` / `.exhibit-title` / 支柱标题）、正文、KPI 数值、表格与图表标注一律采用无衬线体**（小标题用 `700` 粗体无衬线，数据开启 `tabular-nums`）。摒弃满屏 `800` 特粗体的喧闹感，通过**大字号 + 精炼字重（`600`–`700`）+ 紧字距（`-0.03em`）**营造高管级气度。
 - **线条三级克制铁律**：严禁在同一视觉区域 40px 内连续堆叠两条粗黑横线。全场严格遵守三阶线宽：`1.5px–2px solid var(--primary)` 仅用于表头封口/零轴/支柱顶帽；`1px solid var(--grid-line)` 用于头部底线、行间与页脚；`44px × 2px` 的 `var(--accent)` 微锚线仅在头部底线最左端或封面标题上方点睛。
 - **单一视觉焦点（Rule of One Focal Point）**：同排 3–4 个指标中，仅将**最具战略突破意义的 1–2 个核心数字**赋予 `var(--accent)`，其余全部回归深邃 `var(--primary)` 墨色；深色封面/深色出血栏内大数字统一用纯白 `#FFFFFF`，仅以 `--accent-light` 点亮焦点标签。
 - **去容器化与分栏明暗反差**：全场 0 圆角（`border-radius: 0`）、0 阴影（`box-shadow: none`）、零方框牢笼。除表头、合计行与选择性 `.takeaway-bar` 外，善用**左右分栏半出血（Split-Bleed）**的大块面深浅对比替代零碎卡片。
@@ -28,7 +28,7 @@
 | **内容页 Action Title (`h1`)** | 衬线 `25px–26px`，行高 `1.26` | `700`，`-0.015em` | `var(--primary)`；力求 1 行精炼直达结论（分栏出血左栏控制在 18–22 字） |
 | **副标题 / 导语 (`p.lead`)** | 无衬线 `14px–15px`（疏朗页可至 `16px`），行高 `1.5` | `400` | `var(--text-light)`；补充口径、时间范围或核心逻辑 |
 | **Hero KPI 数值** | **无衬线** `32px–38px`，`tabular-nums` | `600`–`700`，`-0.03em` | 仅焦点项用 `var(--accent)`，其余用 `var(--primary)`；单位 `13px–14px` 常规体 |
-| **模块/图表标题 (`h2`)** | 衬线 `17px–19px`（或无衬线 `14px–15px` `700` 作图题） | `700` | `var(--primary)`；图题右侧配 `12px` 浅色单位标注 |
+| **模块/图表小标题 (`h2`)** | **无衬线** `15px–17px`（图题 `14px–15px`） | `700`，`-0.01em` | `var(--primary)`；页面内区块小标题一律用粗体无衬线（不用衬线），图题右侧配 `12px` 浅色单位标注 |
 | **正文与要点 (`p, li`)** | 无衬线 `14.5px` 基准（高密 `13.5px` / 常规 `14.5px–15.5px` / 疏朗观点 `16px–18px`），行高 `1.6` | `400`（加粗 `600`） | `var(--text-main)`；按页内密度自主调节，可见文字（含表格/脚注）严格 ≥ 12px |
 
 ### 2.3 主题样式模板
@@ -59,7 +59,7 @@
   width: 44px; height: 2px; background: var(--accent);
 }
 h1 { font-family: var(--font-serif); font-size: 25.5px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.26; }
-h2 { font-family: var(--font-serif); font-size: 17px; font-weight: 700; margin: 0 0 8px 0; color: var(--primary); line-height: 1.3; }
+h2 { font-family: var(--font-sans); font-size: 16px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 8px 0; color: var(--primary); line-height: 1.32; }
 p.lead { font-size: 14px; line-height: 1.5; color: var(--text-light); margin: 0; }
 p, li { font-size: 14.5px; line-height: 1.6; color: var(--text-main); margin: 0 0 10px 0; } /* 密度自适应：高密 13.5px / 常规 14.5–15.5px / 疏朗 16–18px */
 strong { color: var(--primary); font-weight: 600; }
