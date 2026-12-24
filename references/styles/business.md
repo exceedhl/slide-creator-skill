@@ -26,10 +26,10 @@
 | :--- | :--- | :--- | :--- |
 | **封面主标题** | 衬线 `40px–42px`，行高 `1.24` | `700`，`-0.015em` | `#FFFFFF`；2 行以内，避免双字词中间断行 |
 | **内容页 Action Title (`h1`)** | 衬线 `25px–26px`，行高 `1.26` | `700`，`-0.015em` | `var(--primary)`；力求 1 行精炼直达结论（分栏出血左栏控制在 18–22 字） |
-| **副标题 / 导语 (`p.lead`)** | 无衬线 `13.5px`，行高 `1.5` | `400` | `var(--text-light)`；补充口径、时间范围或核心逻辑 |
+| **副标题 / 导语 (`p.lead`)** | 无衬线 `14px–15px`（疏朗页可至 `16px`），行高 `1.5` | `400` | `var(--text-light)`；补充口径、时间范围或核心逻辑 |
 | **Hero KPI 数值** | **无衬线** `32px–38px`，`tabular-nums` | `600`–`700`，`-0.03em` | 仅焦点项用 `var(--accent)`，其余用 `var(--primary)`；单位 `13px–14px` 常规体 |
-| **模块/图表标题 (`h2`)** | 衬线 `17px`（或无衬线 `14px` `700` 作图题） | `700` | `var(--primary)`；图题右侧配 `12px` 浅色单位标注 |
-| **正文与要点 (`p, li`)** | 无衬线 `13.5px`，行高 `1.6` | `400`（加粗 `600`） | `var(--text-main)`；可见文字（含表格/脚注）严格 ≥ 12px |
+| **模块/图表标题 (`h2`)** | 衬线 `17px–19px`（或无衬线 `14px–15px` `700` 作图题） | `700` | `var(--primary)`；图题右侧配 `12px` 浅色单位标注 |
+| **正文与要点 (`p, li`)** | 无衬线 `14.5px` 基准（高密 `13.5px` / 常规 `14.5px–15.5px` / 疏朗观点 `16px–18px`），行高 `1.6` | `400`（加粗 `600`） | `var(--text-main)`；按页内密度自主调节，可见文字（含表格/脚注）严格 ≥ 12px |
 
 ### 2.3 主题样式模板
 ```css
@@ -60,8 +60,8 @@
 }
 h1 { font-family: var(--font-serif); font-size: 25.5px; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 6px 0; color: var(--primary); line-height: 1.26; }
 h2 { font-family: var(--font-serif); font-size: 17px; font-weight: 700; margin: 0 0 8px 0; color: var(--primary); line-height: 1.3; }
-p.lead { font-size: 13.5px; line-height: 1.5; color: var(--text-light); margin: 0; }
-p, li { font-size: 13.5px; line-height: 1.6; color: var(--text-main); margin: 0 0 10px 0; }
+p.lead { font-size: 14px; line-height: 1.5; color: var(--text-light); margin: 0; }
+p, li { font-size: 14.5px; line-height: 1.6; color: var(--text-main); margin: 0 0 10px 0; } /* 密度自适应：高密 13.5px / 常规 14.5–15.5px / 疏朗 16–18px */
 strong { color: var(--primary); font-weight: 600; }
 .kpi-num { font-family: var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; font-weight: 700; line-height: 1.08; }
 ```

@@ -21,7 +21,7 @@
 .slide { font-family: var(--font-family); }
 h1 { font-size: 68px; font-weight: 900; letter-spacing: -0.04em; line-height: 0.92; margin: 0; text-transform: uppercase; }
 h2 { font-size: 24px; font-weight: 800; margin: 0; text-transform: uppercase; letter-spacing: -0.02em; }
-p, li { font-size: 15px; line-height: 1.5; color: var(--text-main); }
+p, li { font-size: 15.5px; line-height: 1.55; color: var(--text-main); } /* 密度自适应：高密 14px / 常规 15.5px / 疏朗编辑分栏 17–19px */
 .card { background: transparent; border-radius: 0; box-shadow: none; padding: 0; }
 img { filter: grayscale(1) contrast(1.25); }
 ```

@@ -26,7 +26,7 @@
 }
 h1 { font-size: 56px; font-weight: 600; letter-spacing: -0.03em; margin: 0; line-height: 1.15; }
 h2 { font-size: 20px; font-weight: 500; color: var(--accent-light); margin: 0; }
-p { font-size: 14px; line-height: 1.6; color: var(--text-light); }
+p, li { font-size: 15.5px; line-height: 1.6; color: var(--text-light); } /* 密度自适应：高密小卡 14px / 常规 15.5px / 英雄卡 17–19px */
 .card {
   position: relative; z-index: 1; border-radius: 16px; padding: 24px;
   background: var(--bg-surface);

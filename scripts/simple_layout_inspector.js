@@ -34,6 +34,7 @@ async function measureSlide(page, index) {
         const truncations = [];
         const overflows = [];
         const tinyTexts = [];
+        const bodyFontSizes = [];
         const elements = slide.querySelectorAll('*');
         for (const el of elements) {
             if (skipTags.has(el.tagName.toLowerCase())) continue;
@@ -43,9 +44,13 @@ async function measureSlide(page, index) {
             // Body copy, labels, table cells, and footnotes must stay at least 12px.
             // SVG text is skipped above; hidden nodes are already ignored.
             const fontSize = parseFloat(style.fontSize) || 0;
+            const hasDirectText = Array.from(el.childNodes).some((n) => n.nodeType === 3 && n.textContent.trim().length > 0);
             if (fontSize > 0 && fontSize < 12) {
-                const hasDirectText = Array.from(el.childNodes).some((n) => n.nodeType === 3 && n.textContent.trim().length > 0);
                 if (hasDirectText) tinyTexts.push(`${nameOf(el)} (${fontSize}px)`);
+            }
+            const tag = el.tagName.toLowerCase();
+            if ((tag === 'p' || tag === 'li') && hasDirectText && !el.closest('.slide-footer') && !el.closest('.slide-header')) {
+                bodyFontSizes.push(Math.round(fontSize * 10) / 10);
             }
 
             const clipsY = style.overflowY === 'hidden' || style.overflowY === 'clip';
@@ -89,13 +94,21 @@ async function measureSlide(page, index) {
                     const gap = Math.round(mainRect.height - contentH);
                     const usageRatio = contentH / mainRect.height;
                     if (gap > 160 && usageRatio < 0.65) {
-                        whitespaceIssues.push(`.slide-main empty gap ${gap}px (content uses only ${Math.round(usageRatio * 100)}% of vertical height)`);
+                        const maxBody = bodyFontSizes.length ? Math.max(...bodyFontSizes) : 0;
+                        const hint = maxBody > 0 && maxBody <= 14.5
+                            ? `; body text max is ${maxBody}px — consider scaling up body font-size for low-density slides`
+                            : '';
+                        whitespaceIssues.push(`.slide-main empty gap ${gap}px (content uses only ${Math.round(usageRatio * 100)}% of vertical height${hint})`);
                     }
                 }
             }
         }
 
-        return { frame, truncations, overflows, tinyTexts, brokenImages, whitespaceIssues };
+        const bodyFontRange = bodyFontSizes.length
+            ? { min: Math.min(...bodyFontSizes), max: Math.max(...bodyFontSizes) }
+            : null;
+
+        return { frame, truncations, overflows, tinyTexts, brokenImages, whitespaceIssues, bodyFontRange };
     }, index, SLIDE_W, SLIDE_H);
 }
 
@@ -108,8 +121,8 @@ function generateReport(htmlPath, results) {
 
 ## Summary
 
-| Slide | Screenshot | Status | Findings |
-| :--- | :--- | :--- | :--- |
+| Slide | Screenshot | Status | Body Font | Findings |
+| :--- | :--- | :--- | :--- | :--- |
 `;
 
     for (const item of results) {
@@ -123,7 +136,10 @@ function generateReport(htmlPath, results) {
         if (item.whitespaceIssues && item.whitespaceIssues.length) warnings.push(`Excessive whitespace (${item.whitespaceIssues.length})`);
         const status = findings.length ? 'FAIL' : (warnings.length ? 'WARN' : 'PASS');
         const notes = [...findings, ...warnings.map((w) => `${w}, warning only`)];
-        content += `| **${item.id}** | \`${item.screenshot}\` | ${status} | ${notes.join(', ') || '—'} |\n`;
+        const bodyFontLabel = item.bodyFontRange
+            ? (item.bodyFontRange.min === item.bodyFontRange.max ? `${item.bodyFontRange.min}px` : `${item.bodyFontRange.min}–${item.bodyFontRange.max}px`)
+            : '—';
+        content += `| **${item.id}** | \`${item.screenshot}\` | ${status} | ${bodyFontLabel} | ${notes.join(', ') || '—'} |\n`;
     }
 
     content += `\n## Details\n`;
@@ -193,7 +209,8 @@ async function inspectLayout(htmlPath) {
                 overflows: measured.overflows,
                 tinyTexts: measured.tinyTexts,
                 brokenImages: measured.brokenImages,
-                whitespaceIssues: measured.whitespaceIssues
+                whitespaceIssues: measured.whitespaceIssues,
+                bodyFontRange: measured.bodyFontRange
             });
 
             const fail = measured.frame.offSize || measured.truncations.length || measured.overflows.length || measured.brokenImages.length || (measured.tinyTexts && measured.tinyTexts.length);

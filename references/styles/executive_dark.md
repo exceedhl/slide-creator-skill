@@ -22,7 +22,7 @@
 .slide { font-family: var(--font-family); }
 h1 { font-size: 46px; font-weight: 600; letter-spacing: -0.02em; margin: 0; color: var(--primary); line-height: 1.2; }
 h2 { font-size: 22px; font-weight: 500; margin: 0; color: var(--primary); }
-p, li { font-size: 15px; line-height: 1.6; color: var(--text-light); }
+p, li { font-size: 15.5px; line-height: 1.65; color: var(--text-light); } /* 密度自适应：高密 14px / 常规 15.5px / 疏朗高管页 17–19px */
 .card {
   background: var(--bg-surface); border-radius: 8px;
   border: 1px solid rgba(255,255,255,0.1); box-shadow: none; padding: 28px;

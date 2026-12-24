@@ -26,7 +26,7 @@
 }
 h1 { font-family: var(--font-family); font-size: 68px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.05; margin: 0; }
 h2 { font-family: var(--font-family); font-style: italic; font-size: 40px; font-weight: 500; margin: 0; }
-p, li { font-family: Inter, sans-serif; font-size: 15px; line-height: 1.8; color: var(--text-main); }
+p, li { font-family: Inter, sans-serif; font-size: 16px; line-height: 1.8; color: var(--text-main); } /* 密度自适应：常规 16px / 疏朗杂志叙事页 17–19px */
 .card { border: none; border-radius: 0; box-shadow: none; background: transparent; }
 img { filter: sepia(0.15); }
 ```

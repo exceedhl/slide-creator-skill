@@ -34,8 +34,8 @@
 .slide-header { flex: 0 0 auto; padding-bottom: 12px; position: relative; }
 .slide-header .horizon-tick { width: 32px; height: 2px; background: var(--accent); margin-bottom: 10px; }
 h1 { margin: 0 0 6px 0; font-size: 26px; font-weight: 700; color: var(--primary); letter-spacing: -0.02em; line-height: 1.25; }
-p.lead { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--text-light); }
-p, li { font-size: 13.5px; line-height: 1.6; color: var(--text-main); margin: 0 0 8px 0; }
+p.lead { margin: 0; font-size: 14px; line-height: 1.5; color: var(--text-light); }
+p, li { font-size: 14.5px; line-height: 1.6; color: var(--text-main); margin: 0 0 8px 0; } /* 密度自适应：高密 13.5px / 常规 14.5–15.5px / 疏朗 16–18px */
 strong { color: var(--primary); font-weight: 600; }
 .kpi-num { font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; }
 /* NIO 标志性极简页脚：不加 border-top */
@@ -49,7 +49,7 @@ strong { color: var(--primary); font-weight: 600; }
 | **Hero 遥测/工程指标** | `32px – 40px` 半粗 (`600`–`700`)，`tabular-nums` | 核心性能指标、阈值；单位缩小至 `13px–14px` 常规浅灰 |
 | **Mode A 主标题 (Action Title)** | `25px – 26px` 粗体 (`700`)，`-0.02em` | 位于左上角，直接表达工程主张或评审结论 |
 | **板块/图表标题** | `15px – 17px` 半粗 (`600`–`700`) | 分区标题、图题（配右侧 `12px` 单位） |
-| **正文说明** | `13.5px` 常规体 (`400`)，行高 `1.6` | 工程机理解析、执行准则说明 |
+| **正文说明** | `14.5px` 基准（高密 `13.5px` / 常规 `14.5px–15.5px` / 疏朗 `16px–18px`），行高 `1.6` | 工程机理解析、执行准则说明（按页内内容密度自主调节） |
 | **编号 / 状态标签 / 脚注** | `12px` 常规或半粗，`tabular-nums` | `01 / 感知层`、门禁状态与页码（严格 ≥ 12px） |
 
 ## 3. 版式偏好与空间节奏

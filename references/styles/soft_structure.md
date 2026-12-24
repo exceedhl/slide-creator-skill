@@ -30,7 +30,7 @@
 .slide { font-family: var(--font-family); }
 h1 { font-size: 48px; font-weight: 700; letter-spacing: -0.02em; margin: 0; color: var(--primary); line-height: 1.2; }
 h2 { font-size: 20px; font-weight: 600; margin: 0; color: var(--primary); }
-p, li { font-size: 15px; line-height: 1.65; color: var(--text-light); }
+p, li { font-size: 15.5px; line-height: 1.65; color: var(--text-light); } /* 密度自适应：高密 14px / 常规 15.5px / 疏朗卡片 17–19px */
 .card {
   background: var(--bg-surface); border-radius: 12px; border: none;
   box-shadow: 0 8px 30px -10px rgba(0,0,0,0.06); padding: 26px;

@@ -1,7 +1,7 @@
 # Style: Research Report
 
 ## 1. 风格定位与视觉哲学
-- 密度服务于数据。正文可到 14px，仍须可读。
+- 密度服务于数据。高密表格/注释页正文可收紧至 `13.5px–14px`，常规论述页 `14.5px–15px`，疏朗导读页可放大至 `16px–17px`，保持可读。
 - 细线框把版面切成独立数据块。
 - 图表是主角，句子贴在图旁边。
 - 红绿只表示涨跌，不拿来装饰。
@@ -28,7 +28,8 @@
 .slide { font-family: var(--font-family); }
 h1 { font-size: 32px; font-weight: 700; margin: 0; color: var(--primary); letter-spacing: -0.01em; line-height: 1.25; }
 h2 { font-size: 17px; font-weight: 700; margin: 0; color: var(--text-main); }
-p, li, td { font-size: 13.5px; line-height: 1.5; color: var(--text-light); }
+p, li { font-size: 14px; line-height: 1.55; color: var(--text-light); } /* 密度自适应：高密 13.5px / 常规 14–15px / 疏朗 16–17px */
+td { font-size: 13px; line-height: 1.45; color: var(--text-light); }
 .card { border: 1px solid var(--grid-line); background: var(--bg-base); border-radius: 0; padding: 16px 18px; }
 ```
 

@@ -28,7 +28,7 @@
 }
 h1, h2 { font-family: "Big Shoulders Display", sans-serif; font-weight: 900; color: var(--ink); letter-spacing: -0.03em; line-height: 0.86; margin: 0; }
 h1 { font-size: 92px; }
-p, li { font-size: 15px; line-height: 1.5; color: var(--ink); }
+p, li { font-size: 15.5px; line-height: 1.55; color: var(--ink); } /* 密度自适应：高密 14px / 常规 15.5px / 疏朗目录页 17–18px */
 .card { background: var(--paper); border: 1.5px solid var(--ink); border-radius: 0; box-shadow: none; padding: 16px; }
 ```
 
