@@ -239,6 +239,3 @@ The AI follows `SKILL.md`: one self-contained page at a time, then assembly, a v
 If a page still feels tight after delivery:
 > "Check and optimize the slides"
 
-## 🤖 Supported Models Compatibility 
-
-This skill currently performs fairly well on **Gemini 3.5 Flash**, **Gemini 3.1 Pro**, **Claude 4.6**, and **GLM 5.1**. You can expect overall satisfactory results within 2-3 dialogue turns. **Gemini 3.5 Flash** and **Claude 4.6** perform relatively excellently.
