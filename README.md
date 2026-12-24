@@ -10,7 +10,7 @@ Slide Creator is a skill used to convert Markdown text directly into neatly form
 - **AI Image Generation Integration**: Need a cover photo or a conceptual diagram? The skill automatically detects available image generation tools (built-in or your own custom scripts) and asks you which to use. Generated image prompts are persisted in `image_prompts.json`, so future edits can perfectly preserve the original art style.
 - **Powerful Built-in Components**: Break away from monotonous plain text. It comes with over a dozen core formatting components frequently used in business reports, such as Matrix, Funnel, Process Flow, and Staircase. AI will automatically apply them based on the context of your outline.
 - **Automated Layout Check**: After assembly, a layout inspector screenshots each 1280×720 slide and flags clipped text, elements outside the canvas, visible text below 12px, and images that failed to load. Sparse pages get a warning rather than a failure. The AI fixes hard errors before handing the deck over.
-- **Visual Styles**: Choose from 7 orthogonal themes: Business, Modern Tech (Apple × Linear × Dieter Rams × Nordic), Editorial (Swiss Grid × Magazine), NIO, Vals, Sakura Chroma, and Sketch.
+- **Visual Styles**: Choose from 6 orthogonal themes: Business, Modern Tech (Apple × Linear × Dieter Rams × Nordic), Editorial (Swiss Grid × Magazine), Vals, Sakura Chroma, and Sketch. NIO / 蔚来 requests use Business with the 蔚来绿 palette.
 - **Full-Bleed Cover Layouts**: Cover, closing, and explicitly immersive pages drop the slide padding so images sit edge to edge.
 - **Interactive WYSIWYG Editor**: Features a local visual editor (via Tweakpane & Node.js HTTP server) that allows real-time modifications of text, fonts, colors, and layouts directly in the browser, with changes synced back to your local files. Now with built-in print/PDF support via `@media print`.
 
@@ -18,9 +18,9 @@ Slide Creator is a skill used to convert Markdown text directly into neatly form
 
 ## 🎨 Supported Visual Styles & Gallery
 
-Explore all 7 orthogonal styles below or see the [full style index](SKILL.md#4-视觉风格矩阵). Together, the preview galleries demonstrate **all 8 page layouts (`L1–L8`)** and **all 10 core diagram components**:
-- **Layouts (`L1–L8`)**: `L1` Full-Bleed Cover (`Modern Tech`, `Business`, `Editorial`, `NIO`) · `L2` Split-Bleed (`Modern Tech`, `Business`, `Sakura`, `NIO`) · `L3` KPI + Table (`Business`, `NIO`) · `L4` 62/38 Chart (`Modern Tech`) · `L5` Three Pillars (`Business` / `Editorial`) · `L6` Roadmap & Governance (`Business`) · `L7` Asymmetric Bento (`Modern Tech`, `Sakura`, `Sketch`) · `L8` 60/40 Magazine (`Editorial`)
-- **All 10 Components**: `CHART` (Line, Frequency, Heatmap/Treemap) · `FLYWHEEL` (`Modern Tech #4`) · `VALUE_CHAIN` (`Business #3`) · `STAIRCASE` (`Editorial #3`) · `TIMELINE` (`Editorial #4`) · `PYRAMID` (`Sakura #3`) · `FUNNEL` (`Sketch #2`) · `PROCESS_FLOW` (`Sketch #3`) · `MATRIX` (`Business #4`, `Sketch #4`) · `SYSTEM_DIAGRAM` (`Vals #1`)
+Explore all 6 orthogonal styles below or see the [full style index](SKILL.md#4-视觉风格矩阵). Together, the preview galleries demonstrate **all 8 page layouts (`L1–L8`)** and **all 9 core diagram components**:
+- **Layouts (`L1–L8`)**: `L1` Full-Bleed Cover (`Modern Tech`, `Business`, `Editorial`) · `L2` Split-Bleed (`Modern Tech`, `Business`, `Sakura`) · `L3` KPI + Table (`Business`) · `L4` 62/38 Chart (`Modern Tech`) · `L5` Three Pillars (`Business` / `Editorial`) · `L6` Roadmap & Governance (`Business`) · `L7` Asymmetric Bento (`Modern Tech`, `Sakura`, `Sketch`) · `L8` 60/40 Magazine (`Editorial`)
+- **All 9 Orthogonal Components**: `CHART` (Small Multiples, Waterfall, Mekko, Heatmap) · `FLYWHEEL` (`Modern Tech #4`) · `PROCESS_FLOW` (Interlocking Chevrons / Value Chain `Business #4`, Flow `Sketch #3`) · `STAIRCASE` (`Editorial #3`) · `TIMELINE` (`Editorial #4`) · `PYRAMID` (`Sakura #3`) · `FUNNEL` (`Sketch #2`) · `MATRIX` (`Business` consumer matrix, `Sketch #4`) · `SYSTEM_DIAGRAM` (`Vals #1`)
 
 ### 1. Modern Tech (现代科技双模态风)
 > Native Light & Dark dual-mode system uniting Apple Keynote tension, Linear 1px specular precision, Dieter Rams warm-industrial restraint, and Nordic warm minimalism. Supports 5 canvas tones × 6 accent presets and bilingual EN/ZH typography.
@@ -39,18 +39,22 @@ Explore all 7 orthogonal styles below or see the [full style index](SKILL.md#4-�
 </table>
 
 ### 2. Business (商务经典与行研白皮书风)
-> McKinsey editorial authority with Songti/Georgia action titles, ink-printed domain palettes, single-focal-point KPIs, hairline financial tables, split-bleed contrast layouts, and high-density research commentary. Card bans and eyebrow bans apply only to this style.
+> McKinsey MGI editorial authority with sans-serif bold action titles, ink-printed domain palettes, single-focal-point KPIs, hairline financial tables, split-bleed contrast layouts, and interlocking chevron value chains. NIO / 蔚来 requests use the 蔚来绿 palette. Card bans and eyebrow bans apply only to this style.
 >
-> [Offline HTML deck (Tech Cobalt)](gallery/styles/business/index.html) · [Finance Burgundy](gallery/styles/business/finance.html) · [Consumer Terracotta](gallery/styles/business/consumer.html) · [Style guide](references/styles/business.md)
+> [Offline HTML deck (Tech Cobalt)](gallery/styles/business/index.html) · [Finance Burgundy](gallery/styles/business/finance.html) · [Consumer Terracotta](gallery/styles/business/consumer.html) · [蔚来绿](gallery/styles/business/nio_green.html) · [Style guide](references/styles/business.md)
 
 <table>
   <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/business/slide_1.png"><img src="gallery/styles/business/slide_1.png" alt="Business dark navy cover with vertical KPI strip" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/business/slide_2.png"><img src="gallery/styles/business/slide_2.png" alt="Business KPI strip and financial hairline table" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/business/slide_1.png"><img src="gallery/styles/business/slide_1.png" alt="Business cobalt cover with conclusion title and KPI strip" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/business/slide_2.png"><img src="gallery/styles/business/slide_2.png" alt="Business small multiples with dashed forecast bars and increment bracket" width="100%" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/business/slide_4.png"><img src="gallery/styles/business/slide_4.png" alt="Business 5-stage Value Chain with L6 Harvey Balls governance milestones" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/business/consumer_matrix.png"><img src="gallery/styles/business/consumer_matrix.png" alt="Business Consumer Terracotta tinted split-bleed regional expansion Matrix" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/business/slide_3.png"><img src="gallery/styles/business/slide_3.png" alt="Business split-bleed delivery-margin waterfall" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/business/slide_4.png"><img src="gallery/styles/business/slide_4.png" alt="Business interlocking chevron value chain with Harvey Balls" width="100%" /></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a target="_blank" href="gallery/styles/business/consumer_2.png"><img src="gallery/styles/business/consumer_2.png" alt="Business consumer terracotta category margin bars with split-bleed conclusion" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/business/consumer_matrix.png"><img src="gallery/styles/business/consumer_matrix.png" alt="Business consumer terracotta regional expansion bubble matrix" width="100%" /></a></td>
   </tr>
 </table>
 
@@ -70,23 +74,7 @@ Explore all 7 orthogonal styles below or see the [full style index](SKILL.md#4-�
   </tr>
 </table>
 
-### 4. NIO (蔚来工程风)
-> Scandinavian minimalism meets automotive HUD precision: crisp glacier-white Mode A engineering pages with NIO cyan, 0-radius geometry, borderless footers, Mode B midnight horizon slides, and Mode A × Mode B split-bleed panels.
->
-> [Offline HTML deck (Banyan ADAS)](gallery/styles/nio/index.html) · [Power Swap & VPP](gallery/styles/nio/swap.html) · [Style guide](references/styles/nio.md)
-
-<table>
-  <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/nio/slide_1.png"><img src="gallery/styles/nio/slide_1.png" alt="NIO Mode B horizon cover with HUD telemetry" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/nio/slide_2.png"><img src="gallery/styles/nio/slide_2.png" alt="NIO Mode A telemetry strip and gate status table" width="100%" /></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/nio/slide_3.png"><img src="gallery/styles/nio/slide_3.png" alt="NIO split-bleed latency waterfall" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/nio/slide_4.png"><img src="gallery/styles/nio/slide_4.png" alt="NIO Mode B horizon transition slide" width="100%" /></a></td>
-  </tr>
-</table>
-
-### 5. Vals (点阵工程图)
+### 4. Vals (点阵工程图)
 > Serif headlines start at the left margin without a leading icon by default. Optional pixel icons highlight individual details in the halftone diagrams. The six-slide Chinese example redraws figures from [Vals AI’s hand-built language model experiment](https://www.vals.ai/research/hand-built-language-model) as inline SVG.
 >
 > [Gallery index](gallery/styles/vals/index.html) · [Hand-built language model](gallery/styles/vals/slides.html) · [Style guide](references/styles/vals.md) · Try: “Turn these experiment notes into Chinese slides in the Vals style.”
@@ -110,7 +98,7 @@ node scripts/build_presentation.js --in scratch/rain-garden --out scratch/rain-g
   </tr>
 </table>
 
-### 6. Sakura Chroma (复古日系目录风)
+### 5. Sakura Chroma (复古日系目录风)
 > 1980s Japanese audio hardware catalog aesthetic: warm cream halftone paper, deep coffee-ink typography, hard-cut 6-color rainbow stripe, JIS quality stamp, solid offset shadows, and inverted-ink spec sheets.
 >
 > [Offline HTML deck](gallery/styles/sakura_chroma/index.html) · [Style guide](references/styles/sakura_chroma.md)
@@ -126,7 +114,7 @@ node scripts/build_presentation.js --in scratch/rain-garden --out scratch/rain-g
   </tr>
 </table>
 
-### 7. Sketch (手绘白板与工作坊风)
+### 6. Sketch (手绘白板与工作坊风)
 > Dot-grid notebook canvas with hand-drawn irregular sticky notes, solid offset shadows, washi tape, highlighter accents, and sketchy inline SVG flows and matrices. Ideal for design sprints and creative workshops.
 >
 > [Offline HTML deck](gallery/styles/sketch/index.html) · [Style guide](references/styles/sketch.md)

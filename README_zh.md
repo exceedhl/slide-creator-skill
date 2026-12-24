@@ -10,7 +10,7 @@ Slide Creator skill 用于将Markdown文本直接转化为格式工整、排版�
 - **AI 图片生成集成**：需要封面配图或者概念示意图？技能会自动探测可用的 AI 生图工具（内置工具或你自己的自定义脚本），并主动询问你使用哪种方式。生成的图片 Prompt 会持久化保存在 `image_prompts.json` 中，后续编辑时可以完美继承原始画风。
 - **强大的组件库 (Components)**：打破单调的纯文本，内置矩阵 (Matrix)、漏斗 (Funnel)、流程树 (Process Flow)、阶梯式 (Staircase) 等商业报告中高频使用的十几款核心排版组件。AI 会根据你的大纲语境自动调配。
 - **自动版式检查**：组装后，巡检器按 1280×720 截图，并标出文字裁切、画布外溢、可见文字低于 12px 和加载失败的图片。留白过大只警告，不判失败。AI 会在交付前自行修好硬错误。
-- **多种视觉风格**：精选 7 套正交视觉体系——商务经典与行研（Business）、现代科技双模态（Modern Tech）、现代杂志出版（Editorial）、蔚来工程（NIO）、点阵工程图（Vals）、复古日系目录（Sakura Chroma）与手绘白板（Sketch）。
+- **多种视觉风格**：精选 6 套正交视觉体系——商务经典与行研（Business）、现代科技双模态（Modern Tech）、现代杂志出版（Editorial）、点阵工程图（Vals）、复古日系目录（Sakura Chroma）与手绘白板（Sketch）。点名 NIO、蔚来或蔚来绿时，使用 Business 风格与蔚来绿色板。
 - **全出血封面**：封面、封底，以及明确要求沉浸的页面会去掉内边距，让图片贴边。
 - **WYSIWYG 交互式可视化编辑器**：内置本地可视化编辑器（基于 Tweakpane 与 Node.js 服务器），支持在浏览器中实时微调文案、字号、颜色和布局，修改结果会自动写回本地 HTML 文件。现已内置 `@media print` 打印/PDF 导出支持。
 
@@ -18,9 +18,9 @@ Slide Creator skill 用于将Markdown文本直接转化为格式工整、排版�
 
 ## 🎨 支持的视觉风格与展示案例
 
-以下是技能内置的 7 套正交风格与最新 2x Retina 实测画廊，全部规范见[风格矩阵](SKILL.md#4-视觉风格矩阵)。整套画廊完整展示了 **8 大整页版式（`L1–L8`）** 与 **10/10 全部核心逻辑组件**：
-- **整页版式（`L1–L8`）**：`L1` 全出血封面（Modern Tech / Business / Editorial / NIO）· `L2` 左右分栏半出血（Modern Tech / Business / Sakura / NIO）· `L3` KPI+表格（Business / NIO）· `L4` 62/38 图表（Modern Tech）· `L5` 三支柱（Business / Editorial）· `L6` 路线图与护栏（Business）· `L7` 不对称 Bento（Modern Tech / Sakura / Sketch）· `L8` 杂志 60/40（Editorial）
-- **10 类逻辑组件全覆盖**：`CHART`（折线/频响/热力图）· `FLYWHEEL` 闭环飞轮（Modern Tech 图 4）· `VALUE_CHAIN` 价值链（Business 图 3）· `STAIRCASE` 进阶阶梯（Editorial 图 3）· `TIMELINE` 时间轴（Editorial 图 4）· `PYRAMID` 分层金字塔（Sakura 图 3）· `FUNNEL` 转化漏斗（Sketch 图 2）· `PROCESS_FLOW` 流程看板（Sketch 图 3）· `MATRIX` 战略矩阵（Business 图 4 / Sketch 图 4）· `SYSTEM_DIAGRAM` 系统架构（Vals 图 1）
+以下是技能内置的 6 套正交风格与最新 2x Retina 实测画廊，全部规范见[风格矩阵](SKILL.md#4-视觉风格矩阵)。整套画廊完整展示了 **8 大整页版式（`L1–L8`）** 与 **9 类核心逻辑组件**：
+- **整页版式（`L1–L8`）**：`L1` 全出血封面（Modern Tech / Business / Editorial）· `L2` 左右分栏半出血（Modern Tech / Business / Sakura）· `L3` KPI+表格（Business）· `L4` 62/38 图表（Modern Tech）· `L5` 三支柱（Business / Editorial）· `L6` 路线图与护栏（Business）· `L7` 不对称 Bento（Modern Tech / Sakura / Sketch）· `L8` 杂志 60/40（Editorial）
+- **9 类正交视觉组件全覆盖**：`CHART`（小多图/瀑布/Marimekko/热力图）· `FLYWHEEL` 闭环飞轮（Modern Tech 图 4）· `PROCESS_FLOW` 流程与互锁燕尾链/价值链（Business 图 4 / Sketch 图 3）· `STAIRCASE` 进阶阶梯（Editorial 图 3）· `TIMELINE` 时间轴（Editorial 图 4）· `PYRAMID` 分层金字塔（Sakura 图 3）· `FUNNEL` 转化漏斗（Sketch 图 2）· `MATRIX` 战略矩阵（Business 消费赤陶矩阵图 / Sketch 图 4）· `SYSTEM_DIAGRAM` 系统架构（Vals 图 1）
 
 ### 1. Modern Tech (现代科技双模态风)
 > 原生支持 Light / Dark 双模态，融合 Apple Keynote 空间张力、Linear 1px 镜面发丝精度、Dieter Rams 暖工业克制与北欧暖白留白；提供 5 套画布色温 × 6 组全变量焦点色与中英双语西文字体栈。
@@ -39,18 +39,22 @@ Slide Creator skill 用于将Markdown文本直接转化为格式工整、排版�
 </table>
 
 ### 2. Business (商务经典与行研白皮书风)
-> 麦肯锡出版级战略与研报权威：宋体/Georgia 衬线结论标题、油墨感行业色板、单焦点色克制、金融级发丝表格、左右分栏半出血对比与高密行研贴身论述。反卡片、反眉标只约束本风格。
+> 麦肯锡 MGI 出版级战略与研报权威：无衬线精炼粗体结论标题、油墨感行业色板、单焦点色克制、金融级发丝表格、左右分栏半出血对比与互锁燕尾价值链。点名 NIO、蔚来或蔚来绿时使用蔚来绿色板。反卡片、反眉标只约束本风格。
 >
-> [离线 HTML 示例（科技钴蓝）](gallery/styles/business/index.html) · [金融酒红](gallery/styles/business/finance.html) · [消费赤陶](gallery/styles/business/consumer.html) · [风格规范](references/styles/business.md)
+> [离线 HTML 示例（科技钴蓝）](gallery/styles/business/index.html) · [金融酒红](gallery/styles/business/finance.html) · [消费赤陶](gallery/styles/business/consumer.html) · [蔚来绿](gallery/styles/business/nio_green.html) · [风格规范](references/styles/business.md)
 
 <table>
   <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/business/slide_1.png"><img src="gallery/styles/business/slide_1.png" alt="深海军蓝封面与竖线 KPI 带" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/business/slide_2.png"><img src="gallery/styles/business/slide_2.png" alt="KPI 指标带与金融级发丝表格" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/business/slide_1.png"><img src="gallery/styles/business/slide_1.png" alt="科技钴蓝封面与结论标题、KPI 带" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/business/slide_2.png"><img src="gallery/styles/business/slide_2.png" alt="小多图：虚线预测柱与增量括号" width="100%" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/business/slide_4.png"><img src="gallery/styles/business/slide_4.png" alt="Business 五环节箭头价值链与 L6 Harvey Balls 落地护栏" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/business/consumer_matrix.png"><img src="gallery/styles/business/consumer_matrix.png" alt="Business 消费赤陶右浅灰半出血区域扩张气泡矩阵" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/business/slide_3.png"><img src="gallery/styles/business/slide_3.png" alt="左右分栏半出血交付毛利瀑布图" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/business/slide_4.png"><img src="gallery/styles/business/slide_4.png" alt="互锁燕尾价值链与 Harvey Balls" width="100%" /></a></td>
+  </tr>
+  <tr>
+    <td width="50%"><a target="_blank" href="gallery/styles/business/consumer_2.png"><img src="gallery/styles/business/consumer_2.png" alt="消费赤陶品类毛利横条与半出血结论栏" width="100%" /></a></td>
+    <td width="50%"><a target="_blank" href="gallery/styles/business/consumer_matrix.png"><img src="gallery/styles/business/consumer_matrix.png" alt="消费赤陶区域扩张气泡矩阵" width="100%" /></a></td>
   </tr>
 </table>
 
@@ -70,23 +74,7 @@ Slide Creator skill 用于将Markdown文本直接转化为格式工整、排版�
   </tr>
 </table>
 
-### 4. NIO (蔚来工程风)
-> 北欧极简留白 × 精密车载 HUD 秩序：冰川白底 Mode A 工程页配晴空青蓝、纯粹直角、无页脚分割线，结合 Mode B 深空黑天际线页与 Mode A × Mode B 左右分栏半出血对比。
->
-> [离线 HTML 示例（Banyan 智驾）](gallery/styles/nio/index.html) · [四代换电站与调峰](gallery/styles/nio/swap.html) · [风格规范](references/styles/nio.md)
-
-<table>
-  <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/nio/slide_1.png"><img src="gallery/styles/nio/slide_1.png" alt="NIO Mode B 天际线封面与遥测指标" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/nio/slide_2.png"><img src="gallery/styles/nio/slide_2.png" alt="NIO Mode A 遥测带与状态点门禁表" width="100%" /></a></td>
-  </tr>
-  <tr>
-    <td width="50%"><a target="_blank" href="gallery/styles/nio/slide_3.png"><img src="gallery/styles/nio/slide_3.png" alt="NIO 左右分栏半出血时延瀑布图" width="100%" /></a></td>
-    <td width="50%"><a target="_blank" href="gallery/styles/nio/slide_4.png"><img src="gallery/styles/nio/slide_4.png" alt="NIO Mode B 天际线过渡页" width="100%" /></a></td>
-  </tr>
-</table>
-
-### 5. Vals (点阵工程图)
+### 4. Vals (点阵工程图)
 > 宋体标题与墨绿网点图解左对齐，标题前默认不放图标。可选的像素图标仅用于局部强调。示例取材于 [Vals AI 的手写语言模型实验](https://www.vals.ai/research/hand-built-language-model)，六页中文图解均用内联 SVG 重绘。
 >
 > [示例目录](gallery/styles/vals/index.html) · [手写一个语言模型](gallery/styles/vals/slides.html) · [风格规范](references/styles/vals.md) · 调用示例：「用 Vals 风格把这份实验记录做成中文幻灯片。」
@@ -110,7 +98,7 @@ node scripts/build_presentation.js --in scratch/rain-garden --out scratch/rain-g
   </tr>
 </table>
 
-### 6. Sakura Chroma (复古日系目录风)
+### 5. Sakura Chroma (复古日系目录风)
 > 致敬 1980 年代日本音频器材目录与印刷手册：奶油细网点纸底、深焙咖啡墨排版、硬切六色彩虹带、JIS 质检印章、实色硬投影主卡与深墨反白说明书规格表。
 >
 > [离线 HTML 示例](gallery/styles/sakura_chroma/index.html) · [风格规范](references/styles/sakura_chroma.md)
@@ -126,7 +114,7 @@ node scripts/build_presentation.js --in scratch/rain-garden --out scratch/rain-g
   </tr>
 </table>
 
-### 7. Sketch (手绘白板与工作坊风)
+### 6. Sketch (手绘白板与工作坊风)
 > 米白点阵手账纸面、不规则手绘便签卡、实色硬投影、和纸胶带、荧光划重点以及手绘内联 SVG 流程箭头与 2×2 优先级矩阵，专为设计冲刺与创意工作坊打造。
 >
 > [离线 HTML 示例](gallery/styles/sketch/index.html) · [风格规范](references/styles/sketch.md)

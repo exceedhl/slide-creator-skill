@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banyan 3.2 智驾时延与冻结门禁评审</title>
+    
+    <style>
+        body {
+            background-color: #f0f0f0; /* Default background outside slides */
+            padding: 40px 0;           /* Top/bottom padding for the whole page */
+            display: flex;
+            flex-direction: column;
+            align-items: center;       /* Center slides horizontally */
+            gap: 40px;                 /* Gap between slides */
+            margin: 0;
+        }
+        .slide {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* Optional: add a shadow to make slides pop */
+            margin: 0 !important;      /* Override individual slide margins */
+        }
+        @media print {
+            body { background: #fff !important; padding: 0 !important; gap: 0 !important; }
+            .slide { box-shadow: none !important; margin: 0 !important; page-break-after: always; }
+        }
+/* Global Boilerplate Injected */
+
+    :root {
+      --border-default: #E2E8F0;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      margin: 0;
+      box-sizing: border-box;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      /* background stays on the page so each slide can set its own */
+    }
+
+/* Slide Specific CSS */
+
+/* from: page_01_cover.html (scoped) */
+#slide-auto-1361308368{--primary: #0D2439;--accent: #00A3A6;--accent-light: #22D3EE;--accent-tint: #F2F8F9;--bg-base: #FFFFFF;--bg-surface: #F6F8FA;--table-header: #EEF3F4;--text-main: #1E293B;--text-light: #64748B;--grid-line: #E2E8F0;--data-muted: #94A3B8;--data-neg: #DC2626;--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;--font-family: var(--font-sans)}
+#slide-auto-1361308368.slide,#slide-auto-1361308368.slide *,#slide-auto-1361308368.slide *::before,#slide-auto-1361308368.slide *::after{box-sizing:border-box}
+#slide-auto-1361308368.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;font-family:var(--font-sans);background:var(--primary);color:#FFFFFF;padding:56px 68px 40px 68px;gap:0}
+#slide-auto-1361308368.slide.cover::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(255,255,255,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.06) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,transparent 42%,#000 100%)}
+#slide-auto-1361308368 .slide-header,#slide-auto-1361308368 .slide-footer,#slide-auto-1361308368 .slide-main{position:relative;z-index:1}
+#slide-auto-1361308368 .slide-header,#slide-auto-1361308368 .slide-footer{flex:0 0 auto}
+#slide-auto-1361308368 .slide-main{flex:1;min-height:0}
+#slide-auto-1361308368 .cover-accent-rule{width:48px;height:2.5px;background:var(--accent-light);margin-bottom:24px}
+#slide-auto-1361308368 .cover-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding-top:22px;border-top:1px solid rgba(255,255,255,0.16)}
+#slide-auto-1361308368 .cover-kpis>div:not(:first-child){border-left:1px solid rgba(255,255,255,0.14);padding-left:24px}
+#slide-auto-1361308368 .kpi-num{font-family:var(--font-sans);font-variant-numeric:tabular-nums;letter-spacing:-0.03em;font-weight:700;line-height:1.08}
+#slide-auto-1361308368 .slide-footer{display:flex;justify-content:space-between;align-items:center;padding-top:16px;font-size:12px;color:rgba(255,255,255,0.56)}
+
+/* from: page_02_small_multiples.html (scoped) */
+#slide-auto-1783589115{--primary: #0D2439;--accent: #00A3A6;--accent-light: #22D3EE;--accent-tint: #F2F8F9;--bg-base: #FFFFFF;--bg-surface: #F6F8FA;--table-header: #EEF3F4;--text-main: #1E293B;--text-light: #64748B;--grid-line: #E2E8F0;--data-muted: #94A3B8;--data-neg: #DC2626;--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;--font-family: var(--font-sans)}
+#slide-auto-1783589115.slide,#slide-auto-1783589115.slide *,#slide-auto-1783589115.slide *::before,#slide-auto-1783589115.slide *::after{box-sizing:border-box}
+#slide-auto-1783589115.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;font-family:var(--font-sans);background:var(--bg-base);color:var(--text-main);padding:46px 64px 36px 64px;gap:16px}
+#slide-auto-1783589115 .slide-header{flex:0 0 auto;padding-bottom:14px;border-bottom:1px solid var(--grid-line)}
+#slide-auto-1783589115 h1{font-family:var(--font-sans);font-size:25.5px;font-weight:700;letter-spacing:-0.02em;margin:0 0 6px 0;color:var(--primary);line-height:1.24}
+#slide-auto-1783589115 p.lead{font-size:14px;line-height:1.5;color:var(--text-light);margin:0}
+#slide-auto-1783589115 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px}
+#slide-auto-1783589115 .small-multiples{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+#slide-auto-1783589115 .small-multiples>.panel{padding:0 22px;min-width:0;display:flex;flex-direction:column}
+#slide-auto-1783589115 .small-multiples>.panel:first-child{padding-left:0}
+#slide-auto-1783589115 .small-multiples>.panel:last-child{padding-right:0}
+#slide-auto-1783589115 .small-multiples>.panel:not(:first-child){border-left:1px solid var(--grid-line)}
+#slide-auto-1783589115 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+#slide-auto-1783589115 .exhibit-title{font-size:14.5px;font-weight:700;color:var(--primary)}
+#slide-auto-1783589115 .exhibit-title .qual{font-weight:400;color:var(--text-light)}
+#slide-auto-1783589115 .legend-inline{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:8px;font-size:12px;color:var(--text-main)}
+#slide-auto-1783589115 .legend-inline .item{display:inline-flex;align-items:center;gap:6px}
+#slide-auto-1783589115 .legend-inline .swatch{width:9px;height:9px;flex:0 0 auto;display:inline-block}
+#slide-auto-1783589115 .chart-svg{display:block;width:100%;height:auto;flex:1;min-height:0}
+#slide-auto-1783589115 .takeaway-bar{background:var(--bg-surface);border-top:1px solid var(--grid-line);border-bottom:1px solid var(--grid-line);padding:11px 18px;display:flex;align-items:baseline;gap:14px;font-size:13px;line-height:1.5;color:var(--text-main)}
+#slide-auto-1783589115 .takeaway-bar .tag{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:0.04em;padding-right:12px;border-right:1px solid var(--grid-line)}
+#slide-auto-1783589115 .slide-footer{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--grid-line);font-size:12px;color:var(--text-light)}
+
+/* from: page_03_waterfall.html (scoped) */
+#slide-auto-774671123{--primary: #0D2439;--accent: #00A3A6;--accent-light: #22D3EE;--accent-tint: #F2F8F9;--bg-base: #FFFFFF;--bg-surface: #F6F8FA;--table-header: #EEF3F4;--text-main: #1E293B;--text-light: #64748B;--grid-line: #E2E8F0;--data-muted: #94A3B8;--data-neg: #DC2626;--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;--font-family: var(--font-sans)}
+#slide-auto-774671123.slide,#slide-auto-774671123.slide *,#slide-auto-774671123.slide *::before,#slide-auto-774671123.slide *::after{box-sizing:border-box}
+#slide-auto-774671123.slide{width:1280px;height:720px;overflow:hidden;position:relative;background:var(--bg-base);color:var(--text-main);font-family:var(--font-sans);padding:0;gap:0;display:grid;grid-template-columns:1.85fr 1fr}
+#slide-auto-774671123.slide.split-bleed.bleed-right{grid-template-columns:1.85fr 1fr}
+#slide-auto-774671123 .bleed-pane-light{background:var(--bg-base);padding:46px 48px 36px 64px;display:flex;flex-direction:column;gap:14px;min-width:0;min-height:0}
+#slide-auto-774671123 .bleed-pane-dark{background:var(--primary);color:#FFFFFF;padding:46px 52px 36px 44px;display:flex;flex-direction:column;gap:16px;min-width:0;min-height:0}
+#slide-auto-774671123 h1{font-family:var(--font-sans);font-size:25.5px;font-weight:700;letter-spacing:-0.02em;margin:0;color:var(--primary);line-height:1.24}
+#slide-auto-774671123 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--grid-line)}
+#slide-auto-774671123 .exhibit-title{font-family:var(--font-sans);font-size:14px;font-weight:700;color:var(--primary)}
+#slide-auto-774671123 .exhibit-unit{font-size:12px;color:var(--text-light)}
+#slide-auto-774671123 .kpi-num{font-family:var(--font-sans);font-variant-numeric:tabular-nums;letter-spacing:-0.03em;font-weight:700;line-height:1.08}
+#slide-auto-774671123 .pane-footer{margin-top:auto;padding-top:10px;border-top:1px solid var(--grid-line);font-size:12px;color:var(--text-light)}
+#slide-auto-774671123 .bleed-pane-dark .pane-footer{border-top-color:rgba(255,255,255,0.14);color:rgba(255,255,255,0.56);display:flex;justify-content:space-between}
+
+/* from: page_04_roadmap.html (scoped) */
+#slide-auto--1630668600{--primary: #0D2439;--accent: #00A3A6;--accent-light: #22D3EE;--accent-tint: #F2F8F9;--bg-base: #FFFFFF;--bg-surface: #F6F8FA;--table-header: #EEF3F4;--text-main: #1E293B;--text-light: #64748B;--grid-line: #E2E8F0;--data-muted: #94A3B8;--data-neg: #DC2626;--font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", Arial, sans-serif;--font-family: var(--font-sans)}
+#slide-auto--1630668600.slide,#slide-auto--1630668600.slide *,#slide-auto--1630668600.slide *::before,#slide-auto--1630668600.slide *::after{box-sizing:border-box}
+#slide-auto--1630668600.slide{width:1280px;height:720px;overflow:hidden;position:relative;display:flex;flex-direction:column;font-family:var(--font-sans);background:var(--bg-base);color:var(--text-main);padding:46px 64px 36px 64px;gap:16px}
+#slide-auto--1630668600 .slide-header,#slide-auto--1630668600 .slide-footer{flex:0 0 auto}
+#slide-auto--1630668600 .slide-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:18px}
+#slide-auto--1630668600 .slide-header{padding-bottom:14px;border-bottom:1px solid var(--grid-line)}
+#slide-auto--1630668600 h1{font-family:var(--font-sans);font-size:25.5px;font-weight:700;letter-spacing:-0.02em;margin:0 0 6px 0;color:var(--primary);line-height:1.24}
+#slide-auto--1630668600 h2{font-family:var(--font-sans);font-size:16px;font-weight:700;letter-spacing:-0.01em;margin:0 0 8px 0;color:var(--primary);line-height:1.32}
+#slide-auto--1630668600 p.lead{font-size:14px;line-height:1.5;color:var(--text-light);margin:0}
+#slide-auto--1630668600 .exhibit-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+#slide-auto--1630668600 .exhibit-title{font-family:var(--font-sans);font-size:14px;font-weight:700;color:var(--primary)}
+#slide-auto--1630668600 .exhibit-unit{font-size:12px;color:var(--text-light)}
+#slide-auto--1630668600 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#slide-auto--1630668600 th{background:transparent;text-align:left;padding:0 10px 8px;font-size:12px;font-weight:600;color:var(--text-light);border-top:none;border-bottom:1px solid var(--primary)}
+#slide-auto--1630668600 td{border-bottom:1px solid var(--grid-line);padding:11px 10px;font-size:13px;line-height:1.45;color:var(--text-main)}
+#slide-auto--1630668600 td:first-child{color:var(--primary);font-weight:600}
+#slide-auto--1630668600 tbody tr:last-child td{border-bottom:1px solid var(--primary)}
+#slide-auto--1630668600 .guard-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;flex:1;min-height:0}
+#slide-auto--1630668600 .guard{display:flex;flex-direction:column;min-height:0;padding:0 22px}
+#slide-auto--1630668600 .guard:first-child{padding-left:0}
+#slide-auto--1630668600 .guard:last-child{padding-right:0}
+#slide-auto--1630668600 .guard:not(:first-child){border-left:1px solid var(--grid-line)}
+#slide-auto--1630668600 .guard::before{content:"";display:block;width:28px;height:2px;background:var(--primary);margin-bottom:12px}
+#slide-auto--1630668600 .guard.focal::before{background:var(--accent)}
+#slide-auto--1630668600 .guard .metric{font-size:28px;font-weight:700;letter-spacing:-0.03em;color:var(--primary);font-variant-numeric:tabular-nums;margin:4px 0 10px}
+#slide-auto--1630668600 .guard.focal .metric{color:var(--accent)}
+#slide-auto--1630668600 .guard .metric-sub{font-size:12px;color:var(--text-light);margin:-6px 0 10px}
+#slide-auto--1630668600 .guard-foot{margin-top:auto;padding-top:10px;border-top:1px solid var(--grid-line);font-size:13px;line-height:1.5;color:var(--text-light)}
+#slide-auto--1630668600 .slide-footer{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--grid-line);font-size:12px;color:var(--text-light)}
+
+    </style>
+</head>
+<body>
+
+<!-- from: page_01_cover.html -->
+<div id="slide-auto-1361308368" class="slide cover">
+  <header class="slide-header">
+    <div class="cover-accent-rule"></div>
+    <p style="margin:0 0 18px; font-size:13px; letter-spacing:0.08em; color:rgba(255,255,255,0.62);">智能驾驶工程评审 · 2026 Q4</p>
+  </header>
+  <main class="slide-main" style="display:flex; flex-direction:column; justify-content:center; padding-bottom:28px;">
+    <h1 style="margin:0; font-family:var(--font-sans); font-size:42px; font-weight:700; letter-spacing:-0.02em; line-height:1.22; color:#FFFFFF; max-width:1040px;">
+      稀疏时序融合叠加 INT8 混合量化，<br>Banyan 3.2 端到端时延压降至 94ms
+    </h1>
+    <p style="margin:18px 0 0; font-size:16px; line-height:1.55; color:rgba(255,255,255,0.68); max-width:860px;">
+      以同一模拟口径复核时延、算力占用、城区 MPI 与冻结门禁。<br>供发布委员会判断主干能否先锁进本周版本火车。
+    </p>
+  </main>
+  <section class="cover-kpis">
+    <div>
+      <div class="kpi-num" style="font-size:32px; color:#FFFFFF;">94<span style="font-size:14px; font-weight:500; margin-left:2px;">ms</span></div>
+      <div style="margin-top:6px; font-size:13px; color:var(--accent-light);">端到端 P99 时延 · 示意</div>
+    </div>
+    <div>
+      <div class="kpi-num" style="font-size:32px; color:#FFFFFF;">68<span style="font-size:14px; font-weight:500; margin-left:2px;">%</span></div>
+      <div style="margin-top:6px; font-size:13px; color:rgba(255,255,255,0.62);">单芯片算力占用 · 示意</div>
+    </div>
+    <div>
+      <div class="kpi-num" style="font-size:32px; color:#FFFFFF;">480<span style="font-size:14px; font-weight:500; margin-left:3px;">km</span></div>
+      <div style="margin-top:6px; font-size:13px; color:rgba(255,255,255,0.62);">城区 MPI 接管里程 · 示意</div>
+    </div>
+    <div>
+      <div class="kpi-num" style="font-size:32px; color:#FFFFFF;">11/12<span style="font-size:14px; font-weight:500; margin-left:2px;">项</span></div>
+      <div style="margin-top:6px; font-size:13px; color:rgba(255,255,255,0.62);">核心门禁通过 · 示意</div>
+    </div>
+  </section>
+  <footer class="slide-footer">
+    <span>模拟数据 · 智能驾驶平台工程评审 · 2026 Q4</span>
+    <span>01 / 04</span>
+  </footer>
+</div>
+
+<!-- from: page_02_small_multiples.html -->
+<div id="slide-auto-1783589115" class="slide">
+  <header class="slide-header">
+    <h1>城区 MPI 升至 480km，端到端模块时延同步压至门禁内</h1>
+    <p class="lead">左图为 3.1 与 3.2 模块时延对照，右图为 2.6 至 3.2 城区 MPI。全部数值为示意。</p>
+  </header>
+  <main class="slide-main">
+    <div class="small-multiples">
+      <section class="panel">
+        <div class="exhibit-head">
+          <span class="exhibit-title">链路模块时延<span class="qual">，ms · P99</span></span>
+        </div>
+        <div class="legend-inline">
+          <span class="item"><i class="swatch" style="background:var(--data-muted);"></i>Banyan 3.1</span>
+          <span class="item"><i class="swatch" style="background:var(--accent);"></i>Banyan 3.2</span>
+        </div>
+        <svg class="chart-svg" viewBox="0 0 540 348" aria-hidden="true">
+          <line x1="30" y1="286" x2="34" y2="286" stroke="var(--data-muted)" stroke-width="1"></line>
+          <line x1="30" y1="221.5" x2="34" y2="221.5" stroke="var(--data-muted)" stroke-width="1"></line>
+          <line x1="30" y1="157" x2="34" y2="157" stroke="var(--data-muted)" stroke-width="1"></line>
+          <line x1="30" y1="92.5" x2="34" y2="92.5" stroke="var(--data-muted)" stroke-width="1"></line>
+          <line x1="30" y1="28" x2="34" y2="28" stroke="var(--data-muted)" stroke-width="1"></line>
+          <text x="26" y="290" text-anchor="end" font-size="12" fill="var(--text-light)" font-family="PingFang SC, sans-serif">0</text>
+          <text x="26" y="225.5" text-anchor="end" font-size="12" fill="var(--text-light)" font-family="PingFang SC, sans-serif">20</text>
+          <text x="26" y="161" text-anchor="end" font-size="12" fill="var(--text-light)" font-family="PingFang SC, sans-serif">40</text>
+          <text x="26" y="96.5" text-anchor="end" font-size="12" fill="var(--text-light)" font-family="PingFang SC, sans-serif">60</text>
+          <text x="26" y="32" text-anchor="end" font-size="12" fill="var(--text-light)" font-family="PingFang SC, sans-serif">80</text>
+          <line x1="38" y1="286" x2="528" y2="286" stroke="var(--primary)" stroke-width="1"></line>
+          <rect x="62" y="208.6" width="22" height="77.4" fill="var(--data-muted)"></rect>
+          <rect x="88" y="240.8" width="22" height="45.2" fill="var(--accent)"></rect>
+          <rect x="172" y="66.7" width="22" height="219.3" fill="var(--data-muted)"></rect>
+          <rect x="198" y="176.3" width="22" height="109.7" fill="var(--accent)"></rect>
+          <rect x="282" y="105.4" width="22" height="180.6" fill="var(--data-muted)"></rect>
+          <rect x="308" y="186.0" width="22" height="100.0" fill="var(--accent)"></rect>
+          <rect x="392" y="221.5" width="22" height="64.5" fill="var(--data-muted)"></rect>
+          <rect x="418" y="237.6" width="22" height="48.4" fill="var(--accent)"></rect>
+          <text x="73" y="202" text-anchor="middle" font-size="12" fill="var(--text-light)" font-family="PingFang SC, sans-serif">24</text>
+          <text x="99" y="234" text-anchor="middle" font-size="12" fill="var(--accent)" font-family="PingFang SC, sans-serif">14</text>
+          <text x="183" y="60" text-anchor="middle" font-size="12" fill="var(--text-light)" font-family="PingFang SC, sans-serif">68</text>
+          <text x="209" y="170" text-anchor="middle" font-size="12" fill="var(--accent)" font-family="PingFang SC, sans-serif">34</text>
+          <text x="293" y="99" text-anchor="middle" font-size="12" fill="var(--text-light)" font-family="PingFang SC, sans-serif">56</text>
+          <text x="319" y="180" text-anchor="middle" font-size="12" fill="var(--accent)" font-family="PingFang SC, sans-serif">31</text>
+          <text x="403" y="215" text-anchor="middle" font-size="12" fill="var(--text-light)" font-family="PingFang SC, sans-serif">20</text>
+          <text x="429" y="231" text-anchor="middle" font-size="12" fill="var(--accent)" font-family="PingFang SC, sans-serif">15</text>
+          <text x="86" y="310" text-anchor="middle" font-size="12" fill="var(--text-light)" font-family="PingFang SC, sans-serif">预处理</text>
+          <text x="196" y="310" text-anchor="middle" font-size="12" fill="var(--text-light)" font-family="PingFang SC, sans-serif">时序融合</text>
+          <text x="306" y="310" text-anchor="middle" font-size="12" fill="var(--text-light)" font-family="PingFang SC, sans-serif">轨迹规划</text>
+          <text x="416" y="310" text-anchor="middle" font-size="12" fill="var(--text-light)" font-family="PingFang SC, sans-serif">暴雨补盲</text>
+        </svg>
+      </section>
+      <section class="panel">
+        <div class="exhibit-head">
+          <span class="exhibit-title">城区 MPI<span class="qual">，km/次</span></span>
+        </div>
+        <div class="legend-inline">
+          <span class="item"><i class="swatch" style="background:var(--accent);"></i>端到端架构</span>
+          <span class="item"><i class="swatch" style="background:var(--data-muted);"></i>规则基线</span>
+        </div>
+        <svg class="chart-svg" viewBox="0 0 540 348" aria-hidden="true">
+          <line x1="70" y1="42" x2="70" y2="198" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3"></line>
+          <line x1="390" y1="42" x2="390" y2="48" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3"></line>
+          <line x1="70" y1="42" x2="390" y2="42" stroke="var(--accent)" stroke-width="1"></line>
+          <rect x="198" y="28" width="64" height="18" fill="#FFFFFF"></rect>
+          <text x="230" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)" font-family="PingFang SC, sans-serif">~3.2×</text>
+          <line x1="30" y1="286" x2="34" y2="286" stroke="var(--data-muted)" stroke-width="1"></line>
+          <line x1="30" y1="192.2" x2="34" y2="192.2" stroke="var(--data-muted)" stroke-width="1"></line>
+          <line x1="30" y1="98.4" x2="34" y2="98.4" stroke="var(--data-muted)" stroke-width="1"></line>
+          <line x1="30" y1="28" x2="34" y2="28" stroke="var(--data-muted)" stroke-width="1"></line>
+          <text x="26" y="290" text-anchor="end" font-size="12" fill="var(--text-light)" font-family="PingFang SC, sans-serif">0</text>
+          <text x="26" y="196.2" text-anchor="end" font-size="12" fill="var(--text-light)" font-family="PingFang SC, sans-serif">200</text>
+          <text x="26" y="102.4" text-anchor="end" font-size="12" fill="var(--text-light)" font-family="PingFang SC, sans-serif">400</text>
+          <text x="26" y="32" text-anchor="end" font-size="12" fill="var(--text-light)" font-family="PingFang SC, sans-serif">550</text>
+          <line x1="38" y1="286" x2="528" y2="286" stroke="var(--primary)" stroke-width="1"></line>
+          <polyline points="70,220.3 150,203.9 230,189.9 310,179.1 390,171.1" fill="none" stroke="var(--data-muted)" stroke-width="1.6" stroke-dasharray="4 3"></polyline>
+          <polyline points="70,215.6 150,187.5 230,147.6 310,105.4 390,60.9" fill="none" stroke="var(--accent)" stroke-width="2"></polyline>
+          <circle cx="70" cy="215.6" r="3" fill="var(--primary)"></circle>
+          <circle cx="390" cy="60.9" r="3.2" fill="var(--accent)"></circle>
+          <circle cx="390" cy="171.1" r="3" fill="var(--data-muted)"></circle>
+          <text x="70" y="236" text-anchor="middle" font-size="12" fill="var(--primary)" font-family="PingFang SC, sans-serif">150</text>
+          <text x="404" y="56" font-size="12" fill="var(--accent)" font-family="PingFang SC, sans-serif">480</text>
+          <text x="404" y="175" font-size="12" fill="var(--text-light)" font-family="PingFang SC, sans-serif">245</text>
+          <text x="70" y="310" text-anchor="middle" font-size="12" fill="var(--text-light)" font-family="PingFang SC, sans-serif">2.6</text>
+          <text x="150" y="310" text-anchor="middle" font-size="12" fill="var(--text-light)" font-family="PingFang SC, sans-serif">2.8</text>
+          <text x="230" y="310" text-anchor="middle" font-size="12" fill="var(--text-light)" font-family="PingFang SC, sans-serif">3.0</text>
+          <text x="310" y="310" text-anchor="middle" font-size="12" fill="var(--text-light)" font-family="PingFang SC, sans-serif">3.1</text>
+          <text x="390" y="310" text-anchor="middle" font-size="12" fill="var(--accent)" font-family="PingFang SC, sans-serif">3.2</text>
+        </svg>
+      </section>
+    </div>
+    <div class="takeaway-bar">
+      <span class="tag">评审含义</span>
+      <span>时延与 MPI 已同步跨过冻结门槛；暴雨补盲仍差 1.2pp，应作为独立热补丁，不回写 3.2 主干权重。</span>
+    </div>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 智驾台架与 120 城路测 · 时延单位 ms，MPI 单位 km/次</span>
+    <span>02 / 04</span>
+  </footer>
+</div>
+
+<!-- from: page_03_waterfall.html -->
+<div id="slide-auto-774671123" class="slide split-bleed bleed-right">
+  <section class="bleed-pane-light">
+    <h1>四项优化压降 74ms，跌破百毫秒红线</h1>
+    <p style="margin:0; font-size:14px; line-height:1.5; color:var(--text-light);">Banyan 3.1 至 3.2 全链路 P99 时延桥接。纵轴 0–180ms，门禁红线 100ms。全部数值为示意。</p>
+    <div class="exhibit-head">
+      <span class="exhibit-title">端到端推理时延压降</span>
+      <span class="exhibit-unit">单位：ms · 门禁 ≤ 100ms · 示意</span>
+    </div>
+    <div style="flex:1; min-height:0; display:flex; flex-direction:column;">
+      <div style="flex:1; min-height:0; display:grid; grid-template-columns:36px 1fr; gap:8px;">
+        <div style="position:relative; font-size:12px; color:var(--text-light);">
+          <span style="position:absolute; top:8.6%; right:0; transform:translateY(-50%);">180</span>
+          <span style="position:absolute; top:44.3%; right:0; transform:translateY(-50%);">100</span>
+          <span style="position:absolute; top:88.6%; right:0; transform:translateY(-50%);">0</span>
+        </div>
+        <svg viewBox="0 0 720 280" preserveAspectRatio="none" style="width:100%; height:100%;" aria-hidden="true">
+          <line x1="0" y1="24" x2="4" y2="24" stroke="var(--data-muted)" stroke-width="1"></line>
+          <line x1="0" y1="123.6" x2="4" y2="123.6" stroke="var(--data-muted)" stroke-width="1"></line>
+          <line x1="0" y1="248" x2="4" y2="248" stroke="var(--data-muted)" stroke-width="1"></line>
+          <line x1="8" y1="248" x2="720" y2="248" stroke="var(--primary)" stroke-width="1"></line>
+          <line x1="8" y1="123.6" x2="720" y2="123.6" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4 3"></line>
+          <rect x="28" y="38.9" width="64" height="209.1" fill="var(--data-muted)"></rect>
+          <rect x="148" y="38.9" width="64" height="39.8" fill="var(--accent)"></rect>
+          <rect x="268" y="78.8" width="64" height="29.9" fill="var(--primary)"></rect>
+          <rect x="388" y="108.6" width="64" height="17.4" fill="var(--primary)"></rect>
+          <rect x="508" y="126.0" width="64" height="5.0" fill="var(--primary)"></rect>
+          <rect x="628" y="131.0" width="64" height="117.0" fill="var(--primary)"></rect>
+          <line x1="92" y1="38.9" x2="148" y2="38.9" stroke="var(--data-muted)" stroke-width="1" stroke-dasharray="3 3"></line>
+          <line x1="212" y1="78.8" x2="268" y2="78.8" stroke="var(--data-muted)" stroke-width="1" stroke-dasharray="3 3"></line>
+          <line x1="332" y1="108.6" x2="388" y2="108.6" stroke="var(--data-muted)" stroke-width="1" stroke-dasharray="3 3"></line>
+          <line x1="452" y1="126.0" x2="508" y2="126.0" stroke="var(--data-muted)" stroke-width="1" stroke-dasharray="3 3"></line>
+          <line x1="572" y1="131.0" x2="628" y2="131.0" stroke="var(--data-muted)" stroke-width="1" stroke-dasharray="3 3"></line>
+        </svg>
+      </div>
+      <div style="display:grid; grid-template-columns:36px 1fr; gap:8px; margin-top:8px;">
+        <span></span>
+        <div style="display:grid; grid-template-columns:repeat(6, 1fr);">
+          <div style="text-align:center;"><div style="font-size:13px; font-weight:700; color:var(--primary);">168</div><div style="font-size:12px; color:var(--text-light);">3.1 基准</div></div>
+          <div style="text-align:center;"><div style="font-size:13px; font-weight:700; color:var(--accent);">-32</div><div style="font-size:12px; color:var(--text-light);">稀疏剪枝</div></div>
+          <div style="text-align:center;"><div style="font-size:13px; font-weight:700; color:var(--primary);">-24</div><div style="font-size:12px; color:var(--text-light);">INT8 量化</div></div>
+          <div style="text-align:center;"><div style="font-size:13px; font-weight:700; color:var(--primary);">-14</div><div style="font-size:12px; color:var(--text-light);">零拷贝管线</div></div>
+          <div style="text-align:center;"><div style="font-size:13px; font-weight:700; color:var(--primary);">-4</div><div style="font-size:12px; color:var(--text-light);">算子融合</div></div>
+          <div style="text-align:center;"><div style="font-size:13px; font-weight:700; color:var(--primary);">94</div><div style="font-size:12px; color:var(--text-light);">3.2 实测</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="pane-footer">来源：智驾推理编译器 10,000 帧录播评测 · 单位 ms · 样本为神玑 NX9031</div>
+  </section>
+  <section class="bleed-pane-dark">
+    <div style="font-size:13px; letter-spacing:0.04em; color:var(--accent-light);">时延压缩收益</div>
+    <div class="kpi-num" style="font-size:56px; color:#FFFFFF;">-44.0<span style="font-size:18px; font-weight:500; margin-left:4px;">%</span></div>
+    <p style="margin:0; font-size:16px; line-height:1.5; color:rgba(255,255,255,0.68);">端到端 P99 由 168ms 压至 94ms · 示意</p>
+    <div style="height:1px; background:rgba(255,255,255,0.14);"></div>
+    <p style="margin:0; font-family:var(--font-sans); font-size:20px; font-weight:700; letter-spacing:-0.01em; line-height:1.4; color:#FFFFFF;">稀疏剪枝贡献最大，<br>主干已稳妥跌破红线。</p>
+    <ul style="margin:0; padding-left:18px; display:flex; flex-direction:column; gap:12px;">
+      <li style="font-size:16px; line-height:1.55; color:rgba(255,255,255,0.86);">稀疏时序剪枝压降 32ms，为最大单项。</li>
+      <li style="font-size:16px; line-height:1.55; color:rgba(255,255,255,0.86);">INT8 混合量化再压 24ms。</li>
+      <li style="font-size:16px; line-height:1.55; color:rgba(255,255,255,0.86);">零拷贝与算子融合合计再压 18ms。</li>
+    </ul>
+    <div class="pane-footer">
+      <span>工程评审 · 时延桥接</span>
+      <span>03 / 04</span>
+    </div>
+  </section>
+</div>
+
+<!-- from: page_04_roadmap.html -->
+<div id="slide-auto--1630668600" class="slide">
+  <header class="slide-header">
+    <h1>先锁 94ms 主干进版本火车，暴雨补盲以热补丁收口</h1>
+    <p class="lead">门禁清单与 Harvey Balls 就绪度均为发布委员会示意口径，非正式排期承诺。</p>
+  </header>
+  <main class="slide-main">
+    <section>
+      <div class="exhibit-head">
+        <span class="exhibit-title">Banyan 3.2 冻结放行清单</span>
+        <span class="exhibit-unit">就绪度：空心至满圆</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>门禁项</th>
+            <th>责任团队</th>
+            <th>当前状态</th>
+            <th>关闭条件</th>
+            <th>计划节点</th>
+            <th>就绪度</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>主干 94ms 推理引擎</td>
+            <td>推理编译器组</td>
+            <td>已通过</td>
+            <td>连续 10,000 帧 P99 ≤ 100ms</td>
+            <td>本周合入冻结包</td>
+            <td><svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="var(--primary)"></circle></svg></td>
+          </tr>
+          <tr>
+            <td>城区 120 城 MPI 回归</td>
+            <td>智驾路测组</td>
+            <td>已通过</td>
+            <td>MPI ≥ 450 km，重刹 ≤ 0.2 次</td>
+            <td>本周合入冻结包</td>
+            <td><svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="var(--primary)" stroke-width="1.5"></circle><path d="M9 2 A7 7 0 1 1 2 9 L9 9 Z" fill="var(--primary)"></path></svg></td>
+          </tr>
+          <tr>
+            <td>暴雨夜间静态障碍补盲</td>
+            <td>感知算法组</td>
+            <td style="color:var(--data-neg);">未通过</td>
+            <td>强降雨检出召回率 ≥ 98.5%</td>
+            <td>T+10 天独立热补丁</td>
+            <td><svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="var(--primary)" stroke-width="1.5"></circle><path d="M9 2 A7 7 0 0 1 16 9 L9 9 Z" fill="var(--accent)"></path></svg></td>
+          </tr>
+          <tr>
+            <td>无保护左转博弈加速</td>
+            <td>端到端规控组</td>
+            <td>候车中</td>
+            <td>仿真通过率提升至 99.0%</td>
+            <td>留至 Banyan 3.3</td>
+            <td><svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="var(--primary)" stroke-width="1.5"></circle></svg></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="guard-grid">
+      <article class="guard focal">
+        <h2>01 / 本周冻结</h2>
+        <div class="metric">94 ms</div>
+        <div class="metric-sub">主干 P99 时延 · 示意</div>
+        <p style="margin:0; font-size:14.5px; line-height:1.55;">11 项核心性能与安全门禁已达标。本周锁定主干网络与量化权重，启动整车集成测试。</p>
+        <p class="guard-foot">验证：连续 10,000 帧 P99 ≤ 100ms · 示意</p>
+      </article>
+      <article class="guard">
+        <h2>02 / 十日冲刺</h2>
+        <div class="metric">1.2 pp</div>
+        <div class="metric-sub">暴雨召回距门禁缺口 · 示意</div>
+        <p style="margin:0; font-size:14.5px; line-height:1.55;">补采 2,000 组雨夜困难样本。召回拉至 98.5% 前，补盲权重不得写入冻结主线。</p>
+        <p class="guard-foot">验证：强降雨召回 ≥ 98.5% · 示意</p>
+      </article>
+      <article class="guard">
+        <h2>03 / 灰度推送</h2>
+        <div class="metric">5,000</div>
+        <div class="metric-sub">领航团首批灰度台数 · 示意</div>
+        <p style="margin:0; font-size:14.5px; line-height:1.55;">先推 14 天。零 P0 缺陷后再全量。激进博弈策略留待 Banyan 3.3，不拖累本班火车。</p>
+        <p class="guard-foot">验证：灰度期零 P0 缺陷 · 示意</p>
+      </article>
+    </section>
+  </main>
+  <footer class="slide-footer">
+    <span>模拟数据 · 智能驾驶软件发布委员会 · 2026 Q4</span>
+    <span>04 / 04</span>
+  </footer>
+</div>
+
+
+</body>
+</html>
